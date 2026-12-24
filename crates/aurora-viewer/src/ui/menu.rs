@@ -63,6 +63,7 @@ enum End<'a> {
     Caret,
     Down,
     Check(bool),
+    BoxedCheck(bool),
     /// The keys of the entry's shortcut, or a detail of the entry (where a
     /// landmark leads), muted at the right end.
     Keys(&'a str),
@@ -317,11 +318,12 @@ pub fn glaze(ctx: &egui::Context, p: &Palette) {
                         // edge left bright pixels at each corner (human
                         // report, 2026-12-14, the import window's Add files
                         // menu)
-                        shapes.push(aurora_render::glass_panel_faded(
+                        shapes.push(super::widgets::acrylic(
                             rect.shrink(1.0),
                             (radius - 1.0).max(0.0),
-                            tint.gamma_multiply(fade),
+                            tint.gamma_multiply(if !p.high_contrast && blur.is_some() && p.panel_alpha < 255 { fade * 0.94 } else { fade }),
                             blur.unwrap_or(0.0) * fade,
+                            p,
                         ));
                     }
                     let edge = if distinct.contains(&layer) {
@@ -714,7 +716,7 @@ fn row_presented(
             _ => "circle-filled",
         };
         let checked = match end {
-            End::Check(value) | End::CheckKeys(value, _) => Some(value),
+            End::Check(value) | End::BoxedCheck(value) | End::CheckKeys(value, _) => Some(value),
             _ => None,
         };
         return super::toolbar::commands::row(ui, icon, label, enabled, end == End::Caret, checked);
@@ -833,6 +835,12 @@ fn row_presented(
     let end_rect = egui::Rect::from_center_size(rect.right_center() - Vec2::new(PAD + 6.0, 0.0), Vec2::splat(12.0));
     match end {
         End::None | End::Check(false) => {}
+        End::BoxedCheck(on) => paint_icon(
+            painter,
+            if on { "square-check-filled" } else { "square" },
+            end_rect.expand(3.0),
+            if on { p.violet_light } else { p.muted },
+        ),
         End::Caret => paint_icon(painter, "caret-right-filled", end_rect, if enabled { p.muted } else { p.muted_dim }),
         End::Down => paint_icon(painter, "caret-down-filled", end_rect, if enabled { p.muted } else { p.muted_dim }),
         End::Check(true) => paint_icon(painter, "check", end_rect, if enabled { p.violet_light } else { p.muted_dim }),
@@ -1278,6 +1286,35 @@ pub fn item_tip(ui: &mut Ui, p: &Palette, icon: &str, label: &str, enabled: bool
 /// Firestorm entry Aurora does not do yet: greyed, with a tooltip.
 pub fn todo(ui: &mut Ui, p: &Palette, icon: &str, label: &str) {
     row(ui, p, icon, label, false, End::None, false).on_hover_text(not_yet());
+}
+
+/// Keep the right-hand mark visible even for unchecked translator options.
+pub fn boxed_check(ui: &mut Ui, p: &Palette, icon: &str, label: &str, checked: bool) -> bool {
+    boxed_entry(ui, p, Lead::Icon(icon), label, checked)
+}
+
+pub fn language_choice(ui: &mut Ui, p: &Palette, code: &str, label: &str, checked: bool) -> bool {
+    let flag = super::emoji::language_flag(ui.ctx(), code);
+    let lead = match flag.as_ref() {
+        Some(texture) => Lead::Picture(Some(texture), ""),
+        None => Lead::Icon("world-filled"),
+    };
+    boxed_entry(ui, p, lead, label, checked)
+}
+
+fn boxed_entry(ui: &mut Ui, p: &Palette, lead: Lead, label: &str, checked: bool) -> bool {
+    let clicked = row_lead(ui, p, lead, label, true, End::BoxedCheck(checked), false).clicked();
+    if clicked && !super::toolbar::commands::scanning() {
+        ui.close();
+    }
+    clicked
+}
+
+/// Like toggle, leave the popup open for further changes.
+pub fn boxed_toggle(ui: &mut Ui, p: &Palette, icon: &str, label: &str, on: &mut bool) {
+    if row(ui, p, icon, label, true, End::BoxedCheck(*on), false).clicked() {
+        *on = !*on;
+    }
 }
 
 /// Check entry (menu_item_check); true when clicked (the menu closes).

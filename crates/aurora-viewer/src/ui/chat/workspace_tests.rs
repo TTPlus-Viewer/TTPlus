@@ -3388,7 +3388,11 @@ fn the_box_grows_to_thirty_rows_and_the_messages_keep_their_end() {
     *h.st.draft_mut(Some(JANE)) = (1..=12).map(|k| format!("row {k}")).collect::<Vec<_>>().join("\n");
     let texts = (0..12).map(|_| h.frame(Vec::new())).last().unwrap_or_default();
     assert!(has(&texts, "old 59"), "opened with a long draft: the last message in sight");
-    assert!(h.st.views[&Some(JANE)].below() < 1.0, "opened with a long draft: following the end");
+    assert!(
+        h.st.views[&Some(JANE)].below() < 1.0,
+        "opened with a long draft: following the end {}",
+        h.st.views[&Some(JANE)].below()
+    );
 }
 
 /// With the button turned off (Preferences › Chat › Conversations), a

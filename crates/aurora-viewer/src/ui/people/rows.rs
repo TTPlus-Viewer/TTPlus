@@ -610,7 +610,10 @@ pub(super) fn gear(ui: &mut egui::Ui, p: &Palette, tip: &str) -> egui::Response 
 /// A line of muted text where a list is empty.
 pub(super) fn empty(ui: &mut egui::Ui, p: &Palette, text: &str) {
     ui.add_space(8.0);
-    ui.label(egui::RichText::new(text).size(12.0).color(p.muted));
+    ui.horizontal_wrapped(|ui| {
+        ui.add_space(6.0);
+        ui.label(egui::RichText::new(text).size(12.0).color(p.muted));
+    });
 }
 
 #[cfg(test)]

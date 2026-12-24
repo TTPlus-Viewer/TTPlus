@@ -11,6 +11,9 @@ use std::path::{Path, PathBuf};
 use std::process::Command;
 
 pub fn git(root: &Path, args: &[&str]) -> Option<String> {
+    if std::env::var_os("TTPLUS_SOURCE_ARCHIVE").is_some() {
+        return None;
+    }
     let output = Command::new("git").arg("-C").arg(root).args(args).output().ok()?;
     if !output.status.success() {
         return None;

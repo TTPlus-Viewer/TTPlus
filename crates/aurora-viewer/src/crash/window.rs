@@ -116,7 +116,19 @@ struct Sending {
 
 impl Sending {
     fn new(dir: &Path, record: &super::Record) -> Self {
-        let mut github = super::github::Session::new(record.demo);
+        // TT+ reports stay local. The upstream flow is simulated only in the offline demo.
+        let mut github = super::github::Session::new(true);
+        if !record.demo {
+            return Self {
+                mode: CrashReports::Never,
+                github,
+                preview: false,
+                description: String::new(),
+                drivers_current: false,
+                sent: None,
+                body_copied: false,
+            };
+        }
         let mut mode = record.crash_reports;
         let mut preview = false;
         let mut sent = super::read_limited(&dir.join("sent.txt"), 32)
@@ -227,7 +239,7 @@ impl Recovery {
                     .show(ui, |ui| {
                         ui.set_width(ui.available_width());
                         ui.horizontal_wrapped(|ui| {
-                            ui.label(RichText::new(format!("Aurora Viewer {}", self.record.version)).strong());
+                            ui.label(RichText::new(format!("TT+ {}", self.record.version)).strong());
                             ui.label(
                                 RichText::new(format!("· {} · {}", self.record.profile, self.record.language.to_uppercase()))
                                     .color(p.muted),
@@ -310,7 +322,13 @@ impl Recovery {
                     if widgets::action_button(ui, &p, "x", aurora_i18n::tr!("crash-close"), ActionKind::Flat, big).clicked() {
                         event_loop.exit();
                     }
-                    // Never: the report stays on this PC, nothing to send.
+                    if !self.record.demo {
+                        let label = aurora_i18n::tr!("bug-title");
+                        if widgets::action_button(ui, &p, "bug-filled", label, ActionKind::Primary, big).clicked() {
+                            crate::ui::tt_updates::website(ui.ctx(), true);
+                        }
+                        return;
+                    }
                     let sendable = self.sending.mode != CrashReports::Never && self.sending.sent.is_none() && !self.sending.github.sending;
                     let send = aurora_i18n::tr!("crash-send-report");
                     if sendable && widgets::action_button(ui, &p, "send-filled", send, ActionKind::Primary, big).clicked() {
@@ -736,7 +754,7 @@ mod tests {
     }
 
     #[test]
-    fn a_report_already_sent_is_not_offered_again() {
+    fn tt_reports_stay_local_even_with_legacy_preferences() {
         let dir = std::env::temp_dir().join(format!("aurora-crash-window-test-{}", uuid::Uuid::new_v4()));
         std::fs::create_dir(&dir).unwrap();
         let record: super::super::Record = serde_json::from_str(&format!(
@@ -745,12 +763,12 @@ mod tests {
         ))
         .unwrap();
         let fresh = Sending::new(&dir, &record);
-        assert_eq!((fresh.sent, fresh.preview), (None, true));
+        assert_eq!((fresh.sent, fresh.preview), (None, false));
         std::fs::write(dir.join("sent.txt"), "812").unwrap();
         let sending = Sending::new(&dir, &record);
         assert_eq!(
             (sending.sent, sending.mode, sending.preview),
-            (Some(812), CrashReports::Always, false)
+            (None, CrashReports::Never, false)
         );
         std::fs::remove_dir_all(dir).unwrap();
     }

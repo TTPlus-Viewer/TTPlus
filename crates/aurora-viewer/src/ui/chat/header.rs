@@ -126,6 +126,9 @@ pub(super) fn show(
     let group = st
         .selected
         .is_some_and(|s| super::sidebar::kind(world, &s) != super::sidebar::Kind::Private);
+    let translator = st
+        .selected
+        .filter(|id| who.avatar.is_some() || world.is_conference_session(id) || st.demo_translator);
     // buttons at the right: their count fixes the room the names keep
     // (a conversation's own close button among them)
     let snooze = st.selected.filter(|s| super::can_snooze(world, s));
@@ -143,7 +146,13 @@ pub(super) fn show(
             ui.set_width(ui.available_width());
             let finding = st.searches.get(&st.selected).is_some_and(|s| s.find.is_some());
             ui.horizontal(|ui| {
-                let names_w = (ui.available_width() - tools as f32 * TOOL_W - PIC - 16.0).max(40.0);
+                let compact = ui.available_width() < 640.0;
+                let translator_w = if translator.is_some() {
+                    if compact { 144.0 } else { 250.0 }
+                } else {
+                    0.0
+                };
+                let names_w = (ui.available_width() - tools as f32 * TOOL_W - translator_w - PIC - 16.0).max(40.0);
                 if finding {
                     // the find field in the picture's and the names' place,
                     // as tall as the picture (no strip under the lines)
@@ -218,6 +227,14 @@ pub(super) fn show(
                                 actions.push(ConvAction::Profile(other));
                             }
                         }
+                    }
+                    if let Some(conversation) = translator {
+                        super::translator_control(ui, p, st, conversation, world.is_conference_session(&conversation), compact)
+                            .on_hover_text(if world.is_conference_session(&conversation) {
+                                aurora_i18n::tr!("ui-chat-translate-conference-hint")
+                            } else {
+                                aurora_i18n::tr!("ui-chat-translate-private-hint")
+                            });
                     }
                 });
             });
@@ -463,6 +480,23 @@ pub(super) fn more_items(
                 }
             }
             None => {}
+        }
+        if workspace
+            && menu::check(
+                ui,
+                p,
+                "search-filled",
+                aurora_i18n::tr!("ui-chat-find-in-conversation"),
+                search.find.is_some(),
+                true,
+            )
+        {
+            if search.find.is_some() {
+                search.find = None;
+            } else {
+                search.open_find();
+                ui.ctx().memory_mut(|m| m.request_focus(super::find::field_id(selected)));
+            }
         }
         if menu::check(
             ui,

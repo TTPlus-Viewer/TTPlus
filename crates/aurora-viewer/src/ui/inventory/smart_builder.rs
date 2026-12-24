@@ -201,7 +201,7 @@ fn footer(ui: &mut egui::Ui, p: &Palette, query: &mut SmartQuery, active: &mut O
             let save = widgets::action_button_if(
                 ui,
                 p,
-                "device-floppy",
+                "device-floppy-filled",
                 aurora_i18n::tr!("inventory-smart-save"),
                 ActionKind::Primary,
                 height,
@@ -217,7 +217,7 @@ fn footer(ui: &mut egui::Ui, p: &Palette, query: &mut SmartQuery, active: &mut O
                 && widgets::action_button_if(
                     ui,
                     p,
-                    "device-floppy",
+                    "device-floppy-filled",
                     aurora_i18n::tr!("inventory-smart-update"),
                     ActionKind::Flat,
                     height,
@@ -240,7 +240,7 @@ fn footer(ui: &mut egui::Ui, p: &Palette, query: &mut SmartQuery, active: &mut O
                 confirm |= widgets::action_button(
                     ui,
                     p,
-                    "device-floppy",
+                    "device-floppy-filled",
                     aurora_i18n::tr!("inventory-smart-save-confirm"),
                     ActionKind::Primary,
                     height,

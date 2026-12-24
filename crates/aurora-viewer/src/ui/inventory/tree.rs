@@ -144,7 +144,7 @@ pub fn search_field(
             .hint_text(hint)
             .align(egui::Align2::LEFT_CENTER)
             .margin(egui::Margin {
-                left: 5,
+                left: 10,
                 right: 28,
                 ..centre
             }),

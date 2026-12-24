@@ -213,6 +213,10 @@ pub fn derive(skin: Palette, colors: &InterfaceColors) -> (Palette, Adjusted) {
                 *out = Turn::of(skin.violet, of).on(p.violet);
             }
             p.on_accent = on_accent(&skin, p.violet);
+            if contrast(p.on_accent, p.violet) < TEXT.min(contrast(skin.on_accent, skin.violet)) {
+                p.violet = readable(p.violet, p.on_accent, TEXT.min(contrast(skin.on_accent, skin.violet)));
+                adjusted.accent = true;
+            }
         }
     }
     (p, adjusted)
@@ -251,7 +255,7 @@ impl Turn {
     fn on(&self, base: Color32) -> Color32 {
         let [l, c, h] = lch(lab(base));
         let (c, h) = (c * self.chroma, h + self.hue);
-        rgb([l + self.dl, c * h.cos(), c * h.sin()])
+        rgb([(l + self.dl).min(0.96), c * h.cos(), c * h.sin()])
     }
 }
 

@@ -181,6 +181,18 @@ fn system_pill(ui: &mut egui::Ui, env: &mut LineEnv, line: &crate::world::ChatLi
 /// One line of a conversation as a bubble. `names`: the sender's name opens
 /// each group (several people write here); an object's always does.
 pub(super) fn draw(ui: &mut egui::Ui, env: &mut LineEnv, line: &crate::world::ChatLine, look: view::Look, mark: Option<Mark>, names: bool) {
+    conversation(ui, env, line, look, mark, names, None);
+}
+
+pub(super) fn conversation(
+    ui: &mut egui::Ui,
+    env: &mut LineEnv,
+    line: &crate::world::ChatLine,
+    look: view::Look,
+    mark: Option<Mark>,
+    names: bool,
+    mut thread: Option<&mut super::thread::Thread<'_>>,
+) {
     let (p, world) = (env.p, env.world);
     ui.spacing_mut().item_spacing.y = 2.0;
     if let Some(day) = look.marker {
@@ -326,6 +338,16 @@ pub(super) fn draw(ui: &mut egui::Ui, env: &mut LineEnv, line: &crate::world::Ch
         // as wide as its widest card, within the bubble's share of the row
         let cards = env.previews.as_ref().map_or(0.0, |pv| pv.width(line, &text));
         let width = text_width(ui, &visible, size, max_bubble).max(cards.min(max_bubble - 20.0));
+        let mut width = width;
+        if let Some(th) = thread.as_deref() {
+            if let Some(pair) = th.session.and_then(|id| super::ChatUi::translation_pair(th.translation_pairs, id, line))
+            {
+                width = width.max((text_width(ui, &pair.companion, 11.5, max_bubble) + if pair.incoming { 36.0 } else { 90.0 }).min(max_bubble));
+            }
+            if th.retryable.contains_key(&line.time) {
+                width = max_bubble;
+            }
+        }
         let bubble = egui::Frame::new().inner_margin(PAD).show(ui, |ui| {
             // the width of the text, on the bubble's side of the row
             ui.set_max_width(width);
@@ -372,6 +394,9 @@ pub(super) fn draw(ui: &mut egui::Ui, env: &mut LineEnv, line: &crate::world::Ch
                         );
                     }
                 }
+                if let Some(th) = thread.as_deref_mut() {
+                    super::thread::translation_details(ui, p, th, line, 0.0, egui::Rect::NOTHING);
+                }
                 super::previews::cards(ui, env, line, &text);
             });
         });
@@ -385,7 +410,17 @@ pub(super) fn draw(ui: &mut egui::Ui, env: &mut LineEnv, line: &crate::world::Ch
                 corners.sw = 0;
             }
         }
-        let shape = if own {
+        let shape = if thread.is_some() && !p.high_contrast {
+            let fill = if own { p.panel.lerp_to_gamma(p.violet, 0.47) } else { p.raised };
+            let strength = if p.panel_alpha == 255 { 1.0 } else if logged { 0.76 } else { 0.93 };
+            let mut fill = fill;
+            if !logged && ui.style().animation_time > 0.0 && ui.is_rect_visible(rect)
+                && let Ok(age) = line.time.elapsed() && age.as_millis() < 250 {
+                fill = fill.lerp_to_gamma(p.violet_pale, 0.15 * (1.0 - age.as_secs_f32() * 4.0));
+                ui.ctx().request_repaint();
+            }
+            gradient_rect(ui.ctx(), rect, corners, fill.gamma_multiply(strength), fill.lerp_to_gamma(p.panel, 0.22).gamma_multiply(strength))
+        } else if own {
             let (from, to) = if logged {
                 (p.violet.gamma_multiply(0.55), p.indigo.gamma_multiply(0.55))
             } else {
@@ -417,7 +452,7 @@ pub(super) fn draw(ui: &mut egui::Ui, env: &mut LineEnv, line: &crate::world::Ch
         }
     });
 
-    if look.tail {
+    if look.tail && thread.as_ref().is_none_or(|th| th.times) {
         let time = hhmm(line.time);
         if !time.is_empty() {
             let layout = if own {

@@ -375,7 +375,7 @@ fn import_bar(ui: &mut egui::Ui, p: &Palette, inv: &Inventory, st: &mut Appearan
             widgets::action_button(
                 ui,
                 p,
-                "download",
+                "download-filled",
                 aurora_i18n::tr!("wearable-favorites-import"),
                 widgets::ActionKind::Flat,
                 Vec2::new(0.0, 26.0),

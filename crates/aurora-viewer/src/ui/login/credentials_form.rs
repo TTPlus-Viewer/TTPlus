@@ -40,12 +40,12 @@ pub(super) fn connection_progress(ui: &mut egui::Ui, p: &Palette, progress: Opti
     ui.scope(|ui| {
         ui.spacing_mut().interact_size.y = CANCEL_SIDE;
         ui.horizontal(|ui| {
-            let label = width - CANCEL_SIDE - ui.spacing().item_spacing.x;
-            ui.add(widgets::elided_label(
-                ui,
-                RichText::new(message).size(11.5).color(p.violet_pale),
-                label,
-            ));
+            let gap = ui.spacing().item_spacing.x;
+            let available = (width - CANCEL_SIDE - gap - 12.0).max(1.0);
+            let text = widgets::elided_galley(ui, RichText::new(message).size(11.5).color(p.violet_pale), available);
+            let inset = ((width - text.size().x - CANCEL_SIDE - gap) * 0.5).max(0.0);
+            ui.add_space(inset);
+            ui.label(text).on_hover_text(message);
             cancel_button(ui, p, form);
         });
     });

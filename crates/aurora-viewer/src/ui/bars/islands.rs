@@ -473,7 +473,7 @@ pub(super) fn menu_options(
 ) {
     menu::context_menu_of_button(resp, p, |ui| {
         let button = super::top::button("aurora_menu", "wolf");
-        if toolbar.open && menu::check(ui, p, "bug-filled", aurora_i18n::tr!("bug-toolbar"), st.show_bug_report, true) {
+        if !crate::links::NEW_ISSUE.is_empty() && toolbar.open && menu::check(ui, p, "bug-filled", aurora_i18n::tr!("bug-toolbar"), st.show_bug_report, true) {
             *action = BarAction::ShowBugButton(!st.show_bug_report);
         }
         // its own island, no block of a bar: no block settings

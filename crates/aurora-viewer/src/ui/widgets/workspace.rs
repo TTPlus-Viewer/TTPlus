@@ -253,8 +253,11 @@ pub fn navigation_wrapped(ui: &mut egui::Ui, p: &Palette, icon: &str, label: &st
 
 pub fn surface<R>(ui: &mut egui::Ui, p: &Palette, body: impl FnOnce(&mut egui::Ui) -> R) -> R {
     egui::Frame::new()
-        .fill(p.field.gamma_multiply(0.8))
-        .stroke(Stroke::new(1.0, p.raised))
+        .fill(
+            p.field
+                .gamma_multiply(if p.panel_alpha < 255 && !p.high_contrast { 0.54 } else { 0.8 }),
+        )
+        .stroke(ui.visuals().window_stroke)
         .corner_radius(ui.visuals().window_corner_radius)
         .inner_margin(10)
         .show(ui, body)
@@ -761,16 +764,60 @@ pub(crate) fn finish_glass_faded(
     opacity: f32,
 ) {
     if p.panel_alpha < 255 {
-        painter.set(slot, faded_glass(rect.shrink(1.0), radius, p.panel, p.panel_alpha, opacity));
+        painter.set(slot, faded_glass(rect.shrink(1.0), radius, p.panel, p.panel_alpha, opacity, p));
     }
 }
 
+/// Soft upper-left reflection and a thin highlight along the inside edge.
+/// Geometry stays inside the rounded corners, without another blur pass.
+pub(crate) fn reflection(rect: egui::Rect, radius: f32, p: &Palette, opacity: f32) -> egui::Shape {
+    if p.panel_alpha == 255 || opacity <= 0.0 || rect.width() < 24.0 || rect.height() < 16.0 {
+        return egui::Shape::Noop;
+    }
+    let mut mesh = egui::Mesh::default();
+    let r = radius.min(rect.width() * 0.5).min(rect.height() * 0.5);
+    let depth = (rect.height() * 0.65).min(210.0);
+    for (i, (y, inset, light)) in [
+        (0.0, r, 0.37),
+        (1.0, r, 0.095),
+        (r.max(2.0), 0.0, 0.085),
+        (depth, (r - (rect.height() - depth)).max(0.0), 0.0),
+    ]
+    .into_iter()
+    .enumerate()
+    {
+        let y = rect.top() + y;
+        mesh.colored_vertex(egui::pos2(rect.left() + inset, y), p.violet_pale.gamma_multiply(light * opacity));
+        mesh.colored_vertex(egui::pos2(rect.right() - inset, y), p.ink.gamma_multiply(light * opacity * 0.18));
+        if i > 0 {
+            let n = 2 * i as u32;
+            mesh.add_triangle(n - 2, n - 1, n);
+            mesh.add_triangle(n, n - 1, n + 1);
+        }
+    }
+    egui::Shape::mesh(mesh)
+}
+
+pub(crate) fn acrylic(rect: egui::Rect, radius: f32, tint: Color32, opacity: f32, p: &Palette) -> egui::Shape {
+    if p.panel_alpha == 255 || crate::disable_glass::current() || p.high_contrast {
+        return egui::Shape::rect_filled(rect, radius, tint);
+    }
+    // Dim the blurred world to keep bright skies from washing out labels.
+    let strength = f32::from(tint.a()) / 255.0;
+    let transmission = if tint.a() > 240 { 0.83 } else { 0.66 };
+    egui::Shape::Vec(vec![
+        aurora_render::glass_region(rect, radius, opacity, 1.0 - 0.48 * strength),
+        egui::Shape::rect_filled(rect, radius, tint.gamma_multiply(transmission)),
+        reflection(rect, radius, p, strength),
+    ])
+}
+
 /// The blur and the tint of `color` at `opacity` of a surface's own alpha.
-fn faded_glass(rect: egui::Rect, radius: f32, color: Color32, alpha: u8, opacity: f32) -> egui::Shape {
+fn faded_glass(rect: egui::Rect, radius: f32, color: Color32, alpha: u8, opacity: f32, p: &Palette) -> egui::Shape {
     let (blur, alpha) = crate::ui::surface_opacity::glass(alpha, opacity);
     let tint = Color32::from_rgba_unmultiplied(color.r(), color.g(), color.b(), alpha);
     match blur {
-        Some(blur) => aurora_render::glass_panel_faded(rect, radius, tint, blur),
+        Some(blur) => acrylic(rect, radius, tint, blur, p),
         None => egui::Shape::rect_filled(rect, radius, tint),
     }
 }
@@ -782,7 +829,7 @@ pub(crate) fn finish_bar_glass(painter: &egui::Painter, slot: egui::layers::Shap
     if p.panel_alpha < 255 {
         painter
             .with_clip_rect(rect)
-            .set(slot, faded_glass(rect, 0.0, p.bar, p.panel_alpha, opacity));
+            .set(slot, faded_glass(rect, 0.0, p.bar, p.panel_alpha, opacity, p));
     }
 }
 
@@ -803,7 +850,7 @@ pub(crate) fn island_shape(ctx: &egui::Context, p: &Palette, rect: egui::Rect) -
     .as_shape(rect, radius);
     let border = island_border(p);
     let face = if p.panel_alpha < 255 {
-        faded_glass(rect.shrink(1.0), f32::from(radius.nw), p.bar, island_alpha(p), opacity)
+        faded_glass(rect.shrink(1.0), f32::from(radius.nw), p.bar, island_alpha(p), opacity, p)
     } else {
         egui::Shape::rect_filled(rect, radius, p.bar.gamma_multiply(opacity))
     };

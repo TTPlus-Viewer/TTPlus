@@ -34,6 +34,28 @@ impl App {
         let root = super::context_menu::linkset_root(&self.world, idx);
         let mut ids: Vec<Uuid> = Vec::new();
         for prim in crate::build::family(&self.world, root) {
+            if let Some(object) = self.world.objects.get(prim) {
+                if let Some(te) = &object.te {
+                    for face in &te.faces {
+                        if !ids.contains(&face.texture) {
+                            ids.push(face.texture);
+                        }
+                    }
+                }
+                let volume = object.visual_volume();
+                if volume.is_sculpt()
+                    && !volume.is_mesh()
+                    && let Some(map) = volume.sculpt.map(|sculpt| sculpt.texture)
+                    && !ids.contains(&map)
+                {
+                    ids.push(map);
+                }
+                if let Some(projector) = object.visual_light_image().map(|light| light.texture)
+                    && !ids.contains(&projector)
+                {
+                    ids.push(projector);
+                }
+            }
             for t in self.scene.gpu.get(prim).map_or(&[][..], |g| &g.tex_ids[..]) {
                 if !ids.contains(t) {
                     ids.push(*t);

@@ -382,6 +382,7 @@ pub fn preview(ui: &mut egui::Ui, p: &Palette, appearance: std::sync::Arc<crate:
         distance: None,
     };
     let tag = Tag {
+        flag: None,
         id: Uuid::nil(),
         anchor: Pos2::new(area.center().x, area.bottom() - 12.0),
         at: glam::Vec3::ZERO,
@@ -840,6 +841,7 @@ pub enum Picture<'a> {
 
 /// A name plate to draw this frame.
 pub struct Tag<'a> {
+    pub(crate) flag: Option<super::emoji::LanguageFlag<'a>>,
     pub id: Uuid,
     /// Bottom center of the plate, in points.
     pub anchor: Pos2,

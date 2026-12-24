@@ -30,6 +30,38 @@ macro_rules! svg_list {
     };
 }
 
+const EXTRA: &[(&str, &[u8])] = &[
+    (
+        "arrows-join",
+        include_bytes!("../../../../assets/tabler-icons/outline/arrows-join.svg"),
+    ),
+    (
+        "camera-selfie",
+        include_bytes!("../../../../assets/tabler-icons/outline/camera-selfie.svg"),
+    ),
+    (
+        "circle-arrow-up-right-filled",
+        include_bytes!("../../../../assets/tabler-icons/filled/circle-arrow-up-right.svg"),
+    ),
+    (
+        "circle-arrow-down-left-filled",
+        include_bytes!("../../../../assets/tabler-icons/filled/circle-arrow-down-left.svg"),
+    ),
+    (
+        "shield-check-filled",
+        include_bytes!("../../../../assets/tabler-icons/filled/shield-check.svg"),
+    ),
+    (
+        "layout-navbar-filled",
+        include_bytes!("../../../../assets/tabler-icons/filled/layout-navbar.svg"),
+    ),
+    (
+        "versions-filled",
+        include_bytes!("../../../../assets/tabler-icons/filled/versions.svg"),
+    ),
+    ("plane-filled", include_bytes!("../../../../assets/tabler-icons/filled/plane.svg")),
+];
+
 /// Embedded Tabler outline icons, by Tabler name.
 const OUTLINE: &[(&str, &[u8])] = svg_list!(
     "outline", "":
@@ -141,6 +173,7 @@ const OUTLINE: &[(&str, &[u8])] = svg_list!(
     "indent-increase",
     "jacket",
     "label-off",
+    "language",
     "layers-intersect",
     "layers-subtract",
     "layers-union",
@@ -570,7 +603,7 @@ const FILLED: &[(&str, &[u8])] = svg_list!(
 );
 
 /// Brand SVGs (white wolf silhouette of assets/branding/), drawn untinted or tinted.
-const BRAND_SVGS: &[(&str, &[u8])] = &[("wolf", include_bytes!("../../../../assets/branding/aurora-logo-white.svg"))];
+const BRAND_SVGS: &[(&str, &[u8])] = &[("wolf", include_bytes!("../../../../assets/branding/ttplus-mono.svg"))];
 
 /// Raster images kept as PNG (brand logo).
 const PNGS: &[(&str, &[u8])] = &[("phoenix_18", include_bytes!("../../assets/icons/phoenix_18.png"))];
@@ -854,6 +887,7 @@ pub(crate) fn embedded(name: &str) -> bool {
     OUTLINE
         .iter()
         .chain(FILLED)
+        .chain(EXTRA)
         .chain(INVENTORY_LINKS)
         .chain(BRAND_SVGS)
         .chain(PNGS)
@@ -866,7 +900,12 @@ pub(crate) fn embedded(name: &str) -> bool {
 /// `lock-filled`): for what draws one outside the interface, as the label
 /// of the ban walls does.
 pub(crate) fn svg(name: &str) -> Option<&'static [u8]> {
-    OUTLINE.iter().chain(FILLED).find(|(n, _)| *n == name).map(|(_, svg)| *svg)
+    OUTLINE
+        .iter()
+        .chain(FILLED)
+        .chain(EXTRA)
+        .find(|(n, _)| *n == name)
+        .map(|(_, svg)| *svg)
 }
 
 /// The embedded icon an alias stands for: the Legacy Viewer's names of `ALIASES`,
@@ -1024,7 +1063,7 @@ impl Icons {
         let mut map: HashMap<String, egui::TextureHandle> = HashMap::new();
         let opts = egui::TextureOptions::LINEAR;
         let mut sources: HashMap<String, Source> = HashMap::new();
-        for (name, bytes) in OUTLINE.iter().chain(FILLED) {
+        for (name, bytes) in OUTLINE.iter().chain(FILLED).chain(EXTRA) {
             sources.insert((*name).to_owned(), Source::Svg(Cow::Borrowed(*bytes)));
             match rasterize_svg(bytes, RASTER_PX) {
                 Some(ci) => {
@@ -1182,8 +1221,30 @@ mod tests {
     use super::*;
 
     #[test]
+    fn tt_panel_icons_are_registered() {
+        for name in [
+            "language",
+            "coin-filled",
+            "key-filled",
+            "download-filled",
+            "circle-arrow-up-right-filled",
+            "circle-arrow-down-left-filled",
+            "shield-check-filled",
+            "map",
+            "map-pin-filled",
+            "users",
+            "plus",
+            "layout-navbar-filled",
+            "versions-filled",
+            "camera-selfie",
+        ] {
+            assert!(super::svg(name).is_some(), "{name}");
+        }
+    }
+
+    #[test]
     fn every_embedded_svg_rasterizes() {
-        for (name, bytes) in OUTLINE.iter().chain(FILLED) {
+        for (name, bytes) in OUTLINE.iter().chain(FILLED).chain(EXTRA) {
             let ci = rasterize_svg(bytes, 32).unwrap_or_else(|| panic!("{name} failed"));
             assert!(ci.pixels.iter().any(|p| p.a() > 0), "{name} is empty");
         }
@@ -1206,7 +1267,7 @@ mod tests {
 
     #[test]
     fn the_rendering_types_menu_icons_are_embedded() {
-        let names: Vec<&str> = OUTLINE.iter().chain(FILLED).map(|(name, _)| *name).collect();
+        let names: Vec<&str> = OUTLINE.iter().chain(FILLED).chain(EXTRA).map(|(name, _)| *name).collect();
         for icon in crate::ui::bars::RENDER_TYPE_ICONS {
             assert!(names.contains(&icon), "{icon} is not embedded");
         }
@@ -1214,7 +1275,7 @@ mod tests {
 
     #[test]
     fn aliases_point_to_embedded_icons() {
-        let names: Vec<&str> = OUTLINE.iter().chain(FILLED).map(|(name, _)| *name).collect();
+        let names: Vec<&str> = OUTLINE.iter().chain(FILLED).chain(EXTRA).map(|(name, _)| *name).collect();
         for (alias, target) in ALIASES {
             assert!(names.contains(target), "{alias} -> {target} is not embedded");
         }
@@ -1349,7 +1410,7 @@ mod tests {
             let name = crate::ui::inventory::item_icon(asset_type, 18, kind);
             let target = alias_target(name).expect("wearable icon alias");
             assert!(targets.insert(target), "wearable type {kind} repeats {target}");
-            assert!(OUTLINE.iter().chain(FILLED).any(|(name, _)| *name == target));
+            assert!(OUTLINE.iter().chain(FILLED).chain(EXTRA).any(|(name, _)| *name == target));
             assert_eq!(crate::ui::inventory::item_icon(asset_type, 18, kind | 0xffff_ff00), name);
         }
         assert_eq!(crate::ui::inventory::item_icon(5, 18, 255), "Inv_Clothing");

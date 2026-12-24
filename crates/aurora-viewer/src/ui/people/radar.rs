@@ -560,6 +560,24 @@ fn text_right(ui: &egui::Ui, text: String, cell: Rect, size: f32, color: Color32
 /// Keep the resident identifiable before spending width on the fixed columns.
 const MIN_NAME_WIDTH: f32 = 60.0;
 
+/// Read only the cache used by the world tags. Keep at least 40 points for the name.
+pub(super) fn row_flag<'a>(ui: &egui::Ui, world: &'a World, row: &Row, room: f32) -> (Option<crate::ui::emoji::LanguageFlag<'a>>, f32) {
+    use crate::ui::emoji::LanguageFlag;
+    if room >= 40.0 + LanguageFlag::SPACE
+        && row.loaded
+        && row.same_region
+        && !row.left_behind
+        && !row.anonymous
+        && !row.muted
+        && row.range.is_some_and(|m| m <= 96.0)
+        && let Some(flag) = LanguageFlag::for_avatar(ui.ctx(), world, row.id)
+    {
+        (Some(flag), room - LanguageFlag::SPACE)
+    } else {
+        (None, room)
+    }
+}
+
 fn cells(settings: &RadarSettings, row: Rect) -> Vec<(Column, Rect)> {
     if row.width() <= 0.0 {
         return Vec::new();
@@ -717,7 +735,8 @@ fn paint_row(
                 } else {
                     0.0
                 };
-                job.wrap = egui::text::TextWrapping::truncate_at_width(room - staff);
+                let (flag, name_room) = row_flag(ui, world, row, room - staff);
+                job.wrap = egui::text::TextWrapping::truncate_at_width(name_room);
                 let galley = ui.painter().layout_job(job);
                 if galley.elided {
                     say(row.name.clone());
@@ -731,6 +750,11 @@ fn paint_row(
                     && let Some(offset) = widgets::faux_bold_offset(ui)
                 {
                     widgets::paint_ink_left(&painter, galley.clone(), left + offset, color);
+                }
+                if let Some(flag) = flag
+                    && let Some(label) = flag.paint_in_row(&painter, left + Vec2::new(galley.size().x + staff, 0.0), pointer)
+                {
+                    say(label);
                 }
                 widgets::paint_ink_left(&painter, galley, left, color);
             }
@@ -1481,6 +1505,34 @@ mod tests {
             assert_eq!(settings.sort, last.sort_index());
         }
         assert_eq!(settings.columns, Column::Age.bit());
+    }
+
+    #[test]
+    fn nearby_language_flag_preserves_private_rows_and_narrow_names() {
+        let (mut world, radar) = name_filter_world();
+        let mut row = all_rows(&world, &radar, "").remove(0);
+        row.loaded = true;
+        row.same_region = true;
+        row.left_behind = false;
+        row.range = Some(27.5);
+        row.muted = false;
+        let mut frames = crate::ui::widgets::elide_tests::Frames::new();
+        let _ = frames.shapes(Vec::new(), |ui| {
+            assert!(row_flag(ui, &world, &row, 140.0).0.is_none());
+            world.tag_languages.sample_language(row.id, "it");
+            let (flag, room) = row_flag(ui, &world, &row, 140.0);
+            assert!(flag.is_some());
+            assert_eq!(room, 140.0 - crate::ui::emoji::LanguageFlag::SPACE);
+            assert_eq!(row_flag(ui, &world, &row, 42.0).1, 42.0);
+            row.anonymous = true;
+            assert!(row_flag(ui, &world, &row, 140.0).0.is_none());
+            row.anonymous = false;
+            row.left_behind = true;
+            assert!(row_flag(ui, &world, &row, 140.0).0.is_none());
+            row.left_behind = false;
+            row.muted = true;
+            assert!(row_flag(ui, &world, &row, 140.0).0.is_none());
+        });
     }
 
     #[test]

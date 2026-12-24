@@ -50,6 +50,7 @@ pub enum Query {
         ask: Option<PoseDialog>,
     },
     Altitudes(Vec<Uuid>),
+    Languages(Vec<Uuid>),
     ScriptInfo(Uuid),
     ObjectInfo(Uuid),
 }
@@ -191,6 +192,7 @@ pub struct ObjectInfo {
 pub enum Reply {
     Pose,
     Altitudes(Vec<Altitude>),
+    Languages(Vec<(Uuid, String)>),
     ScriptInfo(ScriptInfo),
     ObjectInfo(Box<ObjectInfo>),
 }
@@ -204,7 +206,7 @@ impl Query {
                     && ask.as_ref().is_none_or(PoseDialog::valid)
                     && self.body(Uuid::nil()).len() <= MAX_BODY
             }
-            Self::Altitudes(ids) => {
+            Self::Altitudes(ids) | Self::Languages(ids) => {
                 !ids.is_empty()
                     && ids.len() <= MAX_AVATARS
                     && ids.iter().all(|id| !id.is_nil())
@@ -219,6 +221,10 @@ impl Query {
                 Some(dialog) => format!("query|{token}|pose|ask,{request},{target},{}", dialog.encode()),
                 None => format!("query|{token}|pose|forget,{request},{target}"),
             },
+            Self::Languages(ids) => format!(
+                "query|{token}|languages|{}",
+                ids.iter().map(Uuid::to_string).collect::<Vec<_>>().join(",")
+            ),
             Self::Altitudes(ids) => format!(
                 "query|{token}|altitudes|{}",
                 ids.iter().map(Uuid::to_string).collect::<Vec<_>>().join(",")
@@ -235,6 +241,19 @@ impl Query {
         let values = value.as_array()?;
         match self {
             Self::Pose { .. } => values.is_empty().then_some(Reply::Pose),
+            Self::Languages(requested) => {
+                if values.len() != requested.len() {
+                    return None;
+                }
+                let mut out = Vec::new();
+                for (&id, value) in requested.iter().zip(values) {
+                    let code = value.as_str()?;
+                    if code.len() == 2 && code.bytes().all(|b| b.is_ascii_lowercase()) {
+                        out.push((id, code.to_owned()));
+                    }
+                }
+                Some(Reply::Languages(out))
+            }
             Self::Altitudes(requested) => {
                 if values.len() > requested.len() * 2 || values.len() % 2 != 0 {
                     return None;
@@ -480,6 +499,18 @@ mod tests {
             format!("query|{}|object|{}", id(100), id(1))
         );
     }
+    #[test]
+    fn language_replies_keep_order_and_hide_private_or_invalid_values() {
+        let q = Query::Languages(vec![id(1), id(2), id(3)]);
+        assert_eq!(
+            q.decode(br#"["","it","untrusted"]"#),
+            Some(Reply::Languages(vec![(id(2), "it".into())]))
+        );
+        assert_eq!(q.decode(br#"["it"]"#), None);
+        assert_eq!(q.decode(br#"["it",null,"fr"]"#), None);
+        assert!(!Query::Languages(vec![id(1), id(1)]).valid());
+    }
+
     #[test]
     fn altitude_replies_require_requested_unique_finite_samples_and_allow_partial_absence() {
         let query = Query::Altitudes(vec![id(1), id(2)]);

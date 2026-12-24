@@ -1096,7 +1096,7 @@ pub fn reply(cmd: &NetCommand) -> Option<Vec<NetEvent>> {
             );
             vec![NetEvent::InstantMessage(aurora_net::InstantMessage {
                 from_agent_id: *to,
-                from_name: "Aurora Demo".into(),
+                from_name: "TT+ Demo".into(),
                 to_agent_id: DEMO_AGENT,
                 dialog: 32,
                 session_id: Uuid::new_v4(),

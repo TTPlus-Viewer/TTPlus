@@ -162,7 +162,13 @@ pub fn rating_toggle(ui: &mut egui::Ui, p: &Palette, on: &mut bool, name: &str, 
     } else {
         p.bar
     };
-    ui.painter().rect_filled(rect, radius, fill);
+    if p.panel_alpha < 255 && !p.high_contrast {
+        ui.painter().rect_filled(rect, radius, fill.gamma_multiply(0.74));
+        ui.painter()
+            .rect_stroke(rect, radius, ui.visuals().widgets.inactive.bg_stroke, egui::StrokeKind::Inside);
+    } else {
+        ui.painter().rect_filled(rect, radius, fill);
+    }
     let left = if label { rect.left() + 6.0 } else { rect.center().x - 8.0 };
     let badge = Rect::from_center_size(egui::pos2(left + 8.0, rect.center().y), Vec2::splat(16.0));
     let mut painter = ui.painter().clone();
@@ -207,7 +213,13 @@ fn paint_filter_pill(ui: &egui::Ui, p: &Palette, rect: Rect, resp: &egui::Respon
     } else {
         p.bar
     };
-    ui.painter().rect_filled(rect, radius, fill);
+    if p.panel_alpha < 255 && !p.high_contrast {
+        ui.painter().rect_filled(rect, radius, fill.gamma_multiply(0.74));
+        ui.painter()
+            .rect_stroke(rect, radius, ui.visuals().widgets.inactive.bg_stroke, egui::StrokeKind::Inside);
+    } else {
+        ui.painter().rect_filled(rect, radius, fill);
+    }
     if on {
         ui.painter().rect_stroke(
             rect.shrink(0.5),
@@ -262,7 +274,13 @@ pub fn dot_pill(
     } else {
         p.bar
     };
-    ui.painter().rect_filled(rect, radius, fill);
+    if p.panel_alpha < 255 && !p.high_contrast {
+        ui.painter().rect_filled(rect, radius, fill.gamma_multiply(0.74));
+        ui.painter()
+            .rect_stroke(rect, radius, ui.visuals().widgets.inactive.bg_stroke, egui::StrokeKind::Inside);
+    } else {
+        ui.painter().rect_filled(rect, radius, fill);
+    }
     if on {
         ui.painter().rect_stroke(
             rect.shrink(0.5),
@@ -379,7 +397,7 @@ pub fn clearable_search_box_with_id(
 
 /// A plain filter input with the same clear button as `clearable_search_box`.
 pub fn filter_field(ui: &mut egui::Ui, p: &Palette, text: &mut String, id: egui::Id, width: f32) -> egui::Response {
-    let mut margin = egui::Margin::symmetric(4, 2) + super::field_text_margin(ui.ctx(), &egui::TextStyle::Body.resolve(ui.style()));
+    let mut margin = egui::Margin::symmetric(10, 2) + super::field_text_margin(ui.ctx(), &egui::TextStyle::Body.resolve(ui.style()));
     if !text.is_empty() {
         margin.right += CLEAR_WIDTH;
     }
@@ -400,7 +418,7 @@ pub fn search_text_edit(
     text: &mut String,
     configure: impl for<'a> FnOnce(egui::TextEdit<'a>) -> egui::TextEdit<'a>,
 ) -> egui::Response {
-    let margin = egui::Margin::symmetric(4, 2) + super::field_text_margin(ui.ctx(), &egui::TextStyle::Body.resolve(ui.style()));
+    let margin = egui::Margin::symmetric(10, 2) + super::field_text_margin(ui.ctx(), &egui::TextStyle::Body.resolve(ui.style()));
     search_text_edit_with_margin(ui, p, text, margin, configure)
 }
 
@@ -586,7 +604,12 @@ pub fn search_scroll_to_column(
 /// the SLURL of the place menu.
 pub fn field_frame(ui: &egui::Ui, p: &Palette) -> egui::Frame {
     egui::Frame::new()
-        .fill(p.bar)
+        .fill(if p.panel_alpha < 255 && !p.high_contrast {
+            p.bar.gamma_multiply(0.62)
+        } else {
+            p.bar
+        })
+        .stroke(ui.visuals().widgets.inactive.bg_stroke)
         .corner_radius(ui.visuals().widgets.inactive.corner_radius)
         .inner_margin(egui::Margin::symmetric(9, 4))
 }
@@ -624,9 +647,12 @@ fn icon_field_inner(
 ) -> egui::Response {
     let clear = kind == Field::ClearableSearch;
     let was_filled = !text.is_empty();
-    let response = field_frame(ui, p)
+    // Include both strokes in the requested outer width to avoid growing a resizable parent every frame.
+    let frame = field_frame(ui, p);
+    let inner_width = (width - frame.total_margin().sum().x).max(0.0);
+    let response = frame
         .show(ui, |ui| {
-            ui.set_width(width - 18.0);
+            ui.set_width(inner_width);
             // left to right even in a row laid out from the right
             ui.with_layout(egui::Layout::left_to_right(egui::Align::Center), |ui| {
                 ui.spacing_mut().item_spacing.x = 7.0;

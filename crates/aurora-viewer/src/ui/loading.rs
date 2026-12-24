@@ -215,7 +215,7 @@ pub fn draw_backdrop(ui: &egui::Ui, p: &Palette, backdrop: Option<&super::backdr
     let rect = ui.ctx().content_rect();
     let painter = ui.ctx().layer_painter(egui::LayerId::background());
     if !backdrop.is_some_and(|b| b.paint(&painter, p, rect, 1.0)) {
-        super::login::draw_background(ui, p);
+        super::login::draw_background(ui, p, true);
     }
 }
 
@@ -232,6 +232,23 @@ pub(crate) fn gradient_rect(painter: &egui::Painter, r: Rect, a: Color32, b: Col
     m.add_triangle(0, 1, 2);
     m.add_triangle(0, 2, 3);
     painter.add(Shape::mesh(m));
+}
+
+/// Colour the rounded geometry itself so neither end is squared by a clip.
+pub(crate) fn capsule(painter: &egui::Painter, rect: Rect, from: Color32, to: Color32) {
+    let radius = rect.height().min(rect.width()) * 0.5;
+    let ctx = painter.ctx();
+    let mut mesh = Mesh::default();
+    let mut tess = egui::epaint::Tessellator::new(ctx.pixels_per_point(), ctx.tessellation_options(|o| *o), [1, 1], Vec::new());
+    tess.tessellate_rect(
+        &egui::epaint::RectShape::filled(rect, radius, crate::theme::TEXTURE_TINT),
+        &mut mesh,
+    );
+    for v in &mut mesh.vertices {
+        let t = ((v.pos.x - rect.left()) / rect.width().max(1.0)).clamp(0.0, 1.0);
+        v.color = from.lerp_to_gamma(to, t).gamma_multiply(f32::from(v.color.a()) / 255.0);
+    }
+    painter.add(Shape::mesh(mesh));
 }
 
 /// The filled part of a progress track. `fraction` None = moving segment
@@ -252,7 +269,7 @@ fn progress_fill(r: Rect, fraction: Option<f32>, t: f32) -> Rect {
 /// travels along it and a bright core at its head.
 fn progress_light(painter: &egui::Painter, p: &Palette, fill: Rect, k: f32, t: f32, alpha: f32) {
     let a = alpha.clamp(0.0, 1.0);
-    gradient_rect(painter, fill, p.violet.gamma_multiply(a), p.teal.gamma_multiply(a), true);
+    capsule(painter, fill, p.violet.gamma_multiply(a), p.teal.gamma_multiply(a));
 
     // aurora curtain: a strip of quads above the line, opaque-ish at its
     // foot and transparent at its waving top
@@ -394,7 +411,7 @@ fn banner(
     painter.text(
         Pos2::new(brand_text, brand.y),
         egui::Align2::LEFT_CENTER,
-        "Aurora Viewer",
+        "TT+",
         egui::FontId::proportional(15.0 * k),
         p.violet_pale.gamma_multiply(a),
     );
@@ -402,7 +419,7 @@ fn banner(
     // progress: a line of light along the bottom edge
     let line_height = (3.0 * k).max(2.0);
     let track = Rect::from_min_max(Pos2::new(screen.left(), screen.bottom() - line_height), screen.max);
-    painter.rect_filled(track, 0.0, navy(0.55));
+    painter.rect_filled(track, line_height * 0.5, navy(0.55));
     let fill = progress_fill(track, fraction, t);
     if fill.width() >= 1.0 {
         progress_light(&painter.with_clip_rect(screen), p, fill, k, t, a);

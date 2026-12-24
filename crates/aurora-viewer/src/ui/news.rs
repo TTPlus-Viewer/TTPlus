@@ -27,10 +27,10 @@ const MAX_DOWNLOAD: usize = 64 * 1024;
 const MAX_CACHE: u64 = 4 * MAX_DOWNLOAD as u64;
 /// Language of the file shown when the UI language has none.
 const FALLBACK: &str = "en";
-/// The news files of the repository when this viewer was built.
+/// Public login messages bundled with this release.
 const BUILTIN: &[(&str, &str)] = &[
-    ("en", include_str!("../../../../news/en.md")),
-    ("fr", include_str!("../../../../news/fr.md")),
+    ("en", "## 2026-12-22 — TT+ · Translation plans and profile biographies\r\n\r\nCheck your balance and expiry in the translator. Preview the credit cost before translating a profile biography.\r\n"),
+    ("fr", "## 2026-12-22 — TT+ · Forfaits de traduction et biographies\r\n\r\nConsultez votre solde et la date d'expiration dans le traducteur. Le coût estimé apparaît avant de traduire une biographie.\r\n"),
 ];
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
@@ -292,7 +292,8 @@ impl LoginInfo {
     }
 
     pub fn start(rt: &tokio::runtime::Handle) -> Self {
-        Self::with_source(rt, Source::from_environment(), aurora_i18n::language())
+        let source = if cfg!(feature = "auroratt-activation") { None } else { Source::from_environment() };
+        Self::with_source(rt, source, aurora_i18n::language())
     }
 
     fn with_source(rt: &tokio::runtime::Handle, source: Option<Source>, language: &'static str) -> Self {
@@ -319,6 +320,10 @@ impl LoginInfo {
     /// Shows what this machine has for the current language, then asks for
     /// the published file.
     fn load(&mut self) {
+        if cfg!(feature = "auroratt-activation") && self.feed.is_none() {
+            self.news.clear();
+            return;
+        }
         let language = self.language;
         self.news = self
             .feed
@@ -502,7 +507,8 @@ mod tests {
         ] {
             assert!(Source::test(address).is_none(), "{address}");
         }
-        assert!(crate::links::NEWS_FEED.starts_with(crate::links::RAW_FILES) && crate::links::NEWS_FEED.ends_with('/'));
+        // TT+ uses its own signed update channel and a separate news service.
+        assert!(crate::links::NEWS_FEED.is_empty());
     }
 
     #[test]
@@ -585,7 +591,12 @@ mod tests {
         // Nothing is downloaded without a source (demo, updater test).
         let mut demo = LoginInfo::with_source(rt.handle(), None, "fr");
         demo.poll_in("en");
-        assert_eq!(demo.news, builtin("en"));
+        if cfg!(feature = "auroratt-activation") {
+            // The TT+ feed owns this space even after switching languages.
+            assert!(demo.news.is_empty());
+        } else {
+            assert_eq!(demo.news, builtin("en"));
+        }
         let _ = std::fs::remove_dir_all(cache);
     }
 }

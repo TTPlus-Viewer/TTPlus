@@ -151,6 +151,7 @@ pub fn show(ui: &mut egui::Ui, p: &Palette, jiggle: bool, click_combo: bool, sti
         still,
     };
     let tag = Tag {
+        flag: None,
         id: uuid::Uuid::nil(),
         anchor: Pos2::new(area.center().x, area.bottom() - 40.0),
         at: glam::Vec3::ZERO,

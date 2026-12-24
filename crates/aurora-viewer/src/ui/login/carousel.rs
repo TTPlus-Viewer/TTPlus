@@ -116,6 +116,12 @@ pub(super) fn controls(
     grids: &[crate::grids::Grid],
 ) -> bool {
     let previous = (account.uri.clone(), account.start_location.clone(), account.start_region.clone());
+    if p.panel_alpha < 255 && !p.high_contrast {
+        let w = &mut ui.visuals_mut().widgets;
+        w.inactive.bg_fill = p.raised.gamma_multiply(0.52);
+        w.inactive.weak_bg_fill = p.raised.gamma_multiply(0.52);
+        w.inactive.bg_stroke = egui::Stroke::new(1.0, p.violet_pale.gamma_multiply(0.42));
+    }
     let grid_lead = super::MenuLead::new(ui, p, icons, "world-filled", aurora_i18n::tr!("ui-login-grid"));
     // each menu in a row of its own, as when a label stood beside it: the
     // menus keep their ids
@@ -166,7 +172,7 @@ pub fn show(
     info: &LoginInfo,
     progress: Option<(&str, f32)>,
 ) -> LoginAction {
-    super::draw_background(ui, p);
+    super::draw_background(ui, p, settings.tt_rain);
     let ctx = ui.ctx().clone();
     let grids_open = crate::ui::grids::is_open(&ctx);
     let screen = ctx.content_rect();
@@ -285,13 +291,7 @@ pub fn show(
                                     .fit_to_exact_size(Vec2::splat((if screen.height() < 800.0 { 32.0 } else { 64.0 }) * layout.scale)),
                             );
                         }
-                        ui.label(RichText::new("Aurora Viewer").size(28.0 * layout.text_scale).strong().color(p.ink));
-                        ui.label(
-                            RichText::new(crate::ui::login::client_tagline())
-                                .size(13.0 * layout.text_scale)
-                                .color(p.violet_pale),
-                        );
-                        ui.add_space(8.0);
+                        ui.add_space(16.0);
                         if first_account {
                             ui.label(
                                 RichText::new(aurora_i18n::tr!("login-accounts-first-title"))
@@ -498,7 +498,7 @@ pub fn show(
                                                     let (avatar_row, avatar_response) =
                                                         ui.allocate_exact_size(Vec2::new(inner_width, avatar_side), Sense::click());
                                                     let avatar = Rect::from_center_size(avatar_row.center(), Vec2::splat(avatar_side));
-                                                    let radius = ui.visuals().window_corner_radius;
+                                                    let radius = avatar_side * 0.5;
                                                     ui.painter().rect_filled(avatar, radius, p.field);
                                                     if let Some(texture) = account.agent.and_then(|agent| form.portraits.get(&agent)) {
                                                         ui.painter().add(
@@ -2159,19 +2159,24 @@ mod tests {
                 )));
             }
             let output = output.expect("synthetic frame");
-            for label in [
-                "Discord",
-                "GitHub",
-                aurora_i18n::tr!("ui-login-website"),
-                aurora_i18n::tr!("ui-login-join-the-community"),
-                aurora_i18n::tr!("ui-login-news"),
-                aurora_i18n::tr!("login-news-all"),
-                aurora_i18n::tr!("update-check"),
-                crate::ui::login::client_tagline(),
-            ] {
+            let concat_news = format!("{} TT+", aurora_i18n::tr!("ui-login-news"));
+            for label in if cfg!(feature = "auroratt-activation") {
+                [
+                    concat_news.as_str(),
+                    aurora_i18n::tr!("update-settings"),
+                    aurora_i18n::tr!("tt-up-check"),
+                ]
+            } else {
+                [
+                    aurora_i18n::tr!("ui-login-news"),
+                    aurora_i18n::tr!("login-news-all"),
+                    aurora_i18n::tr!("update-check"),
+                ]
+            } {
                 assert!(text_rect(&output, label).is_some(), "missing {label}");
             }
             let area = |id| ctx.memory(|m| m.area_rect(egui::Id::unique(id))).expect("login area");
+            assert!(text_rect(&output, crate::ui::login::client_tagline()).is_none());
             let news = area("login_news");
             for id in ["login_settings", "login_accessibility"] {
                 assert!(area(id).bottom() < news.top(), "{size:?}: {id} overlaps the news");
@@ -2190,7 +2195,16 @@ mod tests {
             spacing.push(beta.left() - alpha.left());
             let layout = super::super::layout::Layout::new(Rect::from_min_size(egui::Pos2::ZERO, size), 2);
             assert!(
-                text_rect(&output, aurora_i18n::tr!("ui-login-news")).expect("news column").left()
+                text_rect(
+                    &output,
+                    if cfg!(feature = "auroratt-activation") {
+                        &concat_news
+                    } else {
+                        aurora_i18n::tr!("ui-login-news")
+                    }
+                )
+                .expect("news column")
+                .left()
                     > beta.left() + layout.card_width - f32::from(layout.margin)
             );
             let connect = text_rect(&output, aurora_i18n::tr!("ui-login-log-in")).expect("connect button");

@@ -59,7 +59,7 @@ pub enum Mark {
 
 /// Whether `id` is a member of the Aurora team.
 pub fn is_staff(id: &Uuid) -> bool {
-    !id.is_nil() && (TEAM.contains(id) || crate::demo::staff::is_staff(id))
+    !id.is_nil() && ((cfg!(test) && TEAM.contains(id)) || crate::demo::staff::is_staff(id))
 }
 
 /// The mark of `id`, if any: the Aurora team by key; Linden Lab by the

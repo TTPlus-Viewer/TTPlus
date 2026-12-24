@@ -341,7 +341,7 @@ pub(super) fn build(c: &mut Catalog, inv: &Inventory, id: Uuid, st: &InventoryUi
         c.invoke(
             "apply-parcel",
             TEXT,
-            "map-filled",
+            "map",
             aurora_i18n::tr!("ui-env-editor-apply-parcel"),
             single && facts.parcel_environment && selected.first().is_some_and(|item| !item.asset_id.is_nil()),
             InvAction::EnvironmentParcel(selected.first().map_or(id, |item| item.id)),
@@ -357,7 +357,7 @@ pub(super) fn build(c: &mut Catalog, inv: &Inventory, id: Uuid, st: &InventoryUi
         let formats = c.group(
             "save-textures",
             TEXT,
-            "device-floppy",
+            "device-floppy-filled",
             if single {
                 aurora_i18n::tr!("common-save-as")
             } else {
@@ -374,7 +374,7 @@ pub(super) fn build(c: &mut Catalog, inv: &Inventory, id: Uuid, st: &InventoryUi
             c.invoke(
                 key,
                 &formats,
-                "device-floppy",
+                "device-floppy-filled",
                 label,
                 permitted && !trash,
                 InvAction::ExportTextures {

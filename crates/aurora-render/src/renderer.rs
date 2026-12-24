@@ -6793,11 +6793,9 @@ impl Backend {
             if let Some(refused) = crate::gpu_alloc::mapped_buffer_refused(&device) {
                 return Err(refused);
             }
-            EguiSlot(Some(egui_wgpu::Renderer::new(
-                &device,
-                format,
-                egui_wgpu::RendererOptions::default(),
-            )))
+            let mut renderer = egui_wgpu::Renderer::new(&device, format, egui_wgpu::RendererOptions::default());
+            crate::login_signal::register(&mut renderer, format);
+            EguiSlot(Some(renderer))
         };
 
         // ---- layouts

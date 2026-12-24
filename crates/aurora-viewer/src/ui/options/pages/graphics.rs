@@ -557,7 +557,7 @@ fn anti_aliasing(cx: &mut Cx) {
                 |ui, _, _, _| {
                     use crate::ui::widgets::{ActionKind, action_button};
                     let label = tr!("ui-options-dlss-install-button");
-                    ask.set(action_button(ui, &p, "download", label, ActionKind::Flat, egui::Vec2::new(0.0, 24.0)).clicked());
+                    ask.set(action_button(ui, &p, "download-filled", label, ActionKind::Flat, egui::Vec2::new(0.0, 24.0)).clicked());
                     false
                 },
             );

@@ -49,7 +49,7 @@ pub fn seed_panorama(inv: &mut Inventory, agent: Uuid) {
         ..Default::default()
     };
     let items = vec![
-        item(0, &aurora_snapshot_name("Aurora Demo"), 0x7fffffff),
+        item(0, &aurora_snapshot_name("TT+ Demo"), 0x7fffffff),
         item(1, "Wide sky", 0x7fffffff),
         item(
             2,

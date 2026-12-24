@@ -113,7 +113,7 @@ fn animated_staff_plate_lead_width_is_constant() {
                     let env = paint::Env::new(painter, &p, &icons, t);
                     let mut c = content();
                     c.mark = Some(mark);
-                    let face = paint::face(&env, Level::Compact, &c, t as f32);
+                    let face = paint::face(&env, Level::Compact, &c, t as f32, false);
                     let (label, ..) = face.staff.expect("staff label");
                     width = Some(aurora::tag_width(label.size().x, Metrics::of(Level::Compact, SCALE).scale));
                     sections = Some(label.job.sections.len());
@@ -133,6 +133,7 @@ fn animated_staff_plate_lead_width_is_constant() {
 
 fn tag(n: u128, distance: f32, content: Content) -> Tag<'static> {
     Tag {
+        flag: None,
         id: Uuid::from_u128(n),
         anchor: Pos2::new(400.0, 300.0),
         at: glam::Vec3::new(10.0, 0.0, 2.0),

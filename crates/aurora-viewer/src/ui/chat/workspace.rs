@@ -369,6 +369,12 @@ pub(super) fn pane(
             if fade > 0.0 {
                 ui.multiply_opacity(1.0 - give_drop::DIM * fade);
             }
+            let retryable = st
+                .selected
+                .filter(|id| st.translation_enabled(*id))
+                .map(|id| st.translation_retryable(id))
+                .unwrap_or_default();
+            let translation_pairs = std::sync::Arc::clone(&st.translation_pairs);
             let mut th = thread::Thread {
                 compact,
                 // FSShowTimestampsNearbyChat / FSShowTimestampsIM
@@ -379,6 +385,11 @@ pub(super) fn pane(
                 },
                 moderators,
                 me: &me,
+                retryable: &retryable,
+                translation_pairs: &translation_pairs,
+                session: st
+                    .selected
+                    .filter(|_| matches!(kind, Some(sidebar::Kind::Private | sidebar::Kind::Conference))),
                 out: &mut asked,
             };
             let lines = Lines {
@@ -410,6 +421,11 @@ pub(super) fn pane(
     for a in asked {
         match a {
             thread::ThreadAction::Quote(q) => quote = Some(q),
+            thread::ThreadAction::RetryTranslation(time) => {
+                if let Some(session) = st.selected {
+                    actions.push(ConvAction::RetryTranslation { session, time });
+                }
+            }
         }
     }
     match to_field {

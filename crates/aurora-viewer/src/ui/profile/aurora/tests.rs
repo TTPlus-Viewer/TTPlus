@@ -33,6 +33,7 @@ fn body_texts_with(world: &World, w: &mut Window, width: f32, friend_rights: boo
     let (pics, images, banners) = (HashMap::new(), HashMap::new(), HashMap::new());
     let (mut want_names, mut wanted_pics, mut wanted_images) = (HashSet::new(), HashSet::new(), HashSet::new());
     let (mut actions, mut pick_picture) = (Vec::new(), None);
+    let mut bio_translations = HashMap::new();
     let mut shapes = Vec::new();
     // the texts follow the server's, as `ProfileUi::show` makes them
     if let Some(pr) = world.profiles.get(&w.id) {
@@ -57,6 +58,8 @@ fn body_texts_with(world: &World, w: &mut Window, width: f32, friend_rights: boo
             actions: &mut actions,
             pick_picture: &mut pick_picture,
             friend_rights,
+            tt_hide_bio: false,
+            bio_translations: &mut bio_translations,
         };
         let mut output = ctx.run_ui(
             egui::RawInput {
@@ -217,7 +220,7 @@ fn the_compact_window_stacks_its_cards() {
     assert!(
         texts
             .iter()
-            .any(|t| t == &aurora_i18n::tr!("ui-profile-aurora-sections", count = 6))
+            .any(|t| t == &aurora_i18n::tr!("ui-profile-aurora-sections", count = 7))
     );
     assert!(texts.iter().all(|t| t != tr("ui-profile-aurora-tab-picks")));
     assert!(texts.iter().all(|t| *t != tr("ui-profile-aurora-about").to_uppercase()));
@@ -363,7 +366,10 @@ fn a_click_on_a_right_we_grant() {
 
 #[test]
 fn the_notes_tab_is_on_every_profile() {
-    assert_eq!(tabs_of(), [TAB_SL, TAB_PICKS, TAB_CLASSIFIEDS, TAB_RL, TAB_FEED, TAB_NOTES]);
+    assert_eq!(
+        tabs_of(),
+        [TAB_SL, TAB_PICKS, TAB_CLASSIFIEDS, TAB_RL, TAB_FEED, TAB_NOTES, TAB_ENCOUNTERS]
+    );
 }
 
 #[test]
@@ -1132,6 +1138,7 @@ fn the_profile_menus_never_invite_ourselves() {
                 let resp = ui.add(egui::Button::new("…"));
                 let (mut want_names, mut wanted_pics, mut wanted_images) = (HashSet::new(), HashSet::new(), HashSet::new());
                 let mut pick_picture = None;
+                let mut bio_translations = HashMap::new();
                 let mut env = Env {
                     p: &p,
                     emoji: &mut emoji,
@@ -1146,6 +1153,8 @@ fn the_profile_menus_never_invite_ourselves() {
                     actions,
                     pick_picture: &mut pick_picture,
                     friend_rights: true,
+                    tt_hide_bio: false,
+                    bio_translations: &mut bio_translations,
                 };
                 more_menu(&resp, &mut env, &w, &f, false);
             },

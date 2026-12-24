@@ -271,7 +271,7 @@ pub(super) fn show(ctx: &egui::Context, p: &Palette, inv: &Inventory, manager: &
                         }
                     })
                 });
-                widgets::section_header(ui, p, "list", aurora_i18n::tr!("gesture-steps"));
+                widgets::section_header(ui, p, "list-filled", aurora_i18n::tr!("gesture-steps"));
                 let (mut list, foot) = widgets::above_footer(ui);
                 crate::ui::scroll_area::ScrollArea::vertical()
                     .max_height(list.available_height())
@@ -396,7 +396,7 @@ pub(super) fn show(ctx: &egui::Context, p: &Palette, inv: &Inventory, manager: &
     if let Some(id) = state.discard {
         let response = widgets::Modal::new(egui::Id::unique("gesture_discard")).show(ctx, |ui| {
             ui.set_width(400.0);
-            widgets::section_header(ui, p, "device-floppy", aurora_i18n::tr!("ui-inventory-dialogs-save-changes"));
+            widgets::section_header(ui, p, "device-floppy-filled", aurora_i18n::tr!("ui-inventory-dialogs-save-changes"));
             ui.label(aurora_i18n::tr!("gesture-unsaved"));
             ui.horizontal(|ui| {
                 if widgets::default_button(ui.button(aurora_i18n::tr!("gesture-save"))).clicked()

@@ -361,7 +361,14 @@ pub fn resolve_language<'a>(preference: &str, system: &str, available: &'a [&str
 }
 
 pub fn system_language() -> &'static str {
-    SYSTEM.get_or_init(|| sys_locale::get_locale().unwrap_or_else(|| "en".to_owned()))
+    SYSTEM.get_or_init(|| {
+        // UI tests that assert English labels can fix their process locale
+        // without changing the resident's Windows language or preferences.
+        std::env::var("AURORA_TEST_LANGUAGE")
+            .ok()
+            .filter(|language| !language.is_empty())
+            .unwrap_or_else(|| sys_locale::get_locale().unwrap_or_else(|| "en".to_owned()))
+    })
 }
 
 /// The process override is for captures/tests and never changes preferences.

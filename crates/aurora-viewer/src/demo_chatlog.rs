@@ -225,7 +225,7 @@ pub fn keep_sent(command: &aurora_net::NetCommand) {
         ..
     } = command
     {
-        keep_live_row(super::DEMO_AGENT, "Aurora Demo".to_owned(), message.clone(), i32::from(*dialog));
+        keep_live_row(super::DEMO_AGENT, "TT+ Demo".to_owned(), message.clone(), i32::from(*dialog));
     }
 }
 
@@ -745,7 +745,7 @@ fn service_row_at(
 
 /// A resident's whole history on the service, newest first.
 fn service_history(agent: Uuid, resident: Uuid) -> Vec<aurora_net::chat_service::HistoryRow> {
-    let own = "Aurora Demo";
+    let own = "TT+ Demo";
     let s = sentences();
     let day = Duration::from_secs(86_400);
     let mut rows = Vec::new();

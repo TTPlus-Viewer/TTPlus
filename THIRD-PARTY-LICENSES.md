@@ -635,6 +635,7 @@ The other components (ported code, native libraries, assets) are in
 | wgpu-hal 30.0.2 | MIT OR Apache-2.0 |
 | wgpu-naga-bridge 30.0.2 | MIT OR Apache-2.0 |
 | wgpu-types 30.0.2 | MIT OR Apache-2.0 |
+| whatlang 0.18.0 | MIT |
 | wide 1.7.1 | Zlib OR Apache-2.0 OR MIT |
 | winapi 0.3.9 | MIT OR Apache-2.0 |
 | winapi-util 0.1.11 | Unlicense OR MIT |
@@ -16329,7 +16330,7 @@ SOFTWARE.
 
 ### MIT License
 
-Used by: bcdec_rs 0.2.1, block2 0.5.1, block2 0.6.2, dispatch 0.2.0, dpi 0.1.2, drm-fourcc 2.2.0, ispc_rt 2.0.4, libm 0.2.16, objc-sys 0.3.5, objc2-app-kit 0.2.2, objc2-encode 4.1.0, objc2-foundation 0.2.2, objc2-foundation 0.3.2, objc2 0.5.3, objc2 0.6.5
+Used by: bcdec_rs 0.2.1, block2 0.5.1, block2 0.6.2, dispatch 0.2.0, dpi 0.1.2, drm-fourcc 2.2.0, ispc_rt 2.0.4, libm 0.2.16, objc-sys 0.3.5, objc2-app-kit 0.2.2, objc2-encode 4.1.0, objc2-foundation 0.2.2, objc2-foundation 0.3.2, objc2 0.5.3, objc2 0.6.5, whatlang 0.18.0
 
 ````text
 MIT License

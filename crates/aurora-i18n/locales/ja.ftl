@@ -71,7 +71,7 @@ anim-couple-switch = クリックしてこの人物を編集
 anim-couple-partner-left = カップルモードを終了しました。人物 B は利用できなくなりました。B のアニメーションは下書きに残してあります。
 anim-couple-title = カップルアニメーション
 anim-couple-hint = 1 つのタイムラインで 2 人をアニメートします。近くの住人から人物 B を選んでください。ポーザーと同じように相手が承諾し、ポーズはあなたにだけ見えます。
-anim-couple-ask-needs = 相手が Aurora ブリッジを装着し、同じリージョンにいて、ポーズのプライバシー設定があなたを許可している場合のみ、リクエストが届きます（初期設定はフレンドのみ）。
+anim-couple-ask-needs = 相手が TT+ ブリッジを装着し、同じリージョンにいて、ポーズのプライバシー設定があなたを許可している場合のみ、リクエストが届きます（初期設定はフレンドのみ）。
 anim-couple-partner = 人物 B：{ $name }
 anim-couple-use = B にする
 anim-couple-mirror = 自分を複製
@@ -321,7 +321,7 @@ toolbar-interface-lock = インターフェースをロック
 toolbar-locked-bars = バーをロック
 toolbar-help = ボタンやメニュー項目を上下左右のバーにドラッグできます。ここに戻すとバーから削除できます。右クリックで表示を変更します。
 toolbar-help-classic = ボタンやメニュー項目を上下左右のバーにドラッグできます。ここに戻すとバーから削除できます。右クリックで表示を変更します。
-toolbar-help-modes = 各ボタンをアイコン、テキスト、両方、バーの既定から選べます。Auroraメニュー内の項目もドラッグして並べ替えられます。
+toolbar-help-modes = 各ボタンをアイコン、テキスト、両方、バーの既定から選べます。TT+メニュー内の項目もドラッグして並べ替えられます。
 toolbar-search = コマンドを検索（{ $count }）
 toolbar-in-dock = ドック内
 toolbar-in-bottom = 下部のバー内
@@ -775,7 +775,7 @@ director-library-imported-name = インポート
 director-library-exported = エクスポートしました：{ $name }
 director-library-too-large = このファイルは経路やモンタージュとしては大きすぎます。
 director-library-unreadable = このファイルは経路でもモンタージュでもないか、破損しています。
-director-library-version = このファイルは新しいビューア（バージョン{ $version }）で作られました。開くにはAuroraを更新してください。
+director-library-version = このファイルは新しいビューア（バージョン{ $version }）で作られました。開くにはTT+を更新してください。
 director-montage = モンタージュ
 director-montage-empty = ショットがありません。保存した経路を追加すると、順番に再生されます。
 director-montage-shot-missing = 見つからないため省略
@@ -819,9 +819,9 @@ director-ffmpeg-choose-tip = PATHにない場合は、ffmpegのプログラム�
 director-ffmpeg-again-tip = 現在のPATHでffmpegをもう一度探します。
 director-ffmpeg-still-missing = まだ見つかりません（{ $count }回）。インストールしたばかりの場合は、「ffmpegを選択…」でファイルを選んでください。
 director-ffmpeg-pack = ffmpegをダウンロード
-director-ffmpeg-pack-tip = Auroraプロジェクトが公開しているffmpegをダウンロードします（先にサイズが表示されます）。
+director-ffmpeg-pack-tip = TT+プロジェクトが公開しているffmpegをダウンロードします（先にサイズが表示されます）。
 director-ffmpeg-pack-confirm = ffmpegをダウンロードしますか？
-director-ffmpeg-pack-confirm-text = Auroraプロジェクトのffmpegは{ $size }ＭＢです。ダウンロード後に検証され、メディアプラグインの隣に保存されます。
+director-ffmpeg-pack-confirm-text = TT+プロジェクトのffmpegは{ $size }ＭＢです。ダウンロード後に検証され、メディアプラグインの隣に保存されます。
 director-ffmpeg-pack-download = ダウンロード
 director-ffmpeg-pack-progress = { $done }／{ $total }ＭＢ
 director-ffmpeg-pack-preparing = 検証してインストールしています…
@@ -1625,13 +1625,13 @@ ao-import = ノートカードをインポート
 ao-migrate = FirestormまたはAlchemyから移行
 ao-migrate-confirm = このセットを移行
 ao-migrate-reload = セットを再読み込み
-ao-migrate-help = 既存の浮遊・水泳アニメーションとともに、１つのセットをAuroraにコピーします。Auroraの水中状態が不足している場合は、可能であればセット内の対応するアニメーションを再利用します。元のセットは変更されません。
+ao-migrate-help = 既存の浮遊・水泳アニメーションとともに、１つのセットをTT+にコピーします。TT+の水中状態が不足している場合は、可能であればセット内の対応するアニメーションを再利用します。元のセットは変更されません。
 ao-migrate-legacy = Firestorm
 ao-migrate-alchemy = Alchemy
 ao-migrate-source = { $folder }内のセット
 ao-migrate-destination = #Aurora/Aurora ＡＯ内の新しいセット名
 ao-migrate-missing = { $folder }で利用できるアニメーションセットがありません。リストを再読み込みして再試行してください。
-ao-migrate-name-exists = Auroraにはすでにこの名前のセットがあります。別の名前を選択してください。
+ao-migrate-name-exists = TT+にはすでにこの名前のセットがあります。別の名前を選択してください。
 ao-duplicate = 複製
 ao-loading = アニメーションフォルダを読み込んでいます…
 ao-saving = インベントリを更新しています…
@@ -1754,7 +1754,7 @@ notecard-markdown-help-code = ```lsl ブロックを使うとスクリプトエ�
 notecard-markdown-help-intro = ボタンでソースを編集すると、プレビューが変更に追従します。もう一度クリックするとスタイル、見出し、リスト、引用を解除します。Ctrl＋Zで元に戻し、Ctrl＋Yでやり直します。
 notecard-markdown-help-extra = 見出し：# ～ ######。段落は空行で区切ります。表は | で列を区切り、| --- | --- | のようなヘッダー行を追加します。画像は代替テキストを表示し、HTMLはテキストのままです。添付物は保存時（Ctrl＋S）に保持されます。
 notecard-markdown-demo =
-    # Auroraへようこそ
+    # TT+へようこそ
     このノートカードには、**太字**、*斜体*、~~取り消し線~~、`コード`が含まれています。
 
     ## メモ
@@ -1763,7 +1763,7 @@ notecard-markdown-demo =
 
     > 埋め込まれたアイテムはノートカードの一部のままです。
 
-    { "[" }Auroraビューア](https://aurora-viewer.org)
+    { "[" }TT+ビューア](https://aurora-viewer.org)
 
     ```text
     プレーンなコードブロック
@@ -1805,7 +1805,7 @@ notecard-save-failed = 保存に失敗しました：{ $reason }
 notecard-save-unconfirmed = サーバーはノートカードを保存しましたが、読み戻しで新しいアセットを確認できませんでした。再試行するか、ノートカードを開き直してください。
 notecard-demo-save-error = デモサーバーはこの保存を拒否します。
 notecard-demo-text =
-    Auroraへようこそ！
+    TT+へようこそ！
 
     このノートカードは編集して保存できます。
     アクセント：été, forêt。絵文字：🐺
@@ -1851,15 +1851,15 @@ script-recovery-unknown = （不明なスクリプト）
 script-recovery-no-folder = 「遺失物」フォルダがまだ読み込まれていません。しばらくしてからもう一度お試しください。
 script-recovery-failed = { $name }を復元できませんでした：{ $reason } そのコピーは次回のログインのために保持されます。
 script-recovery-demo-name = デモのドアスクリプト
-exit-title = Auroraビューアを閉じますか？
+exit-title = TT+ビューアを閉じますか？
 exit-world-body = ビューアを終了しますか？それともログイン画面に戻りますか？
-exit-login-body = Auroraビューアを終了しますか？
+exit-login-body = TT+ビューアを終了しますか？
 exit-waiting = ログアウトしています…
 exit-logout = ログアウト
 exit-logout-hint = セッションを終了してログイン画面に戻ります。
 exit-quit = 終了
 bug-browser-mode = ブラウザで
-bug-direct-mode = Auroraから送信
+bug-direct-mode = TT+から送信
 bug-open-github = GitHubに進む
 bug-send-direct = 公開レポートを送信
 bug-connect = GitHubに接続
@@ -1887,7 +1887,7 @@ bug-github-unauthorized = GitHubの認証の有効期限が切れたか、取り
 bug-github-rate-limit = GitHubのリクエスト上限に達しました。後でもう一度お試しください。
 bug-github-ambiguous = 作成の確認を受信できませんでした。再試行する前にGitHubのissueを確認してください：レポートがすでに存在する可能性があります。
 bug-title = バグを報告
-bug-heading = Auroraの改善にご協力ください
+bug-heading = TT+の改善にご協力ください
 bug-public-warning = このレポートはGitHubで公開されます。
 bug-review-help = 問題を説明してください。画像を追加したり、共有するデータを選択したりできます。
 bug-description = 説明
@@ -2101,7 +2101,7 @@ keybinds-numpad-3 = -（テンキー）
 ui-land-dialogs-select = －選択－
 cli-fps-limit-requires-a-value-between-1-and-500 = --fps-limit には1から500までの値が必要です
 cli-login-requires-two-values = --login には名と姓が必要です
-cli-login-password-ignored = --login はパスワードを受け付けなくなりました。無視されます。Auroraはこのアカウントに記憶されたパスワードを使います。
+cli-login-password-ignored = --login はパスワードを受け付けなくなりました。無視されます。TT+はこのアカウントに記憶されたパスワードを使います。
 cli-unknown-grid = --grid のグリッドが不明です：{ $grid }（agni、aditi、保存されたグリッド名、またはログインＵＲＩ）
 keybinds-numpad-4 = .（テンキー）
 keybinds-numpad-5 = /（テンキー）
@@ -2448,8 +2448,8 @@ ui-options-dlss-install = ＮＶＩＤＩＡ ＤＬＳＳをインストール
 ui-options-dlss-install-help = ＮＶＩＤＩＡのライセンスに同意すると、ＤＬＳＳをＮＶＩＤＩＡからダウンロードしてセットアップします。
 ui-options-dlss-install-button = インストール…
 ui-options-dlss-install-fetching = ＮＶＩＤＩＡのライセンスを取得しています…
-ui-options-dlss-install-intro-windows = ＤＬＳＳはＮＶＩＤＩＡ製で、Auroraビューアには含まれていません。ビューアがＮＶＩＤＩＡからダウンロード（約５８ＭＢ）してセットアップします。まずＮＶＩＤＩＡのライセンスをお読みになり、同意してください：
-ui-options-dlss-install-intro-linux = ＤＬＳＳはＮＶＩＤＩＡ製で、Auroraビューアには含まれていません。ビューアがＮＶＩＤＩＡからダウンロード（約１１８ＭＢ）し、そのライブラリをg++でビルドします。まずＮＶＩＤＩＡのライセンスをお読みになり、同意してください：
+ui-options-dlss-install-intro-windows = ＤＬＳＳはＮＶＩＤＩＡ製で、TT+ビューアには含まれていません。ビューアがＮＶＩＤＩＡからダウンロード（約５８ＭＢ）してセットアップします。まずＮＶＩＤＩＡのライセンスをお読みになり、同意してください：
+ui-options-dlss-install-intro-linux = ＤＬＳＳはＮＶＩＤＩＡ製で、TT+ビューアには含まれていません。ビューアがＮＶＩＤＩＡからダウンロード（約１１８ＭＢ）し、そのライブラリをg++でビルドします。まずＮＶＩＤＩＡのライセンスをお読みになり、同意してください：
 ui-options-dlss-install-accept = 同意してインストール
 ui-options-dlss-install-starting = 開始しています…
 ui-options-dlss-install-downloading = ＤＬＳＳをダウンロードしています…
@@ -2668,7 +2668,7 @@ demo-map-beach = ビーチ{ $n }
 demo-map-shop = ショップ{ $n }
 demo-map-spot = スポット{ $n }
 demo-wolf-s-workshop-mesh-furniture = ウルフのワークショップ：メッシュ家具
-demo-place-wolf-s-workshop-aurora-demo = ウルフのワークショップ、Auroraデモ
+demo-place-wolf-s-workshop-aurora-demo = ウルフのワークショップ、TT+デモ
 demo-place-atlantis = アトランティス
 build-ui-general-pathfinding-attributes = 経路探索属性：
 ui-inventory-attachment = 装着物
@@ -2739,15 +2739,15 @@ world-appearance-cloud-fix = ビューアは、あなたがクラウドのよう
 ui-appearance-no-outfits-to-display = 表示するアウトフィットはありません
 ui-texture-picker-no-textures-in-the-loaded-inventory = 読み込まれたインベントリにテクスチャはありません。
 world-tphistory-today = 今日
-app-aurora-elsewhere = Auroraの別エリア
-common-aurora-demo = Auroraのデモ
-demo-aurora-viewer-rust-vulkan = { "Auroraビューア\u000ARust・Vulkan" }
-demo-aurora-viewer-rust-metal = { "Auroraビューア\u000ARust・Metal" }
-ui-login-aurora-viewer-v = Auroraビューア　v{ $value0 }
-cli-aurora-viewer = { "Auroraビューア" }{ $version }
-cli-aurora-viewer-2 = { "Auroraビューア" }{ $version }{ "‐" }{ $t }
-common-aurora-viewer = { "Auroraビューア" }{ $value0 }
-app-aurora-viewer-unable-to-initialize-vulkan = { "Auroraビューア：Vulkanを初期化できませんでした：" }{ $e }
+app-aurora-elsewhere = TT+の別エリア
+common-aurora-demo = TT+のデモ
+demo-aurora-viewer-rust-vulkan = { "TT+ビューア\u000ARust・Vulkan" }
+demo-aurora-viewer-rust-metal = { "TT+ビューア\u000ARust・Metal" }
+ui-login-aurora-viewer-v = TT+ v{ $value0 }
+cli-aurora-viewer = { "TT+ " }{ $version }
+cli-aurora-viewer-2 = { "TT+ " }{ $version }{ " - " }{ $t }
+common-aurora-viewer = { "TT+ " }{ $value0 }
+app-aurora-viewer-unable-to-initialize-vulkan = { "TT+ビューア：Vulkanを初期化できませんでした：" }{ $e }
 splash-starting = 起動中…
 splash-settings = 設定を読み込み中…
 splash-gpu = グラフィックカードを準備中…
@@ -2758,16 +2758,16 @@ splash-update-closing = 以前のバージョンを終了中…
 splash-update-installing = アップデートをインストール中…
 splash-update-cache = キャッシュを消去中…
 splash-update-launching = 新しいバージョンを起動中…
-app-aurora-viewer-unable-to-initialize-metal = { "Auroraビューア：Metalを初期化できませんでした：" }{ $e }
+app-aurora-viewer-unable-to-initialize-metal = { "TT+ビューア：Metalを初期化できませんでした：" }{ $e }
 app-graphics-start-memory-full-advice =
-    グラフィックカードにAuroraビューアが使えるビデオメモリが残っていません。ほかのプログラムが使用しています。
+    グラフィックカードにTT+ビューアが使えるビデオメモリが残っていません。ほかのプログラムが使用しています。
 
     試すべきこと：
-    ・グラフィックカードを使うプログラム（ほかのビューア、ゲーム、動画や３Ｄの編集ソフト）を閉じてから、Auroraビューアをもう一度起動してください。
-    ・グラフィックカードが２つあるノートＰＣでは、Auroraビューアがどちらで動いているか確認してください。
-app-graphics-start-failed-title = Auroraビューアを起動できません
+    ・グラフィックカードを使うプログラム（ほかのビューア、ゲーム、動画や３Ｄの編集ソフト）を閉じてから、TT+ビューアをもう一度起動してください。
+    ・グラフィックカードが２つあるノートＰＣでは、TT+ビューアがどちらで動いているか確認してください。
+app-graphics-start-failed-title = TT+ビューアを起動できません
 app-graphics-start-failed-advice =
-    Auroraビューアはウィンドウを描画するためのグラフィックカードを開けませんでした。
+    TT+ビューアはウィンドウを描画するためのグラフィックカードを開けませんでした。
 
     試すべきこと：
     ・グラフィックカードのドライバを更新する。
@@ -2777,98 +2777,98 @@ app-graphics-start-failed-advice =
 
     詳細：{ $e }
 app-graphics-start-log = 今回の起動のログ：{ $log }
-app-graphics-start-log-session = Auroraビューアはログを書き込めませんでした。今回の起動の内容はコピーに残っていますが、このメッセージを閉じると削除されることがあります：{ $log }
-app-graphics-start-no-log = Auroraビューアは今回の起動のログを書き込めませんでした。ログのフォルダが読み取り専用か、ディスクがいっぱいの可能性があります。
+app-graphics-start-log-session = TT+ビューアはログを書き込めませんでした。今回の起動の内容はコピーに残っていますが、このメッセージを閉じると削除されることがあります：{ $log }
+app-graphics-start-no-log = TT+ビューアは今回の起動のログを書き込めませんでした。ログのフォルダが読み取り専用か、ディスクがいっぱいの可能性があります。
 app-graphics-start-lacks =
-    Auroraビューアは{ $gpu }を見つけましたが、使用できません：{ $why }
+    TT+ビューアは{ $gpu }を見つけましたが、使用できません：{ $why }
 
     試すべきこと：
-    ・このカードの最新ドライバをメーカーのウェブサイト（intel.com、amd.com、nvidia.com）からインストールする。ＰＣメーカーやWindows Updateのドライバは古いか、Auroraビューアに必要な機能がないことがあります。
+    ・このカードの最新ドライバをメーカーのウェブサイト（intel.com、amd.com、nvidia.com）からインストールする。ＰＣメーカーやWindows Updateのドライバは古いか、TT+ビューアに必要な機能がないことがあります。
     ・ＰＣを再起動する。
 
-    最新のドライバでも対応していない場合、このカードはAuroraビューアには古すぎます。
+    最新のドライバでも対応していない場合、このカードはTT+ビューアには古すぎます。
 app-graphics-start-lacks-other =
-    Auroraビューアは{ $gpu }を見つけましたが、使用できません：{ $why }
+    TT+ビューアは{ $gpu }を見つけましたが、使用できません：{ $why }
 
     試すべきこと：
     ・グラフィックドライバを更新する。Linuxでは、IntelとAMDのカードには最新のMesa、NVIDIAのカードにはNVIDIA純正のドライバを使用する。
     ・コンピューターを再起動する。
 
-    最新のドライバでも対応していない場合、このカードはAuroraビューアには古すぎます。
+    最新のドライバでも対応していない場合、このカードはTT+ビューアには古すぎます。
 app-graphics-start-lacks-dozen =
-    Auroraビューアは{ $gpu }を使用できません：{ $why }
+    TT+ビューアは{ $gpu }を使用できません：{ $why }
 
-    今回の起動では、Vulkanはカードメーカーのドライバではなく、Windowsの互換レイヤー（Dozen、Microsoftの「OpenCL、OpenGL、Vulkan互換パック」）を通してのみカードにアクセスしました。このレイヤーにはAuroraビューアに必要な機能がありません。
+    今回の起動では、Vulkanはカードメーカーのドライバではなく、Windowsの互換レイヤー（Dozen、Microsoftの「OpenCL、OpenGL、Vulkan互換パック」）を通してのみカードにアクセスしました。このレイヤーにはTT+ビューアに必要な機能がありません。
 
     試すべきこと：
     ・カードメーカーのウェブサイト（intel.com、amd.com、nvidia.com）からグラフィックドライバをインストールする。ＰＣメーカーやWindows Updateのドライバには、Vulkanが含まれていないことがあります。
     ・ＰＣを再起動する。
 app-graphics-start-lacks-dozen-beside =
-    Auroraビューアは、WindowsのVulkan互換レイヤー（Dozen、Microsoftの「OpenCL、OpenGL、Vulkan互換パック」）を通して{ $gpu }を使用できません：{ $why }
+    TT+ビューアは、WindowsのVulkan互換レイヤー（Dozen、Microsoftの「OpenCL、OpenGL、Vulkan互換パック」）を通して{ $gpu }を使用できません：{ $why }
 
-    このＰＣではVulkanが別のグラフィックドライバも認識していますが、Auroraビューアはそのドライバでも起動できませんでした。
+    このＰＣではVulkanが別のグラフィックドライバも認識していますが、TT+ビューアはそのドライバでも起動できませんでした。
 
     試すべきこと：
     ・このカードの最新ドライバをメーカーのウェブサイト（intel.com、amd.com、nvidia.com）からインストールする。
     ・ＰＣを再起動する。
-app-gpu-stall-title = Auroraビューア：グラフィックカードが応答していません
+app-gpu-stall-title = TT+ビューア：グラフィックカードが応答していません
 app-gpu-stall =
-    グラフィックカードが{ $seconds }秒間画像を完成させていません。Auroraは動作を続けています（ワールド、サウンド、チャットは継続）が、カードが再び応答するまで何も描画できません。
+    グラフィックカードが{ $seconds }秒間画像を完成させていません。TT+は動作を続けています（ワールド、サウンド、チャットは継続）が、カードが再び応答するまで何も描画できません。
 
     試すべきこと：
     ・少し待つ：自動でリセットされるグラフィックドライバは数秒かかることがあります。
     ・グラフィックカードのドライバを更新する。
     ・他のプログラムのオーバーレイ（Discord、Steam、MSI Afterburner…）をオフにする。
-    ・次回の起動時に、Auroraが提案する安全なグラフィックを選ぶ。
+    ・次回の起動時に、TT+が提案する安全なグラフィックを選ぶ。
 
-    待ち続けますか？「はい」で待ち続け、「いいえ」でAuroraを閉じます（正しくログアウトされます）。
-app-gpu-stall-software-title = Auroraビューア：プロセッサーの描画が非常に遅くなっています
+    待ち続けますか？「はい」で待ち続け、「いいえ」でTT+を閉じます（正しくログアウトされます）。
+app-gpu-stall-software-title = TT+ビューア：プロセッサーの描画が非常に遅くなっています
 app-gpu-stall-software =
-    { $seconds }秒間画像がありません：グラフィックカードではなくプロセッサー（CPU）がビューアを描画しており（ソフトウェアレンダラー）、混雑したシーンではこれだけ時間がかかります。Auroraは動作を続けています（ワールド、サウンド、チャットは継続）。
+    { $seconds }秒間画像がありません：グラフィックカードではなくプロセッサー（CPU）がビューアを描画しており（ソフトウェアレンダラー）、混雑したシーンではこれだけ時間がかかります。TT+は動作を続けています（ワールド、サウンド、チャットは継続）。
 
     試すべきこと：
     ・少し待つ：画像はゆっくり戻ってきます。
-    ・次回の起動時に、Auroraが提案する安全なグラフィックを選ぶ。
+    ・次回の起動時に、TT+が提案する安全なグラフィックを選ぶ。
     ・グラフィックカードで再び描画するには、使われていない理由を確認する：ログイン画面と 設定 › グラフィック › グラフィックカード に表示されます。
 
-    待ち続けますか？「はい」で待ち続け、「いいえ」でAuroraを閉じます（正しくログアウトされます）。
+    待ち続けますか？「はい」で待ち続け、「いいえ」でTT+を閉じます（正しくログアウトされます）。
 app-gpu-stall-software-chosen =
-    { $seconds }秒間画像がありません：ソフトウェアレンダラーが選ばれているため、プロセッサー（CPU）がビューアを描画しており、混雑したシーンではこれだけ時間がかかります。Auroraは動作を続けています（ワールド、サウンド、チャットは継続）。
+    { $seconds }秒間画像がありません：ソフトウェアレンダラーが選ばれているため、プロセッサー（CPU）がビューアを描画しており、混雑したシーンではこれだけ時間がかかります。TT+は動作を続けています（ワールド、サウンド、チャットは継続）。
 
     試すべきこと：
     ・少し待つ：画像はゆっくり戻ってきます。
     ・次回の起動からグラフィックカードで描画するには、設定 › グラフィック › グラフィックカード で「自動」を選び、AURORA_GPUが設定されていれば外す。
 
-    待ち続けますか？「はい」で待ち続け、「いいえ」でAuroraを閉じます（正しくログアウトされます）。
+    待ち続けますか？「はい」で待ち続け、「いいえ」でTT+を閉じます（正しくログアウトされます）。
 app-gpu-software-title = グラフィックカードではなくプロセッサーがビューアを描画しています
-app-gpu-software-failed = { $gpu }を開けなかったため、代わりにプロセッサー（CPU）がすべての画像を描画しています：ビューアは非常に遅く、応答しなくなることがあります。理由は下記のとおりです：カードがAuroraに対応していない場合を除き、新しいグラフィックドライバで解決することがあります。
+app-gpu-software-failed = { $gpu }を開けなかったため、代わりにプロセッサー（CPU）がすべての画像を描画しています：ビューアは非常に遅く、応答しなくなることがあります。理由は下記のとおりです：カードがTT+に対応していない場合を除き、新しいグラフィックドライバで解決することがあります。
 app-gpu-software-cannot-present = { $gpu }はビューアのウィンドウを描画できないため、代わりにプロセッサー（CPU）がすべての画像を描画しています：ビューアは非常に遅く、応答しなくなることがあります。モニターをマザーボードではなく、そのカードの出力端子に接続してください。
 app-gpu-software-no-gpu = Vulkanにグラフィックカードが見えないため、代わりにプロセッサー（CPU）がすべての画像を描画しています：ビューアは非常に遅く、応答しなくなることがあります。グラフィックカードのドライバが入っていないか、読み込まれていない可能性があります：ドライバを入れ直してから、コンピューターを再起動してください。
 app-gpu-software-asked-gone = 設定またはAURORA_GPUで選んだ{ $gpu }が見つからず、Vulkanにほかのグラフィックカードが見えないため、代わりにプロセッサー（CPU）がすべての画像を描画しています：ビューアは非常に遅く、応答しなくなることがあります。そのドライバが入っていないか、読み込まれていない可能性があります：ドライバを入れ直してから、コンピューターを再起動してください。
 app-gpu-software-chosen = ソフトウェアレンダラーが選ばれています（ここ、またはAURORA_GPU）：プロセッサー（CPU）がすべての画像を描画するため、ビューアは非常に遅くなります。次回の起動からグラフィックカードで描画するには、ここで「自動」を選び、AURORA_GPUが設定されていれば外してください。
 app-gpu-software-reason = 理由：{ $why }
-app-gpu-software-lacks-descriptor-indexing = グラフィックドライバーが、Auroraに必要なディスクリプターインデックス（テクスチャバインディング配列）に対応していません。
-app-gpu-software-lacks-first-instance = グラフィックドライバーが、Auroraに必要な間接描画の開始インスタンス指定（indirect first instance）に対応していません。
-app-gpu-software-lacks-storage-buffers = グラフィックドライバーのシェーダーステージあたりのストレージバッファーは{ $found }個までですが、Auroraには{ $needed }個必要です。
+app-gpu-software-lacks-descriptor-indexing = グラフィックドライバーが、TT+に必要なディスクリプターインデックス（テクスチャバインディング配列）に対応していません。
+app-gpu-software-lacks-first-instance = グラフィックドライバーが、TT+に必要な間接描画の開始インスタンス指定（indirect first instance）に対応していません。
+app-gpu-software-lacks-storage-buffers = グラフィックドライバーのシェーダーステージあたりのストレージバッファーは{ $found }個までですが、TT+には{ $needed }個必要です。
 app-gpu-software-dismiss = 了解
 app-gpu-recovered-title = グラフィックカードがリセットされました
-app-gpu-recovered = グラフィックカードのドライバーがリセットされました（画像の描画に時間がかかりすぎた、ビデオメモリがいっぱいになった、または他のプログラムがグラフィックカードを使用した可能性があります）。Auroraはグラフィックカードでウィンドウを開き直しました。ログインしたままで、ワールドはまもなく再読み込みされます。
-app-gpu-recovered-safe = 数分のうちに、グラフィックカードのドライバーが再びリセットされました。再発を防ぐため、Auroraは安全なグラフィック設定（Potatoレベル）でウィンドウを開き直しました。ログインしたままです。グラフィック設定は保存されており、ログイン画面で元に戻すことができます。
+app-gpu-recovered = グラフィックカードのドライバーがリセットされました（画像の描画に時間がかかりすぎた、ビデオメモリがいっぱいになった、または他のプログラムがグラフィックカードを使用した可能性があります）。TT+はグラフィックカードでウィンドウを開き直しました。ログインしたままで、ワールドはまもなく再読み込みされます。
+app-gpu-recovered-safe = 数分のうちに、グラフィックカードのドライバーが再びリセットされました。再発を防ぐため、TT+は安全なグラフィック設定（Potatoレベル）でウィンドウを開き直しました。ログインしたままです。グラフィック設定は保存されており、ログイン画面で元に戻すことができます。
 app-vr-runtime-closed-title = VRソフトウェアが終了しました
-app-vr-runtime-closed = VRソフトウェア（SteamVRなど）が終了しました。AuroraはVRなしでウィンドウを開き直しました。ログインしたままで、ワールドはまもなく再読み込みされます。VRはAuroraの次回の起動から再び使えます。
-app-vr-runtime-closed-at-start = VRソフトウェア（SteamVRなど）が終了しました。AuroraはVRなしでウィンドウを開き直しました。ログインしたままで、ワールドはまもなく再読み込みされます。VRはAuroraの次回の起動から再び使えます。Auroraは起動のたびにVRソフトウェアを読み込みます。読み込まないようにするには、設定 › カメラ › VR › 起動時にVRを準備 をオフにしてください。
-app-gpu-lost-title = Auroraビューア：グラフィックカードが失われました
+app-vr-runtime-closed = VRソフトウェア（SteamVRなど）が終了しました。TT+はVRなしでウィンドウを開き直しました。ログインしたままで、ワールドはまもなく再読み込みされます。VRはTT+の次回の起動から再び使えます。
+app-vr-runtime-closed-at-start = VRソフトウェア（SteamVRなど）が終了しました。TT+はVRなしでウィンドウを開き直しました。ログインしたままで、ワールドはまもなく再読み込みされます。VRはTT+の次回の起動から再び使えます。TT+は起動のたびにVRソフトウェアを読み込みます。読み込まないようにするには、設定 › カメラ › VR › 起動時にVRを準備 をオフにしてください。
+app-gpu-lost-title = TT+ビューア：グラフィックカードが失われました
 app-gpu-lost =
-    Auroraでグラフィックカードが動作しなくなりました。ドライバーがリセットされた（画像の描画に時間がかかりすぎた、またはビデオメモリがいっぱいになった）、あるいはグラフィックカードが取り外されたか、他のプログラムによって使用された可能性があります。これ以上何も描画できません。ＯＫをクリックするとAuroraが終了します（正常にログアウトされます）。
+    TT+でグラフィックカードが動作しなくなりました。ドライバーがリセットされた（画像の描画に時間がかかりすぎた、またはビデオメモリがいっぱいになった）、あるいはグラフィックカードが取り外されたか、他のプログラムによって使用された可能性があります。これ以上何も描画できません。ＯＫをクリックするとTT+が終了します（正常にログアウトされます）。
 
     試すべきこと：
     ・グラフィックカードのドライバーを更新する。
     ・非常に大きな画像のサイズを下げるか、グラフィック品質を下げる。
     ・グラフィックカードを多用している他のプログラムを閉じる。
-    ・次回起動時に、Auroraが提示する安全なグラフィック設定を選択する。
-cmdline-mod-aurora-does-not-have-an-animation-overrider-ao-yet = Auroraにはまだアニメーションオーバーライダー（ＡＯ）がありません。
+    ・次回起動時に、TT+が提示する安全なグラフィック設定を選択する。
+cmdline-mod-aurora-does-not-have-an-animation-overrider-ao-yet = TT+にはまだアニメーションオーバーライダー（ＡＯ）がありません。
 cmdline-mod-zoffset-usage = アバターのホバーの高さを設定する（使用方法：/zoffset 値 か +差分）。
-ui-context-aurora-recommends-against-opening-this-link-if-it-asks = Auroraはこのリンクを開かないことをおすすめします。ログインや支払いを求められる場合、詐欺の可能性が非常に高いです：パスワードや支払情報は絶対に入力しないでください。
+ui-context-aurora-recommends-against-opening-this-link-if-it-asks = TT+はこのリンクを開かないことをおすすめします。ログインや支払いを求められる場合、詐欺の可能性が非常に高いです：パスワードや支払情報は絶対に入力しないでください。
 demo-auto-blend = 自動：ブレンド
 demo-auto-mask = 自動：マスク
 ui-inventory-properties-permissions = 権限
@@ -2986,7 +2986,7 @@ ui-profile-allow-to = { $name }{ "に以下を許可：" }
 ui-land-options-other = その他
 ui-login-other-grid = その他のグリッド…
 ui-login-grid-link-title = ログインするグリッドを変更しますか？
-ui-login-grid-link-text = Aurora の外から開いたリンクが、別のグリッドへのログインを求めています。パスワードはログイン先のグリッドに送られます。信頼できるグリッドの場合のみ変更してください。
+ui-login-grid-link-text = TT+ の外から開いたリンクが、別のグリッドへのログインを求めています。パスワードはログイン先のグリッドに送られます。信頼できるグリッドの場合のみ変更してください。
 ui-login-grid-link-switch = グリッドを変更
 ui-login-grid-link-add = グリッド管理に追加…
 ui-login-grid-link-add-hint = httpでしか応答しないグリッドにはリンクから接続できません。グリッド管理で一度追加してから、もう一度リンクを開いてください。
@@ -3035,13 +3035,13 @@ ui-appearance-items-right-forearm = 右前腕
 ui-appearance-items-left-forearm = 左前腕
 ui-options-avatars = アバター
 ui-options-avatar-loading-mode = 読み込み中の他のアバター
-ui-options-avatar-loading-display-hint = 段階表示では雲と進行状況バーの設定に従います。各アバターの読み込みが終わるまで、代わりにAuroraのロゴを表示するか、アバターを非表示にすることもできます。自分のアバターには影響しません。
+ui-options-avatar-loading-display-hint = 段階表示では雲と進行状況バーの設定に従います。各アバターの読み込みが終わるまで、代わりにTT+のロゴを表示するか、アバターを非表示にすることもできます。自分のアバターには影響しません。
 ui-options-avatar-loading-progressive = 段階表示
-ui-options-avatar-loading-logo = Auroraのロゴ
+ui-options-avatar-loading-logo = TT+のロゴ
 ui-options-avatar-loading-hide = 読み込み完了まで非表示
 ui-options-loading-avatars = 読み込み中のアバター
 ui-options-avatar-cache = キャッシュからアバターを表示
-ui-options-avatar-cache-help = アバターの外見と装着アイテムが届くまで、前回表示したときの体型・スキン・装着アイテム（自分の装着アイテムが再生するアニメーションを含む）を表示し、その後リージョンから届いたものに置き換えます（Aurora 独自の機能。レガシービューアはリージョンから届くまで雲の状態で表示します）
+ui-options-avatar-cache-help = アバターの外見と装着アイテムが届くまで、前回表示したときの体型・スキン・装着アイテム（自分の装着アイテムが再生するアニメーションを含む）を表示し、その後リージョンから届いたものに置き換えます（TT+ 独自の機能。レガシービューアはリージョンから届くまで雲の状態で表示します）
 ui-options-fully-rendered-avatars = 完全に描画されたアバター
 ui-perf-avatars-and-camera = アバターとカメラ
 ui-sound-typing-avatars = 入力中のアバター
@@ -3088,7 +3088,7 @@ ui-environment-based-on-day-cycle = デイサイクルに基づく
 build-ui-object-bias = 強度
 common-library = ライブラリ
 app-welcome = ようこそ！
-demo-welcome-to-the-aurora-viewer-demo = Auroraビューアのデモへようこそ！🐺✨❤️
+demo-welcome-to-the-aurora-viewer-demo = TT+ビューアのデモへようこそ！🐺✨❤️
 demo-region-day-cycle = 北欧の夜明け
 demo-region-telehub = テレハブ
 demo-region-telehub-object = テレハブの石
@@ -3097,9 +3097,9 @@ demo-region-xp-teleporters = デモ用テレポーター
 demo-region-xp-grid-game = グリッド全体のゲーム
 demo-region-notecard-rules = 不動産のルール
 demo-region-notecard-welcome = ウェルカムノートカード
-demo-region-notecard-rules-text = Auroraデモ不動産のルール：建築は整然と、スクリプトは軽く、近隣の人には親切に。
-demo-region-notecard-welcome-text = Auroraデモ不動産へようこそ！広場はどなたでも利用できます。区画は週単位で貸し出しています。
-demo-land-welcome-to-the-aurora-demo-estate-by-buying-land = { "Aurora Demo 不動産へようこそ。\u000A\u000Aこの不動産の土地を購入することで、以下のルールに同意したものとみなされます：\u000A\u000A1. 建築物は不動産の北欧風テーマに合わせてください。\u000A2. 隣接する区画から見える広告看板は禁止です。\u000A3. 環境音（ラジオ、サウンドスクリプト）は自分の区画内に収めてください。\u000A4. 90日間使用されていない区画は回収される場合があります。\u000A\u000AAuroraの広場を誰にとっても居心地のよい場所に保つためのご協力に感謝します。" }
+demo-region-notecard-rules-text = TT+デモ不動産のルール：建築は整然と、スクリプトは軽く、近隣の人には親切に。
+demo-region-notecard-welcome-text = TT+デモ不動産へようこそ！広場はどなたでも利用できます。区画は週単位で貸し出しています。
+demo-land-welcome-to-the-aurora-demo-estate-by-buying-land = { "TT+ Demo 不動産へようこそ。\u000A\u000Aこの不動産の土地を購入することで、以下のルールに同意したものとみなされます：\u000A\u000A1. 建築物は不動産の北欧風テーマに合わせてください。\u000A2. 隣接する区画から見える広告看板は禁止です。\u000A3. 環境音（ラジオ、サウンドスクリプト）は自分の区画内に収めてください。\u000A4. 90日間使用されていない区画は回収される場合があります。\u000A\u000ATT+の広場を誰にとっても居心地のよい場所に保つためのご協力に感謝します。" }
 app-welcome-2 = { "ようこそ、" }{ $value0 }{ "" }{ $value1 }{ "さん。" }
 build-ui-object-bevel = 面取り
 ui-minimap-blue = 青
@@ -3243,7 +3243,7 @@ ui-contacts-this-contact-set-is-empty = コンタクトセットに何も登録�
 ui-inventory-dialogs-this-document-has-unsaved-changes = このドキュメントには保存されていない変更があります。
 world-appearance-this-outfit-folder-cannot-be-modified = このアウトフィットフォルダは変更できません。
 world-inventory-actions-this-folder-cannot-receive-the-selection = このフォルダは選択したものを受け取れません。
-ui-context-this-link-leads-to-a-site-that-is-not = このリンクはAuroraの信頼済みサイトのリストにないサイトにつながっています。偽のログインページや、話がうますぎるオファーに注意してください：パスワードや支払情報は絶対に入力しないでください。
+ui-context-this-link-leads-to-a-site-that-is-not = このリンクはTT+の信頼済みサイトのリストにないサイトにつながっています。偽のログインページや、話がうますぎるオファーに注意してください：パスワードや支払情報は絶対に入力しないでください。
 ui-options-what-shiny-surfaces-reflect-as-in-firestorm = 光沢のある表面が反射するもの（レガシービューアと同様）
 world-status-this-resident-has-enabled-do-not-disturb-and-will = この住人は取り込み中モードにしているため、後でメッセージを確認します。
 link-trust-this-site-imitates-the-name-of-an-official-site = このサイトは公式サイトの名前を模倣しています。
@@ -3331,7 +3331,7 @@ world-inventory-demo-demo-shirt = デモシャツ
 world-appearance-spare-shirt = 予備のシャツ
 ui-worldmap-search = 検索
 world-appearance-hair = 髪
-world-appearance-aurora-hair = Auroraヘア
+world-appearance-aurora-hair = TT+ヘア
 world-appearance-mesh-hair = メッシュヘア
 ui-options-collisions-between-objects-and-avatars-as-in-firestorm-enabled = オブジェクトとアバターの衝突（レガシービューアと同様、デフォルトで有効）
 common-choose = 選択
@@ -3508,6 +3508,9 @@ avatar-render-anyone = あなたは、周囲の誰からも見えていない可
 ui-options-complexity-in-name-tags = 名前タグに複雑度を表示
 ui-options-distance-in-name-tags = 名前タグに距離を表示
 ui-options-distance-in-name-tags-help = 名前の後に、範囲の色で表示：チャット圏内、シャウト圏内、それより遠い
+ui-hud-viewer-language = ビューアの言語 · { $value0 }
+ui-options-language-flags = 名前の横に言語の旗を表示
+ui-options-language-flags-help = ブリッジを使い、同じリージョンの96 m以内で共有されたビューアの言語を表示します。旗は国籍ではなく言語を表します。
 ui-options-names-by-distance = 距離で名前を色分け
 ui-options-names-by-distance-help = レーダーと同じく、チャット圏内、シャウト圏内、それより遠いで色分け。関係やコンタクトセットで色付けされた名前はその色のまま
 ui-options-maximum-avatar-complexity = アバターの最大複雑度
@@ -3577,9 +3580,9 @@ ui-options-script-errors-in-chat-hint = あなたのオブジェクトのスク�
 ui-options-script-errors-to-channel = エラーを次のチャットチャンネルにも送信する
 ui-options-script-errors-to-channel-hint = 各スクリプトエラーは、それをリッスンするスクリプトに対して、下記のチャンネルで「オブジェクト：エラー」として通知されます。頻度は最大で毎秒数件までです。
 ui-options-group-emotes = エモートを発言者のメッセージとまとめる
-ui-options-group-emotes-hint = エモート（「/me 手を振る」）を独自の見出しで始めず、発言者が直前または直後に言ったメッセージと同じ見出しの下に表示します。Aurora スタイルで有効です。
+ui-options-group-emotes-hint = エモート（「/me 手を振る」）を独自の見出しで始めず、発言者が直前または直後に言ったメッセージと同じ見出しの下に表示します。TT+ スタイルで有効です。
 ui-options-chat-people-look = 人のメッセージの見た目
-ui-options-chat-people-look-hint = 人のメッセージは、初期設定 › Aurora › ウィンドウの「会話」のスタイルに従います。このページの2つの「コンパクトに表示」の項目では変わりません。「コンパクト」では、近くのチャットとすべての会話で、写真なしで1メッセージを1行に表示します。
+ui-options-chat-people-look-hint = 人のメッセージは、初期設定 › TT+ › ウィンドウの「会話」のスタイルに従います。このページの2つの「コンパクトに表示」の項目では変わりません。「コンパクト」では、近くのチャットとすべての会話で、写真なしで1メッセージを1行に表示します。
 ui-options-compact-automated-chat = 人以外からのメッセージをコンパクトに表示
 ui-options-compact-automated-chat-hint = オブジェクトやスクリプトの発言、ビューアーの通知を種類ごとのアイコン付きの小さな行で表示します。人のメッセージだけが通常のサイズになります。これらは未読に数えられず、通知（キーワード音、点滅、システム通知）も発生しません。通知されるのは人のメッセージだけです。
 ui-options-compact-im-system-lines = 会話のシステム行もコンパクトに表示
@@ -3658,7 +3661,7 @@ ui-options-flash-conversations-nearby-hint = 会話ウィンドウを閉じて�
 ui-options-announce-incoming-im = 相手が入力を始めたらIMの着信を知らせる
 ui-options-announce-incoming-im-hint = 住人があなたへのIMを入力し始めると、メッセージが届く前にその会話が開き、「着信メッセージ：」と名前が表示されます。
 ui-options-unread-ims-in-window-title = ウィンドウのタイトルに未読IMの数を表示する
-ui-options-unread-ims-in-window-title-hint = 未読のIM、グループチャット、会議があるあいだ、その数がウィンドウのタイトルの先頭に「(3) Aurora Viewer」のように表示されます。タスクバーにも表示されます。
+ui-options-unread-ims-in-window-title-hint = 未読のIM、グループチャット、会議があるあいだ、その数がウィンドウのタイトルの先頭に「(3) TT+」のように表示されます。タスクバーにも表示されます。
 ui-options-im-tab-order = 会話タブを種類ごとに並べる
 ui-options-im-tab-order-hint = 新しい会話タブを末尾ではなく、下で選んだ順序で同じ種類の最後のタブの後ろに置きます。手で動かしたタブはその位置のままです。
 ui-options-im-tab-order-kinds = 順序
@@ -3863,7 +3866,7 @@ ui-options-direct = ダイレクト
 ui-bars-available = 利用可能
 ui-options-layout = レイアウト
 ui-options-slurl-links = Second Lifeリンク
-ui-options-slurl-links-open = SlurlとHypergridリンクをAuroraで開く
+ui-options-slurl-links-open = SlurlとHypergridリンクをTT+で開く
 ui-options-slurl-links-open-help = このユーザの secondlife://、hop://、x-grid-location-info:// を登録します。ログイン前は場所からグリッドと開始地点を選択し、ワールド内では詳細を開きます。
 ui-options-slurl-links-other = これらのリンクは現在{ $program }で開きます。
 ui-options-backup = バックアップ
@@ -3873,12 +3876,12 @@ ui-options-backup-save-button = バックアップ…
 ui-options-backup-restore = 設定を復元
 ui-options-backup-restore-help = バックアップファイルを読み込み、選択した項目を一度に復元します。このＰＣログイン情報、ウィンドウサイズ、フォルダ、オーディオデバイス、GIFサービスのキーは保持されます。
 ui-options-backup-restore-button = 復元…
-ui-options-backup-file-type = Aurora設定バックアップ
+ui-options-backup-file-type = TT+設定バックアップ
 ui-options-backup-saved = 設定を{ $path }にバックアップしました。
 ui-options-backup-save-failed = バックアップを書き込めませんでした。
-ui-options-backup-not-a-backup = このファイルはAuroraの設定バックアップではありません。
+ui-options-backup-not-a-backup = このファイルはTT+の設定バックアップではありません。
 ui-options-backup-restore-title = 設定を復元しますか？
-ui-options-backup-restore-from = { $date }のバックアップ、Aurora { $version }。チェックした項目が現在の設定に置き換わります。
+ui-options-backup-restore-from = { $date }のバックアップ、TT+ { $version }。チェックした項目が現在の設定に置き換わります。
 ui-options-backup-part-settings = 初期設定（色、ショートカット、バーを含む）
 ui-options-backup-part-layout = ウィンドウのレイアウト
 ui-options-backup-part-skin = スキン（テーマとレイアウトファイル）
@@ -3890,11 +3893,11 @@ ui-options-backup-account-kept = ログイン中のアカウントのファイ�
 ui-options-backup-restore-confirm = 復元
 ui-options-backup-restored = バックアップから設定を復元しました。
 ui-options-backup-restore-failed = バックアップ内の一部のファイルを書き込めませんでした。
-ui-options-remove-aurora = このコンピュータからAuroraを削除
-ui-options-remove-aurora-help = Auroraが自身のフォルダの外でこのコンピュータに登録したもの（リンクハンドラ、システムの資格情報ストアのキーと保存したパスワード、Blenderアドオン）を削除します。その後、残っているフォルダを一覧表示します。ビューアと一緒にご自身で削除してください。
+ui-options-remove-aurora = このコンピュータからTT+を削除
+ui-options-remove-aurora-help = TT+が自身のフォルダの外でこのコンピュータに登録したもの（リンクハンドラ、システムの資格情報ストアのキーと保存したパスワード、Blenderアドオン）を削除します。その後、残っているフォルダを一覧表示します。ビューアと一緒にご自身で削除してください。
 ui-options-remove-aurora-button = 削除…
-uninstall-title = このコンピュータからAuroraを削除しますか？
-uninstall-text = Auroraが自身のフォルダの外に登録した次のものを削除します。終了するまでは動作しますが、保存したパスワードは消去され、キャッシュは再ダウンロードされます。別のプログラムを開くリンクハンドラはそのまま残ります。
+uninstall-title = このコンピュータからTT+を削除しますか？
+uninstall-text = TT+が自身のフォルダの外に登録した次のものを削除します。終了するまでは動作しますが、保存したパスワードは消去され、キャッシュは再ダウンロードされます。別のプログラムを開くリンクハンドラはそのまま残ります。
 uninstall-confirm = 削除
 uninstall-links = secondlife://、hop://、x-grid-location-info:// のリンクハンドラ
 uninstall-notification-id = Windows通知のID
@@ -3902,8 +3905,8 @@ uninstall-cache-key = キャッシュのキー（資格情報ストア内）
 uninstall-password = { $user }（{ $grid }）の保存したパスワード（資格情報ストア内）
 uninstall-second-factor = { $user }（{ $grid }）の二要素認証の許可（資格情報ストア内）
 uninstall-crash-reports = クラッシュレポートのGitHub認証（資格情報ストア内）
-uninstall-blender = Auroraのアドオン（見つかった各Blender内）
-uninstall-window = このコンピュータからAuroraを削除
+uninstall-blender = TT+のアドオン（見つかった各Blender内）
+uninstall-window = このコンピュータからTT+を削除
 uninstall-running = 削除中…見つかった各Blenderを確認するため、１分ほどかかることがあります。
 uninstall-dry-run = デモモード：何も削除されていません。実際の削除で行われる内容です。
 uninstall-done = 削除したもの
@@ -3911,7 +3914,7 @@ uninstall-removed = 削除しました
 uninstall-absent = 削除するものはありません
 uninstall-failed = 削除できませんでした：{ $error }
 uninstall-left = このコンピュータに残っているもの
-uninstall-left-text = Auroraを終了してから、これらのフォルダとビューア本体を削除してください。設定、会話履歴、キャッシュ、ログが含まれています。
+uninstall-left-text = TT+を終了してから、これらのフォルダとビューア本体を削除してください。設定、会話履歴、キャッシュ、ログが含まれています。
 uninstall-kind-settings = 設定
 uninstall-kind-cache = キャッシュ
 uninstall-kind-chosen-cache = キャッシュ（選択したフォルダ）
@@ -3926,7 +3929,7 @@ uninstall-kind-dlss = ＮＶＩＤＩＡ ＤＬＳＳのファイル
 uninstall-kind-menu-entry = デスクトップメニューの項目
 uninstall-kind-viewer = ビューア本体
 uninstall-open-folder = フォルダを開く
-uninstall-quit = Auroraを終了
+uninstall-quit = TT+を終了
 common-distance = 距離
 common-draw-distance = 描画距離
 app-chat-commands-draw-distance-set-to-m = { "描画距離を" }{ $value0 }{ "ｍに設定しました。" }
@@ -3981,7 +3984,7 @@ ui-options-floating-text-background-hovered-why = 「ホバーで強調」が必
 ui-options-floating-text-background-all = すべてのオブジェクト
 ui-options-floating-text-background-opacity = 背景の不透明度
 ui-options-temporary-tags = 名前タグを一時的に表示
-ui-options-temporary-tags-help = Auroraのネームプレートと従来のタグに適用します。アバターが再び視界に入るとタイマーがリセットされます。
+ui-options-temporary-tags-help = TT+のネームプレートと従来のタグに適用します。アバターが再び視界に入るとタイマーがリセットされます。
 ui-options-tag-show-time = 表示時間
 ui-options-tag-show-time-help = レガシービューアと同様に、最後の1秒でフェードアウトします。
 ui-minimap-far = 遠い
@@ -3997,7 +4000,7 @@ ui-context-give-my-calling-card = 自分のコーリングカードを渡す
 ui-chat-give-object-coming-soon = オブジェクトを渡す（近日公開）
 ui-contacts-give-this-resident-a-nickname = この住人にニックネームを付ける
 ui-land-objects-deeded-to-group = グループに譲渡済み：
-ui-options-folder-containing-llplugin-blank-aurora-s-own-plugins = llplugin\ と SLPlugin を含むフォルダ。例：別にインストールしたビューアーのフォルダ（空欄：Aurora独自のプラグイン）
+ui-options-folder-containing-llplugin-blank-aurora-s-own-plugins = llplugin\ と SLPlugin を含むフォルダ。例：別にインストールしたビューアーのフォルダ（空欄：TT+独自のプラグイン）
 ui-options-plugins-folder-automatic = 自動
 ui-options-plugins-folder = プラグインフォルダ
 common-folder-not-found = フォルダが見つかりません。
@@ -4094,7 +4097,7 @@ ui-options-chat-bubbles-hide-console-hint = 住人の発言は近くのチャッ
 ui-options-typing-bubbles = フキダシに入力中を表示
 ui-options-typing-bubbles-hint = 入力中の住人のフキダシに三点リーダーを表示します。
 ui-options-object-chat-bubbles = オブジェクトの上にフキダシチャットを表示
-ui-options-object-chat-bubbles-hint = 近くのオブジェクトの発言を、その上に２４秒間、「外観 › メッセージ」の「オブジェクト」の色で表示します。Aurora独自の機能です。
+ui-options-object-chat-bubbles-hint = 近くのオブジェクトの発言を、その上に２４秒間、「外観 › メッセージ」の「オブジェクト」の色で表示します。TT+独自の機能です。
 ui-options-chat-bubble-opacity = 名前タグとフキダシの不透明度
 ui-options-toasts = トースト通知
 ui-options-toast-friends-online = フレンドのオンライン／オフライン
@@ -4103,10 +4106,10 @@ ui-options-friends-online-in-chat = 近くのチャットにフレンドのオ�
 ui-options-friends-online-in-chat-hint = フレンドがログインまたはログアウトしたとき、近くのチャットにも行を追加します。
 ui-options-toast-friends-position = オンライン／オフライン通知の位置
 ui-options-toast-friends-position-hint = バーの横に表示し、バーには重ねません。右上の場合、ベルのカードやリストを開いている間は待機します。
-ui-options-toast-friends-position-legacy = レガシービューアのトースト通知では、独立したスタックに表示されます（環境設定 › Aurora › 通知）。
+ui-options-toast-friends-position-legacy = レガシービューアのトースト通知では、独立したスタックに表示されます（環境設定 › TT+ › 通知）。
 ui-options-toast-friends-seconds = オンライン／オフライン通知の表示時間
 ui-options-toast-friends-seconds-hint = レガシービューアのトースト通知で、フレンドのログインやログアウトを表示する時間です。
-ui-options-toast-friends-seconds-aurora = レガシービューアのトースト通知用です（環境設定 › Aurora › 通知）。Aurora の通知センターは独自の表示時間を使います。
+ui-options-toast-friends-seconds-aurora = レガシービューアのトースト通知用です（環境設定 › TT+ › 通知）。TT+ の通知センターは独自の表示時間を使います。
 ui-options-toast-gap = トースト通知の間隔
 ui-options-toast-gap-hint = 重なったトースト通知や通知カードの間の間隔です。
 ui-options-friend-request-prompt = 画面中央にフレンド申請を表示
@@ -4150,12 +4153,12 @@ ui-options-script-dialog-limit-unlimited-huds = HUD は無制限
 ui-options-script-dialog-limit-unlimited = 無制限
 ui-options-attention = タスクバーとシステム通知
 ui-options-flash-on-message = メッセージ受信時に点滅
-ui-options-flash-on-message-hint = Auroraが前面にないとき、インスタントメッセージ、グループチャット、申請、名前へのメンションで点滅します。
+ui-options-flash-on-message-hint = TT+が前面にないとき、インスタントメッセージ、グループチャット、申請、名前へのメンションで点滅します。
 ui-options-flash-on-object-im = オブジェクトからのメッセージでも点滅
 ui-options-flash-on-script-dialog = スクリプトダイアログで点滅
-ui-options-flash-on-script-dialog-hint = Auroraが前面にないとき、スクリプトのメニューやテキストボックスで点滅します。
+ui-options-flash-on-script-dialog-hint = TT+が前面にないとき、スクリプトのメニューやテキストボックスで点滅します。
 ui-options-system-notifications = システム通知
-ui-options-system-notifications-hint = Auroraがバックグラウンドにあるときに、デスクトップ通知を表示します。インスタントメッセージ、メンション、申請、通知、警告が対象です。通知をクリックすると該当の画面に戻ります。
+ui-options-system-notifications-hint = TT+がバックグラウンドにあるときに、デスクトップ通知を表示します。インスタントメッセージ、メンション、申請、通知、警告が対象です。通知をクリックすると該当の画面に戻ります。
 ui-options-system-notifications-when-active = 前面にあるときも通知
 system-notification-open = 開く
 ui-options-keywords = キーワード通知
@@ -4372,7 +4375,7 @@ dev-toolbox-copied = コピーしました
 dev-toolbox-save = .txtとして保存
 dev-toolbox-log = ログ
 dev-toolbox-log-help = このテキストをセッションログに書き込みます
-dev-toolbox-nothing-sent = Auroraからは何も送信されません。このテキストの貼り付け先は自分で選べます。
+dev-toolbox-nothing-sent = TT+からは何も送信されません。このテキストの貼り付け先は自分で選べます。
 dev-toolbox-no-avatar-target = 対象にアバターがいません。アバターから3 m以内に立つか、装着アイテムを選択してください。
 dev-toolbox-no-target = この対象について調査するものはありません
 rlva-selftest-title = ＲＬＶａセルフテスト
@@ -4460,7 +4463,7 @@ ui-place-details-location-details-2 = { "場所の詳細：" }{ $value0 }
 common-expand = 展開
 ui-inventory-controls-expand-displayed-folders = 表示中のフォルダを展開
 ui-places-expand-all-folders = すべてのフォルダを展開
-demo-aurora-viewer-developer = Auroraビューアの開発者。
+demo-aurora-viewer-developer = TT+ビューアの開発者。
 common-water = 水
 world-inventory-preview-water-haze-density-refraction-wave-scale-normal-texture = { "水\u000A\u000A霞の濃度：" }{ $value0 }{ "\u000A屈折：" }{ $value1 }{ "\u000A波のスケール：" }{ $value2 }{ "\u000A法線テクスチャ：" }{ $value3 }
 demo-env-turquoise-water = ターコイズ色の水
@@ -4591,7 +4594,7 @@ ui-land-access-export = エクスポート
 ui-options-exposure = 露出
 ui-context-eject = 区画から追い出す
 ui-inventory-properties-experience = 体験：
-demo-land-aurora-experience = Aurora体験
+demo-land-aurora-experience = TT+体験
 demo-land-unknown-experience = 不明な体験
 ui-land-mod-experiences = 体験
 world-mutes-external = 外部
@@ -4742,7 +4745,7 @@ ui-options-accessibility = アクセシビリティ
 ui-options-vision = 視覚
 ui-options-pointer = マウスポインター
 ui-options-pointer-size = ポインターのサイズ
-ui-options-pointer-size-help = Aurora のポインタースタイルのサイズを物理ピクセルで指定します。システムを選ぶと OS のポインターサイズを使います。
+ui-options-pointer-size-help = TT+ のポインタースタイルのサイズを物理ピクセルで指定します。システムを選ぶと OS のポインターサイズを使います。
 ui-options-pointer-look = ポインターの形
 ui-options-pointer-look-help = 特別なアクションカーソルがないときに使う形です。テーマの矢印には現在のテーマの色が使われます。
 ui-options-pointer-original = テーマの矢印
@@ -4873,7 +4876,7 @@ ui-appearance-batch-open = ポートレートを撮る
 ui-appearance-showcase-dismiss = このメッセージを隠す
 ui-appearance-showcase-pick = アウトフィットを選ぶと、ここに表示されます。
 ui-appearance-showcase-no-picture-yet = まだ画像がありません
-ui-appearance-showcase-no-picture-hint = Aurora がアバターを正面から無地の背景で撮影します。着ていないアウトフィットは頼んだときだけ着用し、あとで元のアウトフィットに戻せます。
+ui-appearance-showcase-no-picture-hint = TT+ がアバターを正面から無地の背景で撮影します。着ていないアウトフィットは頼んだときだけ着用し、あとで元のアウトフィットに戻せます。
 ui-appearance-portrait-auto = オートポートレート
 ui-appearance-portrait-new-photo = 新しい写真（オートポートレート）
 ui-appearance-portrait-photo-mode = 写真モード（正方形）
@@ -4987,7 +4990,7 @@ ui-appearance-batch-skipped-gone = スキップ：アウトフィットがあり
 ui-appearance-batch-skipped-empty = スキップ：着るものがありません
 ui-appearance-batch-failed = 失敗：{ $reason }
 ui-appearance-batch-settings = ポートレートの設定
-ui-appearance-batch-how = Aurora がアウトフィットを一つずつ着て、読み込み（テクスチャ、レイヤー）を待ってからポートレートを撮り、次に進みます。
+ui-appearance-batch-how = TT+ がアウトフィットを一つずつ着て、読み込み（テクスチャ、レイヤー）を待ってからポートレートを撮り、次に進みます。
 ui-appearance-batch-seen = ほかの人にはアウトフィットが変わるのが見えます。
 ui-appearance-batch-back = 最後に、または停止したときすぐに、元のアウトフィットに戻ります。RLVa でロックされたアウトフィットはスキップします。
 ui-appearance-batch-unsaved = 先に今のアウトフィットの変更を保存するか元に戻してください。最後に戻るのはこのアウトフィットです。
@@ -5070,7 +5073,7 @@ ui-appearance-items-left-eyeball = 左目
 ui-options-glow = グロー
 ui-options-bloom = ブルーム
 ui-experimental-tip = 実験的機能：開発中のため、変更される場合や、想定以上の負荷がかかる場合があります。
-ui-options-bloom-help = 画像の明るい部分（金属に反射する太陽、ライトなど）に柔らかな光の輪を加えます。グローとは別のAurora独自機能で、デフォルトではオフです。
+ui-options-bloom-help = 画像の明るい部分（金属に反射する太陽、ライトなど）に柔らかな光の輪を加えます。グローとは別のTT+独自機能で、デフォルトではオフです。
 ui-options-bloom-strength = ブルームの強さ
 ui-options-bloom-strength-help = 白を超える光が光の輪にどれだけ広がるかを設定します。
 ui-options-dof = 被写界深度
@@ -5098,7 +5101,7 @@ ui-options-dof-quality = 品質
 ui-options-dof-quality-help = ぼかしのサンプル数です。値が高いほど滑らかになりますが、負荷も増します（デフォルトは0.7）。
 ui-options-motion-blur = モーションブラー
 ui-options-motion-blur-enable = モーションブラー
-ui-options-motion-blur-enable-help = 動くものや、カメラを回したときの画面全体を、カメラのシャッターのようにぶれさせます。Aurora独自機能で、デフォルトではオフです。
+ui-options-motion-blur-enable-help = 動くものや、カメラを回したときの画面全体を、カメラのシャッターのようにぶれさせます。TT+独自機能で、デフォルトではオフです。
 ui-options-motion-blur-strength = 強さ
 ui-options-motion-blur-strength-help = シャッターが開いている時間を、フレームレートに関係なく６０分の１秒に対する割合で指定します（デフォルトは５０％：１８０°シャッター）。
 demo-grab-move = つかむ：移動
@@ -5144,7 +5147,7 @@ demo-library-shape = ライブラリのシェイプ
 demo-trigger-sound = デモチャイム
 demo-clothes = 服
 demo-photo-album = フォトアルバム
-demo-photo-caption = Auroraプラザに沈む夕日
+demo-photo-caption = TT+プラザに沈む夕日
 demo-place-nordheim-hall = ノルドヘイムホール
 demo-place-nordheim-hall-nordheim = ノルドヘイムホール、ノルドヘイム
 ui-options-glow-around-glowing-faces-as-in-firestorm = グローのある面の周囲にグローを表示（レガシービューアと同様）
@@ -5391,18 +5394,18 @@ build-ui-floaters-intersections-up-to-meters = 交差範囲（メートル）
 media-plugins-missing = 未インストール
 media-plugins-not-downloaded = 未ダウンロード（GitHubから約{ $size }ＭＢ）
 media-plugins-download = ダウンロード
-media-plugins-downloading = Auroraのメディアプラグインをダウンロードしています：{ $received }／{ $total }ＭＢ
+media-plugins-downloading = TT+のメディアプラグインをダウンロードしています：{ $received }／{ $total }ＭＢ
 media-plugins-installing = メディアプラグインをインストールしています…
-media-plugins-error-network = ダウンロードに失敗しました。接続を確認してください。Auroraは自動的に再試行します。
-media-plugins-error-integrity = ダウンロードしたファイルが想定と一致しないため、インストールされませんでした。Auroraは自動的に再試行します。
+media-plugins-error-network = ダウンロードに失敗しました。接続を確認してください。TT+は自動的に再試行します。
+media-plugins-error-integrity = ダウンロードしたファイルが想定と一致しないため、インストールされませんでした。TT+は自動的に再試行します。
 media-plugins-error-filesystem = インストールできません。データフォルダの空き容量と書き込み権限を確認してください。
-media-plugins-error-unsupported = このバージョンのAuroraにはダウンロード可能なメディアプラグインがありません。上でプラグインフォルダを選択してください。
+media-plugins-error-unsupported = このバージョンのTT+にはダウンロード可能なメディアプラグインがありません。上でプラグインフォルダを選択してください。
 media-plugins-retry = 再試行
 media-plugins-page-waiting = メディアプラグインをダウンロードしています：{ $percent}％
 media-plugins-page-failed = メディアプラグインをまだダウンロードできません（環境設定 › サウンドとボイス › メディア）
-media-plugins-page-offer = ウェブページとメディアには、Auroraのウェブとメディアのサポートが必要です（約{ $size }ＭＢ）。
+media-plugins-page-offer = ウェブページとメディアには、TT+のウェブとメディアのサポートが必要です（約{ $size }ＭＢ）。
 media-plugins-consent-title = ウェブとメディアのサポートをダウンロードしますか？
-media-plugins-consent = ウェブページ（プロフィール、検索、ウェブブラウザ）とオブジェクトのメディアには、Auroraのウェブとメディアのサポートが必要です。約{ $size }ＭＢをGitHubから一度だけダウンロードし、このコンピュータに保存します。
+media-plugins-consent = ウェブページ（プロフィール、検索、ウェブブラウザ）とオブジェクトのメディアには、TT+のウェブとメディアのサポートが必要です。約{ $size }ＭＢをGitHubから一度だけダウンロードし、このコンピュータに保存します。
 media-plugins-consent-later = 後で
 media-plugins-consent-later-hint = 後で初期設定 › サウンドとボイス › メディア、またはウェブページやメディアが表示される場所からダウンロードできます。
 common-inventory = 持ち物
@@ -5520,7 +5523,7 @@ ui-contacts-this-person-can-modify-delete-or-take-your-objects = この人はあ
 ui-contacts-this-person-can-see-when-you-are-online = この人はあなたのオンライン状態を確認できます。
 ui-contacts-this-person-can-locate-you = この人はあなたの場所を特定できます。
 app-inventory-thumbnail-could-not-encode-the-picture = 画像をエンコードできませんでした。
-demo-aurora-beach = Auroraの浜辺
+demo-aurora-beach = TT+の浜辺
 outfits-categories-could-not-read-the-outfit-back-refresh-before-trying = アウトフィットを読み戻せませんでした。再試行する前に更新してください。
 outfits-the-outfit-is-incomplete-refresh-before-trying-again = アウトフィットが不完全です。再試行する前に更新してください。
 outfits-could-not-read-the-pick-back-refresh-before-trying = ピックを読み戻せませんでした。再試行する前に更新してください。
@@ -5543,13 +5546,13 @@ world-appearance-the-outfit-exceeds-the-38-attachment-limit = アウトフィッ
 world-appearance-the-outfit-exceeds-the-limit-of-60-layers-per = アウトフィットの衣類タイプごとのレイヤー数が上限の60を超えています。
 world-appearance-clothing-layers-full = 衣類レイヤーは上限の60枚に達しています。このアイテムを着用する前に、レイヤーを1枚外してください。
 common-boreal-lagoon = ボレアル・ラグーン
-demo-place-aurora-lagoon = Auroraラグーン
-demo-place-aurora-lagoon-boreal-lagoon = Auroraラグーン、ボレアル・ラグーン
+demo-place-aurora-lagoon = TT+ラグーン
+demo-place-aurora-lagoon-boreal-lagoon = TT+ラグーン、ボレアル・ラグーン
 ui-land-options-allow-object-entry = オブジェクトの進入を許可：
 ui-options-allow-scripts-to-start-parcel-media-permallowscriptedmedia-disabled-by = スクリプトによる区画メディアの再生開始を許可（PermAllowScriptedMedia。レガシービューアと同様にデフォルトでは無効）
 ui-options-commands-dice-roll = サイコロを振る
 ui-appearance-items-tongue = 舌
-demo-aurora-lantern = Auroraランタン
+demo-aurora-lantern = TT+ランタン
 ui-options-commands-platform-width = プラットフォームの幅
 ui-options-commands-width-used-when-the-command-does-not-specify-one = コマンドで幅を指定していない場合に使用する幅
 ui-bars-region-latency = リージョンの遅延
@@ -5799,10 +5802,10 @@ ui-options-avatar-physics-detail = アバター物理演算の詳細度
 ui-options-avatar-physics-detail-help = 1ではすべてのアバターが動きます。値を下げると画面上で小さいアバターは形状を保ちます。0で物理演算を停止します（RenderAvatarPhysicsLODFactor）。
 ui-options-limit-when-unfocused = 非アクティブ時に制限
 ui-options-pause-when-card-busy = グラフィックカードが過負荷のときRenderを一時停止
-ui-options-pause-when-card-busy-tip = Auroraが背面にある間に別のプログラムがグラフィックカードを占有しているとき、カードがリセットされないよう、クリックするまでAuroraはワールドの描画を止めます。オフにすると、Auroraが「グラフィックカードが失われました」で終了することがあります。開いているすべてのAuroraウィンドウに適用されます。デフォルトで有効
+ui-options-pause-when-card-busy-tip = TT+が背面にある間に別のプログラムがグラフィックカードを占有しているとき、カードがリセットされないよう、クリックするまでTT+はワールドの描画を止めます。オフにすると、TT+が「グラフィックカードが失われました」で終了することがあります。開いているすべてのTT+ウィンドウに適用されます。デフォルトで有効
 busy-pause-notice = Renderを一時停止中：グラフィックカードが別のプログラムで使用中です。クリックで再開します。
 ui-options-gpu-recovery = グラフィックカードのリセット後に再表示
-ui-options-gpu-recovery-tip = グラフィックカードのドライバーがリセットされたとき（多くはカードを占有する別のプログラムが原因）、Auroraは終了せずにカード上でウィンドウを開き直し、ログインしたままになります。数分以内に2回目のリセットがあると安全なグラフィックで開き直し、3回目で終了します。オフにすると、Auroraは「グラフィックカードが失われました」で終了します。デフォルトで有効
+ui-options-gpu-recovery-tip = グラフィックカードのドライバーがリセットされたとき（多くはカードを占有する別のプログラムが原因）、TT+は終了せずにカード上でウィンドウを開き直し、ログインしたままになります。数分以内に2回目のリセットがあると安全なグラフィックで開き直し、3回目で終了します。オフにすると、TT+は「グラフィックカードが失われました」で終了します。デフォルトで有効
 busy-pause-window-title = { $title } — 一時停止中
 video-memory-full-notice = ビデオメモリが不足しているため、ワールドを描画できません。グラフィックカードを使用しているプログラムを閉じると、自動的に復帰します。
 shader-notice-compiling = シェーダーをコンパイル中
@@ -5810,22 +5813,22 @@ shader-notice-loading = シェーダーを読み込み中
 video-memory-full-window-title = { $title } — ビデオメモリ不足
 busy-pause-forced-notice = Dev Toolbox（R13）からRenderを一時停止中です。もう一度R13を押すと再開します。
 toolbar-command-gaming-mode = ゲームモード
-gaming-mode-notice = ゲームモード：プレイ中はAuroraが控えめに動作します。ウィンドウに戻ると再開します。
-gaming-mode-notice-button = ゲームモード：プレイ中はAuroraが控えめに動作します。もう一度「ゲームモード」を押すと再開します。
+gaming-mode-notice = ゲームモード：プレイ中はTT+が控えめに動作します。ウィンドウに戻ると再開します。
+gaming-mode-notice-button = ゲームモード：プレイ中はTT+が控えめに動作します。もう一度「ゲームモード」を押すと再開します。
 gaming-mode-window-title = { $title } — ゲームモード
-ui-options-gaming-mode-leave-on-focus = Auroraが前面に戻ったらゲームモードを終了
-ui-options-gaming-mode-leave-on-focus-tip = ゲームモード（ツールバーのボタン）は、ログインしたままワールドの描画を止めてAuroraの動作を抑え、グラフィックカードをゲームに譲ります。有効にすると、ウィンドウに戻った時点で終了します。無効にすると、ボタンでのみ終了します。デフォルトで有効
+ui-options-gaming-mode-leave-on-focus = TT+が前面に戻ったらゲームモードを終了
+ui-options-gaming-mode-leave-on-focus-tip = ゲームモード（ツールバーのボタン）は、ログインしたままワールドの描画を止めてTT+の動作を抑え、グラフィックカードをゲームに譲ります。有効にすると、ウィンドウに戻った時点で終了します。無効にすると、ボタンでのみ終了します。デフォルトで有効
 ui-options-low-power-limit = 低電力モード時に制限
-ui-options-low-power-limit-tip = システム設定で低電力モードがオンの間、Auroraは消費電力を抑えるため、１秒あたりに描画するフレーム数を減らします。画質は変わりません。デフォルトで有効
+ui-options-low-power-limit-tip = システム設定で低電力モードがオンの間、TT+は消費電力を抑えるため、１秒あたりに描画するフレーム数を減らします。画質は変わりません。デフォルトで有効
 ui-options-low-power-limit-value = 低電力モード時の上限
 ui-options-heat-limit = コンピュータが高温のときに制限
-ui-options-heat-limit-tip = macOSがコンピュータの高温を通知すると、macOSに動作を抑えられる前に温度が下がるよう、Auroraは１秒あたりに描画するフレーム数を減らします。この上限は、コンピュータがまだ温かい間はさらに２分間続き、危険な高温のときは最大{ $critical }ＦＰＳになります。画質は変わりません。試験的な機能です。デフォルトで無効
+ui-options-heat-limit-tip = macOSがコンピュータの高温を通知すると、macOSに動作を抑えられる前に温度が下がるよう、TT+は１秒あたりに描画するフレーム数を減らします。この上限は、コンピュータがまだ温かい間はさらに２分間続き、危険な高温のときは最大{ $critical }ＦＰＳになります。画質は変わりません。試験的な機能です。デフォルトで無効
 ui-options-heat-limit-value = 高温時の上限
 ui-options-power-saving-low-power = 低電力モードがオンのため、フレームレートを{ $fps }ＦＰＳに制限しています。
 ui-options-power-saving-heat = コンピュータが高温のため、フレームレートを{ $fps }ＦＰＳに制限しています。
 power-saving-title = フレームレートを制限中
-power-saving-low-power = 低電力モードがオンのため、Auroraは消費電力を抑えるよう、描画を１秒あたり最大{ $fps }フレームにしています。画質は変わりません。変更するには、初期設定 › グラフィック › 滑らかさの「低電力モード時に制限」をご覧ください。
-power-saving-heat = コンピュータが高温のため、Auroraは温度が下がるまで、描画を１秒あたり最大{ $fps }フレームにしています。画質は変わりません。変更するには、初期設定 › グラフィック › 滑らかさの「コンピュータが高温のときに制限」をご覧ください。
+power-saving-low-power = 低電力モードがオンのため、TT+は消費電力を抑えるよう、描画を１秒あたり最大{ $fps }フレームにしています。画質は変わりません。変更するには、初期設定 › グラフィック › 滑らかさの「低電力モード時に制限」をご覧ください。
+power-saving-heat = コンピュータが高温のため、TT+は温度が下がるまで、描画を１秒あたり最大{ $fps }フレームにしています。画質は変わりません。変更するには、初期設定 › グラフィック › 滑らかさの「コンピュータが高温のときに制限」をご覧ください。
 ui-land-sound-restrict-voice-chat-to-this-parcel = ボイスチャットをこの区画に制限
 ui-land-sound-restrict-gesture-and-object-sounds-to-this-parcel = ジェスチャーとオブジェクトのサウンドをこの区画に制限
 common-limits = 制限
@@ -5972,7 +5975,7 @@ ui-sound-menu-option-5-hovered = メニュー：項目５にカーソル
 ui-sound-menu-option-6-hovered = メニュー：項目６にカーソル
 ui-sound-menu-option-7-hovered = メニュー：項目７にカーソル
 ui-sound-menu-option-8-hovered = メニュー：項目８にカーソル
-ui-bars-aurora-menu = Auroraメニュー
+ui-bars-aurora-menu = TT+メニュー
 ui-bars-menu-no-match = 「{ $query }」に一致する項目はありません。
 ui-sound-context-menu-closed = コンテキストメニューを閉じた
 ui-sound-context-menu-opened = コンテキストメニューを開いた
@@ -6331,7 +6334,7 @@ ui-options-deluxe-rt-warning-title = デラックス (RT) をオンにします�
 ui-options-deluxe-rt-warning-text = デラックス (RT) は、影と間接光をグラフィックスカードのレイトレーシングで描く「高」です。ハードウェアレイトレーシング対応のカード（NVIDIA RTX、AMD Radeon RX 6000 以降、Intel Arc）と最新のドライバーが必要で、「高」よりはるかに負荷がかかります。ミドルクラスのカードでは、混雑した場所でフレームレートが大きく下がることがあります。レイトレーシングはまだテスト中です。画像がおかしい、またはビューアーが重くなった場合は「高」に戻してください。設定は「レイトレーシング」タブにあります。
 ui-options-deluxe-rt-warning-turn-on = オンにする
 ui-options-gpu-resets-warning-title = グラフィックの引き上げ
-ui-options-gpu-resets-warning-text = この数分間にグラフィックカードが２回リセットされたため、Auroraは安全なグラフィック（ポテトレベル）に切り替えました。この先数分以内にもう一度リセットされると、Auroraは終了します。グラフィックを上げる前に、数分待つか、Auroraを再起動してください。
+ui-options-gpu-resets-warning-text = この数分間にグラフィックカードが２回リセットされたため、TT+は安全なグラフィック（ポテトレベル）に切り替えました。この先数分以内にもう一度リセットされると、TT+は終了します。グラフィックを上げる前に、数分待つか、TT+を再起動してください。
 ui-options-gpu-resets-warning-keep = 安全なグラフィックを維持
 ui-options-gpu-resets-warning-raise = それでも上げる
 ui-options-ray-tracing-needs-shadows = 影が必要です
@@ -6416,7 +6419,7 @@ ui-environment-day-cycle-settings = デイサイクルの設定
 ui-bars-sound-and-voice-settings = サウンドとボイスの設定…
 demo-waterfront-parcel = 水辺の区画
 world-mod-demo-parcel = デモ区画
-demo-bars-parcel = Auroraプラザ・ホタルの庭
+demo-bars-parcel = TT+プラザ・ホタルの庭
 demo-fav-fireflies-beach = ホタル浜
 demo-fav-nova-market = 新星マーケット
 demo-fav-mist-garden = 霧の庭園
@@ -6429,8 +6432,8 @@ demo-fav-cats-island = 猫島
 demo-fav-prism-gallery = プリズムギャラリー
 demo-fav-shadow-forest = 影の森
 demo-fav-orbital-station = 軌道ステーション
-demo-land-aurora-viewer-s-offline-demo-parcel-visit-the-fountain = { "Auroraビューアのオフラインデモ区画です。\u000A噴水、ビーチ、丘を訪れてみてください。" }
-demo-aurora-viewer-s-offline-demo-parcel = Auroraビューアのオフラインデモ区画です。
+demo-land-aurora-viewer-s-offline-demo-parcel-visit-the-fountain = { "TT+ビューアのオフラインデモ区画です。\u000A噴水、ビーチ、丘を訪れてみてください。" }
+demo-aurora-viewer-s-offline-demo-parcel = TT+ビューアのオフラインデモ区画です。
 ui-parcel-icons-isolated-parcel-you-cannot-see-residents-on-other-parcels = 隔離された区画：他の区画の住人は見えず、相手からもあなたは見えません。近くのチャットも境界を越えません。
 ui-parcel-icons-frozen-you-cannot-move-or-interact = 区画所有者または不動産の管理者によりフリーズされています：解放されるまで、移動したりワールドに干渉したりできません。
 ui-minimap-banned-parcels = バンされている区画
@@ -6461,7 +6464,7 @@ ui-chat-head-group = グループ
 ui-chat-head-conference = 会話
 ui-chat-head-call-on = 通話中
 ui-chat-head-offline-delivery = メッセージは相手がログインしたときに届きます
-ui-chat-preview-you = あなた：{ $text }
+ui-chat-preview-you = 自分： { $text }
 ui-chat-you-name = （あなた）
 ui-chat-sub-calls-you = 着信中…
 ui-chat-sub-call-started = 通話が開始されました・参加しますか？
@@ -6541,7 +6544,7 @@ ui-land-options-no-pushing-region-rules-take-precedence = プッシュ禁止（�
 ui-audio-no-music-on-this-parcel = この区画には音楽がありません
 ui-profile-no-web-profile-on-this-grid = このグリッドにはWebプロフィールがありません。
 ui-options-camera-no-mouse-wheel-zoom = マウスホイールでズームしない
-common-not-available-in-aurora-yet = Auroraではまだ利用できません
+common-not-available-in-aurora-yet = TT+ではまだ利用できません
 keybinds-strafe-right = 右へ平行移動
 keybinds-strafe-left = 左へ平行移動
 ui-land-general-not-for-sale = 販売対象外
@@ -6598,7 +6601,7 @@ ui-pay-classic-message = メッセージ：
 ui-contacts-pay = 支払う…
 ui-contacts-pay-help = この人にL$を渡す
 world-appearance-skin = スキン
-world-appearance-aurora-skin = Auroraスキン
+world-appearance-aurora-skin = TT+スキン
 ui-appearance-items-right-pec = 右胸筋
 ui-appearance-items-left-pec-2 = 左胸筋
 common-performance = パフォーマンス
@@ -6641,12 +6644,12 @@ common-rotate = 回転
 build-ui-tools-rotate-ctrl = 回転（Ctrl）
 build-ui-floaters-pixel-area = ピクセルエリア
 app-inventory-thumbnail-invalid-image-pixels = 画像のピクセルが無効です。
-common-aurora-plaza = Aurora Plaza
-demo-land-aurora-plaza-offline-demo = Aurora Plaza（オフラインデモ）
+common-aurora-plaza = TT+ Plaza
+demo-land-aurora-plaza-offline-demo = TT+ Plaza（オフラインデモ）
 ui-options-commands-place-a-world-map-beacon-at-a-position-cpcampos = 指定した位置（cpcampos形式）または近くのアバターにワールドマップのビーコンを置く
 ui-options-commands-move-the-camera-to-a-copied-position = コピーした位置にカメラを移動
 ui-options-caps-frames-per-second-less-heat-and-noise-enabled = フレームレートを制限します（発熱と騒音を抑えます）。デフォルトで60ＦＰＳで有効
-demo-place-aurora-beach = Aurora浜
+demo-place-aurora-beach = TT+浜
 build-ui-object-plane = 平面
 build-ui-texture-planar = 平面
 build-ui-features-plastic = プラスチック
@@ -6750,6 +6753,26 @@ ui-inventory-dialogs-object-properties = オブジェクトのプロパティ
 build-ui-general-waiting-for-simulator-properties = シミュレーターのプロパティを待っています…
 world-appearance-physics-properties = 物理のプロパティ
 ui-inventory-context-lock = ロック
+encounters-tab = 出会い
+encounters-menu = 出会いの履歴
+encounters-summary = 計 { $total } 回 · 最終 { $last }
+encounters-storage-error = 保存エラー。変更が失われる可能性があります。
+encounters-private = 制限により履歴は非表示です。
+encounters-options = 記録
+encounters-paused = 記録停止中
+encounters-exclude = この場所を除外
+encounters-first = 初回 { $first } · 計 { $total } 回
+encounters-empty = 履歴はありません
+encounters-delete-selection = この項目の履歴をすべて削除しますか？
+encounters-delete-all = 履歴をすべて削除しますか？
+encounters-mode = 記録条件
+encounters-nearby = 30 m 以内に 60 秒間
+encounters-direct = 30 m 以内での個人 IM
+encounters-local = アカウントごとに最大 10,000 件。名前、ID、日時、自分の場所を端末に保存します。本文は保存しません。期間を短縮すると古い履歴は削除されます。
+encounters-keep = 保存期間（日）
+encounters-unlimited = 無期限
+encounters-excluded = 除外した場所
+encounters-restore = この場所で記録を再開
 ui-people-near-you = あなたの近く
 build-ui-floaters-decimal-precision = 小数精度
 common-previous = 前へ
@@ -6763,7 +6786,7 @@ ui-options-camera-preset = プリセット
 ui-options-warn-before-external-links = 外部リンクの前に警告
 ui-options-link-previews = リンクのプレビュー
 ui-options-link-previews-load = 自動的に読み込む
-ui-options-link-previews-load-hint = 会話ウィンドウ（Aurora、コンパクト、吹き出しのスタイル）でリンクの下に画像や動画を表示します。既知のサイト：リンクに緑のチェックが付くサイト。それ以外のサイトにはＩＰアドレスが知られるため、プレビューはクリックするまで待機します。オブジェクトが送ったリンクと、リージョンやスクリプトへのリンクは、常にクリックするまで待機します
+ui-options-link-previews-load-hint = 会話ウィンドウ（TT+、コンパクト、吹き出しのスタイル）でリンクの下に画像や動画を表示します。既知のサイト：リンクに緑のチェックが付くサイト。それ以外のサイトにはＩＰアドレスが知られるため、プレビューはクリックするまで待機します。オブジェクトが送ったリンクと、リージョンやスクリプトへのリンクは、常にクリックするまで待機します
 ui-options-link-previews-never = しない
 ui-options-link-previews-trusted = 既知のサイト
 ui-options-link-previews-all = すべてのリンク
@@ -6870,7 +6893,7 @@ world-mod-someone = 誰か
 demo-has-anyone-seen-the-new-eep-sky = 新しいＥＥＰの空、誰か見た？
 demo-conference-invitation = 誰か広場の見学に行かない？
 common-quit = 終了
-ui-bars-quit-aurora-viewer = Auroraビューアを終了
+ui-bars-quit-aurora-viewer = TT+ビューアを終了
 ui-options-camera-exit-with-mouse-wheel = マウスホイールで解除
 ui-contacts-leave-group = グループを脱退
 ui-contacts-leave-group-2 = グループ「{ $n }」を脱退しますか？
@@ -7324,7 +7347,7 @@ ui-options-browser-home-page-help = ツールバーのWebブラウザボタン�
 ui-options-browser-javascript = JavaScript
 ui-options-browser-javascript-help = 内蔵ブラウザ、オブジェクトや区画のメディア、プロフィール、検索での JavaScript です。オフにすると検索や多くのページが動作しなくなります。この後に開くページに適用されます。
 ui-options-browser-behavior = 優先するブラウザ
-ui-options-browser-behavior-help = チャット、プロフィール、通知、スクリプトのWebリンクを開く場所です。Second Life のリンクだけの設定では、Second Life と Marketplace のページは Aurora 内で、その他のサイトはシステムのブラウザで開きます。どの設定でも、リンクの安全警告は表示され、ツールバーのWebブラウザボタンは Aurora のブラウザを、「ブラウザで開く」ボタンはシステムのブラウザを開きます。
+ui-options-browser-behavior-help = チャット、プロフィール、通知、スクリプトのWebリンクを開く場所です。Second Life のリンクだけの設定では、Second Life と Marketplace のページは TT+ 内で、その他のサイトはシステムのブラウザで開きます。どの設定でも、リンクの安全警告は表示され、ツールバーのWebブラウザボタンは TT+ のブラウザを、「ブラウザで開く」ボタンはシステムのブラウザを開きます。
 ui-options-browser-system-all = すべてのリンクでシステムの既定ブラウザを使う
 ui-options-browser-second-life = Second Life のリンクだけ組み込みブラウザで開く
 ui-options-browser-internal-all = すべてのリンクで組み込みブラウザを使う
@@ -7342,7 +7365,7 @@ ui-options-no-neighbour-regions = 現在いるリージョンのみ
 ui-options-no-neighbour-regions-help = 隣接するリージョンに接続しません：ネットワークとコンピュータの負荷は軽くなりますが、隣接リージョンは表示されず、徒歩や乗り物での境界越えの信頼性が下がり、テレポートが必要になることがあります。次のテレポート後に完全に反映されます。
 ui-perf-network-to-world = ネットワークからワールドへ
 common-resident = 住人
-demo-resident-in-aurora-viewer-s-offline-demo = Auroraビューアのオフラインデモの住人 🐺✨
+demo-resident-in-aurora-viewer-s-offline-demo = TT+ビューアのオフラインデモの住人 🐺✨
 ui-land-options-residential = 住宅用
 ui-options-residents = 住人
 ui-options-cascaded-shadow-resolution-and-distance = カスケードシャドウの解像度と距離
@@ -7536,7 +7559,7 @@ report-abuse-screenshot-failed = 報告のスクリーンショットのアッ�
 report-abuse-send-failed = 嫌がらせの報告を送信できませんでした。もう一度お試しください。
 report-abuse-demo-sent = デモ：報告は誰にも送信されていません。
 world-appearance-silhouette = シルエット
-world-appearance-aurora-silhouette = Auroraシルエット
+world-appearance-aurora-silhouette = TT+シルエット
 world-inventory-demo-demo-silhouette = デモ用シルエット
 demo-sit-sit-down = 座る：座る
 ui-chat-trusted-site = 信頼済みサイト
@@ -7684,9 +7707,9 @@ stream-list-failed = ストリームのリストのファイルを書き込み�
 ui-bars-market-data = L$マーケットデータ
 ui-bars-script-library = スクリプトライブラリ
 ui-bars-message-of-the-day = 本日のメッセージ
-ui-bars-wiki = Auroraビューア wiki
+ui-bars-wiki = TT+ビューア wiki
 ui-bars-knowledge-base = ナレッジベース
-ui-bars-about = Auroraビューアについて
+ui-bars-about = TT+ビューアについて
 cmdline-dice-successes = { "成功数：" }{ $successes }
 build-manip-south = 南
 common-next = 次へ
@@ -7747,8 +7770,8 @@ common-area = 面積：
 build-ui-tools-area-m2 = { "面積：" }{ $area }{ "㎡" }
 ui-hud-area-m2 = { "面積：" }{ $value0 }{ "㎡" }
 ui-hud-distance-m = { $value0 }{ " m" }
-nameplate-aurora-staff = Aurora Team
-nameplate-aurora-staff-tooltip = Auroraビューアチームのメンバー
+nameplate-aurora-staff = TT+ Team
+nameplate-aurora-staff-tooltip = TT+ビューアチームのメンバー
 nameplate-linden-lab = Linden Lab
 nameplate-linden-lab-tooltip = Linden Labの社員
 ui-perf-weather = 天気
@@ -7772,11 +7795,11 @@ ui-options-graphics-card-automatic = 自動
 ui-options-graphics-card-help = 自動では専用カードが優先されます。次回の起動時に適用されます。
 ui-options-graphics-card-in-use = 使用中：{ $name }
 ui-options-graphics-card-choice = 使用するカード
-ui-options-graphics-card-no-discrete = ビューアから見えるのは内蔵グラフィックスのみです。NVIDIAのカードを搭載したＰＣでは、NVIDIAコントロールパネルで aurora-viewer.exe の「優先するグラフィックスプロセッサ」をNVＩＤIAのカードに設定し、それでも表示されない場合はＰＣを再起動してください。
+ui-options-graphics-card-no-discrete = ビューアから見えるのは内蔵グラフィックスのみです。NVIDIAのカードを搭載したＰＣでは、NVIDIAコントロールパネルで TT+.exe の「優先するグラフィックスプロセッサ」をNVＩＤIAのカードに設定し、それでも表示されない場合はＰＣを再起動してください。
 ui-options-graphics-card-cannot-present = 専用カードではビューアのウィンドウを描画できません：モニターをマザーボードではなく専用カードの出力端子に接続してください。
 ui-options-overlays = オーバーレイ
 ui-options-allow-overlays = 他のプログラムのオーバーレイを許可
-ui-options-allow-overlays-help = Steamオーバーレイ、RivaTuner（MSI Afterburner）、Epic Gamesのオーバーレイなどはビューアの表示に入り込み、クラッシュや白いウィンドウの原因になることがよくあります：許可しない限り除外されます。OBS Studioのゲームキャプチャも除外されます：ウィンドウキャプチャは常に動作します。Discordのオーバーレイは除外できません：ウィンドウが白くなった場合は、DiscordでAuroraのオーバーレイをオフにしてください。次回の起動時に適用されます。
+ui-options-allow-overlays-help = Steamオーバーレイ、RivaTuner（MSI Afterburner）、Epic Gamesのオーバーレイなどはビューアの表示に入り込み、クラッシュや白いウィンドウの原因になることがよくあります：許可しない限り除外されます。OBS Studioのゲームキャプチャも除外されます：ウィンドウキャプチャは常に動作します。Discordのオーバーレイは除外できません：ウィンドウが白くなった場合は、DiscordでTT+のオーバーレイをオフにしてください。次回の起動時に適用されます。
 ui-perf-vertical-synchronization-frame-rate-limit-presentation-render-thread-wait = 垂直同期、フレームレート制限、表示、描画スレッドの待機
 build-ui-texture-synchronize-materials = マテリアルを同期
 common-system = システム
@@ -8021,7 +8044,7 @@ ui-options-page-was-reset = { $page }：デフォルト設定
 ui-options-all-were-reset = すべての設定がデフォルトに戻りました
 ui-options-modified-were-reset = 変更した設定がデフォルトに戻りました
 ui-options-changes-apply-immediately = 変更はすぐに適用されます
-ui-options-cache-folder-at-restart = キャッシュのフォルダはAuroraの再起動時に変わります
+ui-options-cache-folder-at-restart = キャッシュのフォルダはTT+の再起動時に変わります
 ui-options-search-settings = 設定を検索…
 ui-options-search-title = 検索
 ui-options-search-found = 「{ $query }」に一致する設定{ $count ->
@@ -8073,9 +8096,9 @@ ui-options-fun = お楽しみ
 ui-options-about-fun = ちょっとした遊びの機能です。オンにするまではすべてオフです。
 ui-options-section-extras = 特殊機能
 ui-options-fun-plates = 名前プレート
-ui-options-fun-classic-tags = これらのオプションは名前プレートで遊ぶものです：Auroraのページで選んだクラシックの名前タグはそのままです。
+ui-options-fun-classic-tags = これらのオプションは名前プレートで遊ぶものです：TT+のページで選んだクラシックの名前タグはそのままです。
 ui-options-fun-reduced-motion = 「アニメーションを減らす」がオンです：プレートは揺れず、カウンターはエフェクトなしで表示されます。
-ui-options-fun-classic-pay = 端末はAuroraの支払いウィンドウのものです：Auroraのページで選んだクラシックなウィンドウは、クリックするとすぐに支払います。
+ui-options-fun-classic-pay = 端末はTT+の支払いウィンドウのものです：TT+のページで選んだクラシックなウィンドウは、クリックするとすぐに支払います。
 ui-options-fun-jiggle = ぷるぷる名前プレート
 ui-options-fun-jiggle-help = ポインターが触れるたびに、待ち時間なしでプレートがゼリーのように揺れます：動かすほどよく揺れます。大きくなるプレートは大きさを行き過ぎてから落ち着きます。
 ui-options-fun-click-combo = クリックコンボカウンター
@@ -8090,7 +8113,7 @@ ui-fun-cat-warning-ask = あなたにも、この画面を見ているほかの�
 ui-fun-cat-warning-confirm = てんかんはありません：開始
 ui-fun-cat-stop-hint = Ｅｓｃキーでも止まります。
 ui-fun-cat-unavailable = 回る猫には音楽が必要で、音楽はYouTubeから再生されます。ビューアのメディアプラグインがインストールされていること、YouTubeのプレビューが非表示になっていないこと（環境設定 › チャット）が必要です。
-ui-options-about-confirmations = Auroraが操作前に確認すること、リージョンの警告、および再表示しないことにした警告。
+ui-options-about-confirmations = TT+が操作前に確認すること、リージョンの警告、および再表示しないことにした警告。
 ui-options-about-inventory = インベントリウィンドウの設定と、受け取ったアイテムの整理。
 ui-options-about-controls = 感度、地面のダブルクリック、移動キー。
 ui-options-about-commands = チャットバーに入力するコマンド。名前にポインターを重ねるとヘルプが表示されます。
@@ -8107,7 +8130,7 @@ ui-options-tab-bars-and-windows = バーとウィンドウ
 ui-options-tab-startup = 起動
 ui-options-aurora-redrawn-windows = 再設計されたウィンドウ
 ui-options-aurora-in-the-world = ワールド内
-ui-options-aurora-water = Auroraの水面
+ui-options-aurora-water = TT+の水面
 ui-options-distance-and-detail = 距離と詳細
 ui-options-shadows = 影
 ui-options-exposure-and-glow = 露出とグロー
@@ -8141,18 +8164,13 @@ ui-options-filter = フィルタ
 ui-options-scripts-and-content = スクリプトとコンテンツ
 ui-options-privacy-photos = 写真
 ui-options-crash-reports = クラッシュ報告
-ui-options-crash-reports-send = クラッシュレポートを送信
-ui-options-crash-reports-send-hint = クラッシュレポートは、クラッシュウィンドウに表示されるテキストのみを含む公開のGitHub issueとして、あなたのGitHubアカウントで作成されます。常に：ウィンドウは公開するレポートを直接開きますが、何をしていたかを少し書く必要があります。しない：レポートはこのコンピュータに残ります。
-crash-reports-ask = 確認する
-crash-reports-always = 常に
-crash-reports-never = しない
 ui-options-crash-github = GitHubの接続
 ui-options-crash-github-hint = クラッシュレポート用にこのコンピュータに保存されているGitHubの認証を消去します。github.com の Settings › Applications でも取り消せます。
 ui-options-crash-github-forget = 忘れる
 ui-options-your-data = あなたのデータ
 ui-options-privacy-policy = プライバシーポリシー
-ui-options-privacy-policy-hint = Auroraビューアが何を誰に送信し、このコンピュータに何を保存するか（aurora-viewer.org）。
-ui-options-privacy-policy-open = 読む
+ui-options-privacy-policy-hint = TT+
+tt-service-license-data = TT+ は翻訳する内容を外部 AI サービスに送信し、端末 ID、ライセンス識別子、使用量を記録します。
 ui-options-bars = バー
 ui-options-at-startup = 起動時
 ui-options-no-system-font = なし（同梱フォント）
@@ -8250,7 +8268,7 @@ build-ui-floaters-download = ダウンロード
 ui-inventory-thumbnail-upload-from-your-computer = コンピュータからアップロード
 ui-login-download-update = アップデートをダウンロード
 login-driver-old-title = グラフィックドライバが古くなっています
-login-driver-old-version = { $gpu }はドライバ{ $found }を使用しています。Auroraには{ $minimum }以降が必要です。
+login-driver-old-version = { $gpu }はドライバ{ $found }を使用しています。TT+には{ $minimum }以降が必要です。
 login-driver-old-age = { $gpu }は、{ $date }（２年以上前）にインストールされたドライバを使用しています。
 login-driver-old-why = 古いドライバはクラッシュや画像の乱れの最も一般的な原因です。更新は数分で終わります。
 login-driver-download = { $vendor }のドライバを入手
@@ -8260,19 +8278,19 @@ login-safe-graphics-offer = 安全なグラフィック（ポテトレベル）�
 login-safe-graphics-use = 安全なグラフィックを使用
 login-safe-graphics-keep = 自分の設定を維持
 login-safe-graphics-active-title = 安全なグラフィックがオンです
-login-safe-graphics-active = グラフィックカードが応答しなくなったため、Auroraはポテトレベルで動作しています。原因を解決したら（ドライバを更新、オーバーレイをオフ）、自分の設定に戻してください。
-login-safe-graphics-asked = --safeの指定により、Auroraは安全なグラフィック（ポテトレベル）で起動しました。自分の設定は別に保存されています。原因を解決したら（ドライバを更新、オーバーレイをオフ）、ここで元に戻してください。
-login-safe-graphics-older = Auroraは安全なグラフィック（ポテトレベル）で動作していますが、現在の設定は別に保存できませんでした。「自分のグラフィック設定を復元」では、以前に別に保存された古い設定に戻ります。
+login-safe-graphics-active = グラフィックカードが応答しなくなったため、TT+はポテトレベルで動作しています。原因を解決したら（ドライバを更新、オーバーレイをオフ）、自分の設定に戻してください。
+login-safe-graphics-asked = --safeの指定により、TT+は安全なグラフィック（ポテトレベル）で起動しました。自分の設定は別に保存されています。原因を解決したら（ドライバを更新、オーバーレイをオフ）、ここで元に戻してください。
+login-safe-graphics-older = TT+は安全なグラフィック（ポテトレベル）で動作していますが、現在の設定は別に保存できませんでした。「自分のグラフィック設定を復元」では、以前に別に保存された古い設定に戻ります。
 login-safe-graphics-unread = 別に保存された設定を読み込めなかったため、何も変更されていません。しばらくしてから「自分のグラフィック設定を復元」をもう一度お試しください（別のプログラムがファイルを使用している可能性があります）。破棄する場合は「安全なグラフィックを維持」を選んでください。
-login-safe-graphics-not-kept = Auroraは安全なグラフィック（ポテトレベル）で動作していますが、設定を別に保存できなかったため、戻せる設定はありません。原因を解決したら（ドライバを更新、オーバーレイをオフ）、初期設定 › グラフィックでレベルを選び直してください。
+login-safe-graphics-not-kept = TT+は安全なグラフィック（ポテトレベル）で動作していますが、設定を別に保存できなかったため、戻せる設定はありません。原因を解決したら（ドライバを更新、オーバーレイをオフ）、初期設定 › グラフィックでレベルを選び直してください。
 login-safe-graphics-restore = 自分のグラフィック設定を復元
 login-safe-graphics-stay = 安全なグラフィックを維持
 login-photo-quality-off-title = 写真の品質をオフにしました
-login-photo-quality-off = 前回、写真の品質がすべてのグラフィック設定を最大にしている間に、Auroraが予期せず終了しました。写真の品質はオフになったので、写真ウィンドウは通常どおり開きます。グラフィック設定そのものは変わっていません。写真ウィンドウまたは「初期設定 › グラフィック」で再びオンにできます。
+login-photo-quality-off = 前回、写真の品質がすべてのグラフィック設定を最大にしている間に、TT+が予期せず終了しました。写真の品質はオフになったので、写真ウィンドウは通常どおり開きます。グラフィック設定そのものは変わっていません。写真ウィンドウまたは「初期設定 › グラフィック」で再びオンにできます。
 login-photo-quality-off-ok = OK
 login-photo-quality-off-back-on = 再びオンにする
 login-vr-start-off-title = VRなしで起動しました
-login-vr-start-off = 前回、VRソフトウェア（SteamVRなど）がグラフィックカードを開いている間に、Auroraが予期せず終了しました。そのため今回はVRなしで起動しました。「起動時にVRを準備」はオフになっています（設定 › カメラ › VR）。VRボタンからVRで再起動できます。起動時のVRをもう一度試すときは、再びオンにしてください。
+login-vr-start-off = 前回、VRソフトウェア（SteamVRなど）がグラフィックカードを開いている間に、TT+が予期せず終了しました。そのため今回はVRなしで起動しました。「起動時にVRを準備」はオフになっています（設定 › カメラ › VR）。VRボタンからVRで再起動できます。起動時のVRをもう一度試すときは、再びオンにしてください。
 login-vr-start-off-ok = OK
 login-vr-start-off-back-on = 起動時にVRを準備
 login-camera-limits-title = カメラの制限が再びオンになりました
@@ -8373,9 +8391,9 @@ common-empty-trash = ゴミ箱を空に
 ui-options-clear-cache = キャッシュクリア
 ui-options-cache-folder = 場所
 ui-options-cache-folder-help = キャッシュのフォルダです。新しいフォルダは次回の起動時に適用され、そのとき古いフォルダのキャッシュは削除され、必要に応じて再ダウンロードされます。
-ui-options-cache-move-text = Auroraを再起動すると、キャッシュは{ $path }に移動されます。注意：キャッシュは消去され、必要に応じて再ダウンロードされます。
+ui-options-cache-move-text = TT+を再起動すると、キャッシュは{ $path }に移動されます。注意：キャッシュは消去され、必要に応じて再ダウンロードされます。
 ui-options-cache-move-title = キャッシュの移動
-ui-options-cache-folder-pending = Auroraを再起動すると、ここに移動します。それまではキャッシュは{ $path }にあります
+ui-options-cache-folder-pending = TT+を再起動すると、ここに移動します。それまではキャッシュは{ $path }にあります
 ui-options-change-folder = フォルダを変更
 ui-options-default-folder = デフォルトのフォルダ
 ui-profile-real-life = リアルライフ
@@ -8408,7 +8426,7 @@ demo-keywords-plain = 今日の広場はいい天気です。
 demo-notifs-lantern = 紙のランタン
 demo-notifs-fee-group-invitation = Tess TouchさんがLagoon Sailing Clubへの参加にあなたを招待しています。
 demo-notifs-fee-object = チップ箱
-demo-notifs-group-notice = Aurora Buildersからのグループ通知：広場に新しい床が付きます
+demo-notifs-group-notice = TT+ Buildersからのグループ通知：広場に新しい床が付きます
 demo-notifs-paid = Lune ExempleがあなたにL$ 50を支払いました
 demo-scripted-textbox = ゲストブックにあなたの名前を書き込んでください
 demo-scripted-url = 私たちのWebショップを訪問
@@ -8495,10 +8513,10 @@ demo-experience-door-hover = クラブの扉：クリックで上へ
 demo-experience-pad = テレポートパッド
 demo-experience-pad-hover = テレポートパッド：歩いて入る
 demo-experience-greeter = 広場の案内係
-demo-experience-greeter-name = Auroraプラザへようこそ
+demo-experience-greeter-name = TT+プラザへようこそ
 demo-experience-greeter-description = 広場の歓迎：あいさつのアニメーションと広場独自の空。
 demo-experience-greeter-done = 広場の案内係：広場へようこそ！
-demo-experience-name = Aurora Club Teleport
+demo-experience-name = TT+ Club Teleport
 demo-experience-description = デモクラブの扉：１回クリックするとダンスフロアへ上がります。
 demo-experience-blocked = { $object }：この体験はブロックされています。
 demo-experience-declined = { $object }：許可がない限り何も起きません。
@@ -8576,7 +8594,7 @@ hover-height-separate-crouching-tip = しゃがんだり立ち上がったりす
 hover-height-crouch-glide = 移行時間（秒）
 hover-height-crouch-glide-tip = このビューアーで、立っているときの高さとしゃがんでいるときの高さの間をアバターが移動するのにかかる時間です。0 にするとすぐに切り替わります。他の住人には、その人のビューアーが描くとおりに見えます。
 hover-height-ground-automatic = 地面に座るときの高さを自動調整
-hover-height-ground-automatic-tip = Aurora 独自の機能です。地面に座るたびに、坂やプリムの床の上でも、体が浮いたり沈んだりせず地面に接するよう、リージョンに送る高さを調整します。どのビューアーを使っている人にも見えます。調整量は「最大調整量」（設定 › アバター › アニメーション › 地面座り、既定 0.25 m）までです。オンの間は体を地面に保つため、上の地面に座るときの高さを変えても、次に座るかアニメーションが変わると元に戻ります。
+hover-height-ground-automatic-tip = TT+ 独自の機能です。地面に座るたびに、坂やプリムの床の上でも、体が浮いたり沈んだりせず地面に接するよう、リージョンに送る高さを調整します。どのビューアーを使っている人にも見えます。調整量は「最大調整量」（設定 › アバター › アニメーション › 地面座り、既定 0.25 m）までです。オンの間は体を地面に保つため、上の地面に座るときの高さを変えても、次に座るかアニメーションが変わると元に戻ります。
 hover-height-ground-automatic-now = 現在の自動調整：{ $value } m
 hover-tips-bubble = 吹き出し
 hover-tips-card = カード
@@ -8759,7 +8777,7 @@ photo-quality-warning-ok = それでもオンにする
 photo-quality-loading = 詳細を読み込んでいます…（テクスチャ{ $count }枚）
 photo-quality-capped = ビデオメモリに余裕を残すため、写真の品質を制限しています
 photo-quality-off-after-crash = クラッシュ後に写真の品質をオフにする
-photo-quality-off-after-crash-help = 写真の品質がオンの間にAuroraがクラッシュまたは停止した場合、次回の起動時にオフにし、ログイン画面でお知らせします。
+photo-quality-off-after-crash-help = 写真の品質がオンの間にTT+がクラッシュまたは停止した場合、次回の起動時にオフにし、ログイン画面でお知らせします。
 photo-freeze-hint = 今撮影し、保存するまで画面に保持します
 photo-freeze-world = ワールドを止める
 photo-freeze-world-hint = カメラは動かせますが、アバター、アニメーション、動くものはすべて静止します。
@@ -8910,7 +8928,7 @@ photo-knob-desaturate = 彩度を下げる
 photo-knob-darken = 暗くする
 photo-knob-subject-zone = 被写体の範囲
 photo-looks-legacy = レガシー
-photo-looks-aurora = Aurora
+photo-looks-aurora = TT+
 photo-looks-luts = ＬＵＴ
 photo-looks-search = フィルタを検索
 photo-looks-no-result = その名前のフィルタはありません
@@ -8929,7 +8947,7 @@ photo-lut-files = ３Ｄ　ＬＵＴ
 photo-lut-imported = { $name }をインポートしました
 photo-lut-imported-many = { $count }個のＬＵＴをインポートしました
 photo-lut-pack = { $creator }作
-photo-lut-pack-tip = { $creator }が作成し、Auroraのすべてのユーザーに提供したＬＵＴ
+photo-lut-pack-tip = { $creator }が作成し、TT+のすべてのユーザーに提供したＬＵＴ
 world-look-title = ワールドのフィルタ
 world-look-help = ３Ｄビューに常にかけるフィルタとＬＵＴです。写真のものとは別に設定します。インターフェースには色がつきません。
 world-look-on = ワールドにフィルタを表示
@@ -8972,7 +8990,7 @@ photo-look-a-keep-yellow = 黄のみ
 photo-look-a-keep-green = 緑のみ
 photo-look-a-keep-blue = 青のみ
 photo-look-a-keep-tip = 1色だけを残し、他はすべて白黒
-photo-look-a-duotone = Auroraデュオトーン
+photo-look-a-duotone = TT+デュオトーン
 photo-look-a-duotone-tip = 明るさを深い青から紫、アクアへ
 photo-look-a-sunset = サンセットデュオトーン
 photo-look-a-sunset-tip = 明るさを紫からオレンジ、淡い黄色へ
@@ -9317,7 +9335,7 @@ ui-contacts-do-you-want-to-remove-from-your-friends-list = { $value0 }{ "をフ�
 ui-places-do-you-really-want-to-clear-your-teleport-history = 本当にテレポートの履歴を消去しますか？
 ui-context-do-you-really-want-to-teleport-to = { "本当に" }{ $region }{ "にテレポートしてもよろしいですか？" }
 ui-contacts-would-you-like-to-be-my-friend = フレンドになりませんか？
-build-ui-floaters-you = あなた：
+build-ui-floaters-you = 自分：
 world-groups-you-were-invited-to-an-ad-hoc-conference-by = { $value0 }{ "からアドホック会話に招待されましたが、設定により自動的に無視されました。" }
 ui-contacts-looking-for-a-group-to-join-try-search = 参加するグループを探していますか？検索を使ってみてください。
 cmdline-dice-provide-positive-values-for-dice-max-100-and-faces = ダイスの数（最大100）と面の数（最大1000）に正の値を指定してください。
@@ -9409,7 +9427,7 @@ ui-login-checking = 確認しています…
 common-clothing = アウトフィット
 ui-inventory-view-clothing-and-body = 衣類と身体
 world-appearance-eyes = 目
-world-appearance-aurora-eyes = Auroraの目
+world-appearance-aurora-eyes = TT+の目
 ui-parcel-icons-safe-zone-no-damage = 安全地帯：ダメージなし
 common-zoom = ズーム
 demo-zoom-frame-object = ズーム：オブジェクトを画面に収める
@@ -9690,7 +9708,7 @@ common-for-sale = 販売対象：
 ui-land-general-for-sale-to = 販売先：
 ui-profile-coming-soon = 近日対応
 ui-profile-aurora-my-profile = マイプロフィール
-ui-profile-aurora-help = 住人のプロフィール：その人について、その人とできること、そしてピック、クラシファイド広告、ファーストライフ、Webプロフィール、あなたのメモ。初期設定 › Aurora › プロフィールでレガシービューアのウィンドウに戻せます。
+ui-profile-aurora-help = 住人のプロフィール：その人について、その人とできること、そしてピック、クラシファイド広告、ファーストライフ、Webプロフィール、あなたのメモ。初期設定 › TT+ › プロフィールでレガシービューアのウィンドウに戻せます。
 ui-profile-aurora-conversation = 会話
 ui-profile-aurora-call = コール
 ui-profile-aurora-add-friend = フレンドに追加
@@ -9730,6 +9748,12 @@ ui-profile-aurora-sections = { $count ->
    *[other] { $count }個のセクション
     }
 ui-profile-aurora-about = 概要
+ui-profile-aurora-bio-translate = 自己紹介を翻訳
+ui-profile-aurora-bio-translating = 翻訳中…
+ui-profile-aurora-bio-original = 原文を表示
+ui-profile-aurora-bio-show-translation = 翻訳を表示
+ui-profile-aurora-bio-retry = 翻訳を再試行
+ui-profile-aurora-bio-too-long = 自己紹介が長すぎて翻訳できません
 ui-profile-aurora-no-about = まだ何も書かれていません。
 ui-profile-aurora-write = 書く
 ui-profile-aurora-preview = プレビュー
@@ -10096,8 +10120,8 @@ hud-move-locked = クイック移動をロック
 hud-local-scale-reset = １００％にリセット
 hud-local-scale-forget = 保存したサイズを消去
 hud-local-scale-help = ＨＵＤでキーを押したまま、左ドラッグで移動、ホイールでサイズ変更、Shiftでより細かく調整します。サイズは名前と制作者ごとに、このアカウント用としてこのＰＣに保存されます。ＨＵＤの編集中は、このキーを押さずにホイールを回すとすべてのＨＵＤの表示がズームします。
-cli-usage-text = { "Auroraビューア\u000A\u000A使い方：aurora-viewer [--title <text>] [--fps-limit <fps>] [--vr] [--language <code>] [--grid <name>]\u000A                     [--login <first> <last>] [--safe] [--version] [--uninstall] [<slurl>]\u000A\u000A  --title <text>   このウィンドウ（\"Auroraビューア <version> - <text>\"）とログファイル\u000A                   （aurora-<text>.log、デモモードでは aurora-demo-<text>.log）に名前を付ける\u000A  --fps-limit <fps>  初期設定を保存せずに、このプロセスを1～500 ＦＰＳに制限する\u000A  --language <code>  このプロセスのＵＩ言語を上書きする（" }{ $languages }{ "）\u000A  --grid <name>    agni、aditi、保存されたグリッド名、またはログインＵＲＩで起動する（--loginuri <uri> も可）\u000A  --login <first> <last>  このアカウントに記憶されたパスワードですぐにログインする\u000A  <slurl>, --url <slurl>  この場所から開始する。以降の引数は読み込まれない。すでに\u000A                   起動しているビューアがあれば、そちらが受け取る\u000A  --vr             ワールドが表示されたらVRに入ります（ヘッドセット接続時）\u000A  --safe           安全なグラフィック（ポテトレベル）で起動する。自分の設定は別に保存され、\u000A                   ログイン画面で元に戻せる\u000A  -V, --version   起動せずにコンパイルされたビューアのバージョンを表示する\u000A  --uninstall      Auroraがフォルダの外に登録したもの（リンクハンドラ、資格情報ストア、\u000A                   Blenderアドオン）を削除し、その内容と残りのフォルダを表示して終了する\u000A  -h, --help       このヘルプを表示する\u000A\u000Aテスト用のスイッチは環境変数です（AURORA_DEMO=1、AURORA_CAPTURE=...）：\u000AREADME.md を参照してください。" }
-demo-media-page = { "data:text/html;charset=utf-8,<html><body style='margin:0;height:100vh;background:linear-gradient(135deg,%232a1f4a,%230f6d6d);color:white;font:56px sans-serif;text-align:center'><h1 style='margin:40px 0 10px'>Auroraメディア</h1><p id='t' style='font-size:90px;margin:10px'>--</p><button onclick=\"document.body.style.background='%237a3b9c';this.textContent='クリックされました！'\" style='font-size:48px;padding:10px 40px'>クリック</button><br><input placeholder='ここに記入' style='font-size:44px;margin-top:30px;width:70%'><script>setInterval(function(){document.getElementById('t').textContent=new Date().toLocaleTimeString()},250)</script></body></html>" }
+cli-usage-text = { "TT+ビューア\u000A\u000A使い方：TT+.exe [--title <text>] [--fps-limit <fps>] [--vr] [--language <code>] [--grid <name>]\u000A                     [--login <first> <last>] [--safe] [--version] [--uninstall] [<slurl>]\u000A\u000A  --title <text>   このウィンドウ（\"TT+ビューア <version> - <text>\"）とログファイル\u000A                   （aurora-<text>.log、デモモードでは aurora-demo-<text>.log）に名前を付ける\u000A  --fps-limit <fps>  初期設定を保存せずに、このプロセスを1～500 ＦＰＳに制限する\u000A  --language <code>  このプロセスのＵＩ言語を上書きする（" }{ $languages }{ "）\u000A  --grid <name>    agni、aditi、保存されたグリッド名、またはログインＵＲＩで起動する（--loginuri <uri> も可）\u000A  --login <first> <last>  このアカウントに記憶されたパスワードですぐにログインする\u000A  <slurl>, --url <slurl>  この場所から開始する。以降の引数は読み込まれない。すでに\u000A                   起動しているビューアがあれば、そちらが受け取る\u000A  --vr             ワールドが表示されたらVRに入ります（ヘッドセット接続時）\u000A  --safe           安全なグラフィック（ポテトレベル）で起動する。自分の設定は別に保存され、\u000A                   ログイン画面で元に戻せる\u000A  -V, --version   起動せずにコンパイルされたビューアのバージョンを表示する\u000A  --uninstall      TT+がフォルダの外に登録したもの（リンクハンドラ、資格情報ストア、\u000A                   Blenderアドオン）を削除し、その内容と残りのフォルダを表示して終了する\u000A  -h, --help       このヘルプを表示する\u000A\u000Aテスト用のスイッチは環境変数です（AURORA_DEMO=1、AURORA_CAPTURE=...）：\u000AREADME.md を参照してください。" }
+demo-media-page = { "data:text/html;charset=utf-8,<html><body style='margin:0;height:100vh;background:linear-gradient(135deg,%232a1f4a,%230f6d6d);color:white;font:56px sans-serif;text-align:center'><h1 style='margin:40px 0 10px'>TT+メディア</h1><p id='t' style='font-size:90px;margin:10px'>--</p><button onclick=\"document.body.style.background='%237a3b9c';this.textContent='クリックされました！'\" style='font-size:48px;padding:10px 40px'>クリック</button><br><input placeholder='ここに記入' style='font-size:44px;margin-top:30px;width:70%'><script>setInterval(function(){document.getElementById('t').textContent=new Date().toLocaleTimeString()},250)</script></body></html>" }
 demo-nearby-media-page-cinema = { "data:text/html;charset=utf-8,<html><head><title>広場の映画館</title></head><body style='margin:0;height:100vh;background:%23402060;color:white;font:64px sans-serif;text-align:center'><h1 style='margin-top:180px'>映画館</h1></body></html>" }
 demo-nearby-media-page-next-door = { "data:text/html;charset=utf-8,<html><head><title>隣の区画</title></head><body style='margin:0;height:100vh;background:%23205040;color:white;font:64px sans-serif;text-align:center'><h1 style='margin-top:180px'>隣の区画</h1></body></html>" }
 
@@ -10138,7 +10162,7 @@ status-fps-fps = { $fps }{ "fps" }
 status-unknown = （不明）
 status-public = （公開）
 status-readme-txt = README.txt
-status-aurora-viewer-skin-theme-json-colors = { "Auroraビューアのスキン\u000A\u000Atheme.json  : 色（#RRGGBB）、角、フォントサイズ\u000Alayout.json : ツールバーのボタン（アイコン＋コマンド）、チャットのオプション\u000A（デフォルト値から始めるには *.example.json ファイルをコピーしてください）\u000Aicons/      : 組み込みのアイコンを置き換えるPNGファイル（同じファイル名）\u000A\u000Aワールド内にいる間、変更は自動的に再読み込みされます。\u000Aコマンド：help, conversations, speak, fly, mouselook, people, friends, inventory,\u000Aappearance, search, worldmap, minimap, performance, sit, home, preferences。\u000A" }
+status-aurora-viewer-skin-theme-json-colors = { "TT+ビューアのスキン\u000A\u000Atheme.json  : 色（#RRGGBB）、角、フォントサイズ\u000Alayout.json : ツールバーのボタン（アイコン＋コマンド）、チャットのオプション\u000A（デフォルト値から始めるには *.example.json ファイルをコピーしてください）\u000Aicons/      : 組み込みのアイコンを置き換えるPNGファイル（同じファイル名）\u000A\u000Aワールド内にいる間、変更は自動的に再読み込みされます。\u000Aコマンド：help, conversations, speak, fly, mouselook, people, friends, inventory,\u000Aappearance, search, worldmap, minimap, performance, sit, home, preferences。\u000A" }
 status-area-m-l-price-l-m = { $value0 }{ "\u000A" }{ $area }{ "㎡　L$ " }{ $price }{ "（" }{ $value1 }{ "L$／㎡）" }
 status-days = { "日" }
 status-hours = { "時間" }
@@ -10212,7 +10236,7 @@ autotune-status-cannot-reach = 到達不可
 autotune-status-finished = 完了
 autotune-target = 目標
 autotune-fps-suffix = { "ＦＰＳ" }
-autotune-target-tip = 目標のフレームレートです。Auroraビューアがアバターと距離の設定を下げて、このフレームレートに近づけます。
+autotune-target-tip = 目標のフレームレートです。TT+ビューアがアバターと距離の設定を下げて、このフレームレートに近づけます。
 autotune-start = 開始
 autotune-start-tip = 目標に届くまで設定を下げ、余裕ができたら元に戻します。
 autotune-stop = 停止
@@ -10279,7 +10303,7 @@ monitor-tile-vram = ビデオメモリ
 monitor-tile-net = ネットワーク
 monitor-tile-disk = ディスク
 monitor-cores-used = { $used }コア
-monitor-unit-pct-aurora =％ Aurora
+monitor-unit-pct-aurora =％ TT+
 monitor-tile-cpu-sub = メディア{ $media }・マシン{ $machine }
 monitor-fps = { $fps }ＦＰＳ
 perf-drawn = 描画{ $drawn }
@@ -10392,8 +10416,8 @@ monitor-desc-meshes = メッシュのダウンロードとデコード、プリ�
 monitor-desc-avatars = ポーズとスケルトン、アニメーション、複雑度、装着物、遠くのアバターのインポスター。エージェントのカメラと入力。
 monitor-desc-scene = カリングと描画リスト、ネットワークから受信したオブジェクトの同期、パーティクル、ライト、反射プローブ。
 monitor-desc-world = リージョンとその隣接リージョンとのＵＤＰ回線：オブジェクトの更新、移動、確認応答。
-monitor-desc-interface = Auroraのウィンドウとバー：準備、レイアウト、インターフェースの描画パス。
-monitor-desc-media = 区画のメディア、メディアの面、Webページ：それぞれがAuroraとは別の独自のSLPluginプロセスで、起動したプロセスとともに実行されます。
+monitor-desc-interface = TT+のウィンドウとバー：準備、レイアウト、インターフェースの描画パス。
+monitor-desc-media = 区画のメディア、メディアの面、Webページ：それぞれがTT+とは別の独自のSLPluginプロセスで、起動したプロセスとともに実行されます。
 monitor-desc-audio = ワールドのサウンドのミキサー（最大48ボイス）と区画の音楽ストリーム。
 monitor-desc-voice = 空間ボイス（WebRTC）：参加者の音声の取得、エンコード、再生。
 monitor-desc-services = インベントリキャッシュ、ケーパビリティとイベントキュー、ディスクに書き込まれるチャットログと履歴。
@@ -10417,7 +10441,7 @@ monitor-setting-sounds = サウンド
 monitor-setting-voice = ボイス
 monitor-setting-chat-logs = チャットログ
 monitor-setting-cache-size = キャッシュサイズ
-monitor-threads-sub = Auroraは{ $cores }コア中{ $used }コアを使用・{ $threads }スレッド
+monitor-threads-sub = TT+は{ $cores }コア中{ $used }コアを使用・{ $threads }スレッド
 monitor-no-system-counters = ここではシステムのカウンターを読み取れません。
 monitor-cores-title = 論理コアごとの負荷
 monitor-whole-machine = マシン全体・{ $value }
@@ -10458,7 +10482,7 @@ monitor-thread-logs = チャットログと履歴
 monitor-thread-monitor = このモニターのサンプリング
 monitor-thread-unnamed = 名前のないスレッド（グラフィックドライバ、システム）
 monitor-memory-sub = プロセスのメモリとグラフィックカードのメモリ
-monitor-aurora-process = Auroraのプロセス
+monitor-aurora-process = TT+のプロセス
 monitor-working-set = ワーキングセット
 monitor-private = プライベートメモリ
 monitor-session-peak = セッションのピーク
@@ -10660,8 +10684,8 @@ monitor-media-marketplace = マーケットプレイス
 monitor-media-profile = プロフィールのWebページ
 
 # Independent crash recovery window
-crash-title = Auroraビューア‐クラッシュレポート
-crash-heading = Auroraビューアが予期せず停止しました
+crash-title = TT+ビューア‐クラッシュレポート
+crash-heading = TT+ビューアが予期せず停止しました
 crash-explanation = セッションは終了しました。以下の詳細が問題の特定に役立つ場合があります。
 crash-local-only = これらの詳細はこのコンピュータに保存されています。何も送信されていません。
 crash-details = 技術的な詳細
@@ -10702,9 +10726,9 @@ crash-publish = GitHubで公開
 crash-open-browser = ブラウザで開く
 crash-body-copied = レポートはクリップボードにあります：開いたissueに貼り付けてください。
 crash-back = 戻る
-crash-report-summary = Auroraビューアのクラッシュ
+crash-report-summary = TT+ビューアのクラッシュ
 crash-report-expected = ビューアは実行を続けるはずです。
-crash-report-actual = Auroraビューアが予期せず停止しました。
+crash-report-actual = TT+ビューアが予期せず停止しました。
 crash-report-reason = クラッシュの種類
 crash-report-exit-code = プロセスの終了コード
 bug-log-native = ネイティブ例外
@@ -10713,7 +10737,7 @@ update-demo-badge = プレビュー・デモ用のバージョン
 update-title = アップデートがあります
 update-downloading-title = アップデートをダウンロードしています
 update-ready-title = アップデートの準備ができました
-update-intro = Auroraの新しいバージョンがあります。
+update-intro = TT+の新しいバージョンがあります。
 update-installed-version = 現在のバージョン：{ $version }
 update-released-installed = { $date }公開・現在のバージョン：{ $version }
 update-release-notes = 新機能
@@ -10725,23 +10749,23 @@ update-cache-keep = キャッシュ：保持されます。
 update-cache-clear = キャッシュ：クリアされます。データは必要に応じて再ダウンロードされます。
 update-settings-migrate = 設定：保持され、必要に応じて自動的に移行されます。
 update-settings-reset = 設定：デフォルトにリセットされます。カスタムの初期設定は失われます。
-update-effects-restart = Auroraが再起動します。起動に失敗した場合は、以前のファイルが復元されます。
+update-effects-restart = TT+が再起動します。起動に失敗した場合は、以前のファイルが復元されます。
 update-demo-safe = シミュレーション：ファイルはダウンロードもインストールもされません。
 update-skip = このバージョンをスキップ
 update-skip-hint = このバージョンの案内を停止します。今後のバージョンは引き続き案内されます。
 update-later = また後で
 update-later-hint = 次回の起動時にこのアップデートを再度案内します。
 update-install = アップデート
-update-notice-title = Aurora { $version } が利用可能です
-update-notice-ready-title = Aurora { $version } のインストール準備ができました
-update-notice-body = Auroraの新しいバージョンがあります：{ $current } → { $version }。
+update-notice-title = TT+ { $version } が利用可能です
+update-notice-ready-title = TT+ { $version } のインストール準備ができました
+update-notice-body = TT+の新しいバージョンがあります：{ $current } → { $version }。
 update-notice-install = インストール…
 update-notice-how = 更新方法…
 update-demo-finish = デモを終了
 update-check = アップデートを確認
 update-check-hint = スキップしたバージョンを含め、利用可能なアップデートを表示します。
 update-required-title = アップデートが必要です
-update-required = このバージョンはサポートされなくなりました。サインインする前にAuroraをアップデートしてください。
+update-required = このバージョンはサポートされなくなりました。サインインする前にTT+をアップデートしてください。
 update-grace = このバージョンはサポートされなくなりました。あと{ $hours }時間はサインインできますが、その後はアップデートが必要です。
 update-grace-later = このままサインイン（残り{ $hours }時間）
 update-grace-later-hint = このウィンドウを閉じてサインインします。次回の起動時にアップデートを再度案内します。
@@ -10757,20 +10781,20 @@ update-notes-maintenance = メンテナンス
 update-notes-docs = ドキュメント
 update-notes-other = その他の変更
 update-preparing = ファイルを検証して準備しています…
-update-restart = インストールしてAuroraを再起動
+update-restart = インストールしてTT+を再起動
 update-restarting = 再起動の準備をしています…
 update-open-release = リリースページを開く
 update-error-title = アップデートが完了しませんでした
 update-error-network = ダウンロードまたは確認に失敗しました。接続を確認し、「アップデートを確認」で再試行してください。
 update-error-integrity = ダウンロードしたファイルが公開されているチェックサムと一致しません。インストールされませんでした。
-update-error-filesystem = インストールの準備ができません。空き容量とフォルダの書き込み権限を確認し、他のAuroraを閉じてください。
+update-error-filesystem = インストールの準備ができません。空き容量とフォルダの書き込み権限を確認し、他のTT+を閉じてください。
 update-error-package = パッケージが不完全または無効です。現在のインストールは保持されています。
 update-error-unsupported = このリリースはこのフォルダから自動的にインストールできません。リリースページからダウンロードし、専用のフォルダに展開してください。
-update-error-protected = ここではAuroraを置き換えられません。このフォルダはサンドボックス化されたパッケージ（Flatpak、Snap、AppImage）に属しているか、あなたのアカウントでは書き込めません。インストールした方法で更新するか、リリースページから新しいバージョンをダウンロードしてください。
-update-packaged = Auroraの更新はパッケージマネージャーが行います。パッケージマネージャーで更新してください。
-update-packaged-settings = Auroraの更新はパッケージマネージャーが行います。Auroraが知らせるのは、ログインに必要な更新だけです。
-update-error-drive-root = E:\Aurora Viewer のようにドライブ直下にあるフォルダーでは、Auroraは自動更新できません。E:\Games\Aurora Viewer など一つ下の階層にフォルダーを移動し、そこからAuroraを起動してから更新してください。
-update-error-unsupported-macos = macOSでは、新しいバージョンは手動でインストールします。リリースページからダウンロードし、アプリケーションフォルダのAurora Viewerを新しいものに置き換えてください。
+update-error-protected = ここではTT+を置き換えられません。このフォルダはサンドボックス化されたパッケージ（Flatpak、Snap、AppImage）に属しているか、あなたのアカウントでは書き込めません。インストールした方法で更新するか、リリースページから新しいバージョンをダウンロードしてください。
+update-packaged = TT+の更新はパッケージマネージャーが行います。パッケージマネージャーで更新してください。
+update-packaged-settings = TT+の更新はパッケージマネージャーが行います。TT+が知らせるのは、ログインに必要な更新だけです。
+update-error-drive-root = E:\TT+ のようにドライブ直下にあるフォルダーでは、TT+は自動更新できません。E:\Games\TT+ など一つ下の階層にフォルダーを移動し、そこからTT+を起動してから更新してください。
+update-error-unsupported-macos = macOSでは、新しいバージョンは手動でインストールします。リリースページからダウンロードし、アプリケーションフォルダのTT+を新しいものに置き換えてください。
 update-error-startup = アップデートのヘルパーを起動できませんでした。現在のインストールは保持されています。
 update-rollback = 新しいバージョンが正しく起動しませんでした。以前のインストールを復元しました。
 update-rollback-install = 新しいバージョンをインストールできませんでした。以前のインストールはそのままです。
@@ -10785,7 +10809,7 @@ update-channel-help = ベータは安定版の数日前に変更を取り入れ�
 update-channel-stable = 安定版
 update-channel-beta = ベータ（1日2回ビルド）
 update-interval = 新しいバージョンの確認
-update-interval-help = Auroraの実行中、起動時の確認の後に行います。新しいバージョンがあるとお知らせを表示します。あなたの承認なしには何もインストールされません。
+update-interval-help = TT+の実行中、起動時の確認の後に行います。新しいバージョンがあるとお知らせを表示します。あなたの承認なしには何もインストールされません。
 update-interval-10-minutes = 10分ごと
 update-interval-30-minutes = 30分ごと
 update-interval-1-hour = 1時間ごと
@@ -10796,7 +10820,7 @@ update-beta-build = { $date }ビルド、#{ $number }
 bug-compose-heading = 1. レポートを準備
 bug-send-heading = 2. 送信方法を選択
 bug-browser-help = ブラウザで完成したレポートが開きます。確認してGitHubで公開してください。GitHubアカウントが必要です。
-bug-direct-help = 送信をクリックすると、Auroraがレポートを公開します。先に下でGitHubアカウントを接続してください。
+bug-direct-help = 送信をクリックすると、TT+がレポートを公開します。先に下でGitHubアカウントを接続してください。
 bug-required-help = 続けるには、タイトルと説明の「何が起こりましたか？」を入力してください。
 bug-other-actions = その他の操作
 bug-unavailable = 利用不可
@@ -11539,18 +11563,18 @@ ui-texture-picker-uuid = ＵＵＩＤ
 build-ui-tools-owner-group = グループ
 build-ui-tools-owner-others = 他人
 build-ui-tools-owner-public = 公開
-ui-options-aurora = Aurora
-ui-options-aurora-intro = Auroraがレガシービューアと異なる点です。再設計された各要素は、お好みでレガシー版に戻せます。
+ui-options-aurora = TT+
+ui-options-aurora-intro = TT+がレガシービューアと異なる点です。再設計された各要素は、お好みでレガシー版に戻せます。
 ui-options-aurora-all-firestorm = すべてレガシー版
-ui-options-aurora-all-aurora = すべてAurora版
+ui-options-aurora-all-aurora = すべてTT+版
 ui-options-aurora-appearance = 外観
 ui-options-aurora-conversations = 会話
-ui-options-aurora-conversations-help = Aurora：会話のリストの横に送信者ごとにまとめたメッセージ。コンパクト：1メッセージ1行。吹き出し。またはレガシービューアのようなテキストの行。
+ui-options-aurora-conversations-help = TT+：会話のリストの横に送信者ごとにまとめたメッセージ。コンパクト：1メッセージ1行。吹き出し。またはレガシービューアのようなテキストの行。
 ui-options-aurora-chat-lines = 近くのチャットの行
 ui-options-aurora-chat-lines-help = チャットバーの上に表示される近くのチャット：送信者ごとに画像付きでまとめたカード、またはレガシービューアのような1メッセージ1行のテキスト。
 ui-options-aurora-chat-lines-cards = カード
 ui-options-aurora-chat-lines-classic = 行（レガシー）
-ui-options-aurora-workspace = Aurora
+ui-options-aurora-workspace = TT+
 ui-options-aurora-compact = コンパクト
 ui-options-aurora-bubbles = 吹き出し
 ui-options-aurora-lines = 行（レガシー）
@@ -11583,8 +11607,8 @@ ui-options-aurora-places-help = プレビュー付きのリストで、広げる
 ui-options-aurora-places-aurora = リストとプレビュー
 ui-options-aurora-places-classic = タブ（レガシー）
 ui-options-aurora-destinations = 行き先
-ui-options-aurora-destinations-help = Auroraのウィンドウは、ガイドの場所を絞り込み、プレビュー、操作とともに一覧表示します。レガシーはガイドのウェブページを表示します。ガイドがウェブページだけのグリッドでは、どちらでもそのページを表示します。ガイドのないグリッドでは、ボタンは淡色表示のままです。
-ui-options-aurora-destinations-aurora = Aurora
+ui-options-aurora-destinations-help = TT+のウィンドウは、ガイドの場所を絞り込み、プレビュー、操作とともに一覧表示します。レガシーはガイドのウェブページを表示します。ガイドがウェブページだけのグリッドでは、どちらでもそのページを表示します。ガイドのないグリッドでは、ボタンは淡色表示のままです。
+ui-options-aurora-destinations-aurora = TT+
 ui-options-aurora-destinations-classic = ウェブページ（レガシー）
 ui-options-aurora-people = 人物
 ui-options-aurora-people-help = 画像、バッジ、距離付きの行、またはレガシービューアのレーダーのような列のある表。
@@ -11592,7 +11616,7 @@ ui-options-aurora-people-rows = リッチな行
 ui-options-aurora-people-table = 表（レガシー）
 ui-options-aurora-profiles = プロフィール
 ui-options-aurora-profiles-help = 画像、バッジ、操作付きのヘッダーとカード形式の内容、またはレガシービューアのような Second Life、フィード、お気に入り…のタブのあるウィンドウ。アバターとグループ用。
-ui-options-aurora-profiles-aurora = Aurora
+ui-options-aurora-profiles-aurora = TT+
 ui-options-aurora-profiles-classic = クラシックなウィンドウ（レガシー）
 ui-options-aurora-profiles-rights = フレンドの権限
 ui-options-aurora-profiles-rights-help = フレンドのプロフィールの情報にある権限の行：あなたが相手に許可している権限と、相手があなたに許可している権限。非表示にしても、コンタクトのウィンドウには残ります。
@@ -11604,11 +11628,11 @@ ui-options-aurora-vf-controls-help = マウス用のレンズリング、フォ�
 ui-options-aurora-vf-controls-always = 常に
 ui-options-aurora-vf-controls-hover = ポインターを重ねたとき
 ui-options-aurora-vf-controls-hidden = 非表示
-ui-options-aurora-photo-panel = Auroraのパネル
+ui-options-aurora-photo-panel = TT+のパネル
 ui-options-aurora-photo-classic = クラシックなウィンドウ（レガシー）
 ui-options-aurora-about-land = 土地情報
 ui-options-aurora-about-land-help = 概要と目的ごとにまとめた設定、またはレガシービューアの9つのタブ。
-ui-options-aurora-about-land-aurora = Aurora
+ui-options-aurora-about-land-aurora = TT+
 ui-options-aurora-about-land-classic = クラシックなウィンドウ（レガシー）
 ui-options-aurora-search-help = １つの入力欄、種類のチップ、結果の横の詳細。またはレガシービューアの7つのタブ。
 ui-options-aurora-search-classic = タブ（レガシー）
@@ -11619,7 +11643,7 @@ ui-options-aurora-outfit-gallery-help = 容姿のギャラリーを、フォル�
 ui-options-aurora-outfit-gallery-aurora = ショーケース
 ui-options-aurora-outfit-gallery-classic = タイル（レガシー）
 ui-options-aurora-build = 建築ツール
-ui-options-aurora-build-help = Auroraのカスタマイズ可能な作業画面、またはレガシービューアのツールバーと「一般」「オブジェクト」「特徴」「テクスチャ」「中身」タブを使用します。
+ui-options-aurora-build-help = TT+のカスタマイズ可能な作業画面、またはレガシービューアのツールバーと「一般」「オブジェクト」「特徴」「テクスチャ」「中身」タブを使用します。
 build-legacy-object = オブジェクト
 build-legacy-texture = テクスチャ
 build-legacy-ruler = 定規
@@ -11634,14 +11658,14 @@ build-legacy-link = リンク
 build-legacy-unlink = リンク解除
 ui-options-aurora-pay-window = 支払いウィンドウ
 ui-options-aurora-pay-window-help = 住人、グループ、オブジェクトへの支払い。
-ui-options-aurora-pay-aurora = Aurora
+ui-options-aurora-pay-aurora = TT+
 ui-options-aurora-pay-classic = クラシックなウィンドウ（レガシー）
 ui-options-aurora-pay-contactless = タッチ決済
-ui-options-aurora-pay-contactless-help = Auroraのウィンドウでは、端末の４つのランプが点灯するまでカードをクリックしたまま押さえて支払います。「支払う」ボタンを押すと、押さえ続けなくても同じように支払えます。途中で離すとキャンセルされます。オフ：「支払う」ボタンをクリックするとすぐに支払います。
+ui-options-aurora-pay-contactless-help = TT+のウィンドウでは、端末の４つのランプが点灯するまでカードをクリックしたまま押さえて支払います。「支払う」ボタンを押すと、押さえ続けなくても同じように支払えます。途中で離すとキャンセルされます。オフ：「支払う」ボタンをクリックするとすぐに支払います。
 ui-options-aurora-money-tracker-help = セッション中に受け取った・支払ったL$。
 ui-options-aurora-controls = カメラと移動の操作
 ui-options-aurora-controls-help = カメラと移動のウィンドウ。
-ui-options-aurora-controls-aurora = Aurora
+ui-options-aurora-controls-aurora = TT+
 ui-options-aurora-controls-classic = クラシックなウィンドウ（レガシー）
 ui-options-aurora-controls-compact = コンパクトなカメラ操作
 ui-options-aurora-controls-compact-help = 操作ウィンドウをカメラのコンパクト表示（ジョイスティック、ズーム、傾き）で開きます。タイトルバーのボタンでコンパクトと全体表示を切り替えると、この設定も変わります。クラシックなウィンドウでは、代わりにレガシービューアの小さなカメラウィンドウで開きます。
@@ -11656,17 +11680,17 @@ ui-options-aurora-rez-effect-help = 見ている間にオブジェクトやア�
 ui-options-aurora-rez-effect-aurora = 効果
 ui-options-aurora-rez-effect-classic = 灰色（レガシー）
 ui-options-aurora-hover-tips = ワールドのツールチップ
-ui-options-aurora-hover-tips-help = Aurora：アイコンとラベル付きの吹き出し、カード、または表示（形式は初期設定 › インターフェース）。レガシー：レガシービューアのテキストと「i」ボタン。
+ui-options-aurora-hover-tips-help = TT+：アイコンとラベル付きの吹き出し、カード、または表示（形式は初期設定 › インターフェース）。レガシー：レガシービューアのテキストと「i」ボタン。
 ui-options-aurora-hover-tips-legacy = テキスト（レガシー）
-ui-options-aurora-bridge = Auroraブリッジ
+ui-options-aurora-bridge = TT+ブリッジ
 ui-options-aurora-building = 建築
 ui-options-aurora-move-hologram = 移動中のホログラム
 ui-options-aurora-move-hologram-help = 移動ハンドルでオブジェクトをドラッグしている間：「移動中のオブジェクト」は離すまでホログラムで表示し、「開始位置」は元の場所にホログラムを残します。
 ui-options-aurora-move-hologram-off = オフ
 ui-options-aurora-move-hologram-moving = 移動中のオブジェクト
 ui-options-aurora-move-hologram-start = 開始位置
-ui-options-aurora-use-bridge = Auroraブリッジを使用
-ui-options-aurora-use-bridge-help = Auroraが作成して装着する小さなスクリプト付きアタッチメントです：位置のロック、レーダーのアバターの高度、スクリプトとオブジェクトの情報、ポーズのリクエスト。オフにすると、Auroraはブリッジを作成も装着もせず、装着中のものを取り外します。これらの機能は使えなくなります。
+ui-options-aurora-use-bridge = TT+ブリッジを使用
+ui-options-aurora-use-bridge-help = TT+が作成して装着する小さなスクリプト付きアタッチメントです：位置のロック、レーダーのアバターの高度、スクリプトとオブジェクトの情報、ポーズのリクエスト。オフにすると、TT+はブリッジを作成も装着もせず、装着中のものを取り外します。これらの機能は使えなくなります。
 ui-options-aurora-gaze = 視線
 ui-options-aurora-aim = 視線の向かう先
 ui-options-aurora-aim-help = アバターがカーソルの下の正確な点を見るか、レガシービューアのようにカーソルの側へ頭を向けます。
@@ -11679,7 +11703,7 @@ ui-options-aurora-own-motion-help = キーを押すとすぐにアバターが�
 ui-options-aurora-own-motion-instant = 即時
 ui-options-aurora-own-motion-server = シミュレーター（レガシー）
 ui-options-aurora-animations = アニメーション
-ui-options-aurora-ground-feet = Auroraの足の配置を使用
+ui-options-aurora-ground-feet = TT+の足の配置を使用
 ui-options-aurora-ground-feet-moving = 移動中も
 ui-options-aurora-ground-feet-moving-help = 足の補正を歩く、走る、しゃがみ歩きにも適用します。オフにすると、移動中は補正がフェードアウトし、静止すると再開します。
 ui-options-aurora-ground-feet-height = 足の最大調整量
@@ -11687,16 +11711,16 @@ ui-options-aurora-ground-feet-avatars = 他のアバターの最大数
 ui-options-aurora-ground-feet-avatars-help = 視界内の最も近いアバターに脚の補正を適用します。自分のアバターはこの上限に含まれません。0：自分のアバターのみ。デフォルト：5。
 ui-options-aurora-ground-feet-height-help = アニメーションに対する各足の最大の上下移動量。大きいほど遠くの支えに届きます。デフォルト：0.4 m、最大：1 m。
 ui-options-aurora-ground-sit = ダイナミック地面座り
-ui-options-aurora-ground-sit-help = Aurora 独自の機能です。カスタムの地面座りアニメーションは一つの体格と平らな地面向けに作られているため、アバターが地面から浮いたり沈んだりします。アニメーションのどの場面でも、最初の接点（お尻、膝、足）が地面に触れるまで体を下げ、坂の上で浮いている（または坂に沈んでいる）脚を地面に合わせて曲げます。足で支えるしゃがみ姿勢は、足の配置がオンのときはそのままです。自分のアバターと、近くのほかのアバター（「フィート」の「他のアバターの最大数」）に適用されます。Aurora の利用者にだけ見えます。「地面に座るときの高さを自動調整」（「ホバーする高さ」ウィンドウ）を使うと、自分の座りの高さが送信され、全員に見えます。既定ではオフです。
+ui-options-aurora-ground-sit-help = TT+ 独自の機能です。カスタムの地面座りアニメーションは一つの体格と平らな地面向けに作られているため、アバターが地面から浮いたり沈んだりします。アニメーションのどの場面でも、最初の接点（お尻、膝、足）が地面に触れるまで体を下げ、坂の上で浮いている（または坂に沈んでいる）脚を地面に合わせて曲げます。足で支えるしゃがみ姿勢は、足の配置がオンのときはそのままです。自分のアバターと、近くのほかのアバター（「フィート」の「他のアバターの最大数」）に適用されます。TT+ の利用者にだけ見えます。「地面に座るときの高さを自動調整」（「ホバーする高さ」ウィンドウ）を使うと、自分の座りの高さが送信され、全員に見えます。既定ではオフです。
 ui-options-aurora-ground-sit-experimental = 手・膝・背中を合わせる（実験的）
-ui-options-aurora-ground-sit-experimental-help = Aurora 独自の実験的な機能です。ダイナミック地面座りに加えて、地面に置いた手を地面に合わせ、立てた膝を伸ばして足を地面に下ろし、仰向けの背中を坂に沿って曲げます。正しく見えないポーズもあります。上体を起こしたポーズと仰向けのポーズだけを調整します。既定ではオフです。
+ui-options-aurora-ground-sit-experimental-help = TT+ 独自の実験的な機能です。ダイナミック地面座りに加えて、地面に置いた手を地面に合わせ、立てた膝を伸ばして足を地面に下ろし、仰向けの背中を坂に沿って曲げます。正しく見えないポーズもあります。上体を起こしたポーズと仰向けのポーズだけを調整します。既定ではオフです。
 ui-options-aurora-ground-sit-height = 最大調整量
 ui-options-aurora-ground-sit-height-help = 地面座りの上下方向の補正の最大値です。ダイナミック地面座りと、地面に座るときの高さの自動調整に使われます。既定：0.25 m、最大：0.5 m。
-ui-options-aurora-ground-feet-help = レガシービューアの標準の足の配置を、傾斜や段差に合わせるAuroraの方式に置き換えます。足を上げる動作や優先度の高いポーズは制御を維持します。オフにすると、標準の立ち、しゃがみ、復帰のアニメーションは標準の動作になります。2つの補正が重なることはありません。
+ui-options-aurora-ground-feet-help = レガシービューアの標準の足の配置を、傾斜や段差に合わせるTT+の方式に置き換えます。足を上げる動作や優先度の高いポーズは制御を維持します。オフにすると、標準の立ち、しゃがみ、復帰のアニメーションは標準の動作になります。2つの補正が重なることはありません。
 ui-options-aurora-animation-clock = アニメーションのタイミング
 ui-options-aurora-animation-clock-experimental = 試験的：同期再生はアバターとアニメッシュについてグリッドでまだ検証中です。デフォルトはレガシーのままです。
 ui-options-aurora-clouds = 雲
-ui-options-aurora-clouds-help = Aurora は雲を実際の雲の高さにあるボリュームとして描き、空の太陽で照らし、空の雲の設定で形を決めます。Legacy Viewerの平らな層の代わりに、積雲、層雲、影のついた雲底を表示します。雲は空にあり、近づくことはできません。比較的新しいグラフィックスカードが必要です。
+ui-options-aurora-clouds-help = TT+ は雲を実際の雲の高さにあるボリュームとして描き、空の太陽で照らし、空の雲の設定で形を決めます。Legacy Viewerの平らな層の代わりに、積雲、層雲、影のついた雲底を表示します。雲は空にあり、近づくことはできません。比較的新しいグラフィックスカードが必要です。
 ui-options-aurora-clouds-experimental = 試験的：新機能です。より多くのグラフィックスカードで試すまで、Legacy Viewerの平らな層がデフォルトのままです。
 ui-options-aurora-clouds-volumetric = ボリューム
 ui-options-aurora-clouds-flat = 平らな層
@@ -11738,7 +11762,7 @@ ui-options-chat-logs-nearby-help = 近くのチャットもこのアカウント
 ui-options-chat-logs-show = 開いたときに履歴を表示
 ui-options-chat-logs-show-help = 会話を開くと、ファイルの末尾が新しいメッセージの上に灰色で表示されます。
 ui-options-chat-service-history = チャットサービスの履歴
-ui-options-chat-service-history-help = グリッドは個人の会話の履歴を保存しています。このオプションでは、Aurora がその履歴をダウンロードし、このコンピューターの会話記録と一緒にコピーを保存して（インスタントメッセージを保存している場合のみ）、会話に表示するかどうかを選びます。オフにしてもグリッドからは何も削除されません。ログイン時に読み込まれるため、変更は次回のログインから適用されます。
+ui-options-chat-service-history-help = グリッドは個人の会話の履歴を保存しています。このオプションでは、TT+ がその履歴をダウンロードし、このコンピューターの会話記録と一緒にコピーを保存して（インスタントメッセージを保存している場合のみ）、会話に表示するかどうかを選びます。オフにしてもグリッドからは何も削除されません。ログイン時に読み込まれるため、変更は次回のログインから適用されます。
 chat-service-delete-failed = 一部のローカル履歴を安全に削除できませんでした。履歴の消去が成功するまで、履歴は非表示のままです。
 chat-service-teleport-request-sent = { $name }{ "にテレポートのリクエストを送信しました" }
 chat-service-inventory-offer-sent = { $name }{ "にインベントリの" }{ $item }{ "を送りました" }
@@ -11751,12 +11775,12 @@ ui-options-open-on-offline = オフラインメッセージが届いたら会話
 ui-options-open-on-offline-help = 不在中に送られた個人メッセージや招待がログイン時に届いたら、会話ウィンドウを開きます。
 ui-options-chat-logs-dated = 日付付きのファイル
 ui-options-chat-logs-dated-help = １つのファイルが大きくなり続ける代わりに、会話ごとに月１つ（name-2026-10）、近くのチャットは日１つ（chat-2026-10-12）のファイルにします。
-ui-options-chat-logs-dated-shared = 共有中は、日付の有無にかかわらず、レガシービューアが読むファイルにAuroraが追記します。「日付付きのファイル」はAurora自身のフォルダにのみ適用されます。
+ui-options-chat-logs-dated-shared = 共有中は、日付の有無にかかわらず、レガシービューアが読むファイルにTT+が追記します。「日付付きのファイル」はTT+自身のフォルダにのみ適用されます。
 ui-options-chat-logs-note = これらのファイルはプレーンテキストで、このコンピュータを使える人なら誰でも読めます。アカウントとグリッドごとに分けてこのマシンに保存され、バグレポートに添付されることはありません。
 ui-options-chat-logs-open = フォルダを開く
 ui-options-chat-logs-folder-help = このアカウントのファイルは新しいフォルダに移動されます。
 ui-options-chat-logs-legacy-sharing = { $folder }をレガシービューアと共有中
-ui-options-chat-logs-legacy-append-only = First Last.txtとfirst_last.txtの両方の形式に対応しています。Auroraは既存のファイルに新しい行を追加するだけで、書き換えたり名前を変えたりすることはありません。
+ui-options-chat-logs-legacy-append-only = First Last.txtとfirst_last.txtの両方の形式に対応しています。TT+は既存のファイルに新しい行を追加するだけで、書き換えたり名前を変えたりすることはありません。
 ui-options-chat-logs-legacy-found = { $folder }に既存のチャット履歴（{ $count }個のファイル）が見つかりました。レガシービューアと共有しますか？
 ui-options-chat-logs-legacy-folder-found = レガシービューアのチャット履歴フォルダ（{ $folder }）が見つかりました。レガシービューアと共有しますか？
 ui-options-chat-logs-other-account = このフォルダは別のアカウント（{ $folder }）のものです。現在のフォルダを維持します。
@@ -11770,7 +11794,7 @@ ui-options-chat-logs-move-failed = ファイルを移動できません：以前
 ui-options-chat-logs-change-failed = フォルダを変更できません：以前のフォルダが維持されます。
 ui-options-chat-logs-erase = このアカウントの履歴を消去…
 ui-options-chat-logs-erase-title = このアカウントの履歴を消去しますか？
-ui-options-chat-logs-erase-text = このグリッドでのこのアカウントのすべての会話ファイル（インスタントメッセージ、グループ、会話、近くのチャット）がディスクから削除されます。この操作は元に戻せません。他のアカウントには影響しません。グリッドが保存している個人の会話のコピーは削除されません。Aurora はこの削除より前のメッセージを表示しなくなります。
+ui-options-chat-logs-erase-text = このグリッドでのこのアカウントのすべての会話ファイル（インスタントメッセージ、グループ、会話、近くのチャット）がディスクから削除されます。この操作は元に戻せません。他のアカウントには影響しません。グリッドが保存している個人の会話のコピーは削除されません。TT+ はこの削除より前のメッセージを表示しなくなります。
 ui-options-chat-logs-erase-confirm = 消去
 ui-options-chat-logs-no-account = このアカウントのフォルダを見るにはログインしてください。
 ui-options-chat-logs-erased = { $count ->
@@ -11798,7 +11822,7 @@ ui-options-chat-logs-import-files = { $count ->
     [one] 会話ファイル{ $count }個
    *[other] 会話ファイル{ $count }個
     }
-ui-options-chat-logs-import-same = Auroraはすでにこのフォルダを使用しているため、インポートするものはありません。
+ui-options-chat-logs-import-same = TT+はすでにこのフォルダを使用しているため、インポートするものはありません。
 ui-options-chat-logs-import-empty = このフォルダに会話ファイルはありません。
 ui-options-chat-logs-import-choose = フォルダを選択…
 ui-options-chat-logs-import-confirm = インポート
@@ -11840,14 +11864,14 @@ ui-history-messages = { $count ->
    *[other] { $count }件のメッセージ
     }
 ui-history-find-end = 履歴の終わり
-demo-chatlog-line-1 = やあ！Auroraの新しいリリース見た？
+demo-chatlog-line-1 = やあ！TT+の新しいリリース見た？
 demo-chatlog-line-2 = まだ。今夜ログインするよ。
 demo-chatlog-line-3 = リリースノートはここ：https://example.invalid/notes
 demo-chatlog-line-4 = 明日そのことを話そうか？
-demo-chatlog-line-5 = Aurora広場は夜がすてきだね。
+demo-chatlog-line-5 = TT+広場は夜がすてきだね。
 demo-chatlog-line-6 = うん！できるだけ早くまた行くよ 🌌
 demo-chatlog-system = コンタクトがオンラインです。
-demo-chatlog-new = 戻ったよ！Aurora広場で会おうか？
+demo-chatlog-new = 戻ったよ！TT+広場で会おうか？
 demo-chatlog-offline-1 = いる？
 demo-chatlog-offline-2 = 後で読めるようにメッセージを残しておくね。
 demo-chatlog-offline-3 = ログインしたら連絡して 🙂
@@ -13645,7 +13669,7 @@ buy-land-can-not-change = 統合・再分割不可
 buy-land-covenant-section = 不動産約款
 buy-land-must-agree = 不動産約款に同意してください：
 buy-land-agree-covenant = 上記の約款に同意します。
-buy-land-cannot-close = Auroraビューアがこの取引の価格を見積もるまで、土地の購入ウィンドウは閉じられません。
+buy-land-cannot-close = TT+ビューアがこの取引の価格を見積もるまで、土地の購入ウィンドウは閉じられません。
 buy-land-nothing-selected = 土地を購入できません：区画が選択されていません。
 buy-land-across-regions = 選択範囲が複数のリージョンにまたがっているため、土地を購入できません。より小さい範囲を選択して再試行してください。
 buy-land-only-officer = グループのために土地を購入できません：アクティブなグループのために土地を購入する権限がありません。
@@ -13850,7 +13874,7 @@ shape-discard = 破棄
 shape-no-results = 一致するパラメータはありません。
 shape-edit-worn = 着用中のシェイプを編集
 shape-help = シェイプを変更し、結果をプレビューして、インベントリに保存します。
-shape-demo-name = Auroraシェイプ
+shape-demo-name = TT+シェイプ
 shape-preview-loading = プレビューを準備しています…
 shape-reset = 変更を元に戻す
 shape-param-1-label = 眉の大きさ
@@ -14142,7 +14166,7 @@ physics-close-title = 保存されていない物理効果
 physics-other-editor = 先に開いているエディタの変更を保存または破棄してください。
 physics-new-name = 新しい物理効果
 physics-creating = 物理効果のレイヤーを作成しています…
-physics-demo-name = Aurora物理効果
+physics-demo-name = TT+物理効果
 
 # Compact texture and material library
 texture-library-title = ライブラリ
@@ -14210,7 +14234,7 @@ texture-library-demo-linen = 天然リネン
 texture-library-demo-sources = デモ用マテリアル
 texture-library-folder-error = 一部のフォルダを読み込めませんでした。
 texture-library-manage = インベントリで整理
-texture-library-content-hint = フォルダ名は慣例です：サポートされているすべての種類は、Aurora Libraryのどこにでも保存できます。
+texture-library-content-hint = フォルダ名は慣例です：サポートされているすべての種類は、TT+ Libraryのどこにでも保存できます。
 texture-library-demo-polished = 研磨
 
 texture-library-click-hint = クリックすると、編集モードで選択した面に適用します。
@@ -14323,8 +14347,8 @@ movement-animation-error = 泳ぐアニメーションを準備できません�
 movelock-options = 位置のロックのオプション
 movelock-help = 止まったときの位置の保持方法を選択します。移動すると保持が解除され、その後自動的に再開します。
 movelock-mode = ロックの方式
-movelock-mode-bridge = Auroraブリッジ（従来の方式）
-movelock-mode-sit = ネイティブの座り、Aurora統合ＡＯ付き
+movelock-mode-bridge = TT+ブリッジ（従来の方式）
+movelock-mode-sit = ネイティブの座り、TT+統合ＡＯ付き
 movelock-bridge-help = ブリッジがプッシュに対して位置を保持します。座ると保持が一時停止します。これがデフォルトの方式です。
 movelock-sit-waiting = ネイティブのロックが有効・立ちアニメーションを準備している
 movelock-sit-moving = ネイティブのロックが有効・自由に移動する
@@ -14333,13 +14357,13 @@ movelock-sit-suspended = ネイティブのロックを一時停止・リージ�
 movelock-sit-water = ネイティブのロックを一時停止・泳いでいる、または水面を歩行している
 movelock-sit-airborne = ネイティブのロックを一時停止・ジャンプ、落下、着地している
 movelock-sit-travel = ネイティブのロックを一時停止・別の移動コントローラーが有効
-movelock-sit-needs-stand = Auroraの統合ＡＯが有効で、互換性のある立ちの待機アニメーションが１つ以上必要です。そうでなければ、代わりに従来の方式が使われます。
+movelock-sit-needs-stand = TT+の統合ＡＯが有効で、互換性のある立ちの待機アニメーションが１つ以上必要です。そうでなければ、代わりに従来の方式が使われます。
 movelock-sit-anchoring = ネイティブのロックを要求しています…
 movelock-sit-anchored = 位置を保持している・ネイティブの座り、立ちのＡＯ
 movelock-sit-releasing = ネイティブのロックを解除しています…
 movelock-sit-timeout = ネイティブのロックが未確認・移動するか切り替えて再試行
 bridge-detached = ブリッジが取り外されました。機能を再開するには、位置のロックを有効にするか、ブリッジを再度着用するか、修復を使ってください。
-bridge-disabled = Auroraブリッジは初期設定 › Aurora › 動作でオフになっています。
+bridge-disabled = TT+ブリッジは初期設定 › TT+ › 動作でオフになっています。
 movelock-enable = 位置をロック
 movelock-on = 位置のロックを有効にしました
 movelock-off = 位置のロックを無効にしました
@@ -14356,8 +14380,8 @@ movelock-short-anchored = 位置のロック時
 movelock-short-releasing = 解除しています…
 movelock-short-timeout = 未確認
 movelock-shortcut = ショートカット：{ $shortcut }
-bridge-preparing = Auroraブリッジを準備しています…
-bridge-repair = Auroraブリッジを修復
+bridge-preparing = TT+ブリッジを準備しています…
+bridge-repair = TT+ブリッジを修復
 bridge-timeout = ブリッジが応答しませんでした。修復を試してください。
 bridge-timeout-stage = 次の手順でブリッジがタイムアウトしました：{ $stage }修復を試してください。
 bridge-starting = ブリッジのスクリプトの起動を待っています…
@@ -14376,8 +14400,8 @@ bridge-stage-compile = ブリッジのスクリプトをコンパイルしてい
 bridge-library-missing = ブリッジの作成に必要なライブラリのオブジェクトが利用できません。
 bridge-inventory-failed = インベントリにブリッジを作成できませんでした。再試行してください。
 bridge-script-failed = ブリッジのスクリプトをインストールまたはコンパイルできませんでした。修復を試してください。
-bridge-reinstalling = Auroraブリッジが応答しなくなりました。再インストールしています…
-bridge-stopped = Auroraブリッジが何度も停止します。後で修復を試してください。
+bridge-reinstalling = TT+ブリッジが応答しなくなりました。再インストールしています…
+bridge-stopped = TT+ブリッジが何度も停止します。後で修復を試してください。
 bridge-url-unavailable = リージョンはまだブリッジへの接続を提供できません。
 bridge-request-failed = ブリッジがコマンドを確認しませんでした。再試行しています。
 bridge-request-timeout = ブリッジが時間内に応答しませんでした。再試行しています。
@@ -14393,14 +14417,14 @@ ao-movement-help = 移動の補助は、ＡＯの他のアニメーションと�
 movement-pass-enable = 障害物の通り抜け
 
 # Authenticated read-only Aurora bridge queries.
-radar-opt-bridge = Auroraブリッジで不明な高度を補正
-bridge-script-info-loading = Auroraブリッジでスクリプトの情報を取得しています…
+radar-opt-bridge = TT+ブリッジで不明な高度を補正
+bridge-script-info-loading = TT+ブリッジでスクリプトの情報を取得しています…
 bridge-script-info-region = スクリプトの情報は、現在いるリージョンのオブジェクトについてのみ利用できます。
 bridge-script-info-missing = オブジェクトはもう利用できないか、ブリッジの範囲外です。
 bridge-script-info-result = 「{ $name }」のスクリプト情報：全{ $total }個中{ $running }個が実行中、割り当てメモリ{ $memory }KiB、ＣＰＵ{ $time }㎳。{ $pathfinding }
 bridge-script-info-pathfinding = 経路探索のＣＰＵ：{ $time }㎳
 bridge-script-info-failed = スクリプトの情報は利用できません：{ $reason }
-bridge-object-info-loading = Auroraブリッジでオブジェクトの情報を取得しています…
+bridge-object-info-loading = TT+ブリッジでオブジェクトの情報を取得しています…
 bridge-object-info-region = オブジェクトの情報は、現在いるリージョンのオブジェクトについてのみ利用できます。
 bridge-object-info-failed = オブジェクトの情報は利用できません：{ $reason }
 bridge-object-info-group-owned = グループ所有
@@ -14434,7 +14458,7 @@ ao-unfinished-import = #Aurora/{ $folder }に未完了のＡＯのインポー�
 ao-finish-import = インポートを完了
 ao-show-in-inventory = インベントリで表示
 ao-duplicate-native = 別の#Aurora/{ $folder }フォルダに{ $count }セットあります。現在のＡＯフォルダに統合しますか？
-ao-native-already-exists = Aurora ＡＯフォルダはすでにあります。再度移行せず、ＡＯウィンドウで選択してください。
+ao-native-already-exists = TT+ ＡＯフォルダはすでにあります。再度移行せず、ＡＯウィンドウで選択してください。
 
 # Guided AO editor
 ao-combine-title = アニメーションを組み合わせる
@@ -14453,8 +14477,8 @@ build-linked-next = 次のリンクされたプリム
 build-linked-previous = 前のリンクされたプリム
 picker-inventory-tab = インベントリ
 picker-local-tab = ローカル
-picker-aurora-tab = Auroraライブラリ
-picker-empty-library = Auroraライブラリは空です。
+picker-aurora-tab = TT+ライブラリ
+picker-empty-library = TT+ライブラリは空です。
 
 build-link-pending = リンクを要求しました‐シミュレーターを待っています。
 build-link-unconfirmed = シミュレーターがリンクを確認しませんでした。
@@ -14565,11 +14589,11 @@ poser-kind-consent = 相手の同意あり
 poser-edited-count = { $count }個を編集
 poser-nearby-section = 近くのアバター・相手の同意あり
 poser-nearby-none = 近くにアバターはいません
-poser-bridge-needed = リクエストはAuroraブリッジを経由します：依頼するにはブリッジを着用してください。
-poser-bridge-disabled = リクエストはAuroraブリッジを経由しますが、初期設定 › Aurora › 動作でオフになっています。
-poser-bridge-starting = Auroraブリッジを起動しています：数秒後に依頼できます。
-poser-bridge-silent = Auroraブリッジを着用していますが、リクエストのスクリプトが応答しません。
-poser-bridge-failed = Auroraブリッジが動作していません：リクエストを送信できません。
+poser-bridge-needed = リクエストはTT+ブリッジを経由します：依頼するにはブリッジを着用してください。
+poser-bridge-disabled = リクエストはTT+ブリッジを経由しますが、初期設定 › TT+ › 動作でオフになっています。
+poser-bridge-starting = TT+ブリッジを起動しています：数秒後に依頼できます。
+poser-bridge-silent = TT+ブリッジを着用していますが、リクエストのスクリプトが応答しません。
+poser-bridge-failed = TT+ブリッジが動作していません：リクエストを送信できません。
 poser-distance = { $distance }ｍ
 poser-side = 側
 poser-side-left = 左
@@ -14728,7 +14752,7 @@ poser-sensitivity-hint = トラックボールと移動・回転・スケール�
 poser-fine-adjustment = Shiftを押しながらドラッグすると回転が10分の1の速度になります。数値入力は回転0.01°、位置1mm単位です。
 poser-unlock-pelvis = .bvhで骨盤のロックを解除
 poser-overwrite = ポーズを上書きする前に確認
-poser-file-filter = Auroraまたはレガシービューアのポーズ、ネイティブアニメーション、またはＢＶＨ
+poser-file-filter = TT+またはレガシービューアのポーズ、ネイティブアニメーション、またはＢＶＨ
 poser-import-legacy = レガシービューアまたはAlchemyのポーズを読み込む…
 poser-import-legacy-title = レガシービューアまたはAlchemyのポーズのフォルダ
 poser-legacy-invalid = このファイルはレガシービューアまたはAlchemyのポーズではありません。
@@ -14738,7 +14762,7 @@ poser-saved-with-bvh = ポーズを{ $path }に、.bvhを{ $bvh }に保存しま
 poser-export-shown = 変更した関節は、書き出される内容を表示するようになりました。再生中だったアニメーションは含まれず、自分で加えた変更だけです。
 poser-lock-needs-export = 「.bvhも」がオンです。関節をロックできるのは、そのロックが曲げる関節すべてが書き出される内容を表示しているときだけです。先に次の関節を回転させてください：{ $joints }
 poser-save-as = 別名で保存…
-poser-pose-filter = Auroraのポーズ
+poser-pose-filter = TT+のポーズ
 poser-format-limits = ローカルのポーズ形式はスケールとコリジョンボリュームを保持します。ネイティブアニメーションとＢＶＨにはスケールのトラックが含まれず、BVHは衝突ボリュームも含みません。アップロードでは常に通常のプレビューと料金の確認が表示されます。
 poser-body = 体
 poser-face = 顔
@@ -14946,9 +14970,9 @@ anim-edit-auto-key-retime-limit = 調整後のキーが60秒の上限を超え�
 anim-edit-seconds-short = 秒
 anim-edit-open-project = アニメーションプロジェクトを開く
 anim-edit-save-project = アニメーションプロジェクトを保存
-anim-edit-project-filter = Auroraアニメーションプロジェクト
+anim-edit-project-filter = TT+アニメーションプロジェクト
 anim-edit-upload = アップロードを準備
-anim-edit-upload-hint = Auroraのアップロード確認画面を開きます。送信前にアニメーションと料金を確認してください。
+anim-edit-upload-hint = TT+のアップロード確認画面を開きます。送信前にアニメーションと料金を確認してください。
 anim-edit-import-hint = 通常のインポートのプレビューを開きます。アップロードと支払いは、そのウィンドウで別々に行います。
 anim-edit-file-filter = Second Lifeアニメーション（.anim）
 anim-edit-bvh-filter = BVHモーションキャプチャ（.bvh）
@@ -15425,7 +15449,7 @@ livemesh-shape-applied = 選択したスケルトンにシェイプを適用し�
 livemesh-shape-tooltip = 着用中のシェイプの修正の権限を確認し、BlenderまたはMayaで新しいリグ付きの参照ボディを作成します。
 blender-shape-missing = 先に着用中のシェイプとそのインベントリの権限を読み込む必要があります。
 blender-shape-no-modify = このシェイプはSecond Lifeで修正できません。転送は利用できません。
-livemesh-shape-connect = 先にBlenderまたはMayaでAuroraのプラグインを接続してください。
+livemesh-shape-connect = 先にBlenderまたはMayaでTT+のプラグインを接続してください。
 livemesh-shape-update-plugin = Blenderのプラグインを0.9.0以降に、またはMayaのプラグインを0.3.0以降に更新してから、再接続してください。
 blender-shape-sending = シェイプを転送しています…
 blender-shape-changed = 着用中のシェイプまたはその修正の権限が変わりました。転送をキャンセルしました。
@@ -15471,7 +15495,7 @@ blender-live-package-extension = Blender 4.2以降（拡張機能）
 blender-live-package-legacy = Blender 2.93～4.1（従来のアドオン）
 blender-live-addon-saved = プラグインを保存しました。BlenderのプリファレンスでこのZIPをインストールしてください。
 blender-live-addon-error = プラグインを保存できませんでした：{ $error }
-blender-live-maya-instructions = ZIPを保存して展開し、install.melをMayaのビューポートにドラッグしてください。AuroraシェルフからLiveMeshを開き、メッシュを追加して「Connect」をクリックします。
+blender-live-maya-instructions = ZIPを保存して展開し、install.melをMayaのビューポートにドラッグしてください。TT+シェルフからLiveMeshを開き、メッシュを追加して「Connect」をクリックします。
 blender-live-save-maya = Mayaのプラグインを保存…
 blender-live-maya-saved = プラグインを保存しました。ZIPを展開し、install.melをMayaのビューポートにドラッグしてください。
 blender-live-invalid-size = LiveMeshスナップショットが転送サイズまたは展開後のサイズの上限を超えています。
@@ -15489,7 +15513,7 @@ blender-live-invalid-weights = ウェイトのない頂点、無効な法線、�
 blender-live-invalid-revision = リビジョンは接続内で増加する必要があります。
 blender-live-port = ポート
 livemesh-plugin-connected = プラグイン接続済み
-livemesh-token-refused = このプレビューのキーを持たないプログラムが接続しようとしました。接続できるのはBlenderまたはMayaのAuroraプラグインだけです。
+livemesh-token-refused = このプレビューのキーを持たないプログラムが接続しようとしました。接続できるのはBlenderまたはMayaのTT+プラグインだけです。
 livemesh-waiting-plugin = BlenderまたはMayaを待機しています…
 blender-live-stopped = プレビュー無効
 blender-live-start = プレビューを有効にする
@@ -15505,7 +15529,7 @@ blender-live-counts =
     }
 blender-live-error = プレビュー：{ $error }
 blender-live-no-avatar = アバターはまだ利用できません。表示されてからもう一度送信してください。
-blender-live-instructions = BlenderでAurora LiveMeshをインストールし、メッシュを選択してから、サイドバー › Aurora › Connect to Aurora を開いてください。
+blender-live-instructions = BlenderでTT+ LiveMeshをインストールし、メッシュを選択してから、サイドバー › TT+ › Connect to TT+ を開いてください。
 blender-object-world = ワールド内のローカルオブジェクト
 blender-object-detached = Rezも装着もされていない
 blender-object-attached = ローカルに装着：{ $point }
@@ -15579,7 +15603,7 @@ blender-live-tag-rigged = リグ付き
 blender-live-where = 場所
 blender-live-size-note = サイズはプラグインから送られる寸法に掛けられるため、BlenderまたはMayaでの後の編集でも保持されます。
 livemesh-shape-section = BlenderまたはMaya内のシェイプ
-blender-live-plugins-help = Auroraは各Blenderに対応するプラグインをインストールし、以前のものをバックアップし、古いバージョンをインストールすることはありません。
+blender-live-plugins-help = TT+は各Blenderに対応するプラグインをインストールし、以前のものをバックアップし、古いバージョンをインストールすることはありません。
 blender-live-ago-seconds = { $count }秒
 blender-live-ago-minutes = { $count }分
 blender-live-ago-hours = { $count }時間
@@ -15636,7 +15660,7 @@ livemesh-connected-blender = Blender { $version }接続済み
 livemesh-connected-maya = Maya { $version }接続済み
 livemesh-summary-changed = リビジョン{ $revision }・{ $ago }前に変更
 livemesh-summary-nothing = まだ何も送信されていません
-livemesh-summary-waiting = BlenderまたはMayaのAuroraパネルから接続してください
+livemesh-summary-waiting = BlenderまたはMayaのTT+パネルから接続してください
 livemesh-summary-off = 有効にすると、メッシュを自分の体でライブ確認できます
 livemesh-figure-objects = オブジェクト
 livemesh-figure-prims = プリム
@@ -15661,7 +15685,7 @@ livemesh-no-match-filter = この種類のオブジェクトはありません�
 livemesh-empty-off = プレビューは無効です
 livemesh-empty-off-text = 上で有効にしてから、BlenderまたはMayaから接続してください。メッシュが自分の体にライブで表示されます。
 livemesh-empty-waiting = プラグインからまだ何も届いていません
-livemesh-empty-waiting-text = Blenderでメッシュを選択してから、サイドバー › Aurora › Connect to Aurora を開いてください。Mayaでは、AuroraシェルフからLiveMeshを開いてください。
+livemesh-empty-waiting-text = Blenderでメッシュを選択してから、サイドバー › TT+ › Connect to TT+ を開いてください。Mayaでは、TT+シェルフからLiveMeshを開いてください。
 livemesh-open-setup = セットアップを開く
 livemesh-hide-object = プレビューから隠す
 livemesh-show-object = プレビューに表示
@@ -15684,9 +15708,9 @@ livemesh-shape-apply-text = BlenderまたはMayaで選択したスケルトン�
 livemesh-get-started = はじめに
 livemesh-get-started-note = 約１分
 livemesh-step-install = プラグインをインストール
-livemesh-step-install-text = AuroraがBlenderを見つけてインストールします
+livemesh-step-install-text = TT+がBlenderを見つけてインストールします
 livemesh-step-connect = Blenderから接続
-livemesh-step-connect-text = メッシュを選択してから、サイドバー › Aurora › Connect to Aurora
+livemesh-step-connect-text = メッシュを選択してから、サイドバー › TT+ › Connect to TT+
 livemesh-step-see = 自分の体でライブ確認
 livemesh-step-see-text = Blenderでの編集はすぐにここに表示されます。あなたにしか見えません。
 livemesh-blender = Blender
@@ -15696,7 +15720,7 @@ livemesh-maya-included = Maya用LiveMesh { $version }
 livemesh-not-searched = Blenderはまだ検索されていません。
 livemesh-up-to-date = 最新
 livemesh-install-in-blender = Blenderにインストール
-livemesh-maya-plugin = Maya用Aurora LiveMesh
+livemesh-maya-plugin = Maya用TT+ LiveMesh
 livemesh-save-plugin = プラグインを保存
 livemesh-save-blender-plugin = Blenderのプラグインを保存
 livemesh-port-local = 127.0.0.1、このコンピューターのみ
@@ -15745,7 +15769,7 @@ parcel-environment-remove-all = すべて削除
 parcel-environment-remove-all-title = 区画ごとに保存した環境をすべて削除しますか？
 parcel-environment-remove-all-text = このグリッドで区画ごとに保存した環境が削除されます。他のグリッドの環境はそのまま残ります。この操作は元に戻せません。
 demo-parcel-visibility-pinned = 常に表示する隣接区画
-demo-parcel-visibility-long = Aurora天文台と北の庭園‐ビジターセンターと展示館
+demo-parcel-visibility-long = TT+天文台と北の庭園‐ビジターセンターと展示館
 portal-title = ポータル
 portal-drop = ここにポータルを開く
 portal-landmark-unavailable = このランドマークの行き先を解決できませんでした。ポータルは開かれていません。
@@ -16070,9 +16094,9 @@ about-copied = コピーしました
 about-copy-hint = サポートへの問い合わせやバグレポート用に、上記のすべてを英語でコピーします。
 about-click-to-copy = クリックしてこの値をコピー
 about-build-pill = { $profile }ビルド
-about-third-party-viewer = Aurora Viewerはサードパーティ製のビューアです。Second Lifeの開発元であるLinden Labが提供またはサポートするものではありません。
+about-third-party-viewer = TT+はサードパーティ製のビューアです。Second Lifeの開発元であるLinden Labが提供またはサポートするものではありません。
 about-release-notes = リリースノート
-about-licence-title = Auroraビューアのライセンス
+about-licence-title = TT+のライセンス
 about-licence-gpl = GNU GPL v3
 about-source-code = ソースコード
 about-section-viewer = ビューア
@@ -16390,15 +16414,15 @@ import-source-folder-name-help = { $source } のインベントリ内のフォ�
 vr-view = VR表示
 vr-unavailable = VRを利用できません。OpenXRランタイムとヘッドセットの接続を確認してください。
 vr-restart-title = ヘッドセットが接続されました
-vr-restart-body = ヘッドセットはAuroraの起動後に接続されました。AuroraはVRを起動時に準備するため、VRを使うには再起動してください。ワールドに戻ると自動的にVRに入ります。
-vr-restart-body-set-up = AuroraはVRを一度使ったあとにだけ、起動時にVRを準備します。VRを使うには再起動してください。ワールドに戻ると自動的にVRに入ります。今後は起動のたびにVRソフトウェア（SteamVRなど）も読み込みます。設定 › カメラ › VR › 起動時にVRを準備 でオフにできます。
+vr-restart-body = ヘッドセットはTT+の起動後に接続されました。TT+はVRを起動時に準備するため、VRを使うには再起動してください。ワールドに戻ると自動的にVRに入ります。
+vr-restart-body-set-up = TT+はVRを一度使ったあとにだけ、起動時にVRを準備します。VRを使うには再起動してください。ワールドに戻ると自動的にVRに入ります。今後は起動のたびにVRソフトウェア（SteamVRなど）も読み込みます。設定 › カメラ › VR › 起動時にVRを準備 でオフにできます。
 vr-restart-crashed-title = VRで再起動しますか？
-vr-restart-crashed-body = 前回、VRソフトウェアがグラフィックカードを開いている間にAuroraが予期せず終了したため、今回はVRなしで起動しました。VRをもう一度試すには再起動してください。「起動時にVRを準備」は再びオンになり、ワールドに戻ると自動的にVRに入ります。再び終了した場合、次の起動はまたVRなしになります。
+vr-restart-crashed-body = 前回、VRソフトウェアがグラフィックカードを開いている間にTT+が予期せず終了したため、今回はVRなしで起動しました。VRをもう一度試すには再起動してください。「起動時にVRを準備」は再びオンになり、ワールドに戻ると自動的にVRに入ります。再び終了した場合、次の起動はまたVRなしになります。
 vr-restart-confirm = VRで再起動
 ui-options-camera-vr = VR
 ui-options-camera-vr-view-first-person = 一人称
 ui-options-camera-vr-at-start = 起動時にVRを準備
-ui-options-camera-vr-at-start-help = オンにすると、VRボタンですぐにVRに入れます。オフにすると、Auroraは起動時にVRソフトウェアを読み込まず、VRボタンで再起動を案内します。次回の起動から反映されます。
+ui-options-camera-vr-at-start-help = オンにすると、VRボタンですぐにVRに入れます。オフにすると、TT+は起動時にVRソフトウェアを読み込まず、VRボタンで再起動を案内します。次回の起動から反映されます。
 
 app-vr-leave = { $key } キーでデスクトップモードに戻ります
 god-mode-entering = ゴッドモードに入りました。レベル { $level }
@@ -16433,8 +16457,8 @@ admin-kick-message = 管理者によってログオフされました。
 admin-freeze-message = フリーズされました。移動もチャットもできません。管理者がインスタントメッセージ（IM）で連絡します。
 admin-unfreeze-message = フリーズが解除されました。
 
-ui-weather-aurora = Aurora の天気
-ui-bars-aurora-weather = Aurora の天気…
+ui-weather-aurora = TT+ の天気
+ui-bars-aurora-weather = TT+ の天気…
 ui-weather-precipitation = 降るもの
 ui-weather-rain = 雨
 ui-weather-snow = 雪
@@ -16467,13 +16491,13 @@ ui-weather-northern-lights-direction-tip = オーロラの出る方角（コン�
 ui-weather-northern-lights-height = 高さ
 ui-weather-northern-lights-height-tip = 下端が見える高さ。地平線の近くから頭上まで
 ui-weather-northern-lights-colours = 色
-ui-weather-northern-lights-colours-choice-tip = 全体が緑、上が紫、強い嵐のときのように上が赤、または Aurora の青緑と紫
+ui-weather-northern-lights-colours-choice-tip = 全体が緑、上が紫、強い嵐のときのように上が赤、または TT+ の青緑と紫
 ui-weather-northern-lights-green = 緑
 ui-weather-northern-lights-violet = 紫
 ui-weather-northern-lights-red = 赤
-ui-weather-northern-lights-aurora = Aurora
+ui-weather-northern-lights-aurora = TT+
 ui-weather-window-tip = 雨、雪、風、雷、オーロラ（あなたにだけ表示）
-ui-weather-window-help = Aurora があなたにだけ表示する天気：降るもの、その強さ、風、雷、オーロラ。ほかの人には各自の天気が見えます
+ui-weather-window-help = TT+ があなたにだけ表示する天気：降るもの、その強さ、風、雷、オーロラ。ほかの人には各自の天気が見えます
 ui-weather-amount = 強さ
 ui-weather-amount-tip = 降る量：左は霧雨、右は土砂降り
 ui-weather-wind = 風
@@ -16535,7 +16559,7 @@ ui-sea-now-summary = 風力{ $force }・{ $speed }ｍ／ｓ・うねり{ $swell 
 ui-sea-shape = 波の形
 ui-sea-foam-spray = 泡としぶき
 ui-sea-limits = 上限
-ui-sea-water-on = Aurora独自の水が、このページで設定した海を描きます。同じスイッチは環境設定 › グラフィックにもあります。
+ui-sea-water-on = TT+独自の水が、このページで設定した海を描きます。同じスイッチは環境設定 › グラフィックにもあります。
 ui-sea-water-off = オフ：Second Lifeの水です。このページの海と濡れたアバターを見るにはオンにしてください。
 ui-sea-wet-darken = 暗さ
 ui-sea-wet-darken-tip = 濡れた肌や服がどれだけ暗くなるか。100 %が標準で、左は明るく、右はより暗くなります
@@ -16691,7 +16715,7 @@ ui-weather-northern-lights-display = 壮大な光景
 ui-weather-northern-lights-night = 日没後にだけ見えます。
 ui-weather-clean-up = 消去
 ui-weather-snow-fill = 雪で覆う
-ui-weather-enabled-tip = Aurora Weatherをオンにすると、下の設定どおりに雨や雪、風、雷、オーロラを表示します。オフにすると何も表示しません。設定はそのまま残ります
+ui-weather-enabled-tip = TT+ Weatherをオンにすると、下の設定どおりに雨や雪、風、雷、オーロラを表示します。オフにすると何も表示しません。設定はそのまま残ります
 ui-weather-now-off = 天気オフ
 ui-weather-precipitation-on-tip = 下の設定どおりに雨や雪が降ります。オフにすると何も降らず、雷も鳴りません
 ui-weather-wind-on-tip = 天気の風が雨や雪を流し、屋外で音が聞こえます。オフにすると無風になります
@@ -16735,9 +16759,9 @@ toolbar-presets = プリセット
 toolbar-interfaces = インターフェース
 toolbar-interfaces-shown = 「インターフェース」ブロックに表示
 toolbar-interfaces-hidden = 「インターフェース」ブロックに非表示
-toolbar-preset-light = Aurora
-toolbar-preset-old-school = Aurora OldSchool
-toolbar-preset-photographer = Aurora Photographer
+toolbar-preset-light = TT+
+toolbar-preset-old-school = TT+ OldSchool
+toolbar-preset-photographer = TT+ Photographer
 toolbar-preset-legacy = Legacy
 toolbar-import-textures = テクスチャをインポート
 toolbar-import-sounds = サウンドをインポート
@@ -17033,8 +17057,8 @@ ui-options-about-build-page = 新しいオブジェクトの初期状態、ビ�
 ui-options-build-tab-editing = 選択と編集
 ui-options-build-create-tool = 作成ツール
 ui-options-build-keep-creating-hint = 新しいオブジェクトを作成した後も、作成ツールが選択されたままになります。
-ui-options-build-create-opens-build-hint = 作成ウィンドウを開くと、「建築」ウィンドウも開きます。Aurora スタイルで有効です。
-ui-options-build-create-closes-hint = 「建築」ウィンドウを閉じると、作成ウィンドウも閉じます。Aurora スタイルで有効です。
+ui-options-build-create-opens-build-hint = 作成ウィンドウを開くと、「建築」ウィンドウも開きます。TT+ スタイルで有効です。
+ui-options-build-create-closes-hint = 「建築」ウィンドウを閉じると、作成ウィンドウも閉じます。TT+ スタイルで有効です。
 ui-options-build-selection = 選択
 ui-options-build-limit-select = 選択距離を制限
 ui-options-build-limit-select-hint = アバターからこの距離より遠いオブジェクトは選択できません。離れたオブジェクトの選択は解除されます。
@@ -17074,7 +17098,7 @@ ui-options-attached-particles-hint = アバターが装着しているものの�
 ui-options-draw-distance-stepping = 描画距離を段階的に広げる
 ui-options-draw-distance-stepping-hint = ログイン後と別のリージョンへのテレポート後、描画距離を32mから始めて設定値まで倍々に広げ、近くのものから読み込みます。
 ui-options-lod-repair = 粗悪なＬｏＤを補正する
-ui-options-lod-repair-hint = 遠距離用のモデルがほぼ空（数メートル離れると崩れる、または消える）、近距離用と形が違う、あるいは近距離用と同じ重さのメッシュは、Auroraが生成したモデルに置き換えます。元の形との差は約１ピクセル以内です。これらのモデルは、メッシュが初めて表示されたときにプロセッサーがバックグラウンドで計算し、キャッシュに保存します。初めて訪れる場所に着いたときは、プロセッサーの処理が増えます。
+ui-options-lod-repair-hint = 遠距離用のモデルがほぼ空（数メートル離れると崩れる、または消える）、近距離用と形が違う、あるいは近距離用と同じ重さのメッシュは、TT+が生成したモデルに置き換えます。元の形との差は約１ピクセル以内です。これらのモデルは、メッシュが初めて表示されたときにプロセッサーがバックグラウンドで計算し、キャッシュに保存します。初めて訪れる場所に着いたときは、プロセッサーの処理が増えます。
 lod-repair-bar-show = { $count ->
     [0] 補正されたオブジェクトはありません
    *[other] 補正されたオブジェクト{ $count }個を表示
@@ -17083,7 +17107,7 @@ lod-repair-bar-show-hint = 補正されたＬｏＤで描画されているオ�
 lod-repair-bar-repaired = 補正あり、ＬｏＤ係数{ $factor }：{ $fps } fps・三角形{ $triangles }
 lod-repair-bar-uploaded = 補正なし、ＬｏＤ係数{ $factor }：{ $fps } fps・三角形{ $triangles }
 ui-options-lod-lighten = 離れて見える高密度メッシュを軽量化する
-ui-options-lod-lighten-hint = 三角形が多く、画面いっぱいには映っていないメッシュと、数メートル以上離れたアバターが身に着けているメッシュは、Auroraが生成した軽量なモデルで描画します。元の形との差は約１ピクセル以内です。近くで見るときは元のまま描画します。これらのモデルは、メッシュが初めて表示されたときにプロセッサーがバックグラウンドで計算し、キャッシュに保存します。初めて訪れる場所に着いたときは、プロセッサーの処理が増えます。
+ui-options-lod-lighten-hint = 三角形が多く、画面いっぱいには映っていないメッシュと、数メートル以上離れたアバターが身に着けているメッシュは、TT+が生成した軽量なモデルで描画します。元の形との差は約１ピクセル以内です。近くで見るときは元のまま描画します。これらのモデルは、メッシュが初めて表示されたときにプロセッサーがバックグラウンドで計算し、キャッシュに保存します。初めて訪れる場所に着いたときは、プロセッサーの処理が増えます。
 lod-repair-bar-show-light = { $count ->
     [0] 軽量化されたオブジェクトはありません
    *[other] 軽量化されたオブジェクト{ $count }個を表示
@@ -17151,7 +17175,7 @@ bug-copy-version = ビューアーのバージョンをコピー
 
 toolbar-notecard-save = ノートカードに保存…
 toolbar-notecard-load = ノートカードから読み込む…
-toolbar-notecard-name = Aurora インターフェース
+toolbar-notecard-name = TT+ インターフェース
 toolbar-notecard-help = ツールバー、ボタン、ドロワー、メニューの配置と表示を保存します。
 toolbar-notecard-saved = インターフェースの配置をインベントリに保存しました。
 toolbar-notecard-invalid = このノートカードには互換性のあるインターフェース設定がありません。
@@ -17171,8 +17195,8 @@ toolbar-preset-custom = カスタムインターフェース
 toolbar-preset-unsaved = 未保存の変更
 interface-notice-title = インターフェースのモジュール化
 interface-notice-intro = バー、ブロック、ドロワーを移動したり並べ替えたりできるようになり、すぐに使えるインターフェースも用意されました。現在のインターフェースは変更されていません。
-interface-notice-offer = { $interface }インターフェースはバーを置き換え、ウィンドウをAuroraの外観にします。現在のバーは保存され、「{ $customize }」の「{ $previous }」で元に戻せます。
-interface-notice-later = インターフェースは、Auroraメニューの「{ $customize }」からいつでも選べます。
+interface-notice-offer = { $interface }インターフェースはバーを置き換え、ウィンドウをTT+の外観にします。現在のバーは保存され、「{ $customize }」の「{ $previous }」で元に戻せます。
+interface-notice-later = インターフェースは、TT+メニューの「{ $customize }」からいつでも選べます。
 interface-notice-try = { $interface }インターフェースを試す
 interface-notice-keep = 今のままにする
 toolbar-previous-interface = 前のインターフェース
@@ -17439,6 +17463,645 @@ phototools-render-options = 描画オプション
 
 ui-bars-clouds-paused = 雲を停止中
 ui-bars-clouds-paused-tip = このセッションでは雲を止めています。クリックで再開します。
+
+# AuroraTT+ private extensions
+
+import-lod-combine = 組み合わせ生成
+
+import-lod-fast = 高速生成
+
+import-batch-limit = 上限に達しました（1回の選択につき256ファイル、１つの下書きにつき512アセットまたは1 GiB）。続ける前にファイルを削除するか、選択するファイルを減らしてください。
+
+ui-context-refresh-all-avatars = すべてのアバターを再読み込み
+
+avatar-reload-all-start = { $count }人のアバターをバックグラウンドで再読み込みしています。ベイク、装着物、テクスチャ、メッシュを再取得します。
+
+avatar-reload-all-complete = すべてのアバターを再読み込みしました。外観の読み込み完了まで数秒かかる場合があります。
+
+avatar-reload-all-busy = すべてのアバターはすでに再読み込み中です。
+
+avatar-reload-all-empty = 再読み込みできるアバターがいません。
+
+ui-login-thor-name = TT+
+
+dev-toolbox-j8 = ＩＫの状態
+
+dev-toolbox-what-j8 = ローカルＩＫの受信、起動、対象の解決状況
+
+ui-chat-latest = 最新のメッセージへ移動
+
+build-ui-texture-trouble = トラブル
+
+ui-env-editor-weather-note = この空の時点の天気です（TT+ の「リージョンに天気を任せる」を使うビューア向け）。デイサイクルでは前後のキーフレームと色と同じように混ざり、天気が変わる間隔はデイサイクルが決めます。天気のない空は晴れて穏やかです。天気は空の名前の末尾にコードとして保存され、他のビューアでは名前の一部として表示されます。
+
+ui-env-editor-weather-enable = この空で天気を決める
+
+ui-env-editor-weather-chance = 確率
+
+ui-env-editor-weather-chance-tip = 各期間に雨（または雪）が降る確率
+
+ui-env-editor-weather-window = 間隔
+
+ui-env-editor-weather-window-tip = 各期間の長さ。期間ごとに降るかどうかが決まり、次の期間へ数分かけて移り変わります
+
+ui-env-editor-weather-minutes = { $n }分
+
+ui-env-editor-weather-hours = { $n }時間
+
+ui-env-editor-weather-amount-from = 最も弱い
+
+ui-env-editor-weather-amount-to = 最も強い
+
+ui-env-editor-weather-seed = シード
+
+ui-env-editor-weather-seed-tip = ０：リージョン自身のシードで、リージョンごとに天気が異なります。それ以外の数：同じコードが使われる場所では同じ天気になり、区画やリージョンで空を共有できます
+
+ui-env-editor-weather-code = 名前のコード
+
+ui-env-editor-weather-name-cut = 天気コードを入れるために名前を短くしました
+
+ui-env-editor-weather-preview = プレビュー
+
+ui-env-editor-weather-preview-tip = エディタを開いている間、設定した確率でこの天気をあなたの画面だけに表示します
+
+ui-env-editor-weather-falling = 今降らせる
+
+ui-env-editor-weather-falling-tip = 確率に関係なく、今いちばん強く降らせます
+
+ui-day-editor-weather-tip = 一日の天気スケジュール：各空の TT+ の天気（キーフレームの「TT+ の天気」タブ。天気のあるキーフレームの下に点が付きます）がその時の天気を決め、色と同じようにキーフレームの間で混ざります。ここでは、天気が変わる間隔と、全員に同じ天気を見せるシードを設定します
+
+ui-context-script-info = スクリプト情報
+
+script-fold-lines = 行
+
+ui-options-aurora-portal-sources = ポータルを表示する相手
+
+ui-options-aurora-portal-sources-help = 他の住人がTT+ブリッジで近くに開いたポータルです。自分のポータルと、移動先からの帰り道は常に表示されます。フレンドではない人のポータルを初めて通り抜けるときは、移動する前に確認します。グループの場合、グリッドがその住人を自分のグループのいずれかに載せていれば（プロフィールまたは読み込まれたメンバー一覧）、対象になります。
+
+ui-options-aurora-portal-sources-nobody = なし
+
+ui-options-aurora-portal-sources-friends = フレンド
+
+ui-options-aurora-portal-sources-groups = フレンドと自分のグループ
+
+ui-options-aurora-portal-sources-everyone = 全員
+
+ui-options-plate-click-help = 他の人のプレートを左クリックしたときの操作。カーソルが手の形になります。
+
+search-aurora-clear = クリア
+
+poser-privacy = 自分のアバターのポーズを依頼できる人
+
+poser-privacy-hint = ローカルの撮影用ポーズには、セッションごとにあなたの明示的な同意が必要です。
+
+poser-policy-everyone = 全員
+
+poser-policy-friends = フレンド
+
+poser-policy-nobody = 誰もいない
+
+poser-consent-request = { $distance }ｍ離れた{ $name }が、あなたのアバターにポーズをとらせたいと言っています
+
+poser-consent-explanation = そのポーズはその人にしか見えません。その人はこのポーズのあなたの写真を撮るかもしれません。同意はどちらかがリージョンを離れるかログアウトすると終了し、いつでも取り消せます。リクエストは60秒で期限切れになります。
+
+poser-consent-block = この住人からのリクエストを停止
+
+poser-consent-refuse = 拒否
+
+poser-consent-accept = このセッションで受け入れる
+
+poser-consent-reminder = { $name }は、あなたのアバターにポーズをとらせることができます
+
+poser-consent-withdraw = 同意を取り消す
+
+ik-edit-local = ローカルプレビュー・このウィンドウを開いている間、アニメーションは固定されます。
+
+ik-edit-pole-offset = 曲げの目標・目標プリムに対する相対位置（ｍ）
+
+ik-edit-chain = ＩＫ・長さを維持
+
+ik-edit-direct = このボーンを移動
+
+ik-edit-contact-settings = オフセットと接触
+
+ik-inspector-pose = ポーズ
+
+ik-inspector-target-frame = 目標の座標系
+
+ik-inspector-target-offset = 目標のオフセット
+
+ik-inspector-chain = ＩＫの設定
+
+ik-binding-filter = ボーンまたは目標を検索
+
+ik-binding-clear-filter = 検索をクリア
+
+ik-binding-no-match = 一致するものはありませんでした
+
+ik-copy-done = コピーしました
+
+ik-smoothing-global = プロファイルの平滑化
+
+ik-smoothing-global-hint = これらの時間は、このプロファイルの現在と新しいバインドに適用されます。接触距離はバインドごとに個別です。ＩＫを有効にするタイミングはオブジェクトのスクリプトが決めます。
+
+ik-smoothing-mixed = インポートした時間が異なります：平滑化を編集すると、すべてのバインドにこれらの値が適用されます。
+
+ik-activation-distance = 接触距離
+
+ik-activation-distance-hint = ＩＫを開始する前の、アニメーションされたボーンの接触点と目標との最大距離。0は無制限です。有効になると、解放されるまで接触は有効のままです。
+
+ik-activation-in = 有効化
+
+ik-activation-out = 解放
+
+ik-activation-smooth-hint = 滑らかな遷移の時間（秒）。0では影響がすぐに変わります。再開すると常に前の補正を破棄して新たに有効化を始めます。
+
+ik-edit-copy-data-hint = ＬＳＬスクリプトに貼り付けられる string RIG = "…"; の宣言をコピーします。バインドされたボーン、仮想コントロール、オフセット、影響、回転の追従、アニメーションを含みます。
+
+ik-edit-pick = 目標プリムを選択…
+
+ik-edit-picking = 目標プリムをクリック・ここをクリックでキャンセル
+
+ik-edit-target-name = スクリプトのコピー用のリンク名（任意）
+
+ik-edit-target-lost = 目標はもう利用できません。
+
+ik-edit-invalid = エクスポートするには、接触点が0.3ｍ以内、目標のオフセットが64 m以内である必要があります。
+
+ik-edit-offsets = プリムのオフセット：位置（ｍ）／回転（ＸＹＺＷ）。
+
+ik-edit-bindings = ボーン／目標のバインド
+
+ik-edit-bind = このボーンを目標にバインド
+
+ik-edit-unbind = バインドを削除してボーンを解放
+
+ik-edit-export-limit = スクリプトは１つの構成につき最大４つのバインドをサポートします。
+
+ik-edit-bindings-hint = 保存された関連付けはまだありません。
+
+ik-edit-tab-bindings = バインド
+
+ik-edit-tab-projects = プロジェクト
+
+ik-edit-animation-priority = アセットの優先度：{ $priority }
+
+ik-graph-tab = 操作
+
+ik-graph-source = スクリプトのソース
+
+ik-graph-object-root = オブジェクトのルート
+
+ik-graph-prim = プリム
+
+ik-graph-bone = ボーン
+
+ik-graph-node = 仮想コントロール
+
+ik-graph-use-picked = 編集中のプリムを使用
+
+ik-graph-link-name = 一意のリンク名（外部ＵＵＩＤの場合は空欄）
+
+ik-graph-link-name-hint = 名前はスクリプトのソース内のリンクを解決します。外部のプリムをＵＵＩＤで追跡する場合は空欄にしてください。
+
+ik-graph-self = 自分のアバター
+
+ik-graph-avatar-id = アバターのＵＵＩＤ（空欄＝自分）
+
+ik-graph-target = 目標を追従
+
+ik-graph-cycle = 階層が無効か、循環依存があります。影響を受ける拘束は解放されます。
+
+ik-graph-add = コントロールを追加
+
+ik-graph-delete = ブランチを削除
+
+ik-graph-control-name = コントロール{ $number }
+
+ik-graph-parent = 親
+
+ik-graph-offset = 親に対する位置／回転（度）
+
+ik-graph-motion = コントロールのアニメーション
+
+ik-graph-pause = 一時停止
+
+ik-graph-play = 再生
+
+ik-graph-rewind = 巻き戻し
+
+ik-graph-auto-key = 自動キー
+
+ik-graph-static = 静的
+
+ik-graph-keys = キーフレーム
+
+ik-graph-function = 関数
+
+ik-graph-duration = 期間
+
+ik-graph-once = 1回
+
+ik-graph-loop = ループ
+
+ik-graph-ping-pong = 往復
+
+ik-graph-add-key = 現在の時刻にキー
+
+ik-graph-remove-key = キーを削除
+
+ik-graph-key-delta = キーの移動／回転の差分（度）
+
+ik-graph-curve = 次のキーへのカーブ
+
+ik-graph-position-amplitude = 位置の振幅（メートル）
+
+ik-graph-rotation-amplitude = 回転の振幅（度）
+
+ik-graph-phase = 位相
+
+ik-graph-external-control = メインスクリプトの有効化を待つ
+
+ik-graph-export-invalid = 目標、階層、エクスポートのサイズ（最大でバインド16、コントロール16、キー64、8192バイト）を確認してください。
+
+ik-curve-step = ステップ
+
+ik-curve-linear = リニア
+
+ik-curve-smooth = スムーズ
+
+ik-curve-bezier = ベジェ
+
+ik-function-sine = サイン
+
+ik-function-triangle = 三角形
+
+ik-function-saw = のこぎり波
+
+ik-function-pulse = パルス
+
+ik-function-ramp = ランプ
+
+ik-graph-demo-anchor = グリップのアンカー
+
+ik-graph-demo-control = アニメーションするハンドルのコントロール
+
+ik-graph-bound-offset = バインドされた目標のオフセット：位置／回転（度）
+
+ik-graph-placement = 配置
+
+ik-edit-prim-edit-hint = ＩＫとオブジェクトの編集は同時に開いておけます。シーン内の目標を選ぶか、編集で選択した１つのプリムを使ってください。
+
+ik-links-selected = 選択したボーン：{ $bone }
+
+ik-links-options = オプション
+
+ik-edit-prim-name-pending = プリム（名前を読み込んでいます…）
+
+ik-links-bind-prim = プリムにバインド
+
+ik-links-bind-bone = ボーンにバインド
+
+ik-links-source-hint = スケルトンのボーンをクリックして元を選択します。
+
+ik-links-add = 関連付けを追加
+
+ik-links-pick-prim = プリムを選択
+
+ik-links-pick-bone = ボーンを選択
+
+ik-links-repick-prim = プリムを選択し直す
+
+ik-links-repick-bone = ボーンを選択し直す
+
+ik-links-pick-prim-hint = 目標のプリムをクリックしてください。元のボーンは選択されたままです。
+
+ik-links-pick-bone-hint = 自分のスケルトンの目標のボーンをクリックしてください。元のボーンは選択されたままです。
+
+ik-links-current-target = 目標：{ $target }
+
+ik-links-use-edited = 編集中のプリムを使用：{ $name }
+
+ik-links-pose-details = ポーズの調整／詳細設定
+
+ik-links-invalid-target = 別の目標を選んでください：利用できないか、依存の循環が発生します。
+
+ik-edit-tab-virtual = 仮想ボーン
+
+ik-edit-edit-target = 目標を編集
+
+ik-edit-script-section = スクリプトのＩＫ
+
+ik-edit-ignore-scripts = 編集中はスクリプトのＩＫを無視
+
+ik-edit-ignore-scripts-hint = 編集中、受信したスクリプトの拘束をローカルで非表示にします。実行中のスクリプトは動作を続け、エディタを閉じると現在の効果が戻ります。
+
+ik-edit-import-scripts = 有効なスクリプトのバインドをインポート
+
+ik-seat-waiting = オブジェクトのＩＫデータを待っています…
+
+ik-seat-receiving = ＩＫデータを受信しています…
+
+ik-seat-applied = データを適用しました：{ $bindings }件のバインド、{ $nodes }箇所の仮想ボーン。
+
+ik-seat-timeout = 完全なレスポンスを受信できませんでした。オブジェクトに現在のＩＫスクリプトが含まれているか確認して、再試行してください。
+
+ik-seat-inactive = スクリプトのＩＫは無効です。編集用にデータを読み込みました。
+
+# Named IK authoring projects
+ik-profile-default = 新しいＩＫプロファイル
+
+ik-profile-numbered = { $name }（{ $number }）
+
+ik-profile-copy-binding = バインドをコピー
+
+ik-profile-title = ＩＫプロファイル
+
+ik-profile-add = 新しいＩＫプロファイルを作成
+
+ik-profile-duplicate = プロファイルを複製
+
+ik-profile-delete = プロファイルを削除
+
+ik-profile-name = 名前
+
+ik-profile-paste-binding = バインドを貼り付け
+
+ik-profile-invalid = プロファイルまたはバインドが無効か、大きすぎます。名前、上限、クリップボードのデータを確認してください。
+
+ik-profile-animations = ベースアニメーション
+
+ik-project-title = プロジェクト
+
+ik-project-invalid = 無効またはサポートされていないＩＫプロジェクトです（最大64 KiB）。
+
+ik-project-save = プロジェクトをファイルに保存
+
+ik-project-file-export = ファイルをエクスポート
+
+ik-project-open = プロジェクトファイルを開く
+
+ik-project-notecard-save = インベントリにプロジェクトのノートカードを作成
+
+ik-project-notecard-open = インベントリのノートカードからプロジェクトを開く
+
+ik-project-notecard-search = プロジェクトのノートカードを検索
+
+ik-project-restore = ローカルの下書きを復元
+
+ik-project-saved = プロジェクトを保存しました。
+
+ik-project-loaded = プロジェクトを読み込みました。
+
+ik-project-notecard-saved = インベントリにプロジェクトのノートカードを作成しました。
+
+ik-project-timeout = インベントリからの応答がありません。再試行してください。
+
+ik-project-keep = 現在のプロジェクトを維持
+
+ik-profile-rename = プロファイルの名前を変更
+
+# Named IK project library
+ik-library-title = ＩＫプロジェクト
+
+ik-library-default = 新しいＩＫプロジェクト
+
+ik-library-new = 新しいＩＫプロジェクトを作成
+
+ik-library-open = ＩＫプロジェクトを読み込む
+
+ik-library-import = ＩＫプロジェクトをインポート
+
+ik-library-create = 作成
+
+ik-library-copy = 複製
+
+ik-library-rename = このプロジェクトの名前を変更
+
+ik-library-duplicate = このプロジェクトとそのすべてのプロファイルを複製
+
+ik-library-save = このプロジェクトをローカルに保存
+
+ik-library-reload = 保存したプロジェクトを再読み込み
+
+ik-library-loading = ＩＫプロジェクトを読み込んでいます…
+
+ik-library-limit = ローカルのライブラリは最大１２８個のプロジェクトを保持します。それ以上はファイルに保存してください。
+
+ik-library-duplicate-name = この名前のプロジェクトはすでにあります。別の名前を選んでください。
+
+ik-library-search = プロジェクトを検索
+
+ik-library-notecard = ノートカード
+
+ik-library-delete-confirm = ローカルのプロジェクトから「{ $name }」を削除しますか？
+
+ik-library-delete-confirm-button = プロジェクトを削除
+
+ik-library-deleted = ローカルのプロジェクトを削除しました。
+
+# IK project object designation
+ik-project-target = ターゲットのオブジェクト
+
+ik-project-target-none = 未選択
+
+ik-project-target-pick = オブジェクトを選択
+
+ik-project-target-edited = 編集中のオブジェクトを使用
+
+ik-project-target-hint = 着用中の装着物を含め、オブジェクトまたはそのプリムのいずれかをクリックしてください。Escapeでキャンセルします。
+
+ik-project-target-missing = オブジェクトは利用できません。名前付きのプリムを再接続するには、置き換えるオブジェクトを選択してください。
+
+ik-project-target-unresolved = 名前付きのターゲット{ $count }個が未解決です：プロパティの待機中か、このオブジェクト内で名前がないか重複しています。
+
+# New IK project sources
+ik-project-new-blank = 空のプロジェクト…
+
+ik-project-new-object = オブジェクトまたは装着物から…
+
+ik-project-new-file = ローカルファイルをインポート…
+
+ik-project-new-notecard = ノートカードをインポート…
+
+ik-object-pick-hint = オブジェクトまたは着用中の装着物をクリックすると、そのＩＫデータからプロジェクトを作成します。Escapeでキャンセルします。
+
+ik-object-cancelled = インポートをキャンセルしました：選択したオブジェクトはもう利用できません。
+
+portal-private = プライベートなポータル
+
+portal-drop-friends = 自分とフレンド用のポータルを開く · Shiftを押すと公開
+
+portal-drop-public = 公開のポータルを開く · Shiftを離すとフレンドのみ
+
+portal-access = このポータルを使える人
+
+portal-everyone = 全員
+
+portal-friends = フレンドのみ
+
+portal-group = グループのメンバーのみ
+
+portal-select-group = 自分のグループを1つ選択
+
+portal-bridge-required = ポータルを共有するにはTT+ブリッジの準備ができている必要があります。
+
+portal-share-failed = ブリッジがポータルの変更を共有できませんでした。他のユーザのコピーは自動的に期限切れになります。
+
+portal-restricted = アクセス権がありません
+
+portal-cross-title = このポータルを通り抜けますか？
+
+portal-cross-text = { $name }がこのポータルを開きました。行き先は{ $destination }です。
+
+portal-cross-go = 移動
+
+ui-weather = 天気
+
+ui-weather-precipitation-tip = 空から降るもの（自分の表示のみ）
+
+ui-env-editor-northern-lights-tip = この空の夜にオーロラが出ます（リージョンに天気を任せているビューアで）。空に合わせて現れ、消えていきます。コードは３文字長くなります
+
+ui-weather-follow-region-tip = リージョンの設定に戻す：天気をリージョンに任せます（「リージョンに天気を任せる」をオンにします）。リージョンが天気を設定していない場所では晴れになります
+
+ui-weather-follow-region-on-tip = リージョンの天気に従っています。オフにするには TT+ の天気ウィンドウで「リージョンに天気を任せる」を切り替えてください
+
+ui-weather-region = リージョンに天気を任せる
+
+ui-weather-source-preview = 環境エディタが空の天気をプレビュー中です。閉じるとこの設定に戻ります。
+
+ui-weather-source-my-sky = 自分に適用した空が天気を決めています。共有環境に戻るとこの設定に戻ります。
+
+ui-weather-source-region = このリージョンが天気を決めています。自分の天気を使うとこの設定に戻ります。
+
+ui-weather-source-use-mine = 自分の天気を使う
+
+ui-weather-source-none = 天気はリージョンが決めますが、このリージョンは天気を決めていないため、ここは晴れです。自分の天気を使うとこの設定に戻ります。
+
+ui-weather-region-tip = 環境に TT+ の天気コードがあるリージョンや区画が、雨、雪、風、雷を決めます。許可した人は全員、同じ時に同じ天気を見ます。天気を決めていないリージョンでは晴れになります
+
+ui-chat-translate-short = IT ↔ EN
+
+ui-chat-translate-private-hint = この会話だけを翻訳します。初期設定ではオフです。
+ui-chat-translate-conference-hint = この会議だけを翻訳します。全員に共通言語でメッセージを送信します。初期設定ではオフです。
+
+ui-chat-translation-in-progress = 翻訳中…
+
+ui-chat-translation-glossary = 個人用辞書
+
+ui-chat-translation-glossary-hint = SL=Second Life; AO=アニメーションの上書き
+
+ui-chat-translation-diagnostics = ローカル診断
+
+ui-chat-translation-status-errors = サービス · エラーの記録あり
+ui-chat-translation-status-waiting = サービス · 翻訳待ち
+ui-chat-translation-status-ok = サービス · エラーの記録なし
+ui-chat-translation-no-data = —
+ui-chat-translation-speed = 平均速度 · { $value }
+ui-chat-translation-reliability = 推定信頼度 · { $value }
+ui-chat-translation-reliability-hint = 翻訳の失敗と品質による再試行に基づくローカル指標です。文体の評価ではありません。5件以上のリクエスト後に表示します。
+ui-chat-translation-details = 技術的な詳細
+
+ui-chat-translation-original-label = 入力した文
+ui-chat-translation-result-label = 翻訳
+ui-chat-translation-retry = 翻訳を再試行
+ui-chat-translation-retry-send = 翻訳を再試行して送信
+ui-chat-translation-outgoing-timing = 送信 · 待機 { $queue } · サービス { $service }
+ui-chat-translation-incoming-timing = 受信 · 待機 { $queue } · サービス { $service }
+ui-chat-translation-direction-health = { $completed } 件確認 · エラー { $errors } · 通信再試行 { $retries } · 品質再試行 { $quality }
+ui-chat-translation-outgoing-speed = 送信の平均 · { $value }（{ $count } 件）
+ui-chat-translation-incoming-speed = 受信の平均 · { $value }（{ $count } 件）
+ui-chat-translation-outgoing-reliability = 送信の信頼度 · { $value }
+ui-chat-translation-incoming-reliability = 受信の信頼度 · { $value }
+ui-chat-translation-outgoing-percentiles = 送信：通常 { $median } · 95% が { $p95 } 以内
+ui-chat-translation-incoming-percentiles = 受信：通常 { $median } · 95% が { $p95 } 以内
+ui-chat-translation-percentiles-hint = 通常は直近5件以上、95%は直近20件以上の成功例から算出（最大128件）。
+ui-chat-translation-last-error = 最後のエラー · { $time } · { $category }
+ui-chat-translation-error-not-configured = 翻訳が未設定
+ui-chat-translation-error-authentication-short = API キーが無効
+ui-chat-translation-error-rate-short = リクエスト制限
+ui-chat-translation-error-refused-short = リクエストが拒否されました
+ui-chat-translation-error-service-short = サービス利用不可
+ui-chat-translation-error-network-short = 接続が中断されました
+ui-chat-translation-error-response-short = 無効な翻訳
+
+ui-chat-translation-diagnostics-activity = リクエスト: { $requests }  ·  キャッシュ: { $cache }  ·  イタリア語をスキップ: { $skipped }  ·  バイパス: { $bypassed }
+
+ui-chat-translation-diagnostics-performance = 平均: { $ms } ms  ·  ネット再試行: { $retries }  ·  品質再試行: { $quality }  ·  エラー: { $errors }
+
+ui-chat-translation-diagnostics-tokens = トークン: 入力 { $input } / 出力 { $output }  ·  推定節約: { $saved }
+
+tt-network-retry = 翻訳できません。接続を確認して再試行してください。
+
+ui-chat-translation-error-rate-limit = TT+ が一時的に翻訳リクエストを制限しました。
+
+ui-chat-translation-error-authentication = 翻訳サービスの認証に失敗しました。
+
+ui-chat-translation-error-refused = TT+ がこの翻訳リクエストを拒否しました。
+
+ui-chat-translation-error-response = TT+ が使用できない翻訳を返しました。
+
+ui-chat-translate-language-english = 英語
+
+ui-chat-translate-language-german = ドイツ語
+
+ui-chat-translate-language-spanish = スペイン語
+
+ui-chat-translate-language-russian = ロシア語
+
+ui-chat-translate-language-polish = ポーランド語
+
+ui-chat-translate-language-portuguese = ポルトガル語
+
+ui-chat-translate-language-french = フランス語
+
+ui-chat-translate-language-turkish = トルコ語
+
+ui-chat-translate-language-greek = ギリシャ語
+
+
+app-im-translation-receive-failed = 翻訳は一時的に利用できません。元のメッセージは表示されています。
+
+ui-chat-translate-language-italian = イタリア語
+
+ui-chat-translation-my-language = 自分の言語
+
+ui-chat-translation-contact-language = 相手の言語
+ui-chat-translation-conference-language = 会話の共通言語
+
+ui-chat-translation-my-gender = 自分の文法上の性
+
+ui-chat-translation-contact-gender = 相手の文法上の性
+
+ui-chat-translation-gender-unspecified = 指定なし
+
+ui-chat-translation-gender-male = 男性
+
+ui-chat-translation-gender-female = 女性
+
+ui-chat-translation-tone = 送信する文の口調
+
+ui-chat-translation-tone-adaptive = 自動
+
+ui-chat-translation-tone-aggressive = 強気
+
+ui-chat-translation-tone-gentle = 優しい
+
+ui-chat-translation-tone-flirt = 親密
+
+ui-chat-translation-tone-comic = ユーモラス
+
+ui-chat-translation-tone-custom = カスタム
+
+ui-chat-translation-custom-hint = この相手への話し方を入力
+
+ui-chat-translation-glossary-source = 元の単語または語句
+
+ui-chat-translation-glossary-target = 希望する訳語
+
+ui-chat-translation-glossary-add = 追加
+
+ui-chat-translation-glossary-list = 一覧
 phototools-tab-dof-glow = 被写界深度とグロー
 phototools-lights-shadows = ライトと影の設定
 phototools-ambient-occlusion = アンビエントオクルージョンの設定
@@ -17614,6 +18277,70 @@ ao-cycle-off = オフ
 ao-switches-every = { $time }ごとに切り替え
 ao-tile-swimming = 水泳
 ao-tile-water-walk = 水上歩行
+
+
+# Private AuroraTT translator health and session usage.
+translator-panel-title = 翻訳：状態と使用量
+translator-check-running = 翻訳サービスを確認中…
+translator-check-explanation = テストではクレジットを消費する場合があります。チャットには送信しません。
+translator-auto = 自動
+translator-preview = 送信前にプレビュー
+translator-check-button = 翻訳サービスをテスト
+translator-check-configure = キーが未設定の場合は、ビューアのフォルダーで aurora-translator.exe --configure を実行し、別の非表示入力画面で入力してください。キーの変更後は再テストしてください。
+translator-session-title = このビューアのセッション
+translator-session-completed = 測定したチャット翻訳：受信 { $incoming } 件 · 送信 { $outgoing } 件
+translator-session-calls = サービスの成功応答：{ $calls } 件 · テスト要求：{ $checks } 件
+translator-session-savings = 回避したリクエスト：メモリ { $cache } 件 · 変更不要 { $bypass } 件 · 自分の言語 { $language } 件
+translator-session-tokens = 報告されたトークン：入力 { $input } · 出力 { $output } · 思考 { $thought } · キャッシュ入力 { $cached }（入力に含む）
+translator-session-estimated = 回避した原文トークンの推定数：{ $saved }
+translator-session-time = サービスの平均応答：{ $ms } ms · 翻訳エラー { $errors } 件 · 報告された再試行 { $retries } 件
+translator-session-scope = ビューアを閉じるとカウンターはリセットされます。トークンには成功したプロフィール翻訳とテストを含みます。失敗や破棄された試行のトークンは含まれない場合があります。節約数は原文のみの推定です。請求額や残り割り当てではありません。プロジェクトの使用量、上限、請求は Google AI Studio で確認してください。
+translator-studio-button = Google AI Studio の使用量を開く
+translator-check-missing = 翻訳コンポーネントがありません。aurora-translator.exe をビューアと同じフォルダーに置いてください。
+translator-demo-notice = オフラインデモ：状態と使用量は模擬データです。サービスに接続しません。
+
+# Private translator controls, numeric daily history and held-message recovery.
+translator-status-button = 翻訳の状態
+translator-held-title = 未送信のメッセージ
+translator-held-explanation = 翻訳に失敗しました。この原文は送信されていません。以下から操作を選んでください。
+translator-held-retry = 翻訳を再試行
+translator-held-original = 原文を送信
+translator-original-confirm = 翻訳せずに送信しますか？以下の原文だけが送信されます。編集中の下書きは別に保持されます。
+translator-original-send-confirm = 原文の送信を確定
+translator-cost-title = 推定費用（ユーロ）
+translator-cost-summary = セッション { $session } · 本日 { $today } · 今月 { $month }
+translator-cost-month = 今月 · 翻訳単価 { $mean } · TT+ キャッシュ節約額 { $saved } · 月末予測 { $forecast }
+translator-cost-partial = * モデルまたはトークン数が不明な応答を除いています。
+translator-cost-scope = 2026年12月17日の標準料金 · 1ユーロ = 1.0711米ドル。計測済みの成功した応答のみ。税と割引を除外。本日を含む経過日数から予測。
+translator-digits = 原文の数字を確認してください
+translator-recovered = 自動再試行済み · 意味を確認してください
+translator-history-title = 日別の使用履歴
+translator-history-scope = 現地の日付で最大366日分の利用日を表示します。この更新以降のサービス成功応答と失敗した処理を集計し、スキップとメモリ内の再利用は除きます。保存するのは日付と数値の合計だけで、本文や相手の識別情報は保存しません。同時に起動した他のビューアーの分は再起動後に表示されます。トークンの制限は上のセッション集計と同じです。
+translator-history-counts = 翻訳成功：受信 { $incoming } · 送信 { $outgoing } · プロフィール { $profiles } · テスト { $checks } · エラー { $errors }
+translator-history-loading = ローカル履歴を読み込み中…
+translator-history-empty = 使用履歴はまだありません。
+translator-history-failed = 履歴の一部を読み込みまたは保存できませんでした。表示された合計は不完全な可能性があります。
+app-im-translation-held = 翻訳を利用できません。メッセージは未送信です。保留中のメッセージ画面で翻訳の再試行または原文の送信を選んでください。
+translator-held-entry = 保留中のメッセージ { $number }
+translator-held-recipient = 送信先：{ $name }
+translator-available = 翻訳を利用できます
+translator-disabled = 翻訳は無効です
+translator-problem = 翻訳で問題が発生しました
+ui-chat-translate-language-bulgarian = ブルガリア語
+ui-chat-translate-language-czech = チェコ語
+ui-chat-translate-language-croatian = クロアチア語
+ui-chat-translate-language-danish = デンマーク語
+ui-chat-translate-language-estonian = エストニア語
+ui-chat-translate-language-finnish = フィンランド語
+ui-chat-translate-language-irish = アイルランド語
+ui-chat-translate-language-latvian = ラトビア語
+ui-chat-translate-language-lithuanian = リトアニア語
+ui-chat-translate-language-dutch = オランダ語
+ui-chat-translate-language-romanian = ルーマニア語
+ui-chat-translate-language-slovak = スロバキア語
+ui-chat-translate-language-slovenian = スロベニア語
+ui-chat-translate-language-swedish = スウェーデン語
+ui-chat-translate-language-hungarian = ハンガリー語
 toolbar-item-source = インベントリのアイテム：{ $name }
 toolbar-item-place = このアカウントのインベントリ内で名前から探します：{ $folder }
 toolbar-item-missing = このアカウントの{ $folder }に「{ $name }」はありません。
@@ -18108,3 +18835,88 @@ import-li-reason-near = ダウンロードの重さで決まっています：�
 import-li-reason-download = ダウンロードの重さで決まっています：表示のためにビューアーが受信するデータです。
 import-li-reason-physics = 物理の重さで決まっています：衝突形状のシミュレーションが重くなっています。
 import-li-levels-head = ダウンロードの重さの内訳
+
+## AuroraTT+
+tt-now = たった今
+tt-profile-local = 出会った場所 · 自分だけに表示
+tt-activity = 利用状況
+tt-developer = 開発者
+tt-total = 翻訳数
+tt-received = 受信
+tt-sent = 送信
+tt-errors = エラー
+tt-response = 平均応答時間
+tt-recent = 過去7日間
+tt-logs = ログを開く
+tt-export = 統計をコピー
+tt-record = このセッションのメッセージ本文を端末に保存
+tt-pairs = 言語ペア
+tt-check = テストではクレジットを消費する場合があります。チャットには送信しません。
+tt-status = 翻訳ツール
+tt-calls = リクエスト
+tt-retry = 再試行
+tt-copied = 統計をコピーしました
+
+tt-license-title = ライセンス
+tt-license-code = アクティベーションコード
+tt-license-none = このPCにライセンスはありません
+tt-license-active = 有効
+tt-license-expired = 期限切れ
+tt-license-suspended = 停止中
+tt-license-revoked = 取り消し済み
+tt-license-empty = 利用上限に達しました
+tt-license-denied = コードが無効か、端末が許可されていません
+tt-license-unreachable = 翻訳サービスに接続できません。接続を確認して再試行してください。
+tt-license-expiry = 有効期限
+tt-license-left = 残りユニット
+tt-license-paused = サービス停止中
+
+tt-license-device-error = この端末を確認できません。
+
+tt-license-next = 次回の更新時
+tt-license-low = 残りクレジットが少なくなっています
+tt-license-soon = 3日以内に期限切れ
+tt-license-unlimited = 無制限
+tt-license-guide = PC 1台につきコードは1つです。全アバターでプランを共有します。期限が切れると翻訳だけが停止します。
+tt-license-estimate = 消費クレジットの目安
+tt-options-name = TT+ オプション
+tt-options-about = 翻訳、出会い、外観を管理します。
+tt-opt-chat = チャット翻訳
+tt-opt-chat-h = 有効なチャットや会議で翻訳します。オフでは原文を送信します。
+tt-opt-bio-h = プロフィールに翻訳ボタンと必要クレジットの目安を表示します。
+tt-opt-context = 会話の文脈
+tt-opt-context-h = 直近のメッセージから意味を判断します。
+tt-opt-glossary-h = 保存した用語をチャット翻訳に使います。
+tt-opt-preview-h = すべての相手への送信前に訳文を確認します。
+
+tt-opt-direct = 直接の交流のみ
+tt-opt-rain = マトリックスの雨
+tt-opt-rain-h = ログイン画面に文字が降る演出を表示します。
+tt-opt-activate = コードを有効化
+
+tt-release-ready = ダウンロードが完了しました。TT+ のすべてのウィンドウを閉じると更新されます。
+tt-release-required = 翻訳を続けるには更新が必要です。
+tt-update-retry = 更新できません。接続を確認して再試行してください。
+
+tt-up-installed = インストール済みのバージョン
+tt-up-available = 利用可能なバージョン
+tt-update-none = 更新はまだ公開されていません。
+tt-up-config = 更新の確認が設定されていません。
+tt-up-intro = 環境設定の「アップデート」からも TT+ のお知らせを確認して更新をダウンロードできます。
+tt-up-check = 更新を確認
+
+tt-news-important = 重要
+tt-news-maintenance = メンテナンス
+tt-news-offline = TT+ のお知らせを一時的に取得できません。
+
+tt-start-welcome = TT+ へようこそ
+tt-start-data = TT+ はメッセージやプロフィール、任意の文脈を外部 AI に送信します。
+tt-start-choice = 選択は TT+ オプションで変更できます。
+tt-start-how = 個人チャットで自分と相手の言語を選び、その会話の翻訳を有効にします。
+tt-start-skip = 翻訳なしで続ける
+tt-start-finish = 保存して続ける
+tt-official-site = 公式サイト
+tt-join-community = コミュニティに参加
+tt-explore-project = プロジェクトを見る
+
+tt-about-base = Aurora Viewer ベース

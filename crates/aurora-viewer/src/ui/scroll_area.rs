@@ -772,7 +772,7 @@ fn paint_bar(ui: &Ui, config: &Config, d: usize, geom: &Geom, axis: &Axis, offse
             } else {
                 widget.bg_fill
             };
-            painter.rect_filled(handle, radius, color);
+            painter.rect_filled(handle, handle.width().min(handle.height()) * 0.5, color);
         }
         Some(look) => {
             let active = dragging || hovering;

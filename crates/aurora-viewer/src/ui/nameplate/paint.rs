@@ -237,7 +237,7 @@ fn line(env: &Env<'_>, text: &str, format: TextFormat, max_width: f32) -> Arc<Ga
     crate::ui::bidi::galley(env.painter.ctx(), job, crate::ui::bidi::Base::Auto)
 }
 
-pub(super) fn face(env: &Env<'_>, level: Level, c: &Content, t: f32) -> Face {
+pub(super) fn face(env: &Env<'_>, level: Level, c: &Content, t: f32, flag: bool) -> Face {
     let _timed = crate::frame_profile::Scope::new("plates_face");
     let p = env.p;
     let m = Metrics::of(level, SCALE);
@@ -292,12 +292,15 @@ pub(super) fn face(env: &Env<'_>, level: Level, c: &Content, t: f32) -> Face {
         let tail = l.1.as_ref().map_or(Vec2::ZERO, |t| t.size());
         Vec2::new(l.0.size().x + tail.x, l.0.size().y.max(tail.y))
     };
-    let text = TextSize {
+    let mut text = TextSize {
         name: name_tail.as_ref().map_or(name.size(), |t| {
             Vec2::new(name.size().x + t.size().x, name.size().y.max(t.size().y))
         }),
         subs: [subs[0].as_ref().map(size), subs[1].as_ref().map(size)],
     };
+    if flag {
+        text.name.x += crate::ui::emoji::LanguageFlag::SPACE;
+    }
     let badges = super::badges(level, c);
     // the staff's tag, its letters in the mark's colors; not on the far pill
     let staff = c.mark.filter(|_| level != Level::Far).map(|mark| {
@@ -407,8 +410,8 @@ fn readable_name(mut name: Color32, background: Color32, ink: Color32) -> Color3
 pub(super) fn plate(env: &Env<'_>, tag: &Tag<'_>, st: &State, cache: &mut Cache) -> (Rect, Rect, Option<Rect>) {
     let c = &tag.content;
     let t = aurora::time(env.now, st.still);
-    let to = face(env, st.level, c, t);
-    let from = st.from.map(|level| (level, face(env, level, c, t)));
+    let to = face(env, st.level, c, t, tag.flag.is_some());
+    let from = st.from.map(|level| (level, face(env, level, c, t, tag.flag.is_some())));
     let far = |level: Level| if level == Level::Far { 1.0 } else { 0.0 };
     let (size, farness) = match &from {
         Some((level, f)) => (
@@ -778,6 +781,16 @@ fn contents(
         painter.add(shape);
     };
     text(&face.name, l.name);
+    if let Some(flag) = &tag.flag {
+        let line_width = face.name.size().x + face.name_tail.as_ref().map_or(0.0, |t| t.size().x);
+        let center = l.name
+            + origin
+            + Vec2::new(
+                line_width + crate::ui::emoji::LanguageFlag::SPACE - crate::ui::emoji::LanguageFlag::WIDTH * 0.5,
+                face.name.size().y * 0.5,
+            );
+        flag.paint(painter, tag.id, center, alpha);
+    }
     if let Some(tail) = &face.name_tail {
         // on the name's baseline, near enough: their bottoms level
         text(tail, l.name + Vec2::new(face.name.size().x, face.name.size().y - tail.size().y));

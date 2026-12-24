@@ -685,8 +685,10 @@ fn place_menu_content(ui: &mut egui::Ui, p: &Palette, icons: &Icons, panels: &mu
     }
     ui.add_space(6.0);
     // the SLURL, to copy
-    crate::ui::widgets::pills::field_frame(ui, p).show(ui, |ui| {
-        ui.set_width(MENU_WIDTH - 18.0);
+    let frame = crate::ui::widgets::pills::field_frame(ui, p);
+    let inner_width = MENU_WIDTH - frame.total_margin().sum().x;
+    frame.show(ui, |ui| {
+        ui.set_width(inner_width);
         ui.horizontal(|ui| {
             ui.spacing_mut().item_spacing.x = 7.0;
             crate::ui::widgets::glyph(ui, "link", p.muted, 14.0);

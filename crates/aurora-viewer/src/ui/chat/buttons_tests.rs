@@ -3232,6 +3232,47 @@ fn a_narrow_head_leaves_the_request_to_its_menu() {
     );
 }
 
+/// Even a narrow header keeps its switch and language pair beside status.
+#[test]
+fn a_narrow_private_head_keeps_translator_status_clear_of_the_contact_name() {
+    let mut h = H::new(ChatStyle::Aurora);
+    h.open(Some(BOB));
+    h.st.column.collapsed = true;
+    crate::ui::widgets::place_floater(&h.frames.ctx, "conversations", egui::pos2(10.0, 10.0), egui::vec2(460.0, 400.0));
+    // Let the column's width animation finish before checking its final layout.
+    for _ in 0..30 {
+        h.frame(Vec::new());
+    }
+    let names = h.shown(control_id("head-names")).expect("contact name remains available");
+    assert!(names.width() >= 12.0, "the compact control leaves room for the contact: {names:?}");
+    let pair = h
+        .texts
+        .iter()
+        .rev()
+        .find(|t| t.source.contains('↔'))
+        .expect("language pair stays in the header")
+        .rect;
+    assert!(pair.left() > names.right(), "header controls leave the contact name clear");
+    h.at(egui::pos2(pair.left() - 20.0, pair.center().y));
+    assert!(h.st.translation_enabled(BOB), "header switch remains directly usable");
+    h.at(egui::pos2(pair.left() - 20.0, pair.center().y));
+    assert!(!h.st.translation_enabled(BOB));
+    h.at(egui::pos2(pair.right() + 17.0, names.center().y));
+    assert!(h.st.translation_panel_open);
+    assert!(!h.st.take_translation_check());
+    h.st.translation_panel_open = false;
+    h.settle();
+    h.press(control_id("head-dots-filled"));
+    h.press_text(aurora_i18n::tr!("ui-call-add-people"));
+    assert!(
+        h.take().iter().any(|a| matches!(a,ConvAction::PickPeople(id) if *id==BOB)),
+        "the overflow keeps Add people available"
+    );
+    h.press(control_id("head-dots-filled"));
+    h.press_text(aurora_i18n::tr!("ui-chat-find-in-conversation"));
+    assert!(h.st.searches[&Some(BOB)].find.is_some(), "Find stays available in overflow");
+}
+
 /// The OOC shortcut uses the same send path in local chat, IMs, groups,
 /// conferences and detached panes. Other Alt chords leave the draft alone.
 #[test]

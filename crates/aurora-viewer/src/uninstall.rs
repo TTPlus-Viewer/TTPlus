@@ -242,6 +242,7 @@ pub enum Kind {
     /// The running viewers' status files (`instances.rs`).
     Instances,
     MediaPlugins,
+    TranslationUsage,
     /// The ffmpeg pack the Director's recording downloads
     /// (`director_ffmpeg::pack_root`).
     FfmpegPack,
@@ -358,6 +359,7 @@ pub fn folder_candidates(chosen_cache: &[PathBuf], transcripts: &[PathBuf], blen
         (Kind::Cache, crate::settings::default_cache_root()),
     ];
     out.extend(chosen_cache.iter().map(|dir| (Kind::ChosenCache, dir.clone())));
+    out.extend(crate::translation_usage::usage_folder().map(|dir| (Kind::TranslationUsage, dir)));
     out.push((Kind::Logs, crate::logging::logs_dir()));
     out.push((Kind::Instances, crate::instances::folder()));
     out.push((Kind::MediaPlugins, crate::settings::media_plugins_dir()));
@@ -447,6 +449,7 @@ pub fn kind_label(kind: Kind) -> &'static str {
         Kind::Settings => tr!("uninstall-kind-settings"),
         Kind::Cache => tr!("uninstall-kind-cache"),
         Kind::ChosenCache => tr!("uninstall-kind-chosen-cache"),
+        Kind::TranslationUsage => tr!("translator-history-title"),
         Kind::Logs => tr!("uninstall-kind-logs"),
         Kind::Instances => tr!("uninstall-kind-instances"),
         Kind::MediaPlugins => tr!("uninstall-kind-media-plugins"),

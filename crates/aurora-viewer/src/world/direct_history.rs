@@ -958,12 +958,37 @@ impl World {
         };
         let old: Vec<ChatLine> = s.lines.drain(..).collect();
         let mut history = history_lines.into_iter();
+        // A translated live IM can have an attached display-only companion
+        // while its plaintext transcript is still the original message.
+        // Keep one live occurrence when the archive returns that same line.
+        let mut matched_live = HashSet::new();
         // the rows of a line sent in parts share its index: placed once
         let mut placed = HashSet::new();
         for m in current.iter().rev() {
             if m.is_history {
                 if let Some(l) = history.next() {
-                    s.lines.push_back(l);
+                    let duplicate = old.iter().enumerate().any(|(i, live)| {
+                        if live.origin == Origin::Log
+                            || matched_live.contains(&i)
+                            || live.text != l.text
+                            || live.kind != l.kind
+                            || live.source != l.source
+                        {
+                            return false;
+                        }
+                        let near = live
+                            .time
+                            .duration_since(l.time)
+                            .or_else(|_| l.time.duration_since(live.time))
+                            .is_ok_and(|delta| delta.as_secs() <= 60);
+                        if near {
+                            matched_live.insert(i);
+                        }
+                        near
+                    });
+                    if !duplicate {
+                        s.lines.push_back(l);
+                    }
                 }
             } else if let Some(aurora_llsd::Llsd::Integer(i)) = m.extra.get(LINE_KEY)
                 && placed.insert(*i)

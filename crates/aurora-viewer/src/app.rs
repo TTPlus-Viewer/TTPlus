@@ -389,6 +389,7 @@ mod texture_library;
 mod texture_refresh;
 mod toolbar_items;
 mod toolbar_notecards;
+mod translator;
 mod ui_image_cache;
 mod ui_refine;
 mod uninstall;
@@ -404,6 +405,16 @@ mod world_look;
 mod worn_complete;
 mod worn_demo;
 mod worn_trace;
+
+fn translation_problem(failure: translator::Failure) -> ui::chat::TranslationProblem {
+    match failure {
+        translator::Failure::NotConfigured | translator::Failure::Authentication => ui::chat::TranslationProblem::Authentication,
+        translator::Failure::RateLimited => ui::chat::TranslationProblem::RateLimit,
+        translator::Failure::Refused => ui::chat::TranslationProblem::Refused,
+        translator::Failure::InvalidResponse => ui::chat::TranslationProblem::InvalidResponse,
+        translator::Failure::ServiceUnavailable | translator::Failure::Unavailable => ui::chat::TranslationProblem::Network,
+    }
+}
 
 enum Screen {
     Login,
@@ -596,9 +607,9 @@ const PAUSED_RESOLUTION_DIVISOR: u32 = 16;
 /// notifications), read from the branding folder: one file for the viewer,
 /// the README and the exe icon. Read through [`logo_png`]: as a const it
 /// was in the binary three times (one per module that reads it).
-static LOGO_PNG: &[u8] = include_bytes!("../../../assets/branding/aurora-logo.png");
+static LOGO_PNG: &[u8] = include_bytes!("../../../assets/branding/ttplus.png");
 
-/// The wolf logo, from its one copy above.
+/// The TT+ logo, from its one copy above.
 #[inline(never)]
 pub(crate) const fn logo_png() -> &'static [u8] {
     LOGO_PNG
@@ -645,6 +656,7 @@ pub struct App {
     /// The window's icon, kept for a window a GPU recovery opens.
     window_icon: Option<winit::window::Icon>,
     world: World,
+    translator: translator::Translator,
     bridge_runtime: crate::world::bridge::Bridge,
     /// The RLVa self-test (Dev Toolbox T1, development builds only).
     rlva_selftest: rlva_selftest::SelfTest,
@@ -1226,6 +1238,8 @@ pub struct App {
     snapshots: snapshot::Snapshots,
     /// The 360° snapshot window and its capture (`app/capture_360.rs`).
     capture_360: capture_360::Capture360,
+    /// Shared InterestList mode held by Area Search and the 360 capture.
+    interest_list_360: bool,
     inspect_ui: ui::inspect::InspectUi,
     area_search_ui: ui::area_search::AreaSearchUi,
     sound_explorer_ui: ui::sound_explorer::SoundExplorer,
@@ -2438,6 +2452,7 @@ impl App {
         let rlva_switch = crate::world::rlva::switch::Switch::new(settings.rlva_enabled);
         Ok(Box::new(App {
             area_search_ui: ui::area_search::AreaSearchUi::from_saved(&settings.area_search),
+            interest_list_360: false,
             settings,
             disk_cache,
             skin,
@@ -2467,6 +2482,7 @@ impl App {
                 }
                 w
             },
+            translator: translator::Translator::new(std::env::var("AURORA_DEMO").as_deref() == Ok("1")),
             bridge_runtime: Default::default(),
             rlva_selftest: Default::default(),
             native_anchor: Default::default(),
@@ -4528,7 +4544,9 @@ impl App {
         // and the conversation log's filter and selection
         self.conversation_log_ui = Default::default();
         self.chat_import_closed();
+        self.chat_ui.finish_translations();
         self.chat_ui = ChatUi::from_settings(&self.settings);
+        self.profile_ui.clear_bio_translations();
         self.ao_agent = uuid::Uuid::nil();
         self.appearance_ui = Default::default();
         self.shape_ui = Default::default();
@@ -4611,6 +4629,11 @@ impl App {
         }
         if let NetEvent::BridgeQueryReply { request, result } = ev {
             let _ = self.sync_bridge_queries();
+            if self.world.tag_languages.receive(request, &result, Instant::now()) {
+                self.bridge_runtime
+                    .query_reply(&self.world, result.as_ref().err().map(String::as_str), Instant::now());
+                return;
+            }
             if self.bridge_services.owns(request) {
                 let error = result.as_ref().err().map(String::as_str);
                 self.bridge_runtime.query_reply(&self.world, error, Instant::now());
@@ -5375,6 +5398,10 @@ impl App {
                 } else {
                     ui::emoji::recent::Recent::load(crate::settings::account_dir(&l.agent_id))
                 };
+                if !self.demo {
+                    self.chat_ui.load_translations(crate::settings::account_dir(&l.agent_id));
+                    self.profile_ui.load_bio_translations(crate::settings::account_dir(&l.agent_id));
+                }
                 // the bars drawn before this frame's copy of the choice
                 // find it already (no arrow flashing in or out at login)
                 self.chat_ui.recent_emojis.control = self.recent_emojis_control();
@@ -8647,6 +8674,7 @@ impl App {
         self.world.flush_social_history();
         // the recent emojis of a message sent just before
         self.chat_ui.recent_emojis.finish(Duration::from_secs(1));
+        self.chat_ui.finish_translations();
         // and the files handed to the save threads theirs (the settings, the
         // layout, the inventory cache…), before a restarted viewer reads
         // them; a disk that does not answer keeps the viewer 5 s at most
@@ -9255,10 +9283,18 @@ impl App {
         } else {
             crate::world::radar::sightings(&self.world)
         };
+        self.world.survey_encounters(&seen, Instant::now());
         let endpoint = self.sync_bridge_queries();
         if let Some(command) =
             self.bridge_services
                 .radar(&mut seen, self.settings.radar.enhance_by_bridge, endpoint.as_ref(), Instant::now())
+        {
+            self.send(command);
+        }
+        if let Some(command) = self
+            .world
+            .tag_languages
+            .poll(&seen, self.world.agent.position, endpoint.as_ref(), Instant::now())
         {
             self.send(command);
         }
@@ -12269,6 +12305,11 @@ impl App {
     }
 
     fn frame(&mut self, event_loop: &ActiveEventLoop) {
+        self.chat_ui.tt_paused = !self.settings.tt_chat;
+        self.chat_ui.tt_preview = self.settings.tt_preview;
+        self.chat_ui.tt_ignore_glossary = !self.settings.tt_glossary;
+        self.translator.set_context(self.settings.tt_context && self.settings.tt_chat);
+        self.profile_ui.tt_hide_bio = !self.settings.tt_bio;
         if self.demo_shirts.is_some()
             && let Some(g) = &mut self.gfx
         {
@@ -13421,6 +13462,31 @@ impl App {
         }
         self.update_voice();
         self.update_radar();
+        if self.demo
+            && self.frame_count == 720
+            && let Ok(mode) = std::env::var("AURORA_DEMO_ENCOUNTERS")
+        {
+            let id = self.world.demo_encounters();
+            self.panels.people = true;
+            self.panels.people_tab = ui::people::TAB_ENCOUNTERS;
+            match mode.as_str() {
+                "profile" => {
+                    if let Some(id) = id {
+                        self.panels.people = false;
+                        self.profile_ui.open(&mut self.world, id);
+                        self.profile_ui.demo(&self.egui_ctx, id, "6");
+                    }
+                }
+                "places" | "options" => self.people_ui.demo_places(mode == "options"),
+                "person" => {
+                    if let Some(id) = id {
+                        self.people_ui.show_encounters(id)
+                    }
+                }
+                "radar" => self.panels.people_tab = 0,
+                _ => {}
+            }
+        }
         self.update_bridge();
         self.update_rlva_selftest();
         self.shader_reload_notice();
@@ -17310,6 +17376,8 @@ impl App {
         self.demo_worn_steps();
         self.demo_derender_steps();
         self.demo_reload_avatar_steps();
+        self.sync_interest_list_mode();
+        self.update_avatar_reloads();
         self.demo_friends_only_steps();
         self.demo_social_menu_steps();
         self.demo_land_moderation();
@@ -18929,6 +18997,9 @@ impl App {
     /// template chooser in the browser, in place of the built-in form
     /// (disabled, see main.rs).
     fn open_issue_chooser(&self) {
+        if crate::links::NEW_ISSUE.is_empty() {
+            return;
+        }
         log::info!("bug report: opening the GitHub issue chooser");
         self.egui_ctx.open_url(egui::OpenUrl::new_tab(crate::links::NEW_ISSUE));
     }
@@ -18940,7 +19011,320 @@ impl App {
         self.egui_ctx.copy_text(aurora_version::version().to_owned());
     }
 
+    fn send_private_im(&mut self, to: uuid::Uuid, text: String) -> std::time::SystemTime {
+        if self.world.mutes.is_muted_id(&to) {
+            let name = self.world.legacy_name(&to).unwrap_or_else(|| self.world.social.name_of(&to));
+            self.world.unblock(to, &name, 0);
+            self.world.system_notice(
+                aurora_i18n::tr!("app-was-unblocked-because-you-sent-them-an-im", name = name.to_string()),
+                crate::world::notice_topics::Topic::People,
+            );
+        }
+        let time = self.world.own_im(to, &text);
+        self.send(NetCommand::SendIm { to, message: text });
+        time
+    }
+
+    fn send_translated_im(&mut self, to: uuid::Uuid, text: String, original: String, recovered: bool) {
+        self.translator.remember(to, None, &original, Some(&text));
+        if self.world.is_conference_session(&to) {
+            self.world.send_session_im(to, &text);
+            if let Some(line) = self
+                .world
+                .social
+                .ims
+                .iter()
+                .find(|im| im.other == to)
+                .and_then(|im| im.lines.back())
+                .filter(|line| line.kind.is_own() && line.text == text)
+            {
+                self.chat_ui
+                    .record_translation_pair(to, line.time, text, original, false, self.world.chat_log.cfg.log_im, recovered);
+            }
+            return;
+        }
+        let sent_at = self.send_private_im(to, text.clone());
+        self.chat_ui
+            .record_translation_pair(to, sent_at, text, original, false, self.world.chat_log.cfg.log_im, recovered);
+    }
+    fn update_translator(&mut self) {
+        #[cfg(feature = "auroratt-activation")]
+        if !self.demo {
+            ui::license::tick();
+            for message in ui::license::new_warnings() {
+                self.world.notifications.push(
+                    crate::world::notifications::Kind::Info,
+                    aurora_i18n::tr!("tt-license-title"),
+                    message.to_owned(),
+                    crate::world::notifications::Data::None,
+                );
+            }
+        }
+        if let Some(item) = self.chat_ui.take_approved_preview() {
+            self.send_translated_im(
+                self.world.resolved_conference_session(item.to),
+                item.text,
+                item.original,
+                item.recovered,
+            );
+        }
+        let category = |failure| match failure {
+            translator::Failure::NotConfigured => ui::chat::TranslationErrorCategory::NotConfigured,
+            translator::Failure::Authentication => ui::chat::TranslationErrorCategory::Authentication,
+            translator::Failure::RateLimited => ui::chat::TranslationErrorCategory::RateLimited,
+            translator::Failure::Refused => ui::chat::TranslationErrorCategory::Refused,
+            translator::Failure::ServiceUnavailable => ui::chat::TranslationErrorCategory::ServiceUnavailable,
+            translator::Failure::Unavailable => ui::chat::TranslationErrorCategory::Unavailable,
+            translator::Failure::InvalidResponse => ui::chat::TranslationErrorCategory::InvalidResponse,
+        };
+        if self.chat_ui.take_translation_check() {
+            if self.demo {
+                // Offline fixtures never read a credential or contact the service.
+                self.chat_ui.set_translation_health(ui::chat::TranslationHealth::Ready);
+            } else {
+                self.translator.check_service();
+            }
+        }
+        if !self.demo {
+            let health = match self.translator.health() {
+                translator::Health::Unchecked => ui::chat::TranslationHealth::Unchecked,
+                translator::Health::MissingCompanion => ui::chat::TranslationHealth::MissingCompanion,
+                translator::Health::Checking => {
+                    self.egui_ctx.request_repaint_after(Duration::from_millis(50));
+                    ui::chat::TranslationHealth::Checking
+                }
+                translator::Health::Ready => ui::chat::TranslationHealth::Ready,
+                translator::Health::Failed(failure) => ui::chat::TranslationHealth::Failed(category(failure)),
+            };
+            self.chat_ui.set_translation_health(health);
+        }
+        for message in self.world.take_translatable_ims() {
+            if self.chat_ui.translation_enabled(message.session) {
+                self.chat_ui.observe_language(message.session, &message.text);
+                if self.chat_ui.translation_source_language(message.session) == self.chat_ui.translation_language(message.session) {
+                    self.translator.note_language_skip();
+                    self.translator.remember(message.session, Some(message.time), &message.text, None);
+                    continue;
+                }
+                if translator::bypasses_translation(&message.text) {
+                    self.translator.note_bypass(&message.text);
+                    self.translator.remember(message.session, Some(message.time), &message.text, None);
+                    continue;
+                }
+                if self.chat_ui.translation_source_language(message.session) == "it" && translator::is_probably_italian(&message.text) {
+                    self.translator.note_language_skip();
+                    self.translator.remember(message.session, Some(message.time), &message.text, None);
+                    continue;
+                }
+                let source = self.chat_ui.translation_language(message.session);
+                let glossary =
+                    translator::contact_glossary(&translator::reverse_glossary(self.chat_ui.translation_glossary()), &message.from);
+                if self.translator.submit(
+                    translator::Purpose::Incoming {
+                        session: message.session,
+                        from: message.from,
+                        time: message.time,
+                    },
+                    message.text,
+                    source,
+                    self.chat_ui.translation_source_language(message.session),
+                    &glossary,
+                    &self.chat_ui.translation_style(message.session, false),
+                ) {
+                    self.chat_ui.translation_started(message.session);
+                }
+            }
+        }
+        for outcome in self.translator.take() {
+            match (outcome.purpose, outcome.translation) {
+                (translator::Purpose::ProfileBio { id }, result) => {
+                    self.profile_ui
+                        .bio_translation_done(id, &outcome.original, outcome.target, result.ok());
+                }
+                (translator::Purpose::Incoming { session, time, .. }, Ok(text)) => {
+                    let session = self.world.resolved_conference_session(session);
+                    self.chat_ui.translation_finished(session);
+                    self.chat_ui.translation_succeeded(session);
+                    self.chat_ui.translation_incoming_done(session, time);
+                    if self.chat_ui.translation_enabled(session) {
+                        let visible = self
+                            .world
+                            .social
+                            .ims
+                            .iter()
+                            .find(|im| im.other == session)
+                            .and_then(|im| im.lines.iter().find(|line| line.time == time))
+                            .map(|line| line.text.clone())
+                            .unwrap_or_else(|| outcome.original.clone());
+                        self.chat_ui.record_translation_body(
+                            session,
+                            time,
+                            visible,
+                            text,
+                            true,
+                            self.world.chat_log.cfg.log_im,
+                            outcome.recovered,
+                            Some(&outcome.original),
+                        );
+                    }
+                }
+                (translator::Purpose::Outgoing { to, retry, preview }, Ok(text)) => {
+                    let to = self.world.resolved_conference_session(to);
+                    self.chat_ui.translation_finished(to);
+                    self.chat_ui.translation_succeeded(to);
+                    self.chat_ui.translation_outgoing_done(to, retry);
+                    if preview || self.chat_ui.wants_preview(to) {
+                        self.chat_ui.queue_preview(ui::chat::TranslationPreview {
+                            to,
+                            text,
+                            original: outcome.original,
+                            recovered: outcome.recovered,
+                        });
+                    } else {
+                        self.send_translated_im(to, text, outcome.original, outcome.recovered);
+                    }
+                }
+                (translator::Purpose::Outgoing { to, retry, .. }, Err(failure)) => {
+                    let to = self.world.resolved_conference_session(to);
+                    self.chat_ui.translation_finished(to);
+                    self.chat_ui
+                        .translation_outgoing_failed(to, outcome.original.clone(), retry, translation_problem(failure));
+                    log::warn!("private IM outgoing translation failed: {failure:?}");
+                    // The held original lives in explicit recovery, never in the
+                    // composer where disabling translation could send it by Enter.
+                    self.world.system_notice(
+                        aurora_i18n::tr!("app-im-translation-held"),
+                        crate::world::notice_topics::Topic::People,
+                    );
+                }
+                (translator::Purpose::Incoming { session, from, time }, Err(failure)) => {
+                    let session = self.world.resolved_conference_session(session);
+                    self.chat_ui.translation_finished(session);
+                    self.chat_ui
+                        .translation_incoming_failed(session, time, from, outcome.original, translation_problem(failure));
+                    log::warn!("private IM incoming translation failed: {failure:?}");
+                    self.world.system_notice(
+                        aurora_i18n::tr!("app-im-translation-receive-failed"),
+                        crate::world::notice_topics::Topic::People,
+                    );
+                }
+            }
+        }
+        if self.translator.busy() {
+            self.egui_ctx.request_repaint_after(Duration::from_millis(50));
+        }
+        let diagnostics = self.translator.diagnostics();
+        let direction = |stats: translator::DirectionDiagnostics| ui::chat::TranslationDirectionDiagnostics {
+            completed: stats.completed,
+            latency_samples: stats.latency_samples,
+            average_ms: stats.average_ms,
+            average_queue_ms: stats.average_queue_ms,
+            average_service_ms: stats.average_service_ms,
+            network_retries: stats.network_retries,
+            median_ms: stats.median_ms,
+            p95_ms: stats.p95_ms,
+            errors: stats.errors,
+            quality_retries: stats.quality_retries,
+        };
+        let last_error = diagnostics.last_error.map(|(when, failure)| {
+            let category = match failure {
+                translator::Failure::NotConfigured => ui::chat::TranslationErrorCategory::NotConfigured,
+                translator::Failure::Authentication => ui::chat::TranslationErrorCategory::Authentication,
+                translator::Failure::RateLimited => ui::chat::TranslationErrorCategory::RateLimited,
+                translator::Failure::Refused => ui::chat::TranslationErrorCategory::Refused,
+                translator::Failure::ServiceUnavailable => ui::chat::TranslationErrorCategory::ServiceUnavailable,
+                translator::Failure::Unavailable => ui::chat::TranslationErrorCategory::Unavailable,
+                translator::Failure::InvalidResponse => ui::chat::TranslationErrorCategory::InvalidResponse,
+            };
+            (when, category)
+        });
+        if !self.demo {
+            if let Some(history) = self.translator.usage_history() {
+                self.chat_ui.set_translation_usage(history);
+            }
+            self.chat_ui.set_translation_diagnostics(ui::chat::TranslationDiagnostics {
+                successful_calls: diagnostics.successful_calls,
+                check_calls: diagnostics.check_calls,
+                thought_tokens: diagnostics.thought_tokens,
+                cached_tokens: diagnostics.cached_tokens,
+                requests: diagnostics.requests,
+                cache_hits: diagnostics.cache_hits,
+                language_skips: diagnostics.language_skips,
+                bypass_skips: diagnostics.bypass_skips,
+                estimated_tokens_saved: diagnostics.estimated_tokens_saved,
+                quality_retries: diagnostics.quality_retries,
+                errors: diagnostics.errors,
+                retries: diagnostics.retries,
+                average_ms: diagnostics.average_ms,
+                input_tokens: diagnostics.input_tokens,
+                output_tokens: diagnostics.output_tokens,
+                incoming: direction(diagnostics.incoming),
+                outgoing: direction(diagnostics.outgoing),
+                last_error,
+            });
+        }
+    }
+
+    fn retry_incoming_translation(&mut self, session: uuid::Uuid, time: std::time::SystemTime) {
+        if !self.chat_ui.translation_enabled(session) {
+            return;
+        }
+        let Some((from, text)) = self.chat_ui.translation_incoming_retry(session, time) else {
+            return;
+        };
+        let glossary = translator::contact_glossary(&translator::reverse_glossary(self.chat_ui.translation_glossary()), &from);
+        if self.translator.submit(
+            translator::Purpose::Incoming {
+                session,
+                from: from.clone(),
+                time,
+            },
+            text.clone(),
+            self.chat_ui.translation_language(session),
+            self.chat_ui.translation_source_language(session),
+            &glossary,
+            &self.chat_ui.translation_style(session, false),
+        ) {
+            self.chat_ui.translation_started(session);
+        } else {
+            self.chat_ui
+                .translation_incoming_failed(session, time, from, text, ui::chat::TranslationProblem::Network);
+        }
+    }
+
+    fn retry_outgoing_translation(&mut self, to: uuid::Uuid, id: u64) {
+        if !self.settings.tt_chat { return; }
+        let Some(text) = self.chat_ui.translation_outgoing_retry(to, id) else {
+            return;
+        };
+        let source = self.chat_ui.translation_source_language(to);
+        let target = self.chat_ui.translation_language(to);
+        // An explicit retry always attempts translation, even if the automatic
+        // switch was disabled meanwhile. Only the confirmed recovery action
+        // bypasses the translator for a held original.
+        let contact = self.world.social.display_name_of(&to);
+        let glossary = translator::contact_glossary(self.chat_ui.translation_glossary(), &contact);
+        if self.translator.submit(
+            translator::Purpose::Outgoing {
+                to,
+                preview: self.chat_ui.wants_preview(to),
+                retry: Some(id),
+            },
+            text.clone(),
+            source,
+            target,
+            &glossary,
+            &self.chat_ui.translation_style(to, true),
+        ) {
+            self.chat_ui.translation_started(to);
+        } else {
+            self.chat_ui
+                .translation_outgoing_failed(to, text, Some(id), ui::chat::TranslationProblem::Network);
+        }
+    }
+
     fn handle_actions(&mut self, mut a: UiActions, event_loop: &ActiveEventLoop) {
+        self.update_translator();
         if let Some(action) = a.exit {
             self.confirm_exit(action);
             return;
@@ -18955,8 +19339,6 @@ impl App {
         match a.login {
             LoginAction::Login if !self.updater.blocks_login() && aurora_updater::test_environment().is_none() => self.start_login(),
             LoginAction::CheckUpdates => self.updater.check(self.net.runtime(), true),
-            LoginAction::ReportBug => self.open_issue_chooser(),
-            LoginAction::CopyVersion => self.copy_version(),
             LoginAction::SafeGraphics(choice) => self.safe_graphics_choice(choice),
             LoginAction::PhotoQualityOff(back_on) => self.photo_quality_off_answer(back_on),
             LoginAction::VrStartOff(back_on) => self.vr_start_off_answer(back_on),
@@ -18998,6 +19380,22 @@ impl App {
         for to in a.sysinfo {
             self.ask_sysinfo(to, true);
         }
+        for (to, id) in a.retry_sends {
+            self.retry_outgoing_translation(to, id);
+        }
+        for (to, id) in a.original_sends {
+            if let Some(text) = self.chat_ui.take_failed_original(to, id) {
+                self.translator.remember(to, None, &text, None);
+                if self.world.is_conference_session(&to) {
+                    self.world.send_session_im(to, &text);
+                } else {
+                    self.send_private_im(to, text);
+                }
+            }
+        }
+        for (session, time) in a.retry_translations {
+            self.retry_incoming_translation(session, time);
+        }
         for (to, mut text) in a.ims {
             // FSFloaterIM::sendMsg: "/sysinfo" in a 1:1 conversation sends
             // the system information instead of the line
@@ -19010,20 +19408,70 @@ impl App {
             self.line_rewrite().apply(&mut text);
             let text = ui::emoji::expand_shortcodes(&text);
             self.chat_ui.recent_emojis.note(&text);
-            if self.world.is_group_session(&to) {
+            if self.world.is_group_session(&to) && !self.world.is_conference_session(&to) {
                 self.world.send_session_im(to, &text);
                 continue;
             }
-            if self.world.mutes.is_muted_id(&to) {
-                let name = self.world.legacy_name(&to).unwrap_or_else(|| self.world.social.name_of(&to));
-                self.world.unblock(to, &name, 0);
-                self.world.system_notice(
-                    aurora_i18n::tr!("app-was-unblocked-because-you-sent-them-an-im", name = name.to_string()),
-                    crate::world::notice_topics::Topic::People,
-                );
+            if self.chat_ui.translation_enabled(to) {
+                let target = self.chat_ui.translation_language(to);
+                let bypass = translator::bypasses_translation(&text);
+                if bypass
+                    || self.chat_ui.translation_source_language(to) == target
+                    || (target == "en" && translator::is_probably_english(&text))
+                {
+                    if bypass {
+                        self.translator.note_bypass(&text);
+                    } else {
+                        self.translator.note_language_skip();
+                    }
+                    if !self.chat_ui.wants_preview(to) {
+                        self.translator.remember(to, None, &text, None);
+                    }
+                    if self.chat_ui.wants_preview(to) {
+                        self.chat_ui.queue_preview(ui::chat::TranslationPreview {
+                            to,
+                            original: text.clone(),
+                            recovered: false,
+                            text,
+                        });
+                    } else if self.world.is_conference_session(&to) {
+                        self.world.send_session_im(to, &text);
+                    } else {
+                        self.send_private_im(to, text);
+                    }
+                    continue;
+                }
+                let contact = self.world.social.display_name_of(&to);
+                let glossary = translator::contact_glossary(self.chat_ui.translation_glossary(), &contact);
+                if self.translator.submit(
+                    translator::Purpose::Outgoing {
+                        to,
+                        preview: self.chat_ui.wants_preview(to),
+                        retry: None,
+                    },
+                    text.clone(),
+                    self.chat_ui.translation_source_language(to),
+                    target,
+                    &glossary,
+                    &self.chat_ui.translation_style(to, true),
+                ) {
+                    self.chat_ui.translation_outgoing_started(to, &text);
+                } else {
+                    self.chat_ui
+                        .translation_outgoing_failed(to, text, None, ui::chat::TranslationProblem::Network);
+                    self.world.system_notice(
+                        aurora_i18n::tr!("app-im-translation-held"),
+                        crate::world::notice_topics::Topic::People,
+                    );
+                }
+                self.egui_ctx.request_repaint_after(Duration::from_millis(50));
+                continue;
             }
-            self.world.own_im(to, &text);
-            self.send(NetCommand::SendIm { to, message: text });
+            if self.world.is_conference_session(&to) {
+                self.world.send_session_im(to, &text);
+            } else {
+                self.send_private_im(to, text);
+            }
         }
         // menu choices made anywhere in the interface (ui::context::request)
         for act in ui::context::take_requests(&self.egui_ctx) {
@@ -20859,7 +21307,12 @@ impl App {
         self.options_ui.flycam_active = self.joystick.active;
         let before_camera = self.settings.camera.clone();
         let shown = crate::frame_profile::step("options_state", started);
+        self.options_ui.tt_mode = self.world.encounters.mode();
+        self.options_ui.tt_logged_in = !self.world.agent_id.is_nil();
         let mut res = ui::options::show(ctx, p, &self.skin.icons, &mut self.settings, &mut self.options_ui, &mut open);
+        if let Some(mode) = res.tt_mode && self.options_ui.tt_logged_in {
+            self.world.encounters.change(crate::world::encounters::Change::Mode(mode));
+        }
         crate::frame_profile::step("options_show", shown);
         let _after = crate::frame_profile::Scope::new("options_after");
         if res.show_contacts_tab_on {
@@ -21173,6 +21626,9 @@ impl App {
                 &mut self.settings,
                 self.net.runtime(),
             );
+        if !self.interface.ui_off && !self.exit_prompt.open {
+            ui::tt_updates::dialog(&ctx, &p);
+        }
         self.dlss_update_ui(&ctx, &p);
         // mouselook begun or ended: the windows go or come back, and the
         // fields let the keyboard go (#2897)
@@ -21821,7 +22277,7 @@ impl App {
                 }
                 let status = ui::bars::StatusInfo {
                     location_hidden: self.world.rlva.has("showloc"),
-                    show_bug_report: if self.demo {
+                    show_bug_report: !crate::links::NEW_ISSUE.is_empty() && if self.demo {
                         ui::bars::demo::get().bug.unwrap_or(self.settings.show_bug_report)
                     } else {
                         self.settings.show_bug_report
@@ -22078,10 +22534,11 @@ impl App {
                 let current_toolbar = self.settings.toolbar.get_or_insert_default();
                 let composed_now = current_toolbar.compose_top();
                 toolbar_migrated |= composed_now;
-                if composed_now && !self.settings.show_bug_report {
+                let show_report = !crate::links::NEW_ISSUE.is_empty() && self.settings.show_bug_report;
+                if composed_now && !show_report {
                     current_toolbar.top.retain(|button| button.command != "report_bug");
                 }
-                toolbar_migrated |= current_toolbar.set_bug_visible(layout, self.settings.show_bug_report);
+                toolbar_migrated |= current_toolbar.set_bug_visible(layout, show_report);
                 let mut demo_toolbar = None;
                 // AURORA_DEMO_TOOLBAR=custom|side|labels|right: the mockup's
                 // side bar, for this run only
@@ -23278,6 +23735,9 @@ impl App {
                         }
                         ui::chat::ConvAction::Local(out) => a.chat = Some(out),
                         ui::chat::ConvAction::Im { to, text } => a.ims.push((to, text)),
+                        ui::chat::ConvAction::RetrySend { to, id } => a.retry_sends.push((to, id)),
+                        ui::chat::ConvAction::SendOriginal { to, id } => a.original_sends.push((to, id)),
+                        ui::chat::ConvAction::RetryTranslation { session, time } => a.retry_translations.push((session, time)),
                         ui::chat::ConvAction::SendSysinfo(to) => a.sysinfo.push(to),
                         ui::chat::ConvAction::OfferTeleport(id) => a.offer_tp.push(id),
                         ui::chat::ConvAction::ToggleBlock(id) => a.ctx_action = Some(ui::context::CtxAction::ToggleBlock(id)),
@@ -23538,6 +23998,7 @@ impl App {
                             self.contacts_ui.ask_modify_rights(friend, rights, grant)
                         }
                         ui::people::PeopleAction::PickFriend => self.contacts_ui.pick_new_friend(),
+                        ui::people::PeopleAction::Encounter(change) => self.world.encounters.change(change),
                         ui::people::PeopleAction::ConversationLog => {
                             ui::widgets::toggle_floater(&ctx, ui::conversation_log::WINDOW, &mut self.panels.conversation_log)
                         }
@@ -24520,6 +24981,14 @@ impl App {
                 self.chat_ui.note_frame(pointer_busy);
                 for pa in acts {
                     match pa {
+                        ui::profile::ProfileAction::TranslateBio { id, text, target } => {
+                            if !self
+                                .translator
+                                .submit(translator::Purpose::ProfileBio { id }, text.clone(), "auto", target, "", "")
+                            {
+                                self.profile_ui.bio_translation_done(id, &text, target, None);
+                            }
+                        }
                         ui::profile::ProfileAction::Im(id) => a.ctx_action = Some(ui::context::CtxAction::Im(id)),
                         ui::profile::ProfileAction::OfferTeleport(id) => a.offer_tp.push(id),
                         ui::profile::ProfileAction::ToggleBlock(id) => a.ctx_action = Some(ui::context::CtxAction::ToggleBlock(id)),
@@ -25136,6 +25605,9 @@ struct UiActions {
     font_changed: bool,
     cancel_loading: bool,
     ims: Vec<(uuid::Uuid, String)>,
+    retry_sends: Vec<(uuid::Uuid, u64)>,
+    original_sends: Vec<(uuid::Uuid, u64)>,
+    retry_translations: Vec<(uuid::Uuid, std::time::SystemTime)>,
     /// "Send system information" asked in these residents' conversations.
     sysinfo: Vec<uuid::Uuid>,
     offer_tp: Vec<uuid::Uuid>,
@@ -25178,6 +25650,9 @@ impl UiActions {
         self.font_changed |= later.font_changed;
         self.cancel_loading |= later.cancel_loading;
         self.ims.extend(later.ims);
+        self.retry_translations.extend(later.retry_translations);
+        self.retry_sends.extend(later.retry_sends);
+        self.original_sends.extend(later.original_sends);
         self.sysinfo.extend(later.sysinfo);
         self.offer_tp.extend(later.offer_tp);
         first(&mut self.landmark, later.landmark);
@@ -26946,6 +27421,46 @@ impl ApplicationHandler for App {
             }
             if let Some(view) = crate::demo::bubbles_scenario() {
                 crate::demo::bubbles_lines(&mut self.world, view);
+            }
+            if std::env::var("AURORA_DEMO_TRANSLATOR").as_deref() == Ok("wrap") {
+                let contact = crate::demo::DEMO_FRIEND;
+                let own = self.world.agent_id;
+                if let Some(im) = self.world.social.ims.iter_mut().find(|im| im.other == contact)
+                    && let Some(seed) = im.lines.back().cloned()
+                {
+                    im.lines.clear();
+                    for (index, incoming, visible, companion) in [
+                        (
+                            0,
+                            true,
+                            "A short source message with a longer translation.",
+                            "This synthetic translation is deliberately long so every wrapped row must stay aligned with the message text, even when the conversation is narrow.\nThis explicit newline must keep the same indentation instead of appearing underneath the avatar.",
+                        ),
+                        (
+                            1,
+                            false,
+                            "Translated outgoing message.",
+                            "This is the original outgoing message, deliberately long enough to wrap and keep the same text column.\nIts explicit newline must also stay inside that column.",
+                        ),
+                        (2, true, "A short following message.", "Another short following message."),
+                    ] {
+                        let mut line = seed.clone();
+                        line.time = std::time::SystemTime::now() + std::time::Duration::from_secs(index);
+                        line.kind = if incoming {
+                            crate::world::ChatKind::Im
+                        } else {
+                            crate::world::ChatKind::OWN
+                        };
+                        line.origin = crate::world::Origin::Live;
+                        line.private_history = false;
+                        line.source = if incoming { contact } else { own };
+                        line.from = if incoming { "Nova Example" } else { "TT+ Demo" }.into();
+                        line.text = visible.into();
+                        self.chat_ui
+                            .record_translation_pair(contact, line.time, visible.into(), companion.into(), incoming, false, true);
+                        im.lines.push_back(line);
+                    }
+                }
             }
             // AURORA_DEMO_CONV_OPTIONS: Nova's conversation and its history
             if crate::demo::conv_options::scene().is_some() {
@@ -31186,6 +31701,24 @@ mod tests {
         world.focus_conversation(jane, false);
         open_conversations_for_focus(&ctx, &world, &chat, &mut open);
         assert!(!open, "a call does not open the window by itself");
+    }
+
+    #[test]
+    fn translation_actions_reach_the_handler_once_across_passes() {
+        let session = uuid::Uuid::from_u128(17);
+        let time = std::time::SystemTime::UNIX_EPOCH;
+        let mut actions = UiActions::default();
+        actions.merge(UiActions {
+            retry_translations: vec![(session, time)],
+            retry_sends: vec![(session, 8)],
+            original_sends: vec![(session, 9)],
+            ..Default::default()
+        });
+        actions.merge(UiActions::default());
+        assert_eq!(actions.retry_translations, [(session, time)]);
+        assert_eq!(actions.retry_sends, [(session, 8)]);
+        assert_eq!(actions.original_sends, [(session, 9)]);
+        assert!(actions.ims.is_empty());
     }
 
     #[test]

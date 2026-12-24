@@ -1159,3 +1159,7 @@ on the Hemisphere" by Holger Dammertz
 Creative Commons Attribution 3.0
 (<https://creativecommons.org/licenses/by/3.0/>). Changed: translated to
 WGSL, with an adapted interface.
+
+## Independent TT+ modifications
+
+Modified on 2026-12-22 and 2026-12-24 for the independent TT+ Windows fork. Changes cover branding, client features and packaging. The Windows companion is licensed under GPL-3.0-or-later. All original notices apply. This build is not published by Aurora Viewer.

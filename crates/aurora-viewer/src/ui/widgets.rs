@@ -110,9 +110,9 @@ pub use workspace::{
     stat, surface,
 };
 pub(crate) use workspace::{
-    INVENTORY_LABEL_PADDING, finish_bar_glass, inventory_item_label, inventory_item_label_tagged, inventory_spacing, island, island_shape,
-    organization_drag_preview, organization_drop_target, organization_header, organization_section, organization_source,
-    organization_typography, overlay, overlay_frame, paint_world_label,
+    INVENTORY_LABEL_PADDING, acrylic, finish_bar_glass, inventory_item_label, inventory_item_label_tagged, inventory_spacing, island,
+    island_shape, organization_drag_preview, organization_drop_target, organization_header, organization_section, organization_source,
+    organization_typography, overlay, overlay_frame, paint_world_label, reflection,
 };
 
 /// Whether UI owns a world-pointer event at `pos` (logical points), decided
@@ -1377,7 +1377,7 @@ impl<'a> Floater<'a> {
         let border = if self.bar_glass {
             workspace::island_border(p)
         } else {
-            border_stroke(p, Stroke::new(FLOATER_STROKE, p.muted_dim.gamma_multiply(0.6)))
+            border_stroke(p, Stroke::new(FLOATER_STROKE, Color32::TRANSPARENT))
         };
         let frame = egui::Frame::new()
             .fill(fill)
@@ -2052,6 +2052,7 @@ impl<'a> Floater<'a> {
             if let Some((painter, slot)) = glass_slot {
                 let radius = f32::from(ctx.global_style().visuals.window_corner_radius.nw);
                 super::surface_opacity::fade_after(ctx, painter.layer_id(), slot, p, opacity);
+
                 workspace::finish_glass_faded(
                     &painter.with_clip_rect(response.response.rect),
                     slot,
@@ -3979,13 +3980,12 @@ pub fn switch(ui: &mut egui::Ui, p: &Palette, on: &mut bool) -> egui::Response {
 /// Textures) draws the same track and knob.
 pub fn switch_face(ui: &egui::Ui, p: &Palette, rect: egui::Rect, knob: f32, t: f32, on: bool, enabled: bool) {
     let fade = |colour: Color32| if enabled { colour } else { colour.gamma_multiply(0.4) };
-    let radius = ui.visuals().window_corner_radius;
     let painter = ui.painter();
-    painter.rect_filled(rect, radius, fade(if on { p.violet } else { p.raised }));
+    painter.rect_filled(rect, rect.height() * 0.5, fade(p.raised.lerp_to_gamma(p.violet, t)));
     let half = rect.height() / 2.0;
     let x = egui::lerp(rect.left() + half..=rect.right() - half, t);
     let knob = egui::Rect::from_center_size(egui::pos2(x, rect.center().y), Vec2::splat(knob));
-    painter.rect_filled(knob, inner_radius(ui.visuals()), fade(if on { p.on_accent } else { p.muted }));
+    painter.circle_filled(knob.center(), knob.width() * 0.5, fade(if on { p.on_accent } else { p.muted }));
 }
 
 pub const TEXT_BUTTON_HEIGHT: f32 = 18.0;
@@ -4639,16 +4639,69 @@ fn small_icon_button(ui: &mut egui::Ui, p: &Palette, icon: &str, tip: &str, enab
     sized_icon_button(ui, p, icon, tip, enabled, on, 20.0)
 }
 
+fn action_face(ui: &egui::Ui, p: &Palette, resp: &egui::Response, kind: ActionKind, fill: Color32, enabled: bool) -> f32 {
+    let rect = resp.rect;
+    let hot = enabled && (resp.hovered() || resp.has_focus());
+    let fade = if enabled { 1.0 } else { 0.45 };
+    let radius = ui.visuals().widgets.inactive.corner_radius;
+    if p.panel_alpha < 255 && !p.high_contrast && fill.a() > 0 {
+        let duration = if ui.style().animation_time > 0.0 { 0.15 } else { 0.0 };
+        let hover = ui.ctx().animate_bool_with_time(resp.id.with("acrylic_hover"), hot, duration);
+        let press = ui.ctx().animate_bool_with_time(
+            resp.id.with("acrylic_press"),
+            enabled && resp.is_pointer_button_down_on(),
+            duration * 0.55,
+        );
+        let shine = (1.2 + hover * 0.85) * (1.0 - 0.75 * press);
+        let density = if matches!(kind, ActionKind::Flat) { 0.56 } else { 0.78 };
+        let density = density + (0.98 - density) * press;
+        let rect = rect.shrink(press * 0.85);
+        ui.painter().rect_filled(rect, radius, fill.gamma_multiply(fade * density));
+        ui.painter().add(reflection(rect, f32::from(radius.nw), p, shine * fade));
+        ui.painter().rect_stroke(
+            rect,
+            radius,
+            Stroke::new(1.0, p.violet_pale.gamma_multiply(0.27 * shine * fade)),
+            egui::StrokeKind::Inside,
+        );
+    } else {
+        ui.painter().rect_filled(rect, radius, fill.gamma_multiply(fade));
+    }
+    // high contrast: the dark faces get the buttons' light border, white
+    // when hovered (the accent's and the states' faces stand out already)
+    if p.high_contrast
+        && matches!(
+            kind,
+            ActionKind::Flat
+                | ActionKind::FlatDanger
+                | ActionKind::SoftDanger
+                | ActionKind::SoftAccent
+                | ActionKind::SoftCaution
+                | ActionKind::SoftTeal
+        )
+    {
+        let edge = if hot { p.ink } else { p.muted_dim };
+        ui.painter()
+            .rect_stroke(rect, radius, Stroke::new(1.0, edge.gamma_multiply(fade)), egui::StrokeKind::Inside);
+    }
+    fade
+}
+
 fn sized_icon_button(ui: &mut egui::Ui, p: &Palette, icon: &str, tip: &str, enabled: bool, on: bool, side: f32) -> bool {
+    let enabled = enabled && ui.is_enabled();
     let (rect, resp) = ui.allocate_exact_size(Vec2::splat(side), if enabled { Sense::click() } else { Sense::hover() });
     let fill = if on {
         p.violet
-    } else if resp.hovered() && enabled {
+    } else if (resp.hovered() || resp.has_focus()) && enabled {
         p.raised
     } else {
         p.field
     };
-    ui.painter().rect_filled(rect, ui.visuals().window_corner_radius, fill);
+    action_face(ui, p, &resp, if on { ActionKind::Primary } else { ActionKind::Flat }, fill, enabled);
+    resp.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, enabled, tip));
+    if enabled && resp.hovered() {
+        ui.ctx().set_cursor_icon(egui::CursorIcon::PointingHand);
+    }
     let col = match (enabled, on) {
         (false, _) => p.muted_dim,
         (true, true) => p.on_accent,
@@ -4658,7 +4711,7 @@ fn sized_icon_button(ui: &mut egui::Ui, p: &Palette, icon: &str, tip: &str, enab
         Some(t) => {
             ui.painter().image(
                 t.id(),
-                egui::Rect::from_center_size(rect.center(), Vec2::splat(side * 0.7)),
+                egui::Rect::from_center_size(rect.center(), Vec2::splat((side * 0.7).min(KEYED_ICON * (side / 24.0).max(1.0)))),
                 egui::Rect::from_min_max(egui::pos2(0.0, 0.0), egui::pos2(1.0, 1.0)),
                 col,
             );
@@ -4897,23 +4950,34 @@ pub fn progress(ui: &mut egui::Ui, p: &Palette, id: &str, fraction: f32, width: 
         .animate_value_with_time(ui.scope_id().with(id), fraction.clamp(0.0, 1.0), 0.45);
     ui.vertical(|ui| {
         ui.spacing_mut().item_spacing.y = 4.0;
-        let (rect, _) = ui.allocate_exact_size(Vec2::new(width, 6.0), Sense::hover());
-        // the track of the sliders: it shows on a window as on a group
-        ui.painter().rect_filled(rect, TRACK_RADIUS, p.raised);
-        let fill = egui::Rect::from_min_size(rect.min, Vec2::new(rect.width() * shown, rect.height()));
-        if fill.width() >= 1.0 {
-            match tint {
-                Some(color) => {
-                    ui.painter().rect_filled(fill, TRACK_RADIUS, color);
-                }
-                None => super::loading::gradient_rect(ui.painter(), fill, p.violet, p.teal, true),
-            }
-        }
+        progress_track(ui, p, shown, width, tint);
         if !text.is_empty() {
             let percent = aurora_i18n::number_text(&format!("{:.0} %", shown * 100.0));
             ui.label(RichText::new(text.replace("{}", &percent)).size(11.5).color(p.muted));
         }
     });
+}
+
+pub(crate) fn progress_track(ui: &mut egui::Ui, p: &Palette, shown: f32, width: f32, tint: Option<Color32>) {
+    let (rect, _) = ui.allocate_exact_size(Vec2::new(width, 6.0), Sense::hover());
+    let glass = p.panel_alpha < 255 && !p.high_contrast;
+    let radius = rect.height() * 0.5;
+    ui.painter()
+        .rect_filled(rect, radius, if glass { p.raised.gamma_multiply(0.72) } else { p.raised });
+    let fill = egui::Rect::from_min_size(rect.min, Vec2::new(rect.width() * shown.clamp(0.0, 1.0), rect.height()));
+    if fill.width() >= 1.0 {
+        if let Some(color) = tint {
+            ui.painter().rect_filled(fill, radius, color);
+        } else {
+            if glass {
+                for (spread, opacity) in [(2.0, 0.045), (1.0, 0.09)] {
+                    ui.painter()
+                        .rect_filled(fill.expand(spread), radius + spread, p.teal.gamma_multiply(opacity));
+                }
+            }
+            super::loading::capsule(ui.painter(), fill, p.violet, p.teal);
+        }
+    }
 }
 
 /// Level meter (microphone): the track of `progress` with a plain fill that
@@ -5160,7 +5224,12 @@ fn action_button_inner(
     };
     let lead = if icon.is_empty() { 0.0 } else { lead };
     let content = lead + text_w + caps_w;
-    let desired = Vec2::new(if size.x > 0.0 { size.x } else { content + KEYED_PAD }, size.y);
+    let height = if size.y > 0.0 {
+        size.y
+    } else {
+        ui.spacing().interact_size.y.max(font.size + 10.0)
+    };
+    let desired = Vec2::new(if size.x > 0.0 { size.x } else { content + KEYED_PAD }, height);
     let (rect, mut resp) = ui.allocate_exact_size(desired, if enabled { Sense::click() } else { Sense::hover() });
     match kind {
         ActionKind::Primary => modal_keys::offer(&mut resp, modal_keys::Answer::Primary),
@@ -5180,26 +5249,7 @@ fn action_button_inner(
         ActionKind::SoftTeal => (p.teal.gamma_multiply(if hot { 0.24 } else { 0.10 }), p.teal),
         ActionKind::Flat | ActionKind::FlatDanger => (if hot { p.raised.lerp_to_gamma(p.ink, 0.16) } else { p.raised }, p.ink),
     };
-    let fade = if enabled { 1.0 } else { 0.45 };
-    let radius = ui.visuals().widgets.inactive.corner_radius;
-    ui.painter().rect_filled(rect, radius, fill.gamma_multiply(fade));
-    // high contrast: the dark faces get the buttons' light border, white
-    // when hovered (the accent's and the states' faces stand out already)
-    if p.high_contrast
-        && matches!(
-            kind,
-            ActionKind::Flat
-                | ActionKind::FlatDanger
-                | ActionKind::SoftDanger
-                | ActionKind::SoftAccent
-                | ActionKind::SoftCaution
-                | ActionKind::SoftTeal
-        )
-    {
-        let edge = if hot { p.ink } else { p.muted_dim };
-        ui.painter()
-            .rect_stroke(rect, radius, Stroke::new(1.0, edge.gamma_multiply(fade)), egui::StrokeKind::Inside);
-    }
+    let fade = action_face(ui, p, &resp, kind, fill, enabled);
     let ink = ink.gamma_multiply(fade);
     let galley = if elided {
         elided_galley(ui, RichText::new(label).font(font).color(ink), text_w)
@@ -5463,8 +5513,19 @@ pub fn primary_button_sized(ui: &mut egui::Ui, p: &Palette, label: &str, size: V
     let mut response = ui.add_sized(
         size,
         egui::Button::new(RichText::new(label).size(12.0).strong().color(p.on_accent))
-            .fill(p.violet)
-            .stroke(Stroke::new(1.0, p.violet))
+            .fill(if p.panel_alpha < 255 && !p.high_contrast {
+                p.violet.gamma_multiply(0.9)
+            } else {
+                p.violet
+            })
+            .stroke(Stroke::new(
+                1.0,
+                if p.panel_alpha < 255 && !p.high_contrast {
+                    p.violet_light
+                } else {
+                    p.violet
+                },
+            ))
             .corner_radius(ui.visuals().widgets.inactive.corner_radius)
             .truncate(),
     );

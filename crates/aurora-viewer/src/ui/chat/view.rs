@@ -250,6 +250,8 @@ pub struct View {
     /// Closing a menu at the live end places rows there in the same frame;
     /// the scroll area receives the finite content height after layout.
     resume_following: bool,
+    /// A style switch can replace the scroll area and reset its offset.
+    style_follow: bool,
     /// A live line of ours was appended since the last sync. The end is
     /// followed on the next real frame, once no menu holds the view (#5590).
     own_send: bool,
@@ -568,6 +570,11 @@ impl View {
         let today_key = (today.year, today.month, today.day);
         // heights hold for a width and for the texts that change the looks
         // (the filter) or split the labels (the find highlight)
+        // Detached and docked styles can have different scroll ranges. Only
+        // carry the end position across styles for readers already following.
+        if self.layout != s.layout && self.anchored_top.is_some() && self.paused.is_none() {
+            self.style_follow = true;
+        }
         let layout_changed = self.token != s.clock.token
             || self.width != width
             || self.filter != s.filter
@@ -763,6 +770,7 @@ impl View {
         // by itself (stick to bottom), a frame late: the rows are placed
         // against the bottom here instead, no correction to add
         let at_end = self.resume_following
+            || self.style_follow
             || (self.paused.is_none()
                 && (viewport.bottom() >= self.shown_height - 1.0 || self.anchored_top.is_some_and(|t| (viewport.top() - t).abs() < 0.5)));
         let target = self.scroll_to.take().filter(|&t| t < self.rows.len());
@@ -868,8 +876,17 @@ impl View {
         if !ui.is_sizing_pass() {
             self.lift = lift;
         }
-        let grown = height - self.shown_height;
-        self.shown_height = height;
+        // A growing composer or style change can shrink the viewport in the same
+        // frame as row measurement. Follow the change in the end offset, including
+        // the viewport delta, but leave wheel input and overscroll to egui.
+        let grown = match self.anchored_top {
+            _ if self.style_follow => height - viewport.bottom(),
+            Some(previous) if (viewport.top() - previous).abs() < 0.5 => height - viewport.height() - previous,
+            _ => height - self.shown_height,
+        };
+        if !ui.is_sizing_pass() {
+            self.shown_height = height;
+        }
         // Moving the New marker or measuring an earlier row must not move
         // the menu's target. Keep a surviving visible row at its old screen
         // position; never retain the transcript itself after eviction.
@@ -902,10 +919,14 @@ impl View {
             // the viewport's top once at the end, where the scroll area
             // will be at the next frame
             let top = height - viewport.height();
-            self.anchored_top = Some(top);
+            if !ui.is_sizing_pass() {
+                self.anchored_top = Some(top);
+            }
             (origin + lift + viewport.top() - top, self.total - viewport.height())
         } else {
-            self.anchored_top = None;
+            if !ui.is_sizing_pass() {
+                self.anchored_top = None;
+            }
             (origin + lift - correction, viewport.top() + correction)
         };
         let ppp = ui.pixels_per_point();
@@ -954,6 +975,7 @@ impl View {
         if real_pass {
             self.positions = positions;
             self.resume_following = false;
+            self.style_follow = false;
         }
         // The offset moves before the scroll area applies this frame's
         // wheel, which it then measures from the right place. Left to the

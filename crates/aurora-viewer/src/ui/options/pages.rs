@@ -105,6 +105,9 @@ pub fn tabs(page: Page) -> Vec<&'static str> {
 pub fn draw(cx: &mut Cx, page: Page, tab: usize) {
     match page {
         Page::Aurora => aurora::page(cx, tab),
+        Page::License => chat::license(cx),
+        Page::Updates => chat::updates(cx),
+        Page::TtOptions => chat::tt_options(cx),
         Page::Graphics => graphics::page(cx, tab),
         Page::Camera => camera::page(cx, tab),
         Page::Vr => vr::page(cx),

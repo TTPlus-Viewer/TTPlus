@@ -171,6 +171,8 @@ pub(super) struct Capture360 {
     epoch: u64,
     /// A shutter pressed, waiting for the world to be ready.
     wanted: Option<Shutter>,
+    /// The photo window was open in 360° last frame.
+    pub(super) interest: bool,
     /// The picture shown in the photo window, being made on a worker.
     display_work: Option<crossbeam_channel::Receiver<Arc<Image>>>,
     display_yaw: f32,
@@ -277,6 +279,12 @@ impl App {
             renderer.cut_motion_history();
         }
         let open = self.pano_open() && self.in_world();
+        if open != self.capture_360.interest {
+            self.capture_360.interest = open;
+            // LLFloater360Capture and FSAreaSearch share the mode: closing
+            // either window must leave it active while the other is open.
+            self.sync_interest_list_mode();
+        }
         if !open && (self.capture_360.stage.is_some() || self.capture_360.wanted.is_some()) {
             self.capture_360_abandon(renderer, "the 360° format was left");
         }
@@ -536,7 +544,7 @@ impl App {
                     unique(self.settings.snapshot.folder().join(name))
                 });
                 let meta = Meta {
-                    software: format!("Aurora Viewer {}", aurora_version::version()),
+                    software: format!("TT+ {}", aurora_version::version()),
                     width,
                     height,
                     heading: plan.heading,

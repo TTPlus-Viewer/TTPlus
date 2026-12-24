@@ -2,6 +2,112 @@ use super::*;
 use aurora_net::{NetEvent, bridge::query::ScriptInfo};
 use glam::Vec3;
 
+#[test]
+fn language_flags_require_a_live_session_nearby_and_expire() {
+    let mut languages = Languages::default();
+    let now = Instant::now();
+    let e = endpoint();
+    let local = Sighting {
+        loaded: true,
+        position: Vec3::ZERO,
+        ..sighting()
+    };
+    let seen = [
+        local,
+        Sighting {
+            id: id(2),
+            loaded: true,
+            position: Vec3::ZERO,
+            region: 2,
+            ..sighting()
+        },
+        Sighting {
+            id: id(3),
+            loaded: true,
+            ..sighting()
+        },
+    ];
+    assert!(languages.poll(&seen, Vec3::ZERO, Some(&e), now).is_none());
+    languages.sync(id(9), Some(1), Some(&e));
+    let Some(NetCommand::BridgeQuery { request, query, .. }) = languages.poll(&seen, Vec3::ZERO, Some(&e), now) else {
+        panic!("expected query")
+    };
+    assert_eq!(query, Query::Languages(vec![id(1)]));
+    let result = Ok(Reply::Languages(vec![(id(1), "it".into()), (id(2), "fr".into())]));
+    assert!(languages.receive(request, &result, now));
+    assert_eq!(languages.get(id(1)), Some("it"));
+    assert_eq!(languages.get(id(2)), None);
+    assert!(languages.poll(&seen, Vec3::ZERO, Some(&e), now + Duration::from_secs(30)).is_none());
+    let Some(NetCommand::BridgeQuery { request, .. }) = languages.poll(&seen, Vec3::ZERO, Some(&e), now + Duration::from_secs(61)) else {
+        panic!("expected refresh")
+    };
+    assert_eq!(languages.get(id(1)), None);
+    languages.sync(id(9), Some(2), Some(&e));
+    assert!(!languages.receive(request, &result, now));
+    assert_eq!(languages.get(id(1)), None);
+}
+
+#[test]
+fn language_flags_retry_startup_and_back_off_when_private() {
+    let mut languages = Languages::default();
+    let endpoint = endpoint();
+    languages.sync(id(9), Some(1), Some(&endpoint));
+    let now = Instant::now();
+    let seen = [Sighting {
+        loaded: true,
+        position: Vec3::ZERO,
+        ..sighting()
+    }];
+    let mut poll = |seconds: u64, result: Result<Reply, String>| {
+        let at = now + Duration::from_secs(seconds);
+        let Some(NetCommand::BridgeQuery { request, .. }) = languages.poll(&seen, Vec3::ZERO, Some(&endpoint), at) else {
+            return false;
+        };
+        assert!(languages.receive(request, &result, at));
+        true
+    };
+    let private = || Ok(Reply::Languages(Vec::new()));
+    assert!(poll(0, Err(String::new())));
+    assert!(!poll(1, private()));
+    assert!(poll(6, private()));
+    assert!(poll(12, private()));
+    assert!(!poll(19, private()));
+    assert!(poll(72, Ok(Reply::Languages(vec![(id(1), "it".into())]))));
+    assert_eq!(languages.get(id(1)), Some("it"));
+}
+
+#[test]
+fn language_flags_query_next_batch_on_next_radar_sweep() {
+    let mut languages = Languages::default();
+    let endpoint = endpoint();
+    languages.sync(id(1000), Some(1), Some(&endpoint));
+    let now = Instant::now();
+    let seen: Vec<_> = (1..=32)
+        .map(|n| Sighting {
+            id: id(n),
+            loaded: true,
+            position: Vec3::ZERO,
+            ..sighting()
+        })
+        .collect();
+    let mut sent = HashSet::new();
+    for seconds in 0..2 {
+        let at = now + Duration::from_secs(seconds);
+        let Some(NetCommand::BridgeQuery {
+            request,
+            query: Query::Languages(ids),
+            ..
+        }) = languages.poll(&seen, Vec3::ZERO, Some(&endpoint), at)
+        else {
+            panic!("expected batch")
+        };
+        assert_eq!(ids.len(), 16);
+        sent.extend(ids);
+        assert!(languages.receive(request, &Ok(Reply::Languages(Vec::new())), at));
+    }
+    assert_eq!(sent.len(), 32);
+}
+
 fn id(n: u128) -> Uuid {
     Uuid::from_u128(n)
 }

@@ -144,6 +144,163 @@ pub fn picker_open(ctx: &egui::Context) -> bool {
 /// installation to lose or to be refused.
 static BUILT_IN: &[u8] = include_bytes!("../../../../assets/emoji/NotoColorEmoji.ttf");
 
+// The bundled font encodes flags as two regional indicators joined by GSUB.
+// Use its own substitution table rather than hard-coding font-specific glyph IDs.
+fn flag_image(country: [u8; 2]) -> Option<egui::ColorImage> {
+    let face = ttf_parser::Face::parse(BUILT_IN, 0).ok()?;
+    let indicator = |letter: u8| face.glyph_index(char::from_u32(0x1f1e6 + u32::from(letter.checked_sub(b'A')?))?);
+    let first = indicator(country[0])?;
+    let second = indicator(country[1])?;
+    for lookup in face.tables().gsub?.lookups {
+        for sub in lookup.subtables.into_iter::<ttf_parser::gsub::SubstitutionSubtable>() {
+            let ttf_parser::gsub::SubstitutionSubtable::Ligature(table) = sub else {
+                continue;
+            };
+            let Some(set) = table.coverage.get(first).and_then(|i| table.ligature_sets.get(i)) else {
+                continue;
+            };
+            for lig in set {
+                if lig.components.len() != 1 || lig.components.get(0) != Some(second) {
+                    continue;
+                }
+                let bitmap = face.glyph_raster_image(lig.glyph, 128)?;
+                let img = image::load_from_memory(bitmap.data)
+                    .ok()?
+                    .resize(48, 48, image::imageops::FilterType::Triangle)
+                    .to_rgba8();
+                return Some(egui::ColorImage::from_rgba_unmultiplied(
+                    [img.width() as usize, img.height() as usize],
+                    img.as_raw(),
+                ));
+            }
+        }
+    }
+    None
+}
+
+pub(crate) struct LanguageFlag<'a> {
+    pub language: &'a str,
+    pub texture: egui::TextureHandle,
+}
+
+impl<'a> LanguageFlag<'a> {
+    pub fn for_avatar(ctx: &egui::Context, world: &'a crate::world::World, id: uuid::Uuid) -> Option<Self> {
+        let language = world.tag_languages.get(id)?;
+        if world.teleporting
+            || world.rlva.has("shownearby")
+            || world.rlva.has("shownametags")
+            || !world.rlva_can_name(id)
+            || world.is_avatar_blocked(&id)
+        {
+            return None;
+        }
+        Some(Self {
+            language,
+            texture: language_flag(ctx, language)?,
+        })
+    }
+    fn label(&self) -> String {
+        let language = self.language;
+        let name = aurora_i18n::available_languages()
+            .find(|(code, _)| *code == language)
+            .map_or(language, |(_, name)| name);
+        aurora_i18n::tr!("ui-hud-viewer-language", value0 = name.to_owned())
+    }
+    pub fn paint_in_row(&self, painter: &egui::Painter, after: egui::Pos2, pointer: Option<egui::Pos2>) -> Option<String> {
+        let bounds = egui::Rect::from_center_size(
+            after + egui::vec2(Self::SPACE - Self::WIDTH * 0.5, 0.0),
+            egui::vec2(Self::WIDTH, 15.0),
+        );
+        if bounds.right() > painter.clip_rect().right() {
+            return None;
+        }
+        self.draw(painter, bounds, 1.0);
+        pointer.filter(|pos| bounds.contains(*pos)).map(|_| self.label())
+    }
+    pub const WIDTH: f32 = 18.0;
+    pub const SPACE: f32 = Self::WIDTH + 4.0;
+
+    pub fn paint(&self, painter: &egui::Painter, id: uuid::Uuid, center: egui::Pos2, fade: f32) {
+        let ctx = painter.ctx();
+        let bounds = egui::Rect::from_center_size(center, egui::vec2(Self::WIDTH, 17.0));
+        if ctx.pointer_hover_pos().is_some_and(|pos| bounds.contains(pos)) && !ctx.is_pointer_over_egui() {
+            egui::Tooltip::always_open(
+                ctx.clone(),
+                painter.layer_id(),
+                egui::Id::unique("language flag tooltip").with(id),
+                bounds,
+            )
+            .show(|ui| {
+                ui.label(self.label());
+            });
+        }
+        self.draw(painter, bounds, fade);
+    }
+
+    fn draw(&self, painter: &egui::Painter, bounds: egui::Rect, fade: f32) {
+        painter.image(
+            self.texture.id(),
+            bounds,
+            egui::Rect::from_min_max(egui::Pos2::ZERO, egui::Pos2::new(1.0, 1.0)),
+            super::widgets::PICTURE_TINT.gamma_multiply(fade),
+        );
+    }
+}
+
+pub(super) fn language_flag(ctx: &egui::Context, language: &str) -> Option<egui::TextureHandle> {
+    let country = match language {
+        "it" => *b"IT",
+        "fr" => *b"FR",
+        "de" => *b"DE",
+        "es" => *b"ES",
+        "ja" => *b"JP",
+        "en" => *b"GB",
+        "pt" => *b"PT",
+        "nl" => *b"NL",
+        "da" => *b"DK",
+        "zh" => *b"CN",
+        "ko" => *b"KR",
+        "ru" => *b"RU",
+        "uk" => *b"UA",
+        "pl" => *b"PL",
+        "tr" => *b"TR",
+        "hu" => *b"HU",
+        "az" => *b"AZ",
+        "sv" => *b"SE",
+        "fi" => *b"FI",
+        "cs" => *b"CZ",
+        "el" => *b"GR",
+        "ro" => *b"RO",
+        "no" => *b"NO",
+        "bg" => *b"BG",
+        "hr" => *b"HR",
+        "et" => *b"EE",
+        "ga" => *b"IE",
+        "lv" => *b"LV",
+        "lt" => *b"LT",
+        "sk" => *b"SK",
+        "sl" => *b"SI",
+        _ => return None,
+    };
+    let id = egui::Id::unique("language flag").with(country);
+    if let Some(texture) = ctx.data(|d| d.get_temp::<egui::TextureHandle>(id)) {
+        return Some(texture);
+    }
+    let texture = ctx.load_texture("language flag", flag_image(country)?, egui::TextureOptions::LINEAR);
+    ctx.data_mut(|d| d.insert_temp(id, texture.clone()));
+    Some(texture)
+}
+
+#[test]
+fn language_flag_bitmaps_are_bundled() {
+    let ctx = egui::Context::default();
+    for lang in ["it", "ja", "fr", "en", "uk", "zh", "pt", "ko"] {
+        assert!(language_flag(&ctx, lang).is_some(), "{lang}");
+    }
+    assert!(language_flag(&ctx, "").is_none());
+    assert!(language_flag(&ctx, "xx").is_none());
+}
+
 /// Another font to try (`AURORA_EMOJI_FONT`), kept for the session.
 fn read_font(path: &Path) -> Option<&'static [u8]> {
     std::fs::read(path)

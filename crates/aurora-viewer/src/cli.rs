@@ -246,6 +246,9 @@ fn parse_fps_limit(value: &str) -> Option<u32> {
 /// The window title, ending with the build profile ("(Dev)", "(Release)",
 /// "(Debug)"): test windows of different builds can be told apart.
 pub fn window_title() -> String {
+    if cfg!(feature = "auroratt-activation") && get().title.is_none() {
+        return format!("TT+ Early Access {}", aurora_version::version());
+    }
     title_with(get().title.as_deref(), env!("AURORA_BUILD_PROFILE"), aurora_version::version())
 }
 

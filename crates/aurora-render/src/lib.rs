@@ -160,6 +160,7 @@ mod label_depth;
 #[cfg(test)]
 mod light_skip_tests;
 pub mod light_tiles;
+mod login_signal;
 pub mod look_thumbs;
 pub mod looks;
 pub mod main_thread;
@@ -412,6 +413,7 @@ pub fn dlss_rr_refused() -> bool {
 pub fn dlss_rr_snapshot_refused() -> bool {
     dlss::snapshot_rr_refused_here()
 }
+pub use login_signal::digital_signal;
 /// That refusal is tried again by itself, at a photo or film that begins
 /// with enough more video memory free; if not, only [`dlss_retry`] or
 /// another model does.

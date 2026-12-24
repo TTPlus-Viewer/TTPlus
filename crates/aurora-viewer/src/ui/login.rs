@@ -87,6 +87,10 @@ pub struct LoginForm {
     pub places: crate::login_places::Cache,
     pub managing: bool,
     pub show_info: bool,
+    #[cfg(feature = "auroratt-activation")]
+    pub license_open: bool,
+    #[cfg(feature = "auroratt-activation")]
+    pub setup: super::license::Setup,
     pub page: usize,
     pub selection_shown_for: Option<(String, String)>,
     pub pending_connect: Option<usize>,
@@ -249,9 +253,6 @@ impl LoginForm {
 
 #[derive(Default)]
 pub enum LoginAction {
-    ReportBug,
-    /// The bug button's right click, as in the top bar.
-    CopyVersion,
     /// "Ignore for this driver" on the out of date driver warning.
     DismissDriverNotice,
     /// "Got it" on the software renderer card.
@@ -280,6 +281,7 @@ pub enum LoginAction {
 
 /// "Second Life client · Rust · <graphics API>" under the name (login
 /// screen, its carousel, About), with the API this build draws with.
+#[cfg(test)]
 pub(crate) fn client_tagline() -> &'static str {
     if cfg!(target_os = "macos") {
         aurora_i18n::tr!("ui-login-second-life-client-rust-metal")
@@ -373,14 +375,83 @@ pub fn fill_from_signup(settings: &mut Settings, form: &mut LoginForm, username:
     form.focused = false;
 }
 
+/// Use the same local artwork as the TT+ website. Decode once off the UI
+/// thread and retain the texture only for the lifetime of this context.
+fn home_art(ctx: &egui::Context, painter: &egui::Painter, screen: egui::Rect, p: &Palette) {
+    let key = egui::Id::unique("tt-home-art");
+    let handle = ctx.data_mut(|d| d.get_temp::<egui::TextureHandle>(key));
+    let Some(handle) = handle else {
+        let started = egui::Id::unique("tt-home-art-loading");
+        let start = ctx.data_mut(|d| {
+            let old = d.get_temp::<bool>(started).unwrap_or(false);
+            d.insert_temp(started, true);
+            !old
+        });
+        if start {
+            let ctx = ctx.clone();
+            std::thread::spawn(move || {
+                let Ok(image) = image::load_from_memory(include_bytes!("login/tt-home.webp")) else {
+                    return;
+                };
+                let small = image.thumbnail(360, 180).blur(6.5).into_rgba8();
+                let frost = ctx.load_texture(
+                    "tt-frost",
+                    egui::ColorImage::from_rgba_unmultiplied([small.width() as usize, small.height() as usize], small.as_raw()),
+                    egui::TextureOptions::LINEAR,
+                );
+                ctx.data_mut(|d| d.insert_temp(egui::Id::unique("tt-frost"), frost));
+                let rgba = image.into_rgba8();
+                let pixels = egui::ColorImage::from_rgba_unmultiplied([rgba.width() as usize, rgba.height() as usize], rgba.as_raw());
+                let handle = ctx.load_texture("tt-home", pixels, egui::TextureOptions::LINEAR);
+                ctx.data_mut(|d| d.insert_temp(key, handle));
+                ctx.request_repaint();
+            });
+        }
+        return;
+    };
+    // Keep the eyes above the account cards. Blend wide margins and the
+    // lower edge into the animated background without stretching the image.
+    let aspect = handle.aspect_ratio();
+    let height = (screen.width() / aspect).clamp(screen.height() * 0.64, screen.height() * 0.81);
+    let width = height * aspect;
+    let left = screen.left() + (screen.width() - width * 0.95).min(screen.width() * 0.35);
+    let top = screen.top() - height * 0.092;
+    let bounds = egui::Rect::from_min_size(egui::pos2(left, top), Vec2::new(width, height));
+    ctx.data_mut(|d| d.insert_temp(egui::Id::unique("tt-frost-bounds"), bounds));
+    let mut mesh = egui::Mesh::with_texture(handle.id());
+    let xs = [(0.0, 0.0), (0.17, 0.74), (0.37, 0.95), (0.52, 1.0), (1.0, 1.0)];
+    let ys = [(0.0, 0.75), (0.18, 1.0), (0.44, 1.0), (0.72, 0.77), (1.0, 0.0)];
+    for (j, (v, ay)) in ys.into_iter().enumerate() {
+        for (i, (u, ax)) in xs.into_iter().enumerate() {
+            mesh.vertices.push(egui::epaint::Vertex {
+                pos: egui::pos2(left + width * u, top + height * v),
+                uv: egui::pos2(u, v),
+                color: crate::theme::TEXTURE_TINT.gamma_multiply(ax * ay),
+            });
+            if i > 0 && j > 0 {
+                let n = (j * xs.len() + i) as u32;
+                let above = n - xs.len() as u32;
+                mesh.add_triangle(above - 1, above, n);
+                mesh.add_triangle(above - 1, n, n - 1);
+            }
+        }
+    }
+    painter.rect_filled(screen, 0.0, p.navy.gamma_multiply(0.78));
+    painter.add(egui::Shape::mesh(mesh));
+}
+
 /// Animated aurora background (also behind the loading screens without a
 /// last view).
-pub fn draw_background(ui: &egui::Ui, p: &Palette) {
+pub fn draw_background(ui: &egui::Ui, p: &Palette, rain: bool) {
     let ctx = ui.ctx();
     let rect = ctx.content_rect();
     let painter = ctx.layer_painter(egui::LayerId::background());
     let t = ctx.input(|i| i.time) as f32;
     super::aurora_bg::paint(&painter, p, rect, t, 1.0, super::aurora_bg::snow::amount(ctx));
+    if rain {
+        super::aurora_bg::glitch_overlay(&painter, p, rect, t);
+    }
+    home_art(ctx, &painter, rect, p);
     // slow animation: ~30 images/s are plenty
     ctx.request_repaint_after(std::time::Duration::from_millis(33));
 }
@@ -1242,11 +1313,11 @@ fn link_button(ui: &mut egui::Ui, p: &Palette, icon: &str, name: &str, url: &str
     let enabled = !url.is_empty();
     let resp = ui
         .add_enabled_ui(enabled, |ui| {
-            widgets::action_button(ui, p, icon, name, ActionKind::Flat, Vec2::new(0.0, BAR_BUTTON))
+            widgets::action_button(ui, p, icon, "", ActionKind::Flat, Vec2::splat(BAR_BUTTON))
         })
         .inner;
     let resp = resp
-        .on_hover_text(url)
+        .on_hover_text(format!("{name}\n{url}"))
         .on_disabled_hover_text(aurora_i18n::tr!("ui-login-pending-link", name = name.to_string()));
     if resp.clicked() && enabled {
         ui.ctx().open_url(egui::OpenUrl::new_tab(url));
@@ -1340,23 +1411,42 @@ fn glass_card<R>(
         let mut spill = behind.0;
         spill.set_clip_rect(ctx.content_rect());
         spill.set(behind.1, egui::Shape::Vec(lights.clone()));
-        let mut shapes = super::aurora_bg::frosted_pane(
-            p,
-            ctx.content_rect(),
-            ctx.input(|i| i.time) as f32,
-            rect,
-            lights,
-            super::aurora_bg::snow::amount(ctx),
-        );
-        let top = |height: f32| egui::Rect::from_min_size(rect.min, Vec2::new(rect.width(), height));
+        // Sample the same crop as the backdrop. Only the small, pre-blurred
+        // texture is sampled here, independent of the number of cards.
+        let frost = ctx.data_mut(|d| {
+            let texture = d.get_temp::<egui::TextureHandle>(egui::Id::unique("tt-frost"))?;
+            let bounds = d.get_temp::<egui::Rect>(egui::Id::unique("tt-frost-bounds"))?;
+            Some((texture, bounds))
+        });
+        let radius = frame.corner_radius;
+        let mut shapes = if let Some((texture, bounds)) = frost {
+            let uv = |pos: egui::Pos2| egui::pos2((pos.x - bounds.left()) / bounds.width(), (pos.y - bounds.top()) / bounds.height());
+            let crop = egui::Rect::from_min_max(uv(rect.min), uv(rect.max));
+            vec![
+                egui::epaint::RectShape::filled(rect, radius, crate::theme::TEXTURE_TINT)
+                    .with_texture(texture.id(), crop)
+                    .into(),
+                egui::Shape::rect_filled(rect, radius, p.panel.gamma_multiply(0.61)),
+            ]
+        } else {
+            super::aurora_bg::frosted_pane(
+                p,
+                ctx.content_rect(),
+                ctx.input(|i| i.time) as f32,
+                rect,
+                lights,
+                super::aurora_bg::snow::amount(ctx),
+            )
+        };
+        shapes.push(widgets::reflection(rect, f32::from(radius.nw), p, 1.0));
+        let top = |height: f32| {
+            egui::Rect::from_min_size(
+                rect.min + Vec2::new(f32::from(radius.nw), 0.0),
+                Vec2::new((rect.width() - 2.0 * f32::from(radius.nw)).max(0.0), height),
+            )
+        };
         if accent {
             shapes.push(strip(top(2.0), &[(0.0, p.violet), (1.0, p.teal)]));
-        } else {
-            let lit = p.ink.gamma_multiply(0.30);
-            shapes.push(strip(
-                top(1.0),
-                &[(0.0, Color32::TRANSPARENT), (0.3, lit), (1.0, Color32::TRANSPARENT)],
-            ));
         }
         painter
             .with_clip_rect(rect.intersect(painter.clip_rect()))
@@ -1570,10 +1660,29 @@ pub fn show(
     info: &LoginInfo,
     progress: Option<(&str, f32)>,
 ) -> LoginAction {
+    #[cfg(feature = "auroratt-activation")]
+    if !form.busy
+        && progress.is_none()
+        && !cfg!(test)
+        && (form.setup.replay_requested() || !settings.tt_setup_done)
+        && (std::env::var_os("AURORA_DEMO").is_none()
+            || matches!(std::env::var("AURORA_DEMO_LOGIN").as_deref(), Ok("setup" | "setup-license")))
+    {
+        draw_background(ui, p, settings.tt_rain);
+        form.setup.show(ui.ctx(), p, settings);
+        return LoginAction::None;
+    }
+    // Keep the license editor independent of the selected account and login shortcuts.
+    #[cfg(feature = "auroratt-activation")]
+    if form.license_open && !form.busy {
+        draw_background(ui, p, settings.tt_rain);
+        super::license::login_dialog(ui.ctx(), p, &mut form.license_open);
+        return LoginAction::None;
+    }
     if form.accounts_loaded {
         return carousel::show(ui, p, icons, logo, settings, form, info, progress);
     }
-    draw_background(ui, p);
+    draw_background(ui, p, settings.tt_rain);
     let mut action = LoginAction::None;
     let ctx = ui.ctx().clone();
     let screen = ctx.content_rect();
@@ -1616,8 +1725,6 @@ pub fn show(
                     super::aurora_bg::radial_glow(&painter, r.center(), 150.0, p.violet, 0.42);
                 }
                 ui.add_space(2.0);
-                ui.label(RichText::new("Aurora Viewer").size(34.0).strong().color(p.ink));
-                ui.label(RichText::new(client_tagline()).size(13.0).color(p.violet_pale));
                 ui.add_space(18.0);
             });
             login_card = card(ui, p, 24, true, |ui| {
@@ -2347,7 +2454,7 @@ mod tests {
         // viewer: 680 here is what 740 is there, the block only moves up; at
         // 640 the logo shrinks too)
         for (size, room) in [
-            (Vec2::new(1280.0, 680.0), false),
+            (Vec2::new(1280.0, 680.0), true),
             (Vec2::new(1280.0, 640.0), false),
             (Vec2::new(1600.0, 900.0), true),
             (Vec2::new(1920.0, 1080.0), true),

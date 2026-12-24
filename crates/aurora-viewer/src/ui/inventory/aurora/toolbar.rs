@@ -347,7 +347,7 @@ fn sort_menu(ui: &mut egui::Ui, p: &Palette, st: &mut InventoryUi, prefs: &mut I
         }
         menu::separator(ui, p);
     }
-    menu::submenu(ui, p, "search", aurora_i18n::tr!("inventory-search-in"), true, |ui| {
+    menu::submenu(ui, p, "search-filled", aurora_i18n::tr!("inventory-search-in"), true, |ui| {
         for (field, label) in [
             (SearchField::Name, aurora_i18n::tr!("common-name")),
             (SearchField::Description, aurora_i18n::tr!("ui-inventory-controls-description")),
@@ -355,7 +355,7 @@ fn sort_menu(ui: &mut egui::Ui, p: &Palette, st: &mut InventoryUi, prefs: &mut I
             (SearchField::Uuid, "UUID"),
             (SearchField::All, aurora_i18n::tr!("ui-inventory-controls-all-fields")),
         ] {
-            if menu::check(ui, p, "search", label, prefs.search_field == field, true) && prefs.search_field != field {
+            if menu::check(ui, p, "search-filled", label, prefs.search_field == field, true) && prefs.search_field != field {
                 prefs.search_field = field;
                 st.view_changed();
             }

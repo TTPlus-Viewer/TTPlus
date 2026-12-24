@@ -51,7 +51,12 @@ pub fn resolve(
         // package version. Official archives can supply AURORA_VERSION_TAG.
         (Version::new(0, 0, 0), commit_count, commit.unwrap_or("unknown"))
     };
-    let login = format!("{}.{}.{}.{}", version.major, version.minor, version.patch, distance);
+    // LLVersionInfo::getVersion uses four numeric components. EA tags carry the release sequence.
+    let build = match version.pre.as_str().strip_prefix("ea.") {
+        Some(sequence) if release_tag.is_some() => sequence.parse::<u16>().map(u64::from).map_err(|e| e.to_string())?,
+        _ => distance,
+    };
+    let login = format!("{}.{}.{}.{}", version.major, version.minor, version.patch, build);
     if distance > 0 || (release_tag.is_none() && description.is_none()) {
         let provenance = format!("{distance}.g{hash}");
         let metadata = if version.build.is_empty() {

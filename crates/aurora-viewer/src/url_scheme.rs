@@ -209,7 +209,7 @@ mod win {
         write(&class, None, "URL:Virtual World")?;
         write(&class, Some("URL Protocol"), "")?;
         write(&format!(r"{class}\DefaultIcon"), None, &format!("\"{exe}\",0"))?;
-        write(&format!(r"{class}\shell\open"), Some("FriendlyAppName"), "Aurora Viewer")?;
+        write(&format!(r"{class}\shell\open"), Some("FriendlyAppName"), "TT+")?;
         write(
             &format!(r"{class}\shell\open\command"),
             None,
@@ -493,7 +493,7 @@ mod xdg {
             exec = exec.replace(" -url %u", &format!(" {PACKAGED_ARG} -url %u"));
         }
         format!(
-            "[Desktop Entry]\nType=Application\nName=Aurora Viewer\nComment=Opens Second Life and Hypergrid links\n\
+            "[Desktop Entry]\nType=Application\nName=TT+\nComment=Opens Second Life and Hypergrid links\n\
              Exec={exec}\nIcon=aurora-viewer\nTerminal=false\nNoDisplay=true\nMimeType={mimes}\n"
         )
     }

@@ -515,6 +515,7 @@ pub enum CtxAction {
         keep: bool,
     },
     Profile(Uuid),
+    Encounters(Uuid),
     /// Rendering exception of an avatar (LLRenderMuteList).
     SetRender(Uuid, u8),
     /// "Reset skeleton" / "Reset skeleton and animations" of an avatar,
@@ -629,6 +630,8 @@ pub enum CtxAction {
     Rebake,
     /// "Reload avatar": every refresh of an avatar at once (`app/avatar_reload.rs`).
     ReloadAvatar(Uuid),
+    /// The same complete refresh, paced across every avatar in the scene.
+    ReloadAllAvatars,
     /// Take / take a copy into the inventory (derez_objects).
     Take(Uuid),
     TakeCopy(Uuid),
@@ -1266,6 +1269,13 @@ fn avatar_menu_reporting(
             });
         }
     };
+    if !name_menu_restricted
+        && world.encounters_allowed()
+        && world.rlva_can_name(id)
+        && menu::item(ui, p, "history", aurora_i18n::tr!("encounters-menu"))
+    {
+        act(CtxAction::Encounters(id));
+    }
     // "can_send_im" of FSNameListAvatarMenu: RLVa @startim greys IM and the
     // call it would start (LLAvatarActions::startCall refuses it too)
     let can_im = world.rlva_can_start_im(id);

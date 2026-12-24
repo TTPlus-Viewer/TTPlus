@@ -127,6 +127,8 @@ impl SessionInfo {
 pub struct GroupChats {
     pub groups: Vec<GroupMembership>,
     pub sessions: HashMap<Uuid, SessionInfo>,
+    /// Temporary local conference IDs that received a permanent session ID.
+    conference_ids: HashMap<Uuid, Uuid>,
     /// Named login conversations shown before the mute reply; not joined yet.
     pub(super) restoring: HashSet<Uuid>,
     /// Group chats that arrived before the mute list (restored once it is
@@ -420,6 +422,15 @@ impl World {
         self.groups.sessions.contains_key(session)
     }
 
+    /// An ad-hoc text conference, excluding role group chats.
+    pub fn is_conference_session(&self, session: &Uuid) -> bool {
+        self.groups.sessions.get(session).is_some_and(|info| !info.group)
+    }
+
+    pub fn resolved_conference_session(&self, session: Uuid) -> Uuid {
+        self.groups.conference_ids.get(&session).copied().unwrap_or(session)
+    }
+
     /// Title of a conversation: group / conference name, else the avatar,
     /// named whatever RLVa's `@shownames` (FSFloaterIM has no test of it).
     pub fn session_title(&self, session: &Uuid) -> String {
@@ -645,6 +656,7 @@ impl World {
     /// (LLIMModel::sendLeaveSession), a 1:1 conversation only leaves the list
     /// (nothing is sent; the next message from that resident opens it again).
     pub fn leave_session(&mut self, session: Uuid) {
+        self.groups.conference_ids.retain(|_, permanent| *permanent != session);
         self.calls.conferences.remove(&session);
         self.cancel_saved_im(session);
         self.groups.restoring.remove(&session);
@@ -902,6 +914,7 @@ impl World {
                     return None;
                 }
                 if temp_session != session && !temp_session.is_nil() {
+                    self.groups.conference_ids.insert(temp_session, session);
                     // processSessionInitializedReply: the server's id replaces ours
                     if let Some(info) = self.groups.sessions.remove(&temp_session) {
                         self.groups.sessions.insert(session, info);
@@ -1263,7 +1276,16 @@ impl World {
         if self.keyword_alert(im.from_agent_id, &im.from_name, &im.message, false, open) && !im.offline {
             self.session_echo_alerted(session);
         }
+        let line_time = l.time;
         self.session_push(session, l, true);
+        if self.is_conference_session(&session) {
+            self.translatable_ims.push(super::TranslatableIm {
+                session,
+                time: line_time,
+                from: im.from_name.clone(),
+                text: im.message.clone(),
+            });
+        }
         true
     }
 }
@@ -1365,6 +1387,41 @@ fn saved_prefix(offline: bool, timestamp: u32) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn only_conference_messages_enter_the_optional_translation_queue() {
+        let mut world = World::new(std::sync::Arc::new(crate::scene::avatar::AvatarLibrary::load()));
+        let sender = Uuid::from_u128(12);
+        let conference = Uuid::from_u128(13);
+        let group = Uuid::from_u128(14);
+        world.groups.sessions.insert(conference, SessionInfo::default());
+        world.groups.sessions.insert(
+            group,
+            SessionInfo {
+                group: true,
+                ..SessionInfo::default()
+            },
+        );
+        for session in [conference, group] {
+            let message = aurora_net::InstantMessage {
+                from_agent_id: sender,
+                from_name: "Sender".into(),
+                to_agent_id: Uuid::nil(),
+                dialog: dialog::SESSION_SEND,
+                session_id: session,
+                message: "Hello".into(),
+                offline: false,
+                from_group: false,
+                binary_bucket: Vec::new(),
+                timestamp: 0,
+            };
+            assert!(world.on_session_im_unfiltered(&message));
+        }
+        let queued = world.take_translatable_ims();
+        assert_eq!(queued.len(), 1);
+        assert_eq!(queued[0].session, conference);
+        assert_eq!(queued[0].text, "Hello");
+    }
 
     /// #3720: the server's code never reaches the conversation as it is.
     #[test]

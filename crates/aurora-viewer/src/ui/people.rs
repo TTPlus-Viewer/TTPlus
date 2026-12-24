@@ -66,6 +66,7 @@ use std::collections::{HashMap, HashSet};
 use uuid::Uuid;
 
 mod blocked;
+pub(crate) mod encounters;
 mod friends;
 mod groups;
 mod nearby;
@@ -86,7 +87,16 @@ pub(crate) const TAB_GROUPS: u8 = 2;
 pub(crate) const TAB_RECENT: u8 = 3;
 pub(crate) const TAB_BLOCKED: u8 = 4;
 pub(crate) const TAB_SETS: u8 = 5;
-const AURORA_TABS: [u8; 6] = [TAB_NEARBY, TAB_FRIENDS, TAB_GROUPS, TAB_SETS, TAB_RECENT, TAB_BLOCKED];
+pub(crate) const TAB_ENCOUNTERS: u8 = 6;
+const AURORA_TABS: [u8; 7] = [
+    TAB_NEARBY,
+    TAB_FRIENDS,
+    TAB_GROUPS,
+    TAB_SETS,
+    TAB_RECENT,
+    TAB_ENCOUNTERS,
+    TAB_BLOCKED,
+];
 
 /// Search every name with a trimmed, lowercase filter, independently of the
 /// row's display preferences. Unlike
@@ -124,6 +134,7 @@ pub enum ZoomRefusal {
 }
 
 pub enum PeopleAction {
+    Encounter(crate::world::encounters::Change),
     OpenIm(Uuid),
     /// "View profile" (menu_people_nearby.xml / friends, Avatar.Profile).
     Profile(Uuid),
@@ -348,6 +359,7 @@ pub(crate) const AURORA_SIZE: Vec2 = Vec2::new(520.0, 560.0);
 
 #[derive(Default)]
 pub struct PeopleUi {
+    journal: encounters::Journal,
     pub filter: String,
     pub friends_tab: usize,
     /// Object name typed in "Block by name".
@@ -404,6 +416,12 @@ pub struct PeopleUi {
 }
 
 impl PeopleUi {
+    pub fn demo_places(&mut self, options: bool) {
+        self.journal.select(None, if options { 2 } else { 1 });
+    }
+    pub fn show_encounters(&mut self, id: Uuid) {
+        self.journal.open(id);
+    }
     /// Open the sheet of `id` in Near you (Aurora's look).
     pub fn open_sheet(&mut self, id: Uuid) {
         nearby::open_sheet(self, id);
@@ -449,7 +467,7 @@ impl PeopleUi {
         self.shown_tab = Some(tab);
         let keep = match tab {
             TAB_GROUPS => self.sheet_group,
-            TAB_BLOCKED => false,
+            TAB_BLOCKED | TAB_ENCOUNTERS => false,
             _ => !self.sheet_group,
         };
         if self.sheet.is_some() && !keep {
@@ -582,20 +600,26 @@ pub fn people_window(
                 TAB_GROUPS => groups::tab(ui, &mut c, radar, st),
                 TAB_SETS => sets::tab(ui, &mut c, radar, st),
                 TAB_RECENT => recent::tab(ui, &mut c, radar, st),
+                TAB_ENCOUNTERS => st.journal.show(ui, p, world, radar.pics, c.actions),
                 _ => blocked::tab(ui, &mut c, st),
             }
             return;
         }
-        let mut tab = panels.people_tab as usize;
+        let mut tab = if panels.people_tab == TAB_ENCOUNTERS {
+            5
+        } else {
+            panels.people_tab as usize
+        };
         let labels = [
             (aurora_i18n::tr!("ui-people-near-you"), true),
             (aurora_i18n::tr!("common-friends"), true),
             (aurora_i18n::tr!("common-groups"), true),
             (aurora_i18n::tr!("common-recent"), false),
             (aurora_i18n::tr!("common-blocked"), true),
+            (aurora_i18n::tr!("encounters-tab"), true),
         ];
         widgets::tabs(ui, p, &mut tab, &labels);
-        panels.people_tab = tab as u8;
+        panels.people_tab = if tab == 5 { TAB_ENCOUNTERS } else { tab as u8 };
         ui.add_space(4.0);
         match panels.people_tab {
             0 => {
@@ -607,6 +631,7 @@ pub fn people_window(
                 }
             }
             1 => friends_tab(ui, p, world, st, radar.pics, friends, panels.conversation_log, &mut actions),
+            TAB_ENCOUNTERS => st.journal.show(ui, p, world, radar.pics, &mut actions),
             _ => {
                 widgets::search_field(ui, p, &mut st.filter, aurora_i18n::tr!("ui-people-filter"), ui.available_width());
                 ui.add_space(4.0);
@@ -752,6 +777,7 @@ fn aurora_tabs(ui: &mut egui::Ui, p: &Palette, world: &World, radar: &RadarData,
         TAB_GROUPS => aurora_i18n::tr!("common-groups"),
         TAB_SETS => aurora_i18n::tr!("people-tab-sets"),
         TAB_RECENT => aurora_i18n::tr!("common-recent"),
+        TAB_ENCOUNTERS => aurora_i18n::tr!("encounters-tab"),
         _ => aurora_i18n::tr!("common-blocked"),
     };
     // the icons of the People entries of the bars' menus
@@ -761,6 +787,7 @@ fn aurora_tabs(ui: &mut egui::Ui, p: &Palette, world: &World, radar: &RadarData,
         TAB_GROUPS => "users-group",
         TAB_SETS => "tags-filled",
         TAB_RECENT => "history",
+        TAB_ENCOUNTERS => "map-pin-filled",
         _ => "ban",
     };
     let count = |t: u8| -> Option<usize> {

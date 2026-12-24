@@ -170,6 +170,7 @@ pub mod eep;
 pub mod eep_env;
 pub mod eep_photo;
 pub mod eep_push;
+pub mod encounters;
 pub mod env;
 pub mod env_apply;
 pub mod env_day_edit;
@@ -574,6 +575,15 @@ impl ChatLine {
     }
 }
 
+/// An ordinary private IM that passed every blocking, anti-spam and RLVa
+/// rule and may therefore be offered to the opt-in local translator.
+pub struct TranslatableIm {
+    pub session: Uuid,
+    pub from: String,
+    pub text: String,
+    pub time: SystemTime,
+}
+
 /// The name an object speaks under in the nearby chat. A name of nothing but
 /// spaces is an empty one, and with `mark` (FSMarkObjects) it becomes "(no
 /// name)": a script that clears its name can no longer write a line that
@@ -699,6 +709,8 @@ pub struct World {
     pub notification_history: notification_history::History,
     pub login: Option<Arc<LoginResponse>>,
     pub agent_id: Uuid,
+    pub tag_languages: bridge::services::Languages,
+    pub demo_language_flags: bool,
     pub regions: HashMap<RegionHandle, Region>,
     pub main_region: Option<RegionHandle>,
     pub objects: ObjectStore,
@@ -942,6 +954,7 @@ pub struct World {
     pub ui_sounds: Vec<UiSound>,
     /// Conversation messages received (their sound depends on the IM modes).
     pub im_messages: Vec<ImMessage>,
+    translatable_ims: Vec<TranslatableIm>,
     /// Taskbar flashes and system notifications asked for (drained by the
     /// app, `app/attention.rs`).
     pub attention: Vec<attention::Attention>,
@@ -963,6 +976,7 @@ pub struct World {
     pub avatar_marks: avatar_marks::AvatarMarks,
     /// The residents we dealt with lately (People › Recent).
     pub recent: recent::RecentPeople,
+    pub encounters: encounters::History,
     /// Contact sets generation whose aliases the name cache has.
     aliases_synced: u64,
     /// Block list (LLMuteList).
@@ -1348,6 +1362,7 @@ impl World {
             notification_history: Default::default(),
             ui_sounds: Vec::new(),
             im_messages: Vec::new(),
+            translatable_ims: Vec::new(),
             attention: Vec::new(),
             balance_changes: Vec::new(),
             health_changes: Vec::new(),
@@ -1355,6 +1370,8 @@ impl World {
             nearby_typing: HashSet::new(),
             login: None,
             agent_id: Uuid::nil(),
+            tag_languages: Default::default(),
+            demo_language_flags: false,
             regions: HashMap::new(),
             main_region: None,
             objects: ObjectStore::default(),
@@ -1463,6 +1480,7 @@ impl World {
             contact_sets: Default::default(),
             avatar_marks: Default::default(),
             recent: Default::default(),
+            encounters: Default::default(),
             aliases_synced: 0,
             mutes: mutes::MuteList::default(),
             poser_consent: poser_consent::State::default(),
@@ -3794,6 +3812,7 @@ impl World {
                 if given > 0 {
                     log::info!("invisible: online right given back again to {given} friend(s) the login still showed hidden");
                 }
+                self.encounters = encounters::History::open(account.clone(), &self.social_grid);
                 self.social_history = social_history::History::load(
                     &crate::settings::accounts_dir(),
                     l.agent_id,
@@ -6098,6 +6117,9 @@ impl World {
             self.social.set_typing(im.from_agent_id, false);
             // LLIMMgr::addMessage: the sender joins the recent people
             self.met(im.from_agent_id);
+            if !im.offline {
+                self.direct_encounter(im.from_agent_id);
+            }
             // an ordinary message: their automatic response is behind them
             self.social.auto_responded.remove(&im.from_agent_id);
             if !im.from_name.is_empty() {
@@ -6143,6 +6165,18 @@ impl World {
             let opened = !self.chat_log.conversations.known.contains(&im.from_agent_id);
             let (line_time, line_text) = (line.time, line.text.clone());
             self.conversation_push(im.from_agent_id, line, true);
+            if rlva_filter != rlva::communication::Received::Masked {
+                self.translatable_ims.push(TranslatableIm {
+                    session: im.from_agent_id,
+                    time: line_time,
+                    from: self
+                        .social
+                        .avatar_names
+                        .complete(&im.from_agent_id)
+                        .unwrap_or_else(|| im.from_name.clone()),
+                    text: im.message.clone(),
+                });
+            }
             // the Chat Service's capture and activity, offline too
             // (processNewMessage, LL viewer 26.5)
             self.direct_incoming(im.from_agent_id, line_time, &line_text, &im.message, im.offline, im.timestamp);
@@ -6264,6 +6298,10 @@ impl World {
             speaker: Default::default(),
             private_history: false,
         });
+    }
+
+    pub fn take_translatable_ims(&mut self) -> Vec<TranslatableIm> {
+        std::mem::take(&mut self.translatable_ims)
     }
 
     /// IM dialogs that are offers or notices go to the notification center.
@@ -7379,7 +7417,10 @@ impl World {
     }
 
     /// Record an IM we sent.
-    pub fn own_im(&mut self, to: Uuid, text: &str) {
+    pub fn own_im(&mut self, to: Uuid, text: &str) -> SystemTime {
+        if !text.trim().is_empty() {
+            self.direct_encounter(to);
+        }
         let text = self.rlva_outgoing_im_text(to, false, text).into_owned();
         let me = self
             .login
@@ -7407,6 +7448,7 @@ impl World {
         if let Some(context) = context {
             self.direct_outgoing(to, context, line_time, &line_text);
         }
+        line_time
     }
 
     /// Add a line said at its own time to a conversation, opening it (the

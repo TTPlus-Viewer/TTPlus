@@ -172,13 +172,13 @@ ui-options-dlss-install-help = Download DLSS from NVIDIA and set it up after you
 
 ui-options-dlss-install-fetching = Loading NVIDIA’s licence…
 
-ui-options-dlss-install-intro-windows = DLSS is made by NVIDIA and is not part of Aurora. The viewer downloads it from NVIDIA (about 58 MB) and sets it up. Read and accept NVIDIA’s licence first:
+ui-options-dlss-install-intro-windows = DLSS is made by NVIDIA and is not part of TT+. The viewer downloads it from NVIDIA (about 58 MB) and sets it up. Read and accept NVIDIA’s licence first:
 
-ui-options-dlss-install-intro-linux = DLSS is made by NVIDIA and is not part of Aurora. The viewer downloads it from NVIDIA (about 118 MB) and builds its library with g++. Read and accept NVIDIA’s licence first:
+ui-options-dlss-install-intro-linux = DLSS is made by NVIDIA and is not part of TT+. The viewer downloads it from NVIDIA (about 118 MB) and builds its library with g++. Read and accept NVIDIA’s licence first:
 
 ui-options-colored-sky-ambient = Coloured sky ambient
 
-ui-options-pbr-rendering-hint = Turn this off to save video memory. Aurora keeps the base colour and transparency (alpha) of objects and terrain and skips the secondary PBR texture maps.
+ui-options-pbr-rendering-hint = Turn this off to save video memory. TT+ keeps the base colour and transparency (alpha) of objects and terrain and skips the secondary PBR texture maps.
 
 ui-options-colored-sky-ambient-help = Light with the sky’s ambient colour at full strength, as the first PBR viewers did, instead of a softened ambient that linear and HDR skies turn grey: warm or tinted skies colour the interiors again. Classic skies keep their colour either way and only get a little brighter. Differs from the Legacy Viewer.
 
@@ -194,13 +194,13 @@ ui-context-attach-cancelled = Attach cancelled.
 
 ui-options-above-this-limit-the-avatar-appears-as-a-gray = Above this limit, the avatar appears as a grey silhouette without attachments (as in the Legacy Viewer; far right: unlimited).
 
-app-aurora-viewer-unable-to-initialize-vulkan = { "Aurora Viewer: could not initialise Vulkan: " }{ $e }
+app-aurora-viewer-unable-to-initialize-vulkan = { "TT+: could not initialise Vulkan: " }{ $e }
 
-app-aurora-viewer-unable-to-initialize-metal = { "Aurora Viewer: could not initialise Metal: " }{ $e }
+app-aurora-viewer-unable-to-initialize-metal = { "TT+: could not initialise Metal: " }{ $e }
 
-demo-region-notecard-rules-text = Rules of the Aurora demo estate: build tidily, keep your scripts light, be kind to your neighbours.
+demo-region-notecard-rules-text = Rules of the TT+ demo estate: build tidily, keep your scripts light, be kind to your neighbours.
 
-demo-land-welcome-to-the-aurora-demo-estate-by-buying-land = { "Welcome to the Aurora Demo estate.\u000A\u000ABy buying land on this estate, you agree to the following rules:\u000A\u000A1. Builds must fit the estate’s Nordic theme.\u000A2. No advertising boards visible from neighbouring parcels.\u000A3. Background sounds (parcel music, sound scripts) must stay within your parcel.\u000A4. Parcels left unused for 90 days may be reclaimed.\u000A\u000AThank you for keeping Aurora’s plaza welcoming to everyone." }
+demo-land-welcome-to-the-aurora-demo-estate-by-buying-land = { "Welcome to the TT+ Demo estate.\u000A\u000ABy buying land on this estate, you agree to the following rules:\u000A\u000A1. Builds must fit the estate’s Nordic theme.\u000A2. No advertising boards visible from neighbouring parcels.\u000A3. Background sounds (parcel music, sound scripts) must stay within your parcel.\u000A4. Parcels left unused for 90 days may be reclaimed.\u000A\u000AThank you for keeping TT+’s plaza welcoming to everyone." }
 
 color-picker-title = Colour picker
 
@@ -238,7 +238,7 @@ demo-choose-a-color-for-the-water = Choose a colour for the water:
 
 ui-options-distance-in-name-tags-help = Show the distance after the name, in the colour of its range: within chat, within a shout, farther.
 
-ui-options-object-chat-bubbles-hint = Show what objects say nearby above them, for 24 seconds, in the Objects colour of Appearance › Messages. Aurora only.
+ui-options-object-chat-bubbles-hint = Show what objects say nearby above them, for 24 seconds, in the Objects colour of Appearance › Messages. TT+ only.
 
 ui-options-names-by-distance = Names coloured by distance
 
@@ -291,7 +291,7 @@ uninstall-second-factor = Second-factor authorisation of { $user } ({ $grid }), 
 
 uninstall-crash-reports = GitHub authorisation of crash reports, in the credential store
 
-ui-options-toast-friends-seconds-aurora = For toasts in Legacy style (Preferences › Aurora › Notifications): Aurora’s notification centre keeps its own timing.
+ui-options-toast-friends-seconds-aurora = For toasts in Legacy style (Preferences › TT+ › Notifications): TT+’s notification centre keeps its own timing.
 
 ui-options-ims-in-notification-center-hint = Keep message toasts in the notification centre until their conversation is read. Off, as in the Legacy Viewer: the Conversations window keeps them.
 
@@ -611,7 +611,7 @@ ui-options-aurora-rez-effect-help = An object or avatar appearing while you watc
 
 ui-options-aurora-rez-effect-classic = Grey (Legacy)
 
-ui-options-aurora-ground-feet-help = Replace Legacy Viewer-style foot placement with Aurora’s adaptation to slopes and individual steps. Foot lifts and high-priority poses keep control. When off, native standing, crouching and recovery animations use the standard behaviour. The two corrections never accumulate.
+ui-options-aurora-ground-feet-help = Replace Legacy Viewer-style foot placement with TT+’s adaptation to slopes and individual steps. Foot lifts and high-priority poses keep control. When off, native standing, crouching and recovery animations use the standard behaviour. The two corrections never accumulate.
 
 ui-options-aurora-animation-clock-experimental = Experimental: synchronised playback is still being validated on the grid for avatars and Animesh. Legacy remains the default.
 
@@ -625,7 +625,7 @@ ui-options-plate-shift-click-help = Independent action with Shift held on someon
 
 ui-options-plate-ctrl-click-help = Independent action with Ctrl held on someone’s plate. Alt and Ctrl+Shift keep their usual behaviour.
 
-ui-options-chat-logs-legacy-append-only = Both First Last.txt and first_last.txt are recognised. Aurora adds new lines to the existing files and never rewrites or renames them.
+ui-options-chat-logs-legacy-append-only = Both First Last.txt and first_last.txt are recognised. TT+ adds new lines to the existing files and never rewrites or renames them.
 
 ui-options-chat-logs-show-help = When a conversation opens, the end of its file is shown greyed above the new messages.
 
@@ -671,13 +671,13 @@ voice-show-self = Show my own voice visualiser
 
 movement-pass-cancelled = Passage cancelled.
 
-bridge-disabled = The Aurora bridge is turned off in Preferences › Aurora › Behaviour.
+bridge-disabled = The TT+ bridge is turned off in Preferences › TT+ › Behaviour.
 
 water-effects-absorption = Depth colour and underwater haze
 
 import-collision-analyzing = Analysing…
 
-poser-bridge-disabled = Requests go through the Aurora bridge. The bridge is disabled in Preferences › Aurora › Behaviour.
+poser-bridge-disabled = Requests go through the TT+ bridge. The bridge is disabled in Preferences › TT+ › Behaviour.
 
 poser-hint-position = metres, avatar axes · the chain follows
 poser-hint-position-only = metres, avatar axes · this joint only
@@ -760,7 +760,7 @@ parcel-visibility-always-visible-help = These parcels remain visible while filte
 
 demo-parcel-visibility-pinned = Always-visible neighbour
 
-demo-parcel-visibility-long = Aurora Observatory and Northern Gardens — Visitor Centre and Exhibition Pavilion
+demo-parcel-visibility-long = TT+ Observatory and Northern Gardens — Visitor Centre and Exhibition Pavilion
 
 portal-help = Opens four metres ahead for two minutes, for you alone: nobody else sees it. Walk through to travel. If it appears too close, move away first, then return.
 
@@ -790,7 +790,7 @@ wearable-param-715 = Nail polish colour
 
 about-tab-licences = Licences
 
-about-licence-title = Aurora Viewer’s licence
+about-licence-title = TT+’s licence
 about-credits-authors-intro = Aurora Viewer ports the code of the Second Life viewer, Firestorm and Alchemy. Those who wrote or changed the code it follows, as its licences credit them:
 
 particle-editor-start-color = Start colour
@@ -922,9 +922,9 @@ ui-options-lod-test-bar = Show the optimisations test bar
 
 ui-options-lod-test-bar-hint = A bar at the bottom of the screen to turn each optimisation on or off with one click, flash the objects it changes, and read what each combination costs (frame rate, graphics card time, triangles).
 
-ui-options-lod-repair-hint = A mesh whose distant versions are nearly empty (it collapses or vanishes a few metres away), have another shape than the close one, or are as heavy as it gets versions generated by Aurora instead, within about a pixel of the original. These versions are computed by the processor in the background, the first time a mesh is seen, then kept in the cache: the processor works harder when you arrive somewhere new.
+ui-options-lod-repair-hint = A mesh whose distant versions are nearly empty (it collapses or vanishes a few metres away), have another shape than the close one, or are as heavy as it gets versions generated by TT+ instead, within about a pixel of the original. These versions are computed by the processor in the background, the first time a mesh is seen, then kept in the cache: the processor works harder when you arrive somewhere new.
 
-ui-options-lod-lighten-hint = A mesh with many triangles that does not fill the screen, and what an avatar wears from a few metres away, is drawn from a lighter version generated by Aurora, within about a pixel of the original. From up close it is drawn as uploaded. These versions are computed by the processor in the background, the first time a mesh is seen, then kept in the cache: the processor works harder when you arrive somewhere new.
+ui-options-lod-lighten-hint = A mesh with many triangles that does not fill the screen, and what an avatar wears from a few metres away, is drawn from a lighter version generated by TT+, within about a pixel of the original. From up close it is drawn as uploaded. These versions are computed by the processor in the background, the first time a mesh is seen, then kept in the cache: the processor works harder when you arrive somewhere new.
 import-tile-textures-off = plain colours only
 
 import-check-large-detail = It pays the larger fee. At 1024 it costs L$ { $saved } less and still looks sharp from a few metres.
@@ -934,3 +934,9 @@ import-adv-show-weights-help = Colours a rigged model by the bones that move it
 import-try-look-full-tip = The file's whole materials: normal, metal and roughness, glow. The mesh upload keeps only colours and textures: its materials are uploaded and applied on their own.
 
 import-try-look-upload-tip = What the mesh upload keeps: its faces' colours, and their textures with Include textures.
+
+ui-env-editor-weather-note = The weather of this sky's moment, for viewers that let regions set the weather (TT+'s "Let regions set the weather"). In a day cycle it blends with the key frames around it, as the colours do, and the day sets how often it may change. A sky without it is clear and calm. It is kept as a code at the end of the sky's name; other viewers show it as part of the name.
+
+ui-day-editor-weather-tip = The day's weather schedule: each sky's TT+ Weather (its key frame's TT+ Weather tab; a dot under the key frames that have one) gives the weather of its moment, blended between key frames like the colours. Here: how often it may change, and the seed that makes every viewer see the same
+tt-license-title = Licence
+tt-license-none = No licence on this PC

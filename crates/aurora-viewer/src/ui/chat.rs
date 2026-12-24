@@ -101,6 +101,180 @@ mod stage;
 pub mod suggest;
 mod thread;
 pub mod thumbnails;
+mod translator_panel;
+type PairMetrics = std::collections::BTreeMap<(&'static str, &'static str), [u64; 4]>;
+static PAIR_METRICS: std::sync::Mutex<PairMetrics> = std::sync::Mutex::new(PairMetrics::new());
+pub(crate) fn record_translation_metrics(from: &'static str, to: &'static str, ms: u64, error: bool, retry: bool) {
+    if let Ok(mut map) = PAIR_METRICS.lock() {
+        let row = map.entry((from, to)).or_default();
+        row[0] += 1;
+        row[1] += ms;
+        row[2] += u64::from(error);
+        row[3] += u64::from(retry);
+    }
+}
+pub(crate) static LOG_MESSAGES: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+fn diagnostics_detail(ui: &mut egui::Ui, p: &Palette, diagnostics: TranslationDiagnostics) {
+    let (status_icon, status_text, status_color) = if diagnostics.errors > 0 {
+        (
+            "alert-triangle-filled",
+            aurora_i18n::tr!("ui-chat-translation-status-errors"),
+            p.danger,
+        )
+    } else if diagnostics.requests == 0 {
+        ("clock-filled", aurora_i18n::tr!("ui-chat-translation-status-waiting"), p.muted)
+    } else {
+        ("circle-check-filled", aurora_i18n::tr!("ui-chat-translation-status-ok"), p.success)
+    };
+    crate::ui::menu::info_colored(ui, status_icon, status_text, status_color, p.ink);
+    let display_ms = |value: Option<u64>| {
+        value
+            .map(|ms| format!("{ms} ms"))
+            .unwrap_or_else(|| aurora_i18n::tr!("ui-chat-translation-no-data").to_string())
+    };
+    crate::ui::menu::info_colored(
+        ui,
+        "circle-arrow-up-right-filled",
+        aurora_i18n::tr!(
+            "ui-chat-translation-outgoing-speed",
+            value = display_ms(diagnostics.outgoing.average_ms),
+            count = diagnostics.outgoing.latency_samples.to_string(),
+        )
+        .as_ref(),
+        p.violet_light,
+        p.ink,
+    );
+    crate::ui::menu::info_colored(
+        ui,
+        "circle-arrow-down-left-filled",
+        aurora_i18n::tr!(
+            "ui-chat-translation-incoming-speed",
+            value = display_ms(diagnostics.incoming.average_ms),
+            count = diagnostics.incoming.latency_samples.to_string(),
+        )
+        .as_ref(),
+        p.violet_light,
+        p.ink,
+    );
+    let display_score = |direction: TranslationDirectionDiagnostics| {
+        direction
+            .reliability_score()
+            .map(|value| format!("{value}/100"))
+            .unwrap_or_else(|| aurora_i18n::tr!("ui-chat-translation-no-data").to_string())
+    };
+    crate::ui::menu::info_colored(
+        ui,
+        "shield-check-filled",
+        aurora_i18n::tr!(
+            "ui-chat-translation-outgoing-reliability",
+            value = display_score(diagnostics.outgoing),
+        )
+        .as_ref(),
+        p.violet_light,
+        p.ink,
+    )
+    .on_hover_text(aurora_i18n::tr!("ui-chat-translation-reliability-hint"));
+    crate::ui::menu::info_colored(
+        ui,
+        "shield-check-filled",
+        aurora_i18n::tr!(
+            "ui-chat-translation-incoming-reliability",
+            value = display_score(diagnostics.incoming),
+        )
+        .as_ref(),
+        p.violet_light,
+        p.ink,
+    )
+    .on_hover_text(aurora_i18n::tr!("ui-chat-translation-reliability-hint"));
+
+    ui.label(
+        egui::RichText::new(aurora_i18n::tr!(
+            "ui-chat-translation-outgoing-timing",
+            queue = display_ms(diagnostics.outgoing.average_queue_ms),
+            service = display_ms(diagnostics.outgoing.average_service_ms),
+        ))
+        .strong()
+        .color(p.violet_light),
+    );
+    ui.label(
+        egui::RichText::new(aurora_i18n::tr!(
+            "ui-chat-translation-direction-health",
+            completed = diagnostics.outgoing.completed.to_string(),
+            errors = diagnostics.outgoing.errors.to_string(),
+            retries = diagnostics.outgoing.network_retries.to_string(),
+            quality = diagnostics.outgoing.quality_retries.to_string(),
+        ))
+        .size(11.0)
+        .color(p.muted),
+    );
+    ui.label(aurora_i18n::tr!(
+        "ui-chat-translation-outgoing-percentiles",
+        median = display_ms(diagnostics.outgoing.median_ms),
+        p95 = display_ms(diagnostics.outgoing.p95_ms),
+    ));
+    ui.label(
+        egui::RichText::new(aurora_i18n::tr!(
+            "ui-chat-translation-incoming-timing",
+            queue = display_ms(diagnostics.incoming.average_queue_ms),
+            service = display_ms(diagnostics.incoming.average_service_ms),
+        ))
+        .strong()
+        .color(p.violet_light),
+    );
+    ui.label(
+        egui::RichText::new(aurora_i18n::tr!(
+            "ui-chat-translation-direction-health",
+            completed = diagnostics.incoming.completed.to_string(),
+            errors = diagnostics.incoming.errors.to_string(),
+            retries = diagnostics.incoming.network_retries.to_string(),
+            quality = diagnostics.incoming.quality_retries.to_string(),
+        ))
+        .size(11.0)
+        .color(p.muted),
+    );
+    ui.label(aurora_i18n::tr!(
+        "ui-chat-translation-incoming-percentiles",
+        median = display_ms(diagnostics.incoming.median_ms),
+        p95 = display_ms(diagnostics.incoming.p95_ms),
+    ));
+    ui.label(
+        egui::RichText::new(aurora_i18n::tr!("ui-chat-translation-percentiles-hint"))
+            .size(11.0)
+            .color(p.muted),
+    );
+    if let Some((unix, category)) = diagnostics.last_error
+        && let Some(at) = chrono::DateTime::from_timestamp(unix as i64, 0)
+    {
+        ui.label(aurora_i18n::tr!(
+            "ui-chat-translation-last-error",
+            time = at.with_timezone(&chrono::Local).format("%H:%M").to_string(),
+            category = category.label(),
+        ));
+    }
+    ui.label(aurora_i18n::tr!(
+        "ui-chat-translation-diagnostics-activity",
+        requests = diagnostics.requests.to_string(),
+        cache = diagnostics.cache_hits.to_string(),
+        skipped = diagnostics.language_skips.to_string(),
+        bypassed = diagnostics.bypass_skips.to_string(),
+    ));
+    ui.label(aurora_i18n::tr!(
+        "ui-chat-translation-diagnostics-performance",
+        ms = diagnostics.average_ms.to_string(),
+        retries = diagnostics.retries.to_string(),
+        quality = diagnostics.quality_retries.to_string(),
+        errors = diagnostics.errors.to_string(),
+    ));
+
+    if cfg!(feature = "auroratt-developer") {
+        ui.label(aurora_i18n::tr!(
+            "ui-chat-translation-diagnostics-tokens",
+            input = diagnostics.input_tokens.to_string(),
+            output = diagnostics.output_tokens.to_string(),
+            saved = diagnostics.estimated_tokens_saved.to_string(),
+        ));
+    }
+}
 mod typing;
 mod view;
 mod workspace;
@@ -202,6 +376,46 @@ pub struct ChatUi {
     drafts: HashMap<Option<uuid::Uuid>, String>,
     /// Sent text per conversation; both nearby chat fields share None.
     input_history: HashMap<Option<uuid::Uuid>, input_history::History>,
+    /// Opt-in translation for each private IM or conference. A missing
+    /// entry is deliberately off: no conversation text leaves the viewer
+    /// until its own switch is enabled.
+    translations: HashMap<uuid::Uuid, TranslationConfig>,
+    pub tt_paused: bool,
+    pub tt_preview: bool,
+    pub tt_ignore_glossary: bool,
+    detected_contacts: HashMap<uuid::Uuid, TranslationLanguage>,
+    translation_previews: std::collections::VecDeque<TranslationPreview>,
+    approved_preview: Option<TranslationPreview>,
+    /// Personal substitutions shared by private conversations, one
+    /// `source=translation` pair per semicolon. Stored only for this account.
+    translation_glossary: String,
+    /// Local companions of IM transcript lines, scoped to this account.
+    translation_pairs: std::sync::Arc<Vec<TranslationPair>>,
+    glossary_source_draft: String,
+    glossary_target_draft: String,
+    glossary_show_list: bool,
+    /// In-flight translations by conversation. This is session-only
+    /// UI state: no message, resident id or activity history is persisted.
+    translation_pending: HashMap<uuid::Uuid, usize>,
+    translation_errors: HashMap<uuid::Uuid, (TranslationProblem, std::time::Instant)>,
+    failed_incoming: HashMap<(uuid::Uuid, std::time::SystemTime), FailedIncoming>,
+    failed_outgoing: HashMap<uuid::Uuid, std::collections::VecDeque<FailedOutgoing>>,
+    next_outgoing_retry_id: u64,
+    translation_diagnostics: TranslationDiagnostics,
+    translation_panel_open: bool,
+    translation_page: usize,
+    translation_check_requested: bool,
+    translation_health: TranslationHealth,
+    translation_usage: crate::translation_usage::Snapshot,
+    translation_recovery: Option<(uuid::Uuid, u64)>,
+    translation_recovery_name: String,
+    translation_original_confirm: bool,
+    /// Account-local writer for the per-contact translation choices.
+    translation_writer: Option<crossbeam_channel::Sender<SavedTranslations>>,
+    translation_thread: Option<std::thread::JoinHandle<()>>,
+    /// Offline fixture: show the private translator control in the demo's
+    /// synthetic IM even when that fixture also carries a conference state.
+    demo_translator: bool,
     /// The fields' mentions, gestures and names (#980): options given every
     /// frame by the app, residents around, `@Name` written.
     pub suggest: suggest::Shared,
@@ -427,7 +641,1128 @@ pub(crate) fn line_style(style: crate::settings::ChatStyle, group: Option<bool>)
     }
 }
 
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, serde::Deserialize, serde::Serialize)]
+#[serde(rename_all = "lowercase")]
+enum TranslationLanguage {
+    Italian,
+    #[default]
+    English,
+    German,
+    Spanish,
+    Russian,
+    Polish,
+    Portuguese,
+    French,
+    Turkish,
+    Greek,
+    Bulgarian,
+    Czech,
+    Croatian,
+    Danish,
+    Estonian,
+    Finnish,
+    Irish,
+    Latvian,
+    Lithuanian,
+    Dutch,
+    Romanian,
+    Slovak,
+    Slovenian,
+    Swedish,
+    Hungarian,
+    Japanese,
+}
+
+impl TranslationLanguage {
+    const ALL: [Self; 26] = [
+        Self::Italian,
+        Self::English,
+        Self::German,
+        Self::Spanish,
+        Self::Russian,
+        Self::Polish,
+        Self::Portuguese,
+        Self::French,
+        Self::Turkish,
+        Self::Greek,
+        Self::Bulgarian,
+        Self::Czech,
+        Self::Croatian,
+        Self::Danish,
+        Self::Estonian,
+        Self::Finnish,
+        Self::Irish,
+        Self::Latvian,
+        Self::Lithuanian,
+        Self::Dutch,
+        Self::Romanian,
+        Self::Slovak,
+        Self::Slovenian,
+        Self::Swedish,
+        Self::Hungarian,
+        Self::Japanese,
+    ];
+
+    fn choices() -> [Self; 26] {
+        let mut choices = Self::ALL;
+        choices.sort_unstable_by_key(|language| language.label());
+        choices
+    }
+
+    const fn code(self) -> &'static str {
+        match self {
+            Self::Italian => "it",
+            Self::English => "en",
+            Self::German => "de",
+            Self::Spanish => "es",
+            Self::Russian => "ru",
+            Self::Polish => "pl",
+            Self::Portuguese => "pt",
+            Self::French => "fr",
+            Self::Turkish => "tr",
+            Self::Greek => "el",
+            Self::Bulgarian => "bg",
+            Self::Czech => "cs",
+            Self::Croatian => "hr",
+            Self::Danish => "da",
+            Self::Estonian => "et",
+            Self::Finnish => "fi",
+            Self::Irish => "ga",
+            Self::Latvian => "lv",
+            Self::Lithuanian => "lt",
+            Self::Dutch => "nl",
+            Self::Romanian => "ro",
+            Self::Slovak => "sk",
+            Self::Slovenian => "sl",
+            Self::Swedish => "sv",
+            Self::Hungarian => "hu",
+            Self::Japanese => "ja",
+        }
+    }
+
+    const fn short(self) -> &'static str {
+        match self {
+            Self::Italian => "IT",
+            Self::English => "EN",
+            Self::German => "DE",
+            Self::Spanish => "ES",
+            Self::Russian => "RU",
+            Self::Polish => "PL",
+            Self::Portuguese => "PT",
+            Self::French => "FR",
+            Self::Turkish => "TR",
+            Self::Greek => "EL",
+            Self::Bulgarian => "BG",
+            Self::Czech => "CS",
+            Self::Croatian => "HR",
+            Self::Danish => "DA",
+            Self::Estonian => "ET",
+            Self::Finnish => "FI",
+            Self::Irish => "GA",
+            Self::Latvian => "LV",
+            Self::Lithuanian => "LT",
+            Self::Dutch => "NL",
+            Self::Romanian => "RO",
+            Self::Slovak => "SK",
+            Self::Slovenian => "SL",
+            Self::Swedish => "SV",
+            Self::Hungarian => "HU",
+            Self::Japanese => "JA",
+        }
+    }
+
+    fn label(self) -> &'static str {
+        match self {
+            Self::Italian => aurora_i18n::tr!("ui-chat-translate-language-italian"),
+            Self::English => aurora_i18n::tr!("ui-chat-translate-language-english"),
+            Self::German => aurora_i18n::tr!("ui-chat-translate-language-german"),
+            Self::Spanish => aurora_i18n::tr!("ui-chat-translate-language-spanish"),
+            Self::Russian => aurora_i18n::tr!("ui-chat-translate-language-russian"),
+            Self::Polish => aurora_i18n::tr!("ui-chat-translate-language-polish"),
+            Self::Portuguese => aurora_i18n::tr!("ui-chat-translate-language-portuguese"),
+            Self::French => aurora_i18n::tr!("ui-chat-translate-language-french"),
+            Self::Turkish => aurora_i18n::tr!("ui-chat-translate-language-turkish"),
+            Self::Greek => aurora_i18n::tr!("ui-chat-translate-language-greek"),
+            Self::Bulgarian => aurora_i18n::tr!("ui-chat-translate-language-bulgarian"),
+            Self::Czech => aurora_i18n::tr!("ui-chat-translate-language-czech"),
+            Self::Croatian => aurora_i18n::tr!("ui-chat-translate-language-croatian"),
+            Self::Danish => aurora_i18n::tr!("ui-chat-translate-language-danish"),
+            Self::Estonian => aurora_i18n::tr!("ui-chat-translate-language-estonian"),
+            Self::Finnish => aurora_i18n::tr!("ui-chat-translate-language-finnish"),
+            Self::Irish => aurora_i18n::tr!("ui-chat-translate-language-irish"),
+            Self::Latvian => aurora_i18n::tr!("ui-chat-translate-language-latvian"),
+            Self::Lithuanian => aurora_i18n::tr!("ui-chat-translate-language-lithuanian"),
+            Self::Dutch => aurora_i18n::tr!("ui-chat-translate-language-dutch"),
+            Self::Romanian => aurora_i18n::tr!("ui-chat-translate-language-romanian"),
+            Self::Slovak => aurora_i18n::tr!("ui-chat-translate-language-slovak"),
+            Self::Slovenian => aurora_i18n::tr!("ui-chat-translate-language-slovenian"),
+            Self::Swedish => aurora_i18n::tr!("ui-chat-translate-language-swedish"),
+            Self::Hungarian => aurora_i18n::tr!("ui-chat-translate-language-hungarian"),
+            Self::Japanese => aurora_i18n::tr!("ui-options-video-language-ja"),
+        }
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Eq, serde::Deserialize, serde::Serialize)]
+struct TranslationConfig {
+    enabled: bool,
+    #[serde(default)]
+    automatic: bool,
+    #[serde(default)]
+    preview: bool,
+    language: TranslationLanguage,
+    #[serde(default = "default_source_language")]
+    source_language: TranslationLanguage,
+    #[serde(default)]
+    self_gender: TranslationGender,
+    #[serde(default)]
+    contact_gender: TranslationGender,
+    #[serde(default)]
+    tone: TranslationTone,
+    #[serde(default)]
+    custom_style: String,
+}
+
+const fn default_source_language() -> TranslationLanguage {
+    TranslationLanguage::Italian
+}
+
+impl Default for TranslationConfig {
+    fn default() -> Self {
+        Self {
+            enabled: false,
+            automatic: false,
+            preview: false,
+            language: TranslationLanguage::English,
+            source_language: TranslationLanguage::Italian,
+            self_gender: TranslationGender::Unspecified,
+            contact_gender: TranslationGender::Unspecified,
+            tone: TranslationTone::Adaptive,
+            custom_style: String::new(),
+        }
+    }
+}
+
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, serde::Deserialize, serde::Serialize)]
+#[serde(rename_all = "snake_case")]
+enum TranslationGender {
+    #[default]
+    Unspecified,
+    Male,
+    Female,
+}
+
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, serde::Deserialize, serde::Serialize)]
+#[serde(rename_all = "snake_case")]
+enum TranslationTone {
+    #[default]
+    Adaptive,
+    Aggressive,
+    Gentle,
+    Flirt,
+    Comic,
+    Custom,
+}
+
+#[derive(Clone, Copy)]
+pub enum TranslationProblem {
+    Network,
+    RateLimit,
+    Authentication,
+    Refused,
+    InvalidResponse,
+}
+
+#[derive(Clone)]
+struct FailedIncoming {
+    from: String,
+    text: String,
+    problem: TranslationProblem,
+    pending: bool,
+}
+
+struct FailedOutgoing {
+    id: u64,
+    text: String,
+    problem: TranslationProblem,
+    pending: bool,
+}
+
+impl TranslationProblem {
+    fn text(self) -> &'static str {
+        match self {
+            Self::Network => aurora_i18n::tr!("tt-network-retry"),
+            Self::RateLimit => aurora_i18n::tr!("ui-chat-translation-error-rate-limit"),
+            Self::Authentication => aurora_i18n::tr!("ui-chat-translation-error-authentication"),
+            Self::Refused => aurora_i18n::tr!("ui-chat-translation-error-refused"),
+            Self::InvalidResponse => aurora_i18n::tr!("ui-chat-translation-error-response"),
+        }
+    }
+}
+
+#[derive(Clone, Copy, Default)]
+pub struct TranslationDiagnostics {
+    pub successful_calls: u64,
+    pub check_calls: u64,
+    pub thought_tokens: u64,
+    pub cached_tokens: u64,
+    pub requests: u64,
+    pub cache_hits: u64,
+    pub language_skips: u64,
+    pub bypass_skips: u64,
+    pub estimated_tokens_saved: u64,
+    pub quality_retries: u64,
+    pub errors: u64,
+    pub retries: u64,
+    pub average_ms: u64,
+    pub input_tokens: u64,
+    pub output_tokens: u64,
+    pub incoming: TranslationDirectionDiagnostics,
+    pub outgoing: TranslationDirectionDiagnostics,
+    pub last_error: Option<(u64, TranslationErrorCategory)>,
+}
+
+#[derive(Clone, Copy, Default)]
+pub struct TranslationDirectionDiagnostics {
+    pub completed: u64,
+    pub latency_samples: u64,
+    pub average_ms: Option<u64>,
+    pub average_queue_ms: Option<u64>,
+    pub average_service_ms: Option<u64>,
+    pub network_retries: u64,
+    pub median_ms: Option<u64>,
+    pub p95_ms: Option<u64>,
+    pub errors: u64,
+    pub quality_retries: u64,
+}
+
+impl TranslationDirectionDiagnostics {
+    // This is a health signal from observable failures, not a judgment of the wording.
+    fn reliability_score(self) -> Option<u8> {
+        if self.completed < 5 {
+            return None;
+        }
+        let penalty = self
+            .errors
+            .saturating_mul(35)
+            .saturating_add(self.quality_retries.saturating_mul(10));
+        Some(100_u64.saturating_sub(penalty / self.completed).min(100) as u8)
+    }
+}
+
+#[derive(Clone, Copy)]
+pub enum TranslationErrorCategory {
+    NotConfigured,
+    Authentication,
+    RateLimited,
+    Refused,
+    ServiceUnavailable,
+    Unavailable,
+    InvalidResponse,
+}
+
+#[derive(Clone, Copy, Default)]
+pub enum TranslationHealth {
+    #[default]
+    Unchecked,
+    MissingCompanion,
+    Checking,
+    Ready,
+    Failed(TranslationErrorCategory),
+}
+
+impl TranslationErrorCategory {
+    fn label(self) -> &'static str {
+        match self {
+            Self::NotConfigured => aurora_i18n::tr!("ui-chat-translation-error-not-configured"),
+            Self::Authentication => aurora_i18n::tr!("ui-chat-translation-error-authentication-short"),
+            Self::RateLimited => aurora_i18n::tr!("ui-chat-translation-error-rate-short"),
+            Self::Refused => aurora_i18n::tr!("ui-chat-translation-error-refused-short"),
+            Self::ServiceUnavailable => aurora_i18n::tr!("ui-chat-translation-error-service-short"),
+            Self::Unavailable => aurora_i18n::tr!("ui-chat-translation-error-network-short"),
+            Self::InvalidResponse => aurora_i18n::tr!("ui-chat-translation-error-response-short"),
+        }
+    }
+}
+
+#[cfg(test)]
+mod translation_diagnostics_tests {
+    use super::TranslationDirectionDiagnostics;
+
+    #[test]
+    fn reliability_requires_samples_and_responds_to_failures() {
+        let mut diagnostics = TranslationDirectionDiagnostics {
+            completed: 4,
+            ..Default::default()
+        };
+        assert_eq!(diagnostics.reliability_score(), None);
+        diagnostics.completed = 10;
+        assert_eq!(diagnostics.reliability_score(), Some(100));
+        diagnostics.errors = 2;
+        diagnostics.quality_retries = 3;
+        assert_eq!(diagnostics.reliability_score(), Some(90));
+    }
+}
+
+#[derive(Clone, Default, serde::Deserialize, serde::Serialize)]
+#[serde(deny_unknown_fields)]
+struct SavedTranslations {
+    #[serde(default)]
+    contacts: HashMap<uuid::Uuid, TranslationConfig>,
+    #[serde(default)]
+    glossary: String,
+    #[serde(default)]
+    pairs: Vec<TranslationPair>,
+}
+
+#[derive(Clone, serde::Deserialize, serde::Serialize)]
+pub(super) struct TranslationPair {
+    session: uuid::Uuid,
+    /// Full live precision; transcript history may only retain the minute.
+    time_micros: u64,
+    #[serde(default)]
+    body_start: usize,
+    visible: String,
+    companion: String,
+    incoming: bool,
+    /// Runtime-only: an IM is persisted only while transcript logging is on.
+    #[serde(skip)]
+    persistent: bool,
+    #[serde(skip)]
+    recovered: bool,
+}
+
+#[derive(serde::Deserialize)]
+#[serde(untagged)]
+enum SavedTranslationsCompat {
+    Current(SavedTranslations),
+    Legacy(HashMap<uuid::Uuid, TranslationConfig>),
+}
+
+#[derive(Debug, PartialEq, Eq)]
+enum TranslationAvailability {
+    Disabled,
+    Available,
+    Problem,
+}
+
+fn translation_availability(enabled: bool, health: TranslationHealth, problem: Option<TranslationProblem>) -> TranslationAvailability {
+    if !enabled {
+        TranslationAvailability::Disabled
+    } else if problem.is_some() || matches!(health, TranslationHealth::MissingCompanion | TranslationHealth::Failed(_)) {
+        TranslationAvailability::Problem
+    } else {
+        // A manual check is optional. Its absence is not a service failure.
+        TranslationAvailability::Available
+    }
+}
+
+pub(crate) struct TranslationPreview {
+    pub recovered: bool,
+    pub to: uuid::Uuid,
+    pub original: String,
+    pub text: String,
+}
+
+fn translation_warning(a: &str, b: &str, recovered: bool) -> Option<&'static str> {
+    if a.split(|c: char| !c.is_ascii_digit())
+        .filter(|s| !s.is_empty())
+        .ne(b.split(|c: char| !c.is_ascii_digit()).filter(|s| !s.is_empty()))
+    {
+        Some(aurora_i18n::tr!("translator-digits"))
+    } else if recovered {
+        Some(aurora_i18n::tr!("translator-recovered"))
+    } else {
+        None
+    }
+}
+
+fn translation_language_menu(ui: &mut egui::Ui, p: &Palette, selected: &mut TranslationLanguage, mut automatic: Option<&mut bool>) -> bool {
+    let mut clicked = false;
+    // All languages must remain reachable in short and detached windows.
+    let height = (ui.ctx().content_rect().height() - 64.0).clamp(32.0, 360.0);
+    egui::ScrollArea::vertical().max_height(height).show(ui, |ui| {
+        // Share the scrollbar gutter with Auto so the checks have one right edge.
+        if let Some(auto) = automatic.as_deref_mut() {
+            crate::ui::menu::boxed_toggle(ui, p, "globe-filled", aurora_i18n::tr!("translator-auto"), auto);
+        }
+        let manual = !automatic.as_deref().copied().unwrap_or_default();
+        for language in TranslationLanguage::choices() {
+            if crate::ui::menu::language_choice(ui, p, language.code(), language.label(), manual && *selected == language) {
+                *selected = language;
+                clicked = true;
+            }
+        }
+    });
+    clicked
+}
+
+fn translator_status_button(
+    ui: &mut egui::Ui,
+    p: &Palette,
+    st: &mut ChatUi,
+    enabled: bool,
+    problem: Option<TranslationProblem>,
+    compact: bool,
+) -> egui::Response {
+    let (icon, color, state) = match translation_availability(enabled, st.translation_health, problem) {
+        TranslationAvailability::Disabled => ("circle-minus", p.muted, aurora_i18n::tr!("translator-disabled")),
+        TranslationAvailability::Available => ("circle-check-filled", p.success, aurora_i18n::tr!("translator-available")),
+        TranslationAvailability::Problem => ("alert-triangle-filled", p.danger, aurora_i18n::tr!("translator-problem")),
+    };
+    #[cfg(feature = "auroratt-activation")]
+    let (icon, color, state) = match super::license::warning() {
+        Some(text) if enabled && problem.is_none() => ("alert-triangle-filled", p.warn, text),
+        _ => (icon, color, state),
+    };
+    let description = format!("{}: {state}", aurora_i18n::tr!("translator-status-button"));
+    let status = crate::ui::widgets::action_button(
+        ui,
+        &Palette { ink: color, ..*p },
+        icon,
+        if compact {
+            ""
+        } else {
+            aurora_i18n::tr!("translator-status-button")
+        },
+        crate::ui::widgets::ActionKind::Flat,
+        egui::vec2(if compact { 26.0 } else { 0.0 }, 26.0),
+    )
+    .on_hover_text(&description);
+    status.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, true, description.as_str()));
+    if status.clicked() {
+        #[cfg(feature = "auroratt-activation")]
+        if enabled && problem.is_none() && super::license::warning().is_some() {
+            st.translation_page = 2 + usize::from(super::license::dev());
+        }
+        crate::ui::widgets::show_floater(ui.ctx(), translator_panel::WINDOW, &mut st.translation_panel_open);
+    }
+    status
+}
+
+fn translator_control(
+    ui: &mut egui::Ui,
+    p: &Palette,
+    st: &mut ChatUi,
+    conversation: uuid::Uuid,
+    conference: bool,
+    compact: bool,
+) -> egui::Response {
+    if st.tt_paused {
+        return translator_status_button(ui, p, st, false, None, compact);
+    }
+    let mut config = st.translations.get(&conversation).cloned().unwrap_or_default();
+    let problem = st.translation_problem(conversation);
+    let contact_label = if config.automatic {
+        format!(
+            "{} · {}",
+            aurora_i18n::tr!("translator-auto"),
+            st.detected_contacts.get(&conversation).copied().unwrap_or(config.language).short()
+        )
+    } else {
+        config.language.short().to_owned()
+    };
+    let response = ui
+        .horizontal(|ui| {
+            ui.spacing_mut().item_spacing.x = 4.0;
+            let switch = crate::ui::widgets::switch(ui, p, &mut config.enabled);
+            let label =
+                ui.add(egui::Label::new(format!("{} ↔ {}", config.source_language.short(), contact_label)).sense(egui::Sense::click()));
+            crate::ui::menu::dropdown(&label, p, egui::PopupCloseBehavior::CloseOnClickOutside, |ui| {
+                if crate::ui::menu::item(ui, p, "chart-line", aurora_i18n::tr!("tt-activity")) {
+                    st.translation_page = 0;
+                    crate::ui::widgets::show_floater(ui.ctx(), translator_panel::WINDOW, &mut st.translation_panel_open);
+                }
+                crate::ui::menu::submenu(
+                    ui,
+                    p,
+                    "world-filled",
+                    aurora_i18n::tr!("ui-chat-translation-my-language"),
+                    true,
+                    |ui| {
+                        translation_language_menu(ui, p, &mut config.source_language, None);
+                    },
+                );
+                crate::ui::menu::submenu(
+                    ui,
+                    p,
+                    "globe-filled",
+                    if conference {
+                        aurora_i18n::tr!("ui-chat-translation-conference-language")
+                    } else {
+                        aurora_i18n::tr!("ui-chat-translation-contact-language")
+                    },
+                    true,
+                    |ui| {
+                        if translation_language_menu(ui, p, &mut config.language, Some(&mut config.automatic)) {
+                            config.automatic = false;
+                        }
+                    },
+                );
+                crate::ui::menu::separator(ui, p);
+                crate::ui::menu::boxed_toggle(ui, p, "eye-filled", aurora_i18n::tr!("translator-preview"), &mut config.preview);
+                crate::ui::menu::separator(ui, p);
+                crate::ui::menu::submenu(ui, p, "user", aurora_i18n::tr!("ui-chat-translation-my-gender"), true, |ui| {
+                    for (gender, label) in [
+                        (
+                            TranslationGender::Unspecified,
+                            aurora_i18n::tr!("ui-chat-translation-gender-unspecified"),
+                        ),
+                        (TranslationGender::Male, aurora_i18n::tr!("ui-chat-translation-gender-male")),
+                        (TranslationGender::Female, aurora_i18n::tr!("ui-chat-translation-gender-female")),
+                    ] {
+                        if crate::ui::menu::boxed_check(ui, p, "user", label, config.self_gender == gender) {
+                            config.self_gender = gender;
+                        }
+                    }
+                });
+                crate::ui::menu::submenu(
+                    ui,
+                    p,
+                    "user-circle",
+                    aurora_i18n::tr!("ui-chat-translation-contact-gender"),
+                    true,
+                    |ui| {
+                        for (gender, label) in [
+                            (
+                                TranslationGender::Unspecified,
+                                aurora_i18n::tr!("ui-chat-translation-gender-unspecified"),
+                            ),
+                            (TranslationGender::Male, aurora_i18n::tr!("ui-chat-translation-gender-male")),
+                            (TranslationGender::Female, aurora_i18n::tr!("ui-chat-translation-gender-female")),
+                        ] {
+                            if crate::ui::menu::boxed_check(ui, p, "user", label, config.contact_gender == gender) {
+                                config.contact_gender = gender;
+                            }
+                        }
+                    },
+                );
+                crate::ui::menu::separator(ui, p);
+                crate::ui::menu::submenu(
+                    ui,
+                    p,
+                    "mood-smile-filled",
+                    aurora_i18n::tr!("ui-chat-translation-tone"),
+                    true,
+                    |ui| {
+                        for (tone, label) in [
+                            (TranslationTone::Adaptive, aurora_i18n::tr!("ui-chat-translation-tone-adaptive")),
+                            (TranslationTone::Aggressive, aurora_i18n::tr!("ui-chat-translation-tone-aggressive")),
+                            (TranslationTone::Gentle, aurora_i18n::tr!("ui-chat-translation-tone-gentle")),
+                            (TranslationTone::Flirt, aurora_i18n::tr!("ui-chat-translation-tone-flirt")),
+                            (TranslationTone::Comic, aurora_i18n::tr!("ui-chat-translation-tone-comic")),
+                            (TranslationTone::Custom, aurora_i18n::tr!("ui-chat-translation-tone-custom")),
+                        ] {
+                            if crate::ui::menu::boxed_check(ui, p, "mood-smile-filled", label, config.tone == tone) {
+                                config.tone = tone;
+                            }
+                        }
+                        if config.tone == TranslationTone::Custom {
+                            ui.add(
+                                egui::TextEdit::multiline(&mut config.custom_style)
+                                    .hint_text(aurora_i18n::tr!("ui-chat-translation-custom-hint"))
+                                    .desired_width(240.0),
+                            );
+                            config.custom_style.truncate(500);
+                        }
+                    },
+                );
+                crate::ui::menu::separator(ui, p);
+                crate::ui::menu::submenu(ui, p, "book-filled", aurora_i18n::tr!("ui-chat-translation-glossary"), true, |ui| {
+                    ui.label(
+                        egui::RichText::new(aurora_i18n::tr!("ui-chat-translation-glossary"))
+                            .size(11.5)
+                            .color(p.muted),
+                    );
+                    ui.add(
+                        egui::TextEdit::singleline(&mut st.glossary_source_draft)
+                            .hint_text(aurora_i18n::tr!("ui-chat-translation-glossary-source"))
+                            .desired_width(240.0),
+                    );
+                    ui.add(
+                        egui::TextEdit::singleline(&mut st.glossary_target_draft)
+                            .hint_text(aurora_i18n::tr!("ui-chat-translation-glossary-target"))
+                            .desired_width(240.0),
+                    );
+                    st.glossary_source_draft.truncate(100);
+                    st.glossary_target_draft.truncate(100);
+                    ui.horizontal(|ui| {
+                        if crate::ui::widgets::action_button(
+                            ui,
+                            p,
+                            "plus",
+                            aurora_i18n::tr!("ui-chat-translation-glossary-add"),
+                            crate::ui::widgets::ActionKind::Flat,
+                            egui::Vec2::new(100.0, 26.0),
+                        )
+                        .clicked()
+                        {
+                            let source = st.glossary_source_draft.trim();
+                            let target = st.glossary_target_draft.trim();
+                            if !source.is_empty() && !target.is_empty() && !source.contains(['=', ';']) && !target.contains(['=', ';']) {
+                                let entry = format!("{source}={target}");
+                                if st.translation_glossary.len() + entry.len() + 2 <= 4_096 {
+                                    if !st.translation_glossary.is_empty() {
+                                        st.translation_glossary.push_str("; ");
+                                    }
+                                    st.translation_glossary.push_str(&entry);
+                                    st.glossary_source_draft.clear();
+                                    st.glossary_target_draft.clear();
+                                    st.save_translations();
+                                }
+                            }
+                        }
+                        if crate::ui::widgets::action_button(
+                            ui,
+                            p,
+                            "list-filled",
+                            aurora_i18n::tr!("ui-chat-translation-glossary-list"),
+                            crate::ui::widgets::ActionKind::Flat,
+                            egui::Vec2::new(100.0, 26.0),
+                        )
+                        .clicked()
+                        {
+                            st.glossary_show_list = !st.glossary_show_list;
+                        }
+                    });
+                    if st.glossary_show_list {
+                        let mut remove = None;
+                        for (index, entry) in st
+                            .translation_glossary
+                            .split(';')
+                            .map(str::trim)
+                            .filter(|s| !s.is_empty())
+                            .enumerate()
+                        {
+                            ui.horizontal(|ui| {
+                                ui.label(entry.replace('=', " → "));
+                                if crate::ui::widgets::action_button(
+                                    ui,
+                                    p,
+                                    "x",
+                                    "",
+                                    crate::ui::widgets::ActionKind::Flat,
+                                    egui::Vec2::new(28.0, 26.0),
+                                )
+                                .on_hover_text(aurora_i18n::tr!("common-remove"))
+                                .clicked()
+                                {
+                                    remove = Some(index);
+                                }
+                            });
+                        }
+                        if let Some(remove) = remove {
+                            st.translation_glossary = st
+                                .translation_glossary
+                                .split(';')
+                                .map(str::trim)
+                                .filter(|s| !s.is_empty())
+                                .enumerate()
+                                .filter_map(|(index, entry)| (index != remove).then_some(entry))
+                                .collect::<Vec<_>>()
+                                .join("; ");
+                            st.save_translations();
+                        }
+                    }
+                });
+            });
+            let mut response = switch.union(label);
+            response = response.union(translator_status_button(ui, p, st, config.enabled, problem, compact));
+            if st.translation_pending(conversation) {
+                response = response.union(
+                    ui.add(egui::Spinner::new().size(12.0).color(p.violet_light))
+                        .on_hover_text(aurora_i18n::tr!("ui-chat-translation-in-progress")),
+                );
+            }
+            if let Some(problem) = problem {
+                response = response.union(
+                    ui.add(egui::Label::new(egui::RichText::new("!").strong().color(p.warn)))
+                        .on_hover_text(problem.text()),
+                );
+            }
+            response
+        })
+        .inner;
+    if !config.automatic {
+        st.detected_contacts.remove(&conversation);
+    }
+    let changed = st.translations.insert(conversation, config.clone()) != Some(config);
+    if changed {
+        st.save_translations();
+    }
+    response
+}
+
+#[cfg(test)]
+mod translator_settings_tests {
+    use super::*;
+
+    #[test]
+    fn automatic_contact_language_ignores_noise_and_stays_local() {
+        let mut st = ChatUi::default();
+        let id = uuid::Uuid::from_u128(42);
+        st.translations.entry(id).or_default().automatic = true;
+        assert_eq!(st.translation_language(id), "en");
+        st.observe_language(
+            id,
+            "Ich möchte heute mit meinen Freunden in der Stadt spazieren gehen und danach etwas essen.",
+        );
+        assert_eq!(st.translation_language(id), "de");
+        st.observe_language(id, "ok https://example.com/hello");
+        assert_eq!(st.translation_language(id), "de");
+        assert_eq!(st.translation_language(uuid::Uuid::nil()), "en");
+        st.translations.entry(id).or_default().automatic = false;
+        assert_eq!(st.translation_language(id), "en");
+    }
+
+    #[test]
+    fn japanese_contact_detection() {
+        for text in ["こんにちは", "今日はとてもいい天気ですね。明日も一緒に遊びましょう。"] {
+            let mut st = ChatUi::default();
+            let id = uuid::Uuid::from_u128(42);
+            st.translations.entry(id).or_default().automatic = true;
+            st.observe_language(id, "東京 https://example.com/こんにちは");
+            assert_eq!(st.translation_language(id), "en");
+            st.observe_language(id, text);
+            assert_eq!(st.translation_language(id), "ja");
+        }
+    }
+
+    #[test]
+    fn translation_choices_persist_and_keep_existing_language_settings() {
+        let expected = [
+            "bg", "cs", "da", "de", "el", "en", "es", "et", "fi", "fr", "ga", "hr", "hu", "it", "ja", "lt", "lv", "nl", "pl", "pt", "ro",
+            "ru", "sk", "sl", "sv", "tr",
+        ];
+        let actual: std::collections::BTreeSet<_> = TranslationLanguage::ALL.iter().map(|language| language.code()).collect();
+        assert_eq!(actual, expected.into_iter().collect::<std::collections::BTreeSet<_>>());
+        assert_eq!(TranslationLanguage::ALL.len(), actual.len(), "no duplicate choices");
+        assert!(!actual.contains("mt"), "Maltese was explicitly excluded");
+        for language in TranslationLanguage::ALL {
+            let config = TranslationConfig {
+                enabled: true,
+                language,
+                source_language: language,
+                ..Default::default()
+            };
+            let saved = serde_json::to_string(&config).expect("serialize contact languages");
+            let restored: TranslationConfig = serde_json::from_str(&saved).expect("restore contact languages");
+            assert_eq!(restored, config);
+            assert_eq!(language.short(), language.code().to_ascii_uppercase());
+            assert!(!language.label().is_empty());
+        }
+        let old: TranslationConfig = serde_json::from_str(r#"{"enabled":true,"language":"french","source_language":"italian"}"#).unwrap();
+        assert_eq!(old.language, TranslationLanguage::French);
+        assert_eq!(old.source_language, TranslationLanguage::Italian);
+        let choices = TranslationLanguage::choices();
+        assert!(choices.windows(2).all(|pair| pair[0].label() <= pair[1].label()));
+    }
+
+    #[test]
+    fn translator_availability_tracks_activation_and_real_failures_without_a_probe() {
+        for health in [TranslationHealth::Unchecked, TranslationHealth::Checking, TranslationHealth::Ready] {
+            assert_eq!(translation_availability(true, health, None), TranslationAvailability::Available);
+            assert_eq!(translation_availability(false, health, None), TranslationAvailability::Disabled);
+        }
+        for health in [
+            TranslationHealth::MissingCompanion,
+            TranslationHealth::Failed(TranslationErrorCategory::Unavailable),
+        ] {
+            assert_eq!(translation_availability(true, health, None), TranslationAvailability::Problem);
+            assert_eq!(translation_availability(false, health, None), TranslationAvailability::Disabled);
+        }
+        let contact = uuid::Uuid::from_u128(42);
+        let mut chat = ChatUi::default();
+        chat.translation_failed(contact, TranslationProblem::Network);
+        assert_eq!(
+            translation_availability(true, chat.translation_health, chat.translation_problem(contact)),
+            TranslationAvailability::Problem
+        );
+        chat.translation_succeeded(contact);
+        assert_eq!(
+            translation_availability(true, chat.translation_health, chat.translation_problem(contact)),
+            TranslationAvailability::Available
+        );
+        assert!(!chat.take_translation_check());
+    }
+
+    #[test]
+    fn contact_translation_choice_survives_a_closed_chat_and_restart() {
+        let root = std::env::temp_dir().join(format!("aurora-im-translations-{}", uuid::Uuid::new_v4()));
+        let contact = uuid::Uuid::new_v4();
+        let mut first = ChatUi::default();
+        first.load_translations(root.clone());
+        first.translations.insert(
+            contact,
+            TranslationConfig {
+                enabled: true,
+                automatic: false,
+                preview: true,
+                language: TranslationLanguage::German,
+                source_language: TranslationLanguage::Spanish,
+                self_gender: TranslationGender::Male,
+                contact_gender: TranslationGender::Female,
+                tone: TranslationTone::Custom,
+                custom_style: "Keep it warm and casual".into(),
+            },
+        );
+        first.translation_glossary = "SL=Second Life; AO=animation override".into();
+        let sent_at = std::time::UNIX_EPOCH + std::time::Duration::from_secs(123_456);
+        first.record_translation_pair(contact, sent_at, "Hello".into(), "Ciao".into(), false, true, false);
+        first.save_translations();
+        first.forget(contact);
+        assert!(first.translation_enabled(contact), "closing a chat keeps its translator choice");
+        first.finish_translations();
+
+        let mut next = ChatUi::default();
+        next.load_translations(root.clone());
+        assert!(next.translation_enabled(contact));
+        assert_eq!(next.translation_language(contact), "de");
+        assert_eq!(next.translation_source_language(contact), "es");
+        assert!(next.translation_style(contact, true).contains("Keep it warm and casual"));
+        assert!(next.translation_style(contact, true).contains("never to third persons"));
+        assert!(next.translation_style(contact, false).contains("speaker identifies as female"));
+        assert_eq!(next.translation_glossary(), "SL=Second Life; AO=animation override");
+        let line = crate::world::ChatLine {
+            time: sent_at,
+            from: "Me".into(),
+            text: "Hello".into(),
+            kind: crate::world::ChatKind::OWN,
+            source: uuid::Uuid::nil(),
+            origin: crate::world::Origin::Log,
+            blocked: false,
+            beyond_range: false,
+            speaker: Default::default(),
+            private_history: true,
+        };
+        assert_eq!(
+            ChatUi::translation_companion(&next.translation_pairs, contact, &line),
+            Some("Ciao")
+        );
+        next.record_translation_pair(
+            contact,
+            sent_at + std::time::Duration::from_secs(1),
+            "Hello".into(),
+            "Salve".into(),
+            false,
+            false,
+            false,
+        );
+        assert_eq!(ChatUi::translation_companion(&next.translation_pairs, contact, &line), None);
+        next.finish_translations();
+        std::fs::remove_dir_all(root).unwrap();
+    }
+
+    #[test]
+    fn translation_warning_is_specific() {
+        assert!(super::translation_warning("at 12", "alle 12", false).is_none());
+        assert!(super::translation_warning("at 12", "alle 13", false).is_some());
+        assert!(super::translation_warning("hi", "ciao", true).is_some());
+    }
+
+    #[test]
+    fn translation_activity_is_counted_per_conversation() {
+        let first = uuid::Uuid::from_u128(1);
+        let second = uuid::Uuid::from_u128(2);
+        let mut chat = ChatUi::default();
+        chat.translation_started(first);
+        chat.translation_started(first);
+        chat.translation_started(second);
+        assert!(chat.translation_pending(first));
+        assert!(chat.translation_pending(second));
+        chat.translation_finished(first);
+        assert!(chat.translation_pending(first));
+        chat.translation_finished(first);
+        assert!(!chat.translation_pending(first));
+        assert!(chat.translation_pending(second));
+        chat.translation_failed(second, TranslationProblem::Network);
+        assert!(matches!(chat.translation_problem(second), Some(TranslationProblem::Network)));
+        chat.translation_started(second);
+        assert!(chat.translation_problem(second).is_none());
+    }
+
+    #[test]
+    fn failed_incoming_retry_targets_one_message_and_cannot_queue_twice() {
+        let contact = uuid::Uuid::from_u128(1);
+        let first = std::time::SystemTime::UNIX_EPOCH;
+        let second = first + std::time::Duration::from_secs(1);
+        let mut chat = ChatUi::default();
+        for time in [first, second] {
+            chat.translation_incoming_failed(contact, time, "Contact".into(), "same text".into(), TranslationProblem::Network);
+        }
+        assert_eq!(chat.translation_retryable(contact).len(), 2);
+        assert_eq!(
+            chat.translation_incoming_retry(contact, first),
+            Some(("Contact".into(), "same text".into()))
+        );
+        assert!(chat.translation_incoming_retry(contact, first).is_none());
+        assert!(chat.translation_retryable(contact).contains_key(&second));
+        chat.translation_incoming_done(contact, first);
+        assert!(!chat.translation_retryable(contact).contains_key(&first));
+    }
+
+    #[test]
+    fn failed_outgoing_retry_preserves_other_drafts_and_cannot_send_twice() {
+        let contact = uuid::Uuid::from_u128(1);
+        let mut chat = ChatUi::default();
+        chat.drafts.insert(Some(contact), "new draft".into());
+        chat.translation_outgoing_failed(contact, "failed message".into(), None, TranslationProblem::Network);
+        let (id, _) = chat.translation_outgoing_retryable(contact).expect("failed message available");
+        assert_eq!(chat.translation_outgoing_retry(contact, id).as_deref(), Some("failed message"));
+        assert!(chat.translation_outgoing_retry(contact, id).is_none());
+        assert_eq!(chat.drafts.get(&Some(contact)).map(String::as_str), Some("new draft"));
+        chat.translation_outgoing_done(contact, Some(id));
+        assert!(chat.translation_outgoing_retryable(contact).is_none());
+    }
+
+    #[test]
+    fn held_originals_are_consumed_once_and_cannot_race_a_translation_retry() {
+        let contact = uuid::Uuid::from_u128(1);
+        let mut chat = ChatUi::default();
+        chat.drafts.insert(Some(contact), "separate draft".into());
+        chat.translation_outgoing_failed(contact, "held original".into(), None, TranslationProblem::Network);
+        let (first, _) = chat.translation_outgoing_retryable(contact).expect("first held message");
+        assert_eq!(chat.translation_recovery, Some((contact, first)));
+        assert_eq!(chat.take_failed_original(contact, first).as_deref(), Some("held original"));
+        assert!(chat.take_failed_original(contact, first).is_none());
+        assert!(chat.translation_outgoing_retry(contact, first).is_none());
+        chat.translation_outgoing_failed(contact, "retry original".into(), None, TranslationProblem::Network);
+        let (second, _) = chat.translation_outgoing_retryable(contact).expect("second held message");
+        assert!(chat.translation_outgoing_retry(contact, second).is_some());
+        assert!(
+            chat.take_failed_original(contact, second).is_none(),
+            "a pending retry cannot also send its original"
+        );
+        chat.translation_outgoing_failed(contact, "retry original".into(), Some(second), TranslationProblem::Network);
+        assert_eq!(chat.take_failed_original(contact, second).as_deref(), Some("retry original"));
+        assert_eq!(chat.drafts[&Some(contact)], "separate draft");
+    }
+
+    #[test]
+    fn old_contact_only_translation_settings_remain_readable() {
+        let contact = uuid::Uuid::from_u128(7);
+        let legacy = HashMap::from([(
+            contact,
+            TranslationConfig {
+                enabled: true,
+                language: TranslationLanguage::French,
+                ..TranslationConfig::default()
+            },
+        )]);
+        let bytes = serde_json::to_vec(&legacy).unwrap();
+        let saved: SavedTranslationsCompat = serde_json::from_slice(&bytes).unwrap();
+        assert!(matches!(saved, SavedTranslationsCompat::Legacy(contacts) if contacts[&contact].language == TranslationLanguage::French));
+        let old = format!(r#"{{"{contact}":{{"enabled":true,"language":"french"}}}}"#);
+        let saved: SavedTranslationsCompat = serde_json::from_str(&old).unwrap();
+        assert!(
+            matches!(saved, SavedTranslationsCompat::Legacy(contacts) if contacts[&contact].source_language == TranslationLanguage::Italian)
+        );
+    }
+}
+
 impl ChatUi {
+    /// Keep a translation next to its transcript line without changing the IM sent on the wire.
+    #[allow(clippy::too_many_arguments)]
+    pub fn record_translation_pair(
+        &mut self,
+        session: uuid::Uuid,
+        time: std::time::SystemTime,
+        visible: String,
+        companion: String,
+        incoming: bool,
+        persist: bool,
+        recovered: bool,
+    ) {
+        self.record_translation_body(session, time, visible, companion, incoming, persist, recovered, None);
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    pub fn record_translation_body(
+        &mut self,
+        session: uuid::Uuid,
+        time: std::time::SystemTime,
+        visible: String,
+        companion: String,
+        incoming: bool,
+        persist: bool,
+        recovered: bool,
+        original: Option<&str>,
+    ) {
+        let body_start = original
+            .and_then(|body| visible.strip_suffix(body))
+            .filter(|prefix| incoming && (prefix.ends_with(") ") || prefix.ends_with("） ")))
+            .map_or(0, str::len);
+        if visible == companion || visible.len() > 16_384 || companion.len() > 16_384 {
+            return;
+        }
+        let time_micros = time
+            .duration_since(std::time::UNIX_EPOCH)
+            .map(|d| d.as_micros() as u64)
+            .unwrap_or(0);
+        let pairs = std::sync::Arc::make_mut(&mut self.translation_pairs);
+        if let Some(pair) = pairs
+            .iter_mut()
+            .find(|pair| pair.session == session && pair.time_micros == time_micros && pair.visible == visible && pair.incoming == incoming)
+        {
+            pair.body_start = body_start;
+            pair.companion = companion;
+            pair.persistent |= persist;
+            pair.recovered = recovered;
+        } else {
+            pairs.push(TranslationPair {
+                body_start,
+                session,
+                time_micros,
+                visible,
+                companion,
+                incoming,
+                persistent: persist,
+                recovered,
+            });
+            if pairs.len() > 2_000 {
+                pairs.remove(0);
+            }
+        }
+        if persist {
+            self.save_translations();
+        }
+    }
+
+    #[cfg(test)]
+    fn translation_companion<'a>(
+        pairs: &'a [TranslationPair],
+        session: uuid::Uuid,
+        line: &crate::world::ChatLine,
+    ) -> Option<&'a str> {
+        Self::translation_pair(pairs, session, line)
+            .map(|p| p.companion.as_str())
+    }
+    fn translation_pair<'a>(
+        pairs: &'a [TranslationPair],
+        session: uuid::Uuid,
+        line: &crate::world::ChatLine,
+    ) -> Option<&'a TranslationPair> {
+        let incoming = line.kind == crate::world::ChatKind::Im;
+        if !incoming && !line.kind.is_own() {
+            return None;
+        }
+        let micros = line.time.duration_since(std::time::UNIX_EPOCH).ok()?.as_micros() as u64;
+        let matches_time = |pair: &TranslationPair| {
+            if line.origin == crate::world::Origin::Log {
+                pair.time_micros / 60_000_000 == micros / 60_000_000
+            } else {
+                pair.time_micros == micros
+            }
+        };
+        let mut matches = pairs
+            .iter()
+            .filter(|pair| pair.session == session && pair.incoming == incoming && pair.visible == line.text && matches_time(pair));
+        let first = matches.next()?;
+        // The transcript does not identify two identical messages in one minute.
+        // Suppress an ambiguous companion instead of showing the wrong original.
+        matches.next().is_none().then_some(first)
+    }
+
     /// Route text started from the world to the Nearby field that will
     /// actually receive keyboard focus (LLViewerWindow::handleKey).
     pub fn start_nearby_with(&mut self, ctx: &egui::Context, main_open: bool, text: &str) {
@@ -500,6 +1835,91 @@ impl ChatUi {
     pub fn from_settings(settings: &crate::settings::Settings) -> Self {
         let mut st = Self::default();
         st.popped.restore_nearby(settings.nearby_chat_window);
+        st.demo_translator = std::env::var("AURORA_DEMO").as_deref() == Ok("1") && std::env::var_os("AURORA_DEMO_TRANSLATOR").is_some();
+        if st.demo_translator {
+            let mut session = crate::translation_usage::Counts::default();
+            for index in 0..19 {
+                let mut sample = crate::translation_usage::Counts {
+                    incoming: u64::from(index < 10),
+                    outgoing: u64::from((10..18).contains(&index)),
+                    checks: u64::from(index == 18),
+                    input: 1200,
+                    cached: 500,
+                    output: 30,
+                    ..Default::default()
+                };
+                sample.price(if index < 15 { "example-a" } else { "example-b" });
+                session.add(&sample);
+            }
+            st.translation_usage = crate::translation_usage::Snapshot {
+                rows: std::sync::Arc::new(vec![(chrono::Local::now().date_naive().to_string(), session.clone())]),
+                session,
+                ready: true,
+                failed: false,
+            };
+            if std::env::var("AURORA_DEMO_TRANSLATOR").as_deref() == Ok("preview") {
+                st.queue_preview(TranslationPreview {
+                    recovered: false,
+                    to: crate::demo::DEMO_FRIEND,
+                    original: "hey are you coming over later".into(),
+                    text: "ehi passi più tardi".into(),
+                });
+            }
+            if std::env::var("AURORA_DEMO_TRANSLATOR").as_deref() == Ok("held") {
+                st.translation_outgoing_failed(
+                    uuid::Uuid::from_u128(42),
+                    "This is a synthetic held message. It has not been sent.".into(),
+                    None,
+                    TranslationProblem::Network,
+                );
+            }
+        }
+        if st.demo_translator
+            && let Ok(mode) = std::env::var("AURORA_DEMO_TRANSLATOR")
+            && !matches!(mode.as_str(), "1" | "wrap" | "preview")
+        {
+            st.translation_panel_open = true;
+            st.translation_page = match mode.as_str() {
+                "diagnostics" => 1,
+                "developer" if cfg!(feature = "auroratt-developer") => 2,
+                _ => 0,
+            };
+            st.translation_health = match mode.as_str() {
+                "ready" => TranslationHealth::Ready,
+                "missing" => TranslationHealth::MissingCompanion,
+                "key" => TranslationHealth::Failed(TranslationErrorCategory::NotConfigured),
+                "auth" => TranslationHealth::Failed(TranslationErrorCategory::Authentication),
+                "rate" => TranslationHealth::Failed(TranslationErrorCategory::RateLimited),
+                "network" => TranslationHealth::Failed(TranslationErrorCategory::Unavailable),
+                _ => TranslationHealth::Unchecked,
+            };
+            if mode == "ready" {
+                st.translation_diagnostics = TranslationDiagnostics {
+                    successful_calls: 19,
+                    check_calls: 1,
+                    input_tokens: 1840,
+                    output_tokens: 520,
+                    thought_tokens: 24,
+                    cached_tokens: 800,
+                    cache_hits: 8,
+                    bypass_skips: 12,
+                    language_skips: 3,
+                    estimated_tokens_saved: 220,
+                    average_ms: 740,
+                    incoming: TranslationDirectionDiagnostics {
+                        completed: 10,
+                        latency_samples: 10,
+                        ..Default::default()
+                    },
+                    outgoing: TranslationDirectionDiagnostics {
+                        completed: 8,
+                        latency_samples: 8,
+                        ..Default::default()
+                    },
+                    ..TranslationDiagnostics::default()
+                };
+            }
+        }
         st
     }
 
@@ -600,6 +2020,11 @@ impl ChatUi {
     /// Keep the editor, its selection and its window when the simulator gives
     /// the conference its permanent ID (processSessionInitializedReply).
     fn rekey_conference(&mut self, ctx: &egui::Context, from: uuid::Uuid, to: uuid::Uuid) {
+        if let Some((conversation, id)) = self.translation_recovery
+            && conversation == from
+        {
+            self.translation_recovery = Some((to, id));
+        }
         let (old, new) = (Some(from), Some(to));
         if self.last_field == ChatField::Conversation(old) {
             self.last_field = ChatField::Conversation(new);
@@ -634,6 +2059,48 @@ impl ChatUi {
         if let Some(view) = self.views.remove(&old) {
             self.views.insert(new, view);
         }
+        for preview in &mut self.translation_previews {
+            if preview.to == from {
+                preview.to = to;
+            }
+        }
+        if let Some(lang) = self.detected_contacts.remove(&from) {
+            self.detected_contacts.insert(to, lang);
+        }
+        if let Some(config) = self.translations.remove(&from) {
+            self.translations.insert(to, config);
+            self.save_translations();
+        }
+        if let Some(pending) = self.translation_pending.remove(&from) {
+            *self.translation_pending.entry(to).or_default() += pending;
+        }
+        if let Some(error) = self.translation_errors.remove(&from) {
+            self.translation_errors.insert(to, error);
+        }
+        if let Some(failed) = self.failed_outgoing.remove(&from) {
+            self.failed_outgoing.insert(to, failed);
+        }
+        let failed_incoming: Vec<_> = self
+            .failed_incoming
+            .keys()
+            .filter(|(session, _)| *session == from)
+            .copied()
+            .collect();
+        for (session, time) in failed_incoming {
+            if let Some(failed) = self.failed_incoming.remove(&(session, time)) {
+                self.failed_incoming.insert((to, time), failed);
+            }
+        }
+        let mut pairs_moved = false;
+        for pair in std::sync::Arc::make_mut(&mut self.translation_pairs) {
+            if pair.session == from {
+                pair.session = to;
+                pairs_moved = true;
+            }
+        }
+        if pairs_moved {
+            self.save_translations();
+        }
         let input = |conversation: Option<uuid::Uuid>| egui::Id::unique(("conv_input", conversation));
         for (before, after) in [
             (input(old), input(new)),
@@ -649,6 +2116,401 @@ impl ChatUi {
                 }
             });
         }
+    }
+
+    pub fn load_translations(&mut self, folder: std::path::PathBuf) {
+        const FILE: &str = "im_translations.json";
+        let path = folder.join(FILE);
+        let saved = match std::fs::read(&path) {
+            Ok(bytes) => match serde_json::from_slice::<SavedTranslationsCompat>(&bytes) {
+                Ok(SavedTranslationsCompat::Current(saved))
+                    if saved.contacts.len() <= 4096
+                        && saved.glossary.len() <= 4_096
+                        && saved.pairs.len() <= 2_000
+                        && saved
+                            .pairs
+                            .iter()
+                            .all(|pair| pair.visible.len() <= 16_384 && pair.companion.len() <= 16_384) =>
+                {
+                    saved
+                }
+                Ok(SavedTranslationsCompat::Legacy(contacts)) if contacts.len() <= 4096 => SavedTranslations {
+                    contacts,
+                    glossary: String::new(),
+                    pairs: Vec::new(),
+                },
+                Ok(_) => {
+                    log::warn!("Private IM translation settings contain too many contacts");
+                    SavedTranslations::default()
+                }
+                Err(error) => {
+                    log::warn!("Cannot read private IM translation settings: {error}");
+                    SavedTranslations::default()
+                }
+            },
+            Err(error) => {
+                if error.kind() != std::io::ErrorKind::NotFound {
+                    log::warn!("Cannot read private IM translation settings: {error}");
+                }
+                SavedTranslations::default()
+            }
+        };
+        self.translations = saved.contacts;
+        self.translation_glossary = saved.glossary;
+        self.translation_pairs = std::sync::Arc::new(
+            saved
+                .pairs
+                .into_iter()
+                .map(|mut pair| {
+                    pair.persistent = true;
+                    pair
+                })
+                .collect(),
+        );
+        let (writer, writes) = crossbeam_channel::unbounded::<SavedTranslations>();
+        match std::thread::Builder::new()
+            .name("aurora-im-translation-settings".into())
+            .spawn(move || {
+                for mut saved in &writes {
+                    while let Ok(newer) = writes.try_recv() {
+                        saved = newer;
+                    }
+                    let result = (|| -> Result<(), Box<dyn std::error::Error>> {
+                        let bytes = serde_json::to_vec(&saved)?;
+                        if let Some(parent) = path.parent() {
+                            std::fs::create_dir_all(parent)?;
+                        }
+                        crate::atomic_file::write(&path, &bytes)?;
+                        Ok(())
+                    })();
+                    if let Err(error) = result {
+                        log::warn!("Cannot save private IM translation settings: {error}");
+                    }
+                }
+            }) {
+            Ok(thread) => {
+                self.translation_writer = Some(writer);
+                self.translation_thread = Some(thread);
+            }
+            Err(error) => log::warn!("Private IM translation settings are not saved: {error}"),
+        }
+    }
+
+    fn save_translations(&self) {
+        if let Some(writer) = &self.translation_writer {
+            let _ = writer.send(SavedTranslations {
+                contacts: self.translations.clone(),
+                glossary: self.translation_glossary.clone(),
+                pairs: self.translation_pairs.iter().filter(|pair| pair.persistent).cloned().collect(),
+            });
+        }
+    }
+
+    pub fn finish_translations(&mut self) {
+        self.translation_writer.take();
+        if let Some(thread) = self.translation_thread.take() {
+            let _ = thread.join();
+        }
+    }
+
+    pub fn translation_enabled(&self, conversation: uuid::Uuid) -> bool {
+        !self.tt_paused && self.translations.get(&conversation).is_some_and(|config| config.enabled)
+    }
+
+    pub fn wants_preview(&self, to: uuid::Uuid) -> bool {
+        self.tt_preview || self.translations.get(&to).is_some_and(|c| c.preview)
+    }
+    pub fn queue_preview(&mut self, preview: TranslationPreview) {
+        self.translation_previews.push_back(preview);
+    }
+    pub fn take_approved_preview(&mut self) -> Option<TranslationPreview> {
+        self.approved_preview.take()
+    }
+
+    pub fn observe_language(&mut self, to: uuid::Uuid, text: &str) {
+        let Some(config) = self.translations.get(&to).filter(|c| c.automatic) else {
+            return;
+        };
+        let sample = text
+            .split_whitespace()
+            .filter(|w| !w.contains("://") && !w.starts_with('/') && !w.starts_with("www."))
+            .take(64)
+            .collect::<Vec<_>>()
+            .join(" ");
+        // Short Japanese greetings rarely reach the Latin-script threshold.
+        // Kanji alone are ambiguous with Chinese. Ignore mixed-script snippets.
+        if sample.chars().filter(|c| c.is_alphabetic()).take(12).count() < 12 {
+            let kana = |c: char| matches!(c,'ぁ'..='ゖ'|'ァ'..='ヺ');
+            if config.source_language != TranslationLanguage::Japanese
+                && sample.chars().filter(|&c| kana(c)).count() >= 4
+                && sample
+                    .chars()
+                    .filter(|c| c.is_alphabetic())
+                    .all(|c| kana(c) || matches!(c, '一'..='鿿' | 'ー'))
+            {
+                self.detected_contacts.insert(to, TranslationLanguage::Japanese);
+            }
+            return;
+        }
+        let Some(info) = whatlang::detect(&sample).filter(|info| info.is_reliable()) else {
+            return;
+        };
+        let lang = match info.lang() {
+            whatlang::Lang::Ita => TranslationLanguage::Italian,
+            whatlang::Lang::Eng => TranslationLanguage::English,
+            whatlang::Lang::Deu => TranslationLanguage::German,
+            whatlang::Lang::Spa => TranslationLanguage::Spanish,
+            whatlang::Lang::Rus => TranslationLanguage::Russian,
+            whatlang::Lang::Pol => TranslationLanguage::Polish,
+            whatlang::Lang::Por => TranslationLanguage::Portuguese,
+            whatlang::Lang::Fra => TranslationLanguage::French,
+            whatlang::Lang::Tur => TranslationLanguage::Turkish,
+            whatlang::Lang::Ell => TranslationLanguage::Greek,
+            whatlang::Lang::Bul => TranslationLanguage::Bulgarian,
+            whatlang::Lang::Ces => TranslationLanguage::Czech,
+            whatlang::Lang::Hrv => TranslationLanguage::Croatian,
+            whatlang::Lang::Dan => TranslationLanguage::Danish,
+            whatlang::Lang::Est => TranslationLanguage::Estonian,
+            whatlang::Lang::Fin => TranslationLanguage::Finnish,
+            whatlang::Lang::Lav => TranslationLanguage::Latvian,
+            whatlang::Lang::Lit => TranslationLanguage::Lithuanian,
+            whatlang::Lang::Nld => TranslationLanguage::Dutch,
+            whatlang::Lang::Ron => TranslationLanguage::Romanian,
+            whatlang::Lang::Slk => TranslationLanguage::Slovak,
+            whatlang::Lang::Slv => TranslationLanguage::Slovenian,
+            whatlang::Lang::Swe => TranslationLanguage::Swedish,
+            whatlang::Lang::Hun => TranslationLanguage::Hungarian,
+            whatlang::Lang::Jpn => TranslationLanguage::Japanese,
+            _ => return,
+        };
+        if lang != config.source_language {
+            self.detected_contacts.insert(to, lang);
+        }
+    }
+
+    pub fn translation_language(&self, conversation: uuid::Uuid) -> &'static str {
+        self.translations
+            .get(&conversation)
+            .map(|config| {
+                if config.automatic {
+                    self.detected_contacts.get(&conversation).copied().unwrap_or(config.language).code()
+                } else {
+                    config.language.code()
+                }
+            })
+            .unwrap_or(TranslationLanguage::English.code())
+    }
+
+    pub fn translation_source_language(&self, conversation: uuid::Uuid) -> &'static str {
+        self.translations
+            .get(&conversation)
+            .map(|config| config.source_language.code())
+            .unwrap_or("it")
+    }
+
+    pub fn translation_style(&self, conversation: uuid::Uuid, outgoing: bool) -> String {
+        let Some(config) = self.translations.get(&conversation) else {
+            return String::new();
+        };
+        let gender = if outgoing { config.self_gender } else { config.contact_gender };
+        let addressee_gender = if outgoing { config.contact_gender } else { config.self_gender };
+        let speaker = match gender {
+            TranslationGender::Unspecified => "",
+            TranslationGender::Male => {
+                "The speaker identifies as male. Apply this only to the speaker's own references; infer third persons from the message."
+            }
+            TranslationGender::Female => {
+                "The speaker identifies as female. Apply this only to the speaker's own references; infer third persons from the message."
+            }
+        };
+        let addressee = match addressee_gender {
+            TranslationGender::Unspecified => "",
+            TranslationGender::Male => {
+                "The addressee identifies as male. Apply this only to direct references to the addressee, never to third persons."
+            }
+            TranslationGender::Female => {
+                "The addressee identifies as female. Apply this only to direct references to the addressee, never to third persons."
+            }
+        };
+        if !outgoing {
+            return format!("{speaker} {addressee}").trim().to_owned();
+        }
+        let tone = match config.tone {
+            TranslationTone::Adaptive => "",
+            TranslationTone::Aggressive => "Use an assertive, confrontational tone without adding threats or claims.",
+            TranslationTone::Gentle => "Use a gentle, considerate tone without changing meaning.",
+            TranslationTone::Flirt => "Use a playful, flirtatious tone without adding romantic claims.",
+            TranslationTone::Comic => "Use a light, humorous tone without inventing jokes or facts.",
+            TranslationTone::Custom => config.custom_style.as_str(),
+        };
+        if tone.is_empty() {
+            return format!("{speaker} {addressee}").trim().to_owned();
+        }
+        format!("{speaker} {addressee} Outgoing style: {tone} Preserve the original meaning and intent.")
+    }
+
+    pub fn translation_glossary(&self) -> &str {
+        if self.tt_ignore_glossary { "" } else { &self.translation_glossary }
+    }
+
+    pub fn translation_started(&mut self, conversation: uuid::Uuid) {
+        self.translation_errors.remove(&conversation);
+        *self.translation_pending.entry(conversation).or_default() += 1;
+    }
+
+    pub fn translation_finished(&mut self, conversation: uuid::Uuid) {
+        let Some(pending) = self.translation_pending.get_mut(&conversation) else {
+            return;
+        };
+        *pending = pending.saturating_sub(1);
+        if *pending == 0 {
+            self.translation_pending.remove(&conversation);
+        }
+    }
+
+    fn translation_pending(&self, conversation: uuid::Uuid) -> bool {
+        self.translation_pending.get(&conversation).is_some_and(|pending| *pending != 0)
+    }
+
+    pub fn translation_succeeded(&mut self, conversation: uuid::Uuid) {
+        self.translation_errors.remove(&conversation);
+    }
+
+    pub fn translation_outgoing_failed(&mut self, conversation: uuid::Uuid, text: String, retry: Option<u64>, problem: TranslationProblem) {
+        let failures = self.failed_outgoing.entry(conversation).or_default();
+        if let Some(failed) = failures.iter_mut().find(|failed| Some(failed.id) == retry) {
+            failed.pending = false;
+            failed.problem = problem;
+        } else {
+            self.next_outgoing_retry_id = self.next_outgoing_retry_id.wrapping_add(1).max(1);
+            failures.push_back(FailedOutgoing {
+                id: self.next_outgoing_retry_id,
+                text,
+                problem,
+                pending: false,
+            });
+        }
+        if self.translation_recovery.is_none() {
+            self.translation_recovery = self.translation_outgoing_retryable(conversation).map(|(id, _)| (conversation, id));
+        }
+        self.translation_failed(conversation, problem);
+    }
+
+    pub fn translation_outgoing_started(&mut self, conversation: uuid::Uuid, text: &str) {
+        if let Some(failures) = self.failed_outgoing.get_mut(&conversation)
+            && let Some(index) = failures.iter().position(|failed| failed.text == text && !failed.pending)
+        {
+            failures.remove(index);
+        }
+        self.translation_started(conversation);
+    }
+
+    fn translation_outgoing_retryable(&self, conversation: uuid::Uuid) -> Option<(u64, TranslationProblem)> {
+        self.failed_outgoing
+            .get(&conversation)?
+            .iter()
+            .find(|failed| !failed.pending)
+            .map(|failed| (failed.id, failed.problem))
+    }
+
+    pub fn translation_outgoing_retry(&mut self, conversation: uuid::Uuid, id: u64) -> Option<String> {
+        let failed = self
+            .failed_outgoing
+            .get_mut(&conversation)?
+            .iter_mut()
+            .find(|failed| failed.id == id && !failed.pending)?;
+        failed.pending = true;
+        Some(failed.text.clone())
+    }
+
+    pub fn take_failed_original(&mut self, conversation: uuid::Uuid, id: u64) -> Option<String> {
+        let failures = self.failed_outgoing.get_mut(&conversation)?;
+        let index = failures.iter().position(|f| f.id == id && !f.pending)?;
+        failures.remove(index).map(|f| f.text)
+    }
+
+    pub fn translation_outgoing_done(&mut self, conversation: uuid::Uuid, retry: Option<u64>) {
+        if let Some(id) = retry
+            && let Some(failures) = self.failed_outgoing.get_mut(&conversation)
+            && let Some(index) = failures.iter().position(|failed| failed.id == id)
+        {
+            failures.remove(index);
+        }
+    }
+
+    pub fn translation_incoming_failed(
+        &mut self,
+        conversation: uuid::Uuid,
+        time: std::time::SystemTime,
+        from: String,
+        text: String,
+        problem: TranslationProblem,
+    ) {
+        if self.failed_incoming.len() >= 64
+            && !self.failed_incoming.contains_key(&(conversation, time))
+            && let Some(oldest) = self.failed_incoming.keys().min_by_key(|(_, at)| *at).copied()
+        {
+            self.failed_incoming.remove(&oldest);
+        }
+        self.failed_incoming.insert(
+            (conversation, time),
+            FailedIncoming {
+                from,
+                text,
+                problem,
+                pending: false,
+            },
+        );
+        self.translation_failed(conversation, problem);
+    }
+
+    pub fn translation_incoming_retry(&mut self, conversation: uuid::Uuid, time: std::time::SystemTime) -> Option<(String, String)> {
+        let failed = self.failed_incoming.get_mut(&(conversation, time))?;
+        if failed.pending {
+            return None;
+        }
+        failed.pending = true;
+        Some((failed.from.clone(), failed.text.clone()))
+    }
+
+    pub fn translation_incoming_done(&mut self, conversation: uuid::Uuid, time: std::time::SystemTime) {
+        self.failed_incoming.remove(&(conversation, time));
+    }
+
+    fn translation_retryable(&self, conversation: uuid::Uuid) -> HashMap<std::time::SystemTime, TranslationProblem> {
+        self.failed_incoming
+            .iter()
+            .filter_map(|(&(session, time), failed)| (session == conversation && !failed.pending).then_some((time, failed.problem)))
+            .collect()
+    }
+
+    pub fn translation_failed(&mut self, conversation: uuid::Uuid, problem: TranslationProblem) {
+        self.translation_errors.insert(
+            conversation,
+            (problem, std::time::Instant::now() + std::time::Duration::from_secs(8)),
+        );
+    }
+
+    fn translation_problem(&mut self, conversation: uuid::Uuid) -> Option<TranslationProblem> {
+        let now = std::time::Instant::now();
+        self.translation_errors.retain(|_, (_, until)| *until > now);
+        self.translation_errors.get(&conversation).map(|(problem, _)| *problem)
+    }
+
+    pub fn set_translation_diagnostics(&mut self, diagnostics: TranslationDiagnostics) {
+        self.translation_diagnostics = diagnostics;
+    }
+
+    pub fn set_translation_usage(&mut self, usage: crate::translation_usage::Snapshot) {
+        self.translation_usage = usage;
+    }
+
+    pub fn take_translation_check(&mut self) -> bool {
+        std::mem::take(&mut self.translation_check_requested)
+    }
+
+    pub fn set_translation_health(&mut self, health: TranslationHealth) {
+        self.translation_health = health;
     }
 
     /// "Detach": `conversation` in its own window, its field taking the
@@ -1999,6 +3861,18 @@ fn line_job(
 }
 
 pub enum ConvAction {
+    RetryTranslation {
+        session: uuid::Uuid,
+        time: std::time::SystemTime,
+    },
+    RetrySend {
+        to: uuid::Uuid,
+        id: u64,
+    },
+    SendOriginal {
+        to: uuid::Uuid,
+        id: u64,
+    },
     /// The column's button changed `ColumnChoice::collapsed`: to keep.
     ColumnCollapsed(bool),
     Local(OutgoingChat),
@@ -4903,6 +6777,28 @@ pub fn show(
     });
     for (to, typing) in st.me_typing.update(std::time::Instant::now(), field) {
         actions.push(ConvAction::Typing { to, typing });
+    }
+    translator_panel::show(ctx, p, st);
+    st.translation_recovery_name = st
+        .translation_recovery
+        .map(|(to, _)| {
+            if world.is_conference_session(&to) {
+                world.session_title(&to)
+            } else {
+                world.social.display_name_of(&to)
+            }
+        })
+        .unwrap_or_default();
+    if let Some(preview) = st.translation_previews.front() {
+        let to = preview.to;
+        let name = if world.is_conference_session(&to) {
+            world.session_title(&to)
+        } else {
+            world.social.display_name_of(&to)
+        };
+        translator_panel::preview(ctx, p, st, &name);
+    } else {
+        translator_panel::recovery(ctx, p, st, &mut actions);
     }
     actions
 }
@@ -9215,6 +11111,9 @@ mod tests {
                             times: false,
                             moderators: None,
                             me: &[],
+                            retryable: &Default::default(),
+                            translation_pairs: &[],
+                            session: None,
                             out: &mut out,
                         };
                         thread::draw(ui, &mut env, &mut thread, line, look, None, true);

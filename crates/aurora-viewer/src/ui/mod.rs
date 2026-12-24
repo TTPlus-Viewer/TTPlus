@@ -108,6 +108,8 @@ pub mod keyboard_focus;
 pub mod land;
 pub mod landmark_create;
 pub mod layout;
+#[cfg(feature = "auroratt-activation")]
+pub(crate) mod license;
 pub mod link_health;
 pub mod loading;
 pub mod login;
@@ -191,6 +193,7 @@ pub mod texture_picker;
 mod theme_guard;
 pub mod toolbar;
 pub mod uninstall;
+pub(crate) mod tt_updates;
 pub mod update;
 pub mod vehicle_hud;
 pub mod viewfinder;

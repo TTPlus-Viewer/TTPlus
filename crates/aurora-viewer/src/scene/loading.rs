@@ -528,7 +528,23 @@ impl Loading {
     }
 }
 
+impl Loading {
+    fn restart(&mut self, id: Uuid, now: Instant) {
+        self.states.insert(id, State::new(now));
+        self.progress.insert(id, 0.0);
+    }
+}
+
 impl Scene {
+    /// An explicit avatar reload must undo a premature "shown" decision.
+    /// In particular, a simulator can announce zero attachments first and
+    /// deliver the actual worn objects later; the ordinary arrival path never
+    /// clouds an avatar again, but a user-requested recovery needs to assemble
+    /// the newly returned body as one complete unit.
+    pub fn restart_avatar_loading(&mut self, id: Uuid, now: Instant) {
+        self.loading.restart(id, now);
+    }
+
     /// Note first appearances before any motion work. Use the avatar ID
     /// for persistence, never a slot from an earlier frame or region.
     pub fn prepare_avatar_loading(&mut self, world: &World, mode: u8) {
@@ -1112,6 +1128,30 @@ mod tests {
         assert!(line.contains("geometry 2.5 s"), "{line}");
         assert!(line.contains("bakes not yet"), "{line}");
         assert!(line.contains("worn textures not yet (3 of 4)"), "{line}");
+    }
+
+    #[test]
+    fn explicit_reload_reopens_a_premature_zero_attachment_completion() {
+        let id = Uuid::from_u128(91);
+        let first = Instant::now();
+        let mut loading = Loading::default();
+        let mut state = State::new(first);
+        state.shown_once = true;
+        state.announced = 0;
+        state.all_came = true;
+        state.reported = true;
+        state.shown = 1.0;
+        loading.states.insert(id, state);
+
+        let restarted = first + Duration::from_secs(5);
+        loading.restart(id, restarted);
+        let state = &loading.states[&id];
+        assert!(!state.shown_once);
+        assert_eq!(state.first_seen, restarted);
+        assert_eq!(state.announced, 0);
+        assert!(!state.all_came && !state.reported);
+        assert_eq!(state.shown, 0.0);
+        assert_eq!(loading.progress.get(&id), Some(&0.0));
     }
 
     #[test]

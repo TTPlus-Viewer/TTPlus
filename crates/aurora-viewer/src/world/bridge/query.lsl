@@ -1,10 +1,10 @@
-// Aurora LSL Bridge query and posing-consent services v1.44: the Legacy Viewer's getZOffsets
+// Aurora LSL Bridge query and posing-consent services v1.47: the Legacy Viewer's getZOffsets
 // and getScriptInfo equivalents (fsradar.cpp, fs_resources/EBEDD1D2-*.lsltxt,
 // originally LGPL 2.1). A separate script beside the movement controller:
 // Mono gives each script its own 64 KB, and a query can never halt Movelock.
 // It has its own HTTP-in URL and token, and never touches physics.
 string FOLDER = "__FOLDER__";
-string VERSION = "1.45";
+string VERSION = "1.47";
 string gURL;
 key gToken;
 key gURLRequest;
@@ -108,7 +108,7 @@ query(key request, string kind, string targets) {
         }
         poseListeners();
         llHTTPResponse(request, 200, "[]");
-    } else if (kind == "altitudes") {
+    } else if (kind == "altitudes" || kind == "languages") {
         // Comma-separated 36-character keys, read at a fixed stride.
         integer length = llStringLength(targets);
         integer count = (length + 1) / 37;
@@ -120,7 +120,18 @@ query(key request, string kind, string targets) {
             if (i && llGetSubString(targets, at - 1, at - 1) != ",") { llHTTPResponse(request, 400, "invalid"); return; }
             key avatar = llGetSubString(targets, at, at + 35);
             // A key is true only when it is a valid, non-null UUID.
-            if (avatar) {
+            if (!validKey(avatar)) { llHTTPResponse(request, 400, "invalid"); return; }
+            if (kind == "languages") {
+                // Return only the shared interface language, in request order.
+                string lang = llToLower(llStringTrim(llGetAgentLanguage(avatar), STRING_TRIM));
+                // System locales can include a region or script. Send only the primary language.
+                string separator = llGetSubString(lang, 2, 2);
+                if (separator == "-" || separator == "_") lang = llGetSubString(lang, 0, 1);
+                string alphabet = "abcdefghijklmnopqrstuvwxyz";
+                if (llStringLength(lang) != 2 || llSubStringIndex(alphabet, llGetSubString(lang, 0, 0)) < 0
+                    || llSubStringIndex(alphabet, llGetSubString(lang, 1, 1)) < 0) lang = "";
+                output += ",\"" + lang + "\"";
+            } else {
                 list details = llGetObjectDetails(avatar, [OBJECT_POS]);
                 // Adjacent avatars can be found within the simulator's documented
                 // neighbouring zone. Empty results remain unknown, never zero.
@@ -128,7 +139,7 @@ query(key request, string kind, string targets) {
                     vector position = llList2Vector(details, 0);
                     output += ",\"" + (string)avatar + "\"," + (string)position.z;
                 }
-            } else { llHTTPResponse(request, 400, "invalid"); return; }
+            }
         }
         llHTTPResponse(request, 200, "[" + llDeleteSubString(output, 0, 0) + "]");
     } else if (kind == "scripts" || kind == "object") {

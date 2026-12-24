@@ -1923,7 +1923,7 @@ fn chat_lines_said() -> Vec<NetEvent> {
         .into_iter()
         .flat_map(|(volume, text)| {
             [
-                say(DEMO_AGENT, "Aurora Demo", text, false, volume),
+                say(DEMO_AGENT, "TT+ Demo", text, false, volume),
                 say(object, aurora_i18n::tr!("common-demo-hud"), text, true, volume),
             ]
         })
@@ -2618,26 +2618,26 @@ pub fn aurora_events(scene: &AuroraScene) -> Vec<NetEvent> {
         // ours, whispered then shouted, tagged like anyone's (#1323)
         say(
             DEMO_AGENT,
-            "Aurora Demo",
+            "TT+ Demo",
             aurora_i18n::tr!("demo-aurora-local-own-whisper").to_owned(),
             ChatType::Whisper,
         ),
         say(
             DEMO_AGENT,
-            "Aurora Demo",
+            "TT+ Demo",
             aurora_i18n::tr!("demo-aurora-local-own-shout").to_owned(),
             ChatType::Shout,
         ),
         say(
             DEMO_AGENT,
-            "Aurora Demo",
+            "TT+ Demo",
             aurora_i18n::tr!("demo-aurora-local-emote").to_owned(),
             ChatType::Normal,
         ),
         say(
             DEMO_NOVA,
             aurora_i18n::tr!("demo-nova-example"),
-            aurora_i18n::tr!("demo-aurora-mention", name = "Aurora Demo"),
+            aurora_i18n::tr!("demo-aurora-mention", name = "TT+ Demo"),
             ChatType::Normal,
         ),
     ];
@@ -4233,7 +4233,7 @@ pub fn demo_reply(cmd: &aurora_net::NetCommand) -> Vec<NetEvent> {
                         }
                         let glyphs = glyphs::resident(id);
                         let (first, last, dn) = if *id == DEMO_AGENT {
-                            ("Aurora", "Demo", "")
+                            ("TT+", "Demo", "")
                         } else if let Some(long) = long_name(id) {
                             long
                         } else if let Some(resident) = people::name(id) {
@@ -4303,8 +4303,8 @@ pub fn demo_reply(cmd: &aurora_net::NetCommand) -> Vec<NetEvent> {
             let name = aurora_net::AvatarNameData {
                 id: DEMO_AGENT,
                 username: "aurora.demo".into(),
-                display_name: if reset { "Aurora Demo".into() } else { new.clone() },
-                legacy_first: "Aurora".into(),
+                display_name: if reset { "TT+ Demo".into() } else { new.clone() },
+                legacy_first: "TT+".into(),
                 legacy_last: "Demo".into(),
                 is_default: reset,
                 next_update: now + 7.0 * 86400.0,
@@ -4707,7 +4707,7 @@ pub fn demo_reply(cmd: &aurora_net::NetCommand) -> Vec<NetEvent> {
         }
         // local chat echoes back like the simulator does
         aurora_net::NetCommand::Chat { message, chat_type, .. } => vec![NetEvent::Chat(aurora_net::ChatMessage {
-            from_name: "Aurora Demo".into(),
+            from_name: "TT+ Demo".into(),
             source_id: Uuid::from_u128(0xA0E0_A6E1_0000_0000_0000_0000_0000_0001),
             owner_id: Uuid::from_u128(0xA0E0_A6E1_0000_0000_0000_0000_0000_0001),
             source_type: aurora_net::ChatSourceType::Agent,
@@ -5748,7 +5748,7 @@ pub fn events() -> Vec<NetEvent> {
         agent_id: agent,
         session_id: Uuid::nil(),
         secure_session_id: Uuid::nil(),
-        first_name: "Aurora".into(),
+        first_name: "TT+".into(),
         last_name: "Demo".into(),
         sim_ip: std::net::Ipv4Addr::LOCALHOST,
         sim_port: 0,
@@ -7789,7 +7789,7 @@ pub fn events() -> Vec<NetEvent> {
     // our avatar + a second one
     let mut avatars = Vec::new();
     for (k, (pos, first, last)) in [
-        (Vec3::new(132.0, 126.0, 0.0), "Aurora", "Demo"),
+        (Vec3::new(132.0, 126.0, 0.0), "TT+", "Demo"),
         (
             Vec3::new(136.0, 128.5, 0.0),
             aurora_i18n::tr!("demo-wolf"),

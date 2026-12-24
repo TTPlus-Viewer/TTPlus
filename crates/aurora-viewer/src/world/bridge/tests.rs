@@ -2709,3 +2709,40 @@ fn a_capture_is_requested_from_the_viewer_s_own_seating() {
     sim.bridge.motion.mode = 11;
     assert!(!sim.bridge.capture_requested(false), "the water jump is not a capture mode");
 }
+
+#[test]
+fn tt_attach_timeout_retries_once_without_copying_or_repairing() {
+    let mut sim = Simulator::new();
+    sim.ready();
+    let item = sim.bridge.item;
+    let cmd = NetCommand::DetachAttachments(vec![item]);
+    for event in sim.demo.reply(&sim.bridge, &sim.world, &cmd, false, false, false).expect("detach") {
+        sim.event(event);
+    }
+    assert!(sim.world.worn_attachment(&item).is_none());
+    sim.bridge.commands.clear();
+    sim.bridge.enter(Phase::Attach, sim.now);
+    let late = TIMEOUT + Duration::from_secs(1);
+    for (elapsed, expected) in [(TIMEOUT, 0), (Duration::from_secs(1), 1), (late, 0), (late, 0)] {
+        sim.now += elapsed;
+        sim.bridge.update(&mut sim.world, &sim.prefs, true, sim.now);
+        assert_eq!(sim.bridge.commands.len(), expected);
+        if expected == 1 {
+            assert!(matches!(&sim.bridge.commands[0], NetCommand::RezAttachments(items) if items.len() == 1 && items[0].item_id == item));
+        }
+        sim.bridge.commands.clear();
+    }
+    assert!(sim.bridge.phase == Phase::Failed);
+}
+
+#[test]
+fn tt_attach_accepts_late_arrival_without_another_wear() {
+    let mut sim = Simulator::new();
+    sim.ready();
+    sim.bridge.commands.clear();
+    sim.bridge.enter(Phase::Attach, sim.now);
+    sim.now += TIMEOUT + Duration::from_secs(1);
+    sim.bridge.update(&mut sim.world, &sim.prefs, true, sim.now);
+    assert!(sim.bridge.phase == Phase::Listing);
+    assert!(!sim.bridge.commands.iter().any(|cmd| matches!(cmd, NetCommand::RezAttachments(_))));
+}

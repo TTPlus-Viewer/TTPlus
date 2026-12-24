@@ -323,7 +323,12 @@ pub(super) fn show(
         sw: corner.sw,
         ..egui::CornerRadius::ZERO
     };
-    ui.painter().rect_filled(column, radius, p.bar.gamma_multiply(0.75));
+    if p.panel_alpha < 255 && !p.high_contrast {
+        ui.painter().rect_filled(column, radius, p.bar.gamma_multiply(0.48));
+
+    } else {
+        ui.painter().rect_filled(column, radius, p.bar.gamma_multiply(0.75));
+    }
     ui.painter().vline(
         column.right() - 0.5,
         column.y_range(),

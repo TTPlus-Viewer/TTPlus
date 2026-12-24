@@ -264,7 +264,7 @@ const BEFORE: &[&str] = &[
     // Interface
     "language",
     "language_is_public",
-    "update_mode",
+    // TT+ uses its signed channel instead of the upstream update mode.
     "ui_scale",
     "bar_scale",
     "pointer.size",
@@ -3423,7 +3423,7 @@ fn dated_files_is_greyed_while_sharing_and_keeps_its_value() {
     }
     fn settled(frames: &mut Frames, s: &mut Settings, st: &mut OptionsUi) -> Vec<egui::Shape> {
         let mut shapes = Vec::new();
-        for _ in 0..3 {
+        for _ in 0..24 {
             shapes = frame(frames, s, st, Vec::new());
         }
         shapes
@@ -3476,6 +3476,7 @@ fn dated_files_is_greyed_while_sharing_and_keeps_its_value() {
         frame(&mut frames, &mut s, &mut st, events);
     }
     assert!(s.log_dated_names, "turned on in Aurora's own folder");
+    frame(&mut frames, &mut s, &mut st, vec![egui::Event::PointerGone]);
     let (_, on) = switch(&settled(&mut frames, &mut s, &mut st));
 
     // sharing: greyed, the click changes nothing, and the sharing status

@@ -1742,6 +1742,16 @@ pub struct Settings {
     pub confirm_hide_interface: bool,
     /// Normal-mode visibility, applied before the individual avatar tag preferences.
     pub show_name_tags: bool,
+    #[serde(default)]
+    pub language_flags: bool,
+    #[serde(default)]
+    pub tt_setup_done: bool,
+    pub tt_chat: bool,
+    pub tt_bio: bool,
+    pub tt_context: bool,
+    pub tt_glossary: bool,
+    pub tt_preview: bool,
+    pub tt_rain: bool,
     /// The avatars' name tags in immersive mode (#859): off by default, its
     /// button beside the one that leaves it.
     pub immersive_name_tags: bool,
@@ -3313,6 +3323,14 @@ impl Default for Settings {
             system_island: SystemIsland::default(),
             confirm_hide_interface: true,
             show_name_tags: true,
+            language_flags: false,
+            tt_setup_done: false,
+            tt_chat: true,
+            tt_bio: true,
+            tt_context: true,
+            tt_glossary: true,
+            tt_preview: false,
+            tt_rain: true,
             immersive_name_tags: false,
             immersive_huds: true,
             show_net_stats: false,
@@ -3855,6 +3873,16 @@ impl Settings {
         let forced = std::env::var_os("AURORA_CAPTURE").is_some();
         s.window_maximized = window_starts_maximized(saved_window.0, saved_window.1, forced);
         s.new_profile = new_profile;
+        // Only seed a new profile. Existing choices and demo profiles are independent.
+        if new_profile
+            && path == Self::path()
+            && !cfg!(test)
+            && std::env::var_os("AURORA_DEMO").is_none()
+            && let Ok(exe) = std::env::current_exe()
+            && let Ok(choice) = std::fs::read_to_string(exe.with_file_name("TTPlusHistory.txt"))
+        {
+            s.log_import_at_login = choice.trim() == "1";
+        }
         s.defaults_follow_reported_layout |= new_profile;
         if let Some(e) = refused {
             log::error!("settings.json could not be read ({e}): this session uses the defaults and never writes settings.json");

@@ -51,6 +51,7 @@ impl App {
                 || folder_names)
         {
             crate::world::bridge::demo::seed(&mut self.world);
+            self.world.demo_language_flags = std::env::var("AURORA_DEMO_BRIDGE_QUERY").is_ok_and(|m| m == "languages");
             if self.ao_demo.is_none() {
                 crate::ao::demo::inventory_services(&mut self.world, true);
             }
@@ -97,6 +98,9 @@ impl App {
                 || folder_names);
         if !online {
             return;
+        }
+        if !self.settings.use_bridge || !(self.settings.language_flags || self.world.demo_language_flags) {
+            self.world.tag_languages.sync(self.world.agent_id, self.world.main_region, None);
         }
         self.bridge_runtime.set_enabled(self.settings.use_bridge, Instant::now());
         let prefs = self.settings.bridge.entry(self.world.agent_id).or_default();
@@ -167,6 +171,14 @@ impl App {
         let (endpoint, message) = self
             .bridge_services
             .sync_world(&self.world, endpoint, self.net.stats.connectivity.interrupted());
+        let enabled = (self.settings.language_flags || self.world.demo_language_flags)
+            && self.settings.use_bridge
+            && !self.world.rlva.has("shownearby")
+            && !self.world.rlva.has("shownames")
+            && !self.world.rlva.has("shownametags");
+        self.world
+            .tag_languages
+            .sync(self.world.agent_id, self.world.main_region, endpoint.as_ref().filter(|_| enabled));
         if let Some(message) = message {
             self.world.system_message(message);
         }

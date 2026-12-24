@@ -191,6 +191,19 @@ pub(super) fn seen_text(seconds: f64) -> String {
 /// The badges of a row in order (friend, voice, region, typing,
 /// sitting, payment info, note), with the text each shows on hover. Only
 /// what is so: no payment info, Firestorm's grey card, is in the sheet.
+fn visible_badges(world: &World, p: &Palette, settings: &RadarSettings, row: &Row) -> Vec<(&'static str, Color32, String)> {
+    let mut list = badges(p, settings, row);
+    if !row.muted
+        && !row.anonymous
+        && !row.left_behind
+        && world.encounters_allowed()
+        && world.rlva_can_name(row.id)
+        && let Some((count, last)) = world.encounters.stats(&row.id)
+    {
+        list.push(("history", p.teal, super::encounters::summary(count, last)));
+    }
+    list
+}
 fn badges(p: &Palette, settings: &RadarSettings, row: &Row) -> Vec<(&'static str, Color32, String)> {
     let mut out = Vec::new();
     if row.muted {
@@ -532,7 +545,7 @@ fn list_part(
                 }
                 // (only for a row in view: its badges' tips are texts made
                 // for it)
-                let badge_count = badges(p, data.settings, row).len();
+                let badge_count = visible_badges(world, p, data.settings, row).len();
                 if !anonymous && !data.pics.contains_key(&row.id) {
                     st.want_pic(row.id, now);
                 }
@@ -1015,7 +1028,7 @@ fn paint_rich(
     if status != presence::Status::Unknown {
         presence::paint_dot(ui.painter(), p, disc, status, p.field);
     }
-    let list = badges(p, data.settings, row);
+    let list = visible_badges(world, p, data.settings, row);
     let left = names_left(rect, false);
     // Quick actions take the place of the range and arrival time.
     let band = Band::of(row.range);
@@ -1045,7 +1058,8 @@ fn paint_rich(
     let mut job = egui::text::LayoutJob::single_section(row.name.clone(), name);
     let mark = crate::world::staff::mark(world, &row.id).filter(|_| !row.anonymous);
     let staff = staff_room(ui, p, mark, 13.0, width);
-    job.wrap = egui::text::TextWrapping::truncate_at_width(width - staff);
+    let (flag, name_room) = radar::row_flag(ui, world, row, width - staff);
+    job.wrap = egui::text::TextWrapping::truncate_at_width(name_room);
     let name_g = ui.painter().layout_job(job);
     let cut = name_g.elided;
     let user = if row.anonymous {
@@ -1065,7 +1079,10 @@ fn paint_rich(
     if staff > 0.0 {
         crate::ui::staff::paint_at(ui, &painter, p, mark, Pos2::new(left + name_w + 6.0, top + name_h / 2.0), 13.0);
     }
-    let tip = paint_badges(ui, p, &list, end, false, pointer);
+    let badge_tip = paint_badges(ui, p, &list, end, false, pointer);
+    let tip = flag
+        .and_then(|flag| flag.paint_in_row(&painter, Pos2::new(left + name_w + staff, top + name_h / 2.0), pointer))
+        .or(badge_tip);
     if hot && let Some((pill, cells)) = &end.actions {
         hover_actions(ui, p, world, st, row, *pill, cells, &quick_actions(world, row), actions);
     }
@@ -1125,7 +1142,7 @@ fn paint_compact(
     if status != presence::Status::Unknown {
         presence::paint_dot(ui.painter(), p, disc, status, p.panel);
     }
-    let list = badges(p, data.settings, row);
+    let list = visible_badges(world, p, data.settings, row);
     let left = names_left(rect, true);
     let band = Band::of(row.range);
     if let Some(dist) = end.dist {
@@ -1153,7 +1170,8 @@ fn paint_compact(
     let mut job = egui::text::LayoutJob::single_section(row.name.clone(), format);
     let mark = crate::world::staff::mark(world, &row.id).filter(|_| !row.anonymous);
     let staff = staff_room(ui, p, mark, 12.0, width);
-    job.wrap = egui::text::TextWrapping::truncate_at_width(width - staff);
+    let (flag, name_room) = radar::row_flag(ui, world, row, width - staff);
+    job.wrap = egui::text::TextWrapping::truncate_at_width(name_room);
     let g = ui.painter().layout_job(job);
     let cut = g.elided;
     let name_w = g.size().x;
@@ -1162,7 +1180,10 @@ fn paint_compact(
     if staff > 0.0 {
         crate::ui::staff::paint_at(ui, &painter, p, mark, Pos2::new(left + name_w + 6.0, identity.center().y), 12.0);
     }
-    let tip = paint_badges(ui, p, &list, end, true, pointer);
+    let badge_tip = paint_badges(ui, p, &list, end, true, pointer);
+    let tip = flag
+        .and_then(|flag| flag.paint_in_row(&painter, Pos2::new(left + name_w + staff, identity.center().y), pointer))
+        .or(badge_tip);
     if hot && let Some((pill, cells)) = &end.actions {
         hover_actions(ui, p, world, st, row, *pill, cells, &quick_actions(world, row), actions);
     }

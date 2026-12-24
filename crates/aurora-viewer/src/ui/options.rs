@@ -102,6 +102,9 @@ impl RowFlash {
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug, Default)]
 pub enum Page {
     Aurora,
+    License,
+    Updates,
+    TtOptions,
     #[default]
     Graphics,
     Camera,
@@ -130,8 +133,11 @@ pub enum Page {
 }
 
 impl Page {
-    pub const ALL: [Page; 25] = [
+    pub const ALL: [Page; 28] = [
         Page::Aurora,
+        Page::License,
+        Page::Updates,
+        Page::TtOptions,
         Page::Graphics,
         Page::Camera,
         Page::Vr,
@@ -162,6 +168,9 @@ impl Page {
     pub fn key(self) -> &'static str {
         match self {
             Page::Aurora => "aurora",
+            Page::License => "license",
+            Page::Updates => "updates",
+            Page::TtOptions => "tt-options",
             Page::Graphics => "graphics",
             Page::Camera => "camera",
             Page::Vr => "vr",
@@ -192,6 +201,9 @@ impl Page {
     pub fn name(self) -> &'static str {
         match self {
             Page::Aurora => aurora_i18n::tr!("ui-options-aurora"),
+            Page::License => aurora_i18n::tr!("tt-license-title"),
+            Page::Updates => aurora_i18n::tr!("update-settings"),
+            Page::TtOptions => aurora_i18n::tr!("tt-options-name"),
             Page::Graphics => aurora_i18n::tr!("ui-options-graphics"),
             Page::Camera => aurora_i18n::tr!("common-camera"),
             Page::Vr => aurora_i18n::tr!("vr-preferences-title"),
@@ -223,6 +235,9 @@ impl Page {
     pub fn about(self) -> &'static str {
         match self {
             Page::Aurora => aurora_i18n::tr!("ui-options-aurora-intro"),
+            Page::License => aurora_i18n::tr!("tt-license-guide"),
+            Page::Updates => aurora_i18n::tr!("tt-up-intro"),
+            Page::TtOptions => aurora_i18n::tr!("tt-options-about"),
             Page::Graphics => aurora_i18n::tr!("ui-options-about-graphics"),
             Page::Camera => aurora_i18n::tr!("ui-options-about-camera"),
             Page::Vr => aurora_i18n::tr!("vr-preferences-about"),
@@ -253,6 +268,9 @@ impl Page {
     pub fn icon(self) -> &'static str {
         match self {
             Page::Aurora => "sparkles-filled",
+            Page::License => "key-filled",
+            Page::Updates => "download-filled",
+            Page::TtOptions => "adjustments-filled",
             Page::Graphics => "device-desktop-filled",
             Page::Camera => "camera-filled",
             Page::Vr => "device-vision-pro-filled",
@@ -480,6 +498,8 @@ pub struct ShareOffer {
 
 #[derive(Default)]
 pub struct OptionsUi {
+    pub tt_mode: crate::world::encounters::Mode,
+    pub tt_logged_in: bool,
     saved_graphics: saved_graphics::Editor,
     pub current_parcel: Option<crate::world::parcel_visibility::Entry>,
     pub selected_parcel: Option<crate::world::parcel_visibility::Entry>,
@@ -965,6 +985,7 @@ impl OptionsUi {
 
 #[derive(Default)]
 pub struct OptionsResult {
+    pub tt_mode: Option<crate::world::encounters::Mode>,
     /// "Restart now" after DLSS was installed.
     pub restart_for_dlss: bool,
     pub setting_unavailable: bool,
@@ -2934,7 +2955,12 @@ fn sidebar(
                         let chip = nav_chip(st, page, searching);
                         let marked = page.experimental();
                         let room = chip_room(ui, chip) + if marked { NAV_MARK + 8.0 } else { 0.0 };
-                        let entry = super::widgets::navigation_beside(ui, p, page.icon(), page.name(), on, room);
+                        let title = if page == Page::License {
+                            page.name().ui_upper()
+                        } else {
+                            page.name().to_owned()
+                        };
+                        let entry = super::widgets::navigation_beside(ui, p, page.icon(), &title, on, room);
                         paint_chip(ui, p, entry.rect, chip, searching);
                         if marked {
                             paint_nav_mark(ui, p, entry.rect, chip, page);

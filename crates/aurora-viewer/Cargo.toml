@@ -7,6 +7,7 @@ repository.workspace = true
 publish.workspace = true
 
 [dependencies]
+whatlang = "0.18.0"
 aurora-updater = { version = "0.1.0", path = "../aurora-updater" }
 aurora-i18n = { version = "0.1.0", path = "../aurora-i18n" }
 anyhow = "1.0.104"
@@ -203,6 +204,8 @@ async-io = "2.6.0"
 futures-lite = "2.6.1"
 
 [features]
+auroratt-developer = []
+auroratt-activation = ["auroratt-developer"]
 # The Khronos OpenXR loader built into the exe (needs CMake): the published
 # Windows viewer (release.yml); local builds load the runtime's loader.
 xr-static-loader = ["aurora-render/xr-static-loader"]

@@ -268,20 +268,15 @@ pub(super) fn page(cx: &mut Cx) {
             );
         }
     });
-    // What the crash window does with a report: a public GitHub issue in
-    // the tester's name (crash/github.rs), never sent elsewhere.
     cx.group(tr!("ui-options-crash-reports"), |cx| {
-        use crate::settings::CrashReports;
-        cx.keywords("GitHub").choice(
-            tr!("ui-options-crash-reports-send"),
-            tr!("ui-options-crash-reports-send-hint"),
-            &field!(crash_reports),
-            &[
-                (CrashReports::Ask, tr!("crash-reports-ask"), false),
-                (CrashReports::Always, tr!("crash-reports-always"), false),
-                (CrashReports::Never, tr!("crash-reports-never"), false),
-            ],
-        );
+        let palette = cx.p;
+        cx.link_as("privacy.tt_reports").row(tr!("bug-title"), tr!("crash-local-only"), &Nothing, |ui, _| {
+            let label = tr!("bug-title");
+            if widgets::action_button(ui, &palette, "bug-filled", label, widgets::ActionKind::Flat, egui::Vec2::new(0.0, 26.0)).clicked() {
+                crate::ui::tt_updates::website(ui.ctx(), true);
+            }
+            false
+        });
         // Always offered: reading the credential store at every frame to
         // hide it would cost more than a harmless click.
         let p = cx.p;
@@ -298,18 +293,14 @@ pub(super) fn page(cx: &mut Cx) {
             },
         );
     });
-    // The project's privacy policy, on the website.
+    // TT+ service disclosure.
     cx.group(tr!("ui-options-your-data"), |cx| {
-        let p = cx.p;
         cx.link_as("privacy.policy").row(
             tr!("ui-options-privacy-policy"),
             tr!("ui-options-privacy-policy-hint"),
             &Nothing,
             |ui, _| {
-                let read = tr!("ui-options-privacy-policy-open");
-                if widgets::action_button(ui, &p, "external-link", read, widgets::ActionKind::Flat, egui::Vec2::new(0.0, 24.0)).clicked() {
-                    ui.ctx().open_url(egui::OpenUrl::new_tab(crate::links::PRIVACY_POLICY));
-                }
+                ui.label(tr!("tt-service-license-data"));
                 false
             },
         );

@@ -379,5 +379,141 @@ fn object_report(info: &ObjectInfo, attachment_names: &HashMap<u8, String>) -> S
     format!("{}\n{details}", script_report(&info.scripts))
 }
 
+struct LanguageEntry {
+    at: Instant,
+    retry: Instant,
+    code: Option<String>,
+    retried: bool,
+}
+
+/// Opt-in exception for shared viewer languages only. No disk cache or chat relay.
+#[derive(Default)]
+pub struct Languages {
+    epoch: Option<(Uuid, RegionHandle, Uuid)>,
+    pending: Option<(Uuid, Instant, Vec<Uuid>)>,
+    last: Option<Instant>,
+    entries: HashMap<Uuid, LanguageEntry>,
+}
+impl Languages {
+    #[cfg(test)]
+    pub(crate) fn sample_language(&mut self, id: Uuid, code: &str) {
+        let now = Instant::now();
+        self.entries.insert(
+            id,
+            LanguageEntry {
+                at: now,
+                retry: now,
+                code: Some(code.to_owned()),
+                retried: false,
+            },
+        );
+    }
+    pub fn sync(&mut self, agent: Uuid, region: Option<RegionHandle>, endpoint: Option<&Endpoint>) {
+        let epoch = region.zip(endpoint).map(|(r, e)| (agent, r, e.token));
+        if self.epoch != epoch {
+            *self = Self {
+                epoch,
+                ..Default::default()
+            };
+        }
+    }
+
+    pub fn get(&self, id: Uuid) -> Option<&str> {
+        let entry = self.entries.get(&id)?;
+        if entry.at.elapsed() >= Duration::from_secs(60) {
+            return None;
+        }
+        entry.code.as_deref()
+    }
+
+    pub fn poll(&mut self, seen: &[Sighting], position: glam::Vec3, endpoint: Option<&Endpoint>, now: Instant) -> Option<NetCommand> {
+        let (agent, region, _) = self.epoch?;
+        let endpoint = endpoint?;
+        let mut nearby: HashSet<_> = seen
+            .iter()
+            .filter(|s| {
+                s.loaded && s.region == region && s.id != agent && !s.id.is_nil() && s.position.distance_squared(position) <= 96.0 * 96.0
+            })
+            .map(|s| s.id)
+            .collect();
+        self.entries.retain(|id, entry| {
+            if now.duration_since(entry.at) >= Duration::from_secs(60) {
+                entry.code = None;
+            }
+            nearby.contains(id)
+        });
+        if self
+            .pending
+            .as_ref()
+            .is_some_and(|(_, at, _)| now.duration_since(*at) < QUERY_TIMEOUT)
+            || self.last.is_some_and(|at| now.duration_since(at) < Duration::from_secs(1))
+        {
+            return None;
+        }
+        self.pending = None;
+        // Prioritize first sightings, then the oldest due retry. Only one request in flight.
+        let mut due: Vec<_> = nearby
+            .drain()
+            .filter(|id| self.entries.get(id).is_none_or(|entry| now >= entry.retry))
+            .collect();
+        due.sort_unstable_by_key(|id| self.entries.get(id).map(|entry| entry.retry));
+        due.truncate(MAX_AVATARS);
+        let ids = due;
+        if ids.is_empty() {
+            return None;
+        }
+        for id in &ids {
+            let entry = self.entries.entry(*id).or_insert(LanguageEntry {
+                at: now,
+                retry: now,
+                code: None,
+                retried: false,
+            });
+            // No reply or transport error: retry promptly without storing a private result.
+            entry.retry = now + Duration::from_secs(6);
+        }
+        let request = Uuid::new_v4();
+        self.pending = Some((request, now, ids.clone()));
+        self.last = Some(now);
+        Some(NetCommand::BridgeQuery {
+            request,
+            endpoint: endpoint.clone(),
+            query: Query::Languages(ids),
+        })
+    }
+
+    pub fn receive(&mut self, request: Uuid, result: &Result<Reply, String>, now: Instant) -> bool {
+        if self.pending.as_ref().is_none_or(|p| p.0 != request) {
+            return false;
+        }
+        if let Some((_, at, ids)) = self.pending.take()
+            && now.duration_since(at) < QUERY_TIMEOUT
+            && let Ok(Reply::Languages(rows)) = result
+        {
+            log::info!("Language flags: queried {}, shared {}", ids.len(), rows.len());
+            for id in ids {
+                if let Some(entry) = self.entries.get_mut(&id) {
+                    entry.at = now;
+                    entry.code = rows.iter().find(|row| row.0 == id).map(|row| row.1.clone());
+                    // The simulator can return an empty language for the first seconds of login.
+                    let delay = if entry.code.is_some() {
+                        entry.retried = false;
+                        55
+                    } else if entry.retried {
+                        60
+                    } else {
+                        entry.retried = true;
+                        6
+                    };
+                    entry.retry = now + Duration::from_secs(delay);
+                }
+            }
+        } else {
+            log::warn!("Language flags: query failed or expired");
+        }
+        true
+    }
+}
+
 #[cfg(test)]
 mod tests;

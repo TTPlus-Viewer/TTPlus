@@ -1437,17 +1437,34 @@ impl MeshStreamer {
         self.entries.get(id).is_some_and(|e| e.gone || e.failures > EXPECTED_FAILURES)
     }
 
-    /// "Reload avatar" (`app/avatar_reload.rs`): a mesh given up or waiting
-    /// for its next retry is asked again at once, with its failures
-    /// forgotten, as if no download had failed. A mesh loaded or on its way
-    /// is left alone. Whether it was asked again.
-    pub fn retry_failed(&mut self, id: &Uuid) -> bool {
-        let Some(e) = self.entries.get_mut(id).filter(|e| !e.local && e.failures > 0) else {
+    /// "Reload avatar" (`app/avatar_reload.rs`): discard this session's
+    /// downloaded state and fetch the mesh from the asset service again.
+    /// This deliberately bypasses the disk cache: preserving partial bytes,
+    /// as the ordinary retry does, cannot recover a complete but damaged or
+    /// mismatched cached asset. A cache read already on a worker is allowed
+    /// to finish; the follow-up avatar recovery pass retries it afterwards.
+    pub fn reload(&mut self, id: &Uuid) -> bool {
+        let Some(e) = self.entries.get_mut(id).filter(|e| !e.local) else {
             return false;
         };
+        if e.stage == Stage::Reading {
+            return false;
+        }
+        for (key, _) in e.inflight.drain(..) {
+            self.by_key.remove(&key);
+            self.dropped.push(key);
+        }
+        e.bytes = MeshBytes::default();
+        e.header = None;
+        e.skin = None;
+        e.skin_bad = false;
+        e.whole = false;
         e.failures = 0;
         e.gone = false;
         e.retry_at = None;
+        e.building.clear();
+        e.stage = Stage::ToFetch;
+        self.changed_meta.insert(*id);
         Self::attend(&mut self.todo, *id, e);
         true
     }
@@ -2644,6 +2661,31 @@ impl MaterialStreamer {
 
     pub fn peek(&self, id: &Uuid) -> Option<Arc<PbrMaterial>> {
         self.entries.get(id).and_then(|e| e.material.clone())
+    }
+
+    /// Reload-avatar recovery: bypass a cached, failed or stale glTF
+    /// material and request its asset from the service again. A late reply
+    /// from the former request is ignored because its key is retired here.
+    pub fn reload(&mut self, id: &Uuid) -> bool {
+        if *id == BLANK_MATERIAL {
+            return false;
+        }
+        if !self.entries.contains_key(id) {
+            return false;
+        }
+        self.by_key.retain(|_, material| material != id);
+        let Some(e) = self.entries.get_mut(id) else {
+            return false;
+        };
+        e.material = None;
+        e.state = MatState::Retry;
+        e.retry_at = None;
+        e.failures = 0;
+        e.last_status = 0;
+        self.generation = self.generation.wrapping_add(1);
+        self.changed.push(*id);
+        Self::attend(&mut self.todo, *id, e);
+        true
     }
 
     /// Diagnostic: the state of a material, without requesting it.
@@ -4677,7 +4719,7 @@ mod tests {
     }
 
     #[test]
-    fn reload_asks_a_given_up_mesh_again_at_once() {
+    fn reload_discards_failed_cached_and_stalled_meshes_at_once() {
         let (jobs, _rx) = Jobs::new();
         let (_rt, fetcher) = idle_fetcher();
         let rig = crate::scene::avatar::AvatarLibrary::load().rig.clone();
@@ -4690,17 +4732,22 @@ mod tests {
         assert!(s.failed(&id));
         assert!(!s.entries[&id].retries());
         // no wait for its retry time (ten minutes for a missing asset)
-        assert!(s.retry_failed(&id));
+        assert!(s.reload(&id));
         assert!(!s.failed(&id));
+        assert!(s.entries[&id].bytes.is_empty());
+        assert!(s.entries[&id].header.is_none());
         s.update(&jobs, &fetcher, CAP, &rig);
         assert_eq!(s.entries[&id].stage, Stage::Fetching);
         assert!(!s.by_key.is_empty(), "asked again");
-        // a mesh on its way, unknown or held in memory is left alone
-        assert!(!s.retry_failed(&id));
-        assert!(!s.retry_failed(&Uuid::from_u128(2)));
+        // A request that remains in flight can be cancelled and queued anew.
+        assert!(s.reload(&id), "the new request can be restarted too");
+        assert_eq!(s.entries[&id].stage, Stage::ToFetch);
+        assert!(s.by_key.is_empty());
+        assert!(!s.dropped.is_empty(), "the stalled request is cancelled");
+        assert!(!s.reload(&Uuid::from_u128(2)));
         let local = Uuid::from_u128(3);
         s.insert_demo_static(local);
-        assert!(!s.retry_failed(&local));
+        assert!(!s.reload(&local));
     }
 
     fn denim_override() -> PbrOverride {
@@ -4715,6 +4762,21 @@ mod tests {
         let m = render_material(&MaterialStatus::Pending, Some(&denim_override()));
         assert_eq!(m, PbrMaterial::default());
         assert_eq!(m.base_color_texture, None, "drawn white, never with the texture entry");
+    }
+
+    #[test]
+    fn material_reload_forgets_ready_or_inflight_state_and_bypasses_cache() {
+        let mut s = streamer();
+        let id = Uuid::from_u128(0x1234);
+        s.insert(id, PbrMaterial::default());
+        let key = fetching(&mut s, id);
+        assert!(s.by_key.contains_key(&key));
+        assert!(s.reload(&id));
+        assert!(!s.by_key.contains_key(&key));
+        assert!(s.entries[&id].material.is_none());
+        assert_eq!(s.entries[&id].state, MatState::Retry);
+        assert!(s.entries[&id].queued);
+        assert!(!s.reload(&BLANK_MATERIAL));
     }
 
     #[test]

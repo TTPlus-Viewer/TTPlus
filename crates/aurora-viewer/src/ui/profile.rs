@@ -90,6 +90,11 @@ pub fn take_open_request_in(ctx: &egui::Context) -> Option<(NameScope, Uuid)> {
 }
 
 pub enum ProfileAction {
+    TranslateBio {
+        id: Uuid,
+        text: String,
+        target: &'static str,
+    },
     Im(Uuid),
     OfferTeleport(Uuid),
     ToggleBlock(Uuid),
@@ -147,6 +152,7 @@ const TAB_PICKS: usize = 2;
 const TAB_CLASSIFIEDS: usize = 3;
 const TAB_RL: usize = 4;
 const TAB_NOTES: usize = 5;
+const TAB_ENCOUNTERS: usize = 6;
 /// The classic window's favorite: its description's least height (the
 /// fixed one it had), and what the rows under it are taken to need before
 /// they are first measured (#4986).
@@ -364,6 +370,19 @@ pub(super) fn fit_pick_text(name: &mut String, desc: &mut String) {
     fit_utf8(desc, PICK_DESC_MAX_BYTES);
 }
 
+#[derive(Default, serde::Deserialize, serde::Serialize)]
+struct BioTranslation {
+    original: String,
+    target: String,
+    translated: Option<String>,
+    #[serde(skip)]
+    pending: bool,
+    #[serde(skip)]
+    failed: bool,
+    #[serde(skip)]
+    showing: bool,
+}
+
 enum CloseChoice {
     Save,
     Ignore,
@@ -569,7 +588,10 @@ impl Window {
 
 #[derive(Default)]
 pub struct ProfileUi {
+    pub tt_hide_bio: bool,
     windows: Vec<Window>,
+    bio_translations: HashMap<Uuid, BioTranslation>,
+    bio_cache_path: Option<std::path::PathBuf>,
     /// Profile pictures wanted (by avatar id, like the conversations).
     pub wanted_pics: HashSet<Uuid>,
     /// Other images wanted by asset id (pictures, snapshots).
@@ -582,6 +604,72 @@ pub struct ProfileUi {
 }
 
 impl ProfileUi {
+    pub fn clear_bio_translations(&mut self) {
+        self.bio_translations.clear();
+        self.bio_cache_path = None;
+    }
+
+    pub fn load_bio_translations(&mut self, account_dir: std::path::PathBuf) {
+        let path = account_dir.join("profile_bio_translations.json");
+        self.bio_translations.clear();
+        self.bio_cache_path = Some(path.clone());
+        match std::fs::read(&path) {
+            Ok(bytes) => match serde_json::from_slice::<HashMap<Uuid, BioTranslation>>(&bytes) {
+                Ok(saved)
+                    if saved.len() <= 128
+                        && saved.values().all(|entry| {
+                            entry.original.len() <= 32 * 1024
+                                && entry.target.len() <= 16
+                                && entry.translated.as_ref().is_some_and(|text| text.len() <= 64 * 1024)
+                        }) =>
+                {
+                    self.bio_translations = saved
+                }
+                Ok(_) => log::warn!("Profile bio translation cache contains invalid entries"),
+                Err(error) => log::warn!("Cannot read profile bio translation cache: {error}"),
+            },
+            Err(error) if error.kind() == std::io::ErrorKind::NotFound => {}
+            Err(error) => log::warn!("Cannot read profile bio translation cache: {error}"),
+        }
+    }
+
+    fn save_bio_translations(&self) {
+        let Some(path) = &self.bio_cache_path else { return };
+        let saved: HashMap<_, _> = self
+            .bio_translations
+            .iter()
+            .filter(|(_, entry)| entry.translated.is_some())
+            .collect();
+        let result = (|| -> Result<(), Box<dyn std::error::Error>> {
+            let bytes = serde_json::to_vec(&saved)?;
+            if let Some(parent) = path.parent() {
+                std::fs::create_dir_all(parent)?;
+            }
+            crate::atomic_file::write(path, &bytes)?;
+            Ok(())
+        })();
+        if let Err(error) = result {
+            log::warn!("Cannot save profile bio translation cache: {error}");
+        }
+    }
+
+    pub fn bio_translation_done(&mut self, id: Uuid, original: &str, target: &str, result: Option<String>) {
+        let Some(state) = self
+            .bio_translations
+            .get_mut(&id)
+            .filter(|state| state.original == original && state.target == target)
+        else {
+            return;
+        };
+        let result = result.filter(|text| !text.trim().is_empty() && text.len() <= 64 * 1024);
+        state.pending = false;
+        state.failed = result.is_none();
+        state.showing = result.is_some();
+        state.translated = result;
+        if state.translated.is_some() {
+            self.save_bio_translations();
+        }
+    }
     /// Decode the selected photo on the scene workers, just like an inventory
     /// texture preview. UI thumbnails alone cannot supply native pixels.
     pub(crate) fn prepare_photos(&mut self, ctx: &egui::Context, scene: &mut crate::scene::Scene, world: &World) {
@@ -803,7 +891,7 @@ impl ProfileUi {
                     let pos = ctx.content_rect().center() - size * 0.5;
                     widgets::place_floater(ctx, &aurora::window_id(id), pos, size);
                 }
-                tab => w.tab = tab.parse::<usize>().unwrap_or(TAB_SL).min(TAB_NOTES),
+                tab => w.tab = tab.parse::<usize>().unwrap_or(TAB_SL).min(TAB_ENCOUNTERS),
             }
         }
     }
@@ -899,6 +987,8 @@ impl ProfileUi {
                     actions: &mut actions,
                     pick_picture: &mut pick_picture,
                     friend_rights,
+                    tt_hide_bio: self.tt_hide_bio,
+                    bio_translations: &mut self.bio_translations,
                 };
                 let open = aurora::window(ctx, &mut env, w, i);
                 photo_window(ctx, p, world, pics, images, w);
@@ -936,19 +1026,21 @@ impl ProfileUi {
                     ui.add_space(4.0);
                 }
                 let before = w.tab;
-                widgets::tabs(
-                    ui,
-                    p,
-                    &mut w.tab,
-                    &[
-                        (aurora_i18n::tr!("ui-profile-second-life"), true),
-                        (aurora_i18n::tr!("ui-profile-feed"), web.profile_base.is_some()),
-                        (aurora_i18n::tr!("common-favorites"), true),
-                        (aurora_i18n::tr!("ui-profile-classifieds"), true),
-                        (aurora_i18n::tr!("ui-profile-real-life"), true),
-                        (aurora_i18n::tr!("common-notes"), true),
-                    ],
-                );
+                let profile_tabs = [
+                    (aurora_i18n::tr!("ui-profile-second-life"), true),
+                    (aurora_i18n::tr!("ui-profile-feed"), web.profile_base.is_some()),
+                    (aurora_i18n::tr!("common-favorites"), true),
+                    (aurora_i18n::tr!("ui-profile-classifieds"), true),
+                    (aurora_i18n::tr!("ui-profile-real-life"), true),
+                    (aurora_i18n::tr!("common-notes"), true),
+                    (aurora_i18n::tr!("encounters-tab"), true),
+                ];
+                let count = if w.id == world.agent_id {
+                    TAB_ENCOUNTERS
+                } else {
+                    profile_tabs.len()
+                };
+                widgets::wrapping_tabs(ui, p, &mut w.tab, &profile_tabs[..count]);
                 if before == TAB_FEED && w.tab != TAB_FEED {
                     w.web.focused = false;
                 }
@@ -985,6 +1077,7 @@ impl ProfileUi {
                         &mut actions,
                         &mut pick_picture,
                     ),
+                    TAB_ENCOUNTERS => crate::ui::people::encounters::profile(ui, p, world, w.id),
                     TAB_NOTES => notes_tab(ui, &c, w, profile, &mut actions),
                     _ => second_life_tab(
                         ui,
@@ -1295,7 +1388,7 @@ fn label(ui: &mut egui::Ui, p: &Palette, text: &str) {
 /// Inset box (view_border bevel="in") of a fixed size.
 fn inset<R>(ui: &mut egui::Ui, p: &Palette, width: f32, height: f32, body: impl FnOnce(&mut egui::Ui) -> R) -> R {
     egui::Frame::new()
-        .fill(p.field.gamma_multiply(0.82))
+        .fill(p.field.gamma_multiply(if p.panel_alpha < 255 && !p.high_contrast { 0.56 } else { 0.82 }))
         .stroke(egui::Stroke::new(1.0, p.raised))
         .corner_radius(ui.visuals().window_corner_radius)
         .inner_margin(egui::Margin::symmetric(4, 2))
@@ -2818,6 +2911,35 @@ fn notes_tab(ui: &mut egui::Ui, c: &TabCtx, w: &mut Window, profile: Option<&Ava
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn bio_translation_cache_survives_reload_without_saving_pending_requests() {
+        let root = std::env::temp_dir().join(format!("aurora-bio-translation-{}", Uuid::new_v4()));
+        let id = Uuid::new_v4();
+        let mut first = ProfileUi::default();
+        first.load_bio_translations(root.clone());
+        first.bio_translations.insert(
+            id,
+            BioTranslation {
+                original: "Hello".into(),
+                target: "it".into(),
+                pending: true,
+                ..Default::default()
+            },
+        );
+        first.bio_translation_done(id, "Other text", "it", Some("Sbagliato".into()));
+        assert!(first.bio_translations[&id].translated.is_none());
+        first.bio_translation_done(id, "Hello", "it", Some("Ciao".into()));
+
+        let mut restored = ProfileUi::default();
+        restored.load_bio_translations(root.clone());
+        let saved = &restored.bio_translations[&id];
+        assert_eq!(saved.translated.as_deref(), Some("Ciao"));
+        assert_eq!(saved.original, "Hello");
+        assert_eq!(saved.target, "it");
+        assert!(!saved.pending && !saved.showing);
+        std::fs::remove_dir_all(root).unwrap();
+    }
 
     #[test]
     fn profile_rich_text_copies_colour_emoji() {

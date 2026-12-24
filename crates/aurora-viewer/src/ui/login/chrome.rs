@@ -7,7 +7,7 @@ use crate::ui::{
     news::{LoginInfo, VersionState},
     widgets::{self, ActionKind},
 };
-use egui::{Color32, Context, Id, Rect, RichText, Sense, Vec2};
+use egui::{Color32, Context, Id, Rect, Sense, Vec2};
 
 const ACTION_TOP: f32 = 20.0;
 const ACTION_SIZE: f32 = 30.0;
@@ -32,7 +32,16 @@ pub fn sidebar(ctx: &Context, p: &Palette, icons: &Icons, info: &LoginInfo, card
         .constrain_to(column)
         .show(ctx, |ui| {
             ui.set_width(width);
-            super::news_feed(ui, p, icons, info, (card.bottom().min(lowest) - top).max(120.0))
+            let height = (card.bottom().min(lowest) - top).max(120.0);
+            if cfg!(feature = "auroratt-activation") {
+                super::glass_card(ui, p, 14, false, 0.0, None, |ui| {
+                        ui.set_width((width - 30.).max(120.));
+                        crate::ui::tt_updates::sidebar(ui, p, height - 30.)
+                    })
+                    .inner
+            } else {
+                super::news_feed(ui, p, icons, info, height)
+            }
         })
         .inner
 }
@@ -120,31 +129,36 @@ pub fn footer(ctx: &Context, p: &Palette, icons: &Icons, info: &LoginInfo, sideb
     let links = egui::Area::new(Id::unique("login_links"))
         .anchor(egui::Align2::LEFT_BOTTOM, Vec2::new(25.0, -20.0))
         .show(ctx, |ui| {
-            ui.label(
-                RichText::new(aurora_i18n::tr!("ui-login-join-the-community"))
-                    .size(11.5)
-                    .color(p.muted),
-            );
             ui.add_space(4.0);
             ui.horizontal(|ui| {
                 ui.spacing_mut().item_spacing.x = 6.0;
-                super::link_button(ui, p, "brand-discord-filled", "Discord", crate::links::DISCORD);
-                super::link_button(ui, p, "brand-github-filled", "GitHub", crate::links::GITHUB);
-                super::link_button(ui, p, "world-filled", aurora_i18n::tr!("ui-login-website"), crate::links::WEBSITE);
-                let bug = widgets::action_button(
-                    ui,
-                    p,
-                    "bug-filled",
-                    aurora_i18n::tr!("bug-title"),
-                    ActionKind::Caution,
-                    Vec2::new(0.0, 30.0),
-                );
-                if bug.clicked() {
-                    action = LoginAction::ReportBug;
-                } else if bug.secondary_clicked() {
-                    action = LoginAction::CopyVersion;
+                let discord = format!("Discord · {}", aurora_i18n::tr!("tt-join-community"));
+                let github = format!("GitHub · {}", aurora_i18n::tr!("tt-explore-project"));
+                for (icon, title, url) in [
+                    ("brand-discord-filled", discord.as_str(), crate::links::TT_DISCORD.to_owned()),
+                    ("brand-github-filled", github.as_str(), crate::links::TT_PROJECT.to_owned()),
+                    ("world-filled", aurora_i18n::tr!("tt-official-site"), crate::ui::tt_updates::site_url(false)),
+                    ("bug-filled", aurora_i18n::tr!("bug-title"), crate::ui::tt_updates::site_url(true)),
+                ] {
+                    super::link_button(ui, p, icon, title, &url);
                 }
-                if !sidebar_visible
+                if cfg!(feature = "auroratt-activation") && !sidebar_visible {
+                    let title = format!("{} TT+", aurora_i18n::tr!("ui-login-news"));
+                    let short = ui.ctx().content_rect().width() < 580.;
+                    if widgets::action_button(
+                        ui,
+                        p,
+                        "article-filled",
+                        if short { "" } else { &title },
+                        ActionKind::Flat,
+                        Vec2::new(0., 30.),
+                    )
+                    .on_hover_text(title)
+                    .clicked()
+                    {
+                        crate::ui::tt_updates::open();
+                    }
+                } else if !sidebar_visible
                     && widgets::action_button(
                         ui,
                         p,
@@ -183,6 +197,31 @@ pub fn footer(ctx: &Context, p: &Palette, icons: &Icons, info: &LoginInfo, sideb
                 action = LoginAction::Accessibility;
             }
         });
+    #[cfg(feature = "auroratt-activation")]
+    if !form.busy {
+        egui::Area::new(Id::unique("login_license"))
+            .anchor(egui::Align2::RIGHT_TOP, Vec2::new(-101.0, ACTION_TOP))
+            .show(ctx, |ui| {
+                super::super::license::tick();
+                let warning = super::super::license::warning();
+                let title = aurora_i18n::tr!("tt-license-title");
+                let compact = ctx.content_rect().width() < 700.0;
+                let size = if compact {
+                    Vec2::splat(ACTION_SIZE)
+                } else {
+                    Vec2::new(0.0, ACTION_SIZE)
+                };
+                let icon = if warning.is_some() { "alert-triangle-filled" } else { "key-filled" };
+                let tint = if warning.is_some() { p.warn } else { p.ink };
+                if widgets::action_button(ui, &Palette { ink: tint, ..*p }, icon, if compact { "" } else { title }, ActionKind::Flat, size)
+                    .on_hover_text(warning.unwrap_or(title))
+                    .clicked()
+                {
+                    form.license_open = true;
+                    ctx.request_repaint();
+                }
+            });
+    }
     // The version, its update state, Check for updates (and the update's
     // download once one is out) and Quit, on one row beside the links when
     // there is room, else the version and its state on a row above the
@@ -194,14 +233,17 @@ pub fn footer(ctx: &Context, p: &Palette, icons: &Icons, info: &LoginInfo, sideb
             ui.horizontal(|ui| {
                 ui.spacing_mut().item_spacing.x = 8.0;
                 let size = Vec2::new(0.0, FOOTER_ROW);
-                if info.can_check_updates
+                if cfg!(feature = "auroratt-activation") {
+                    crate::ui::tt_updates::login_button(ui, p, size);
+                } else if info.can_check_updates
                     && widgets::action_button(ui, p, "refresh", aurora_i18n::tr!("update-check"), ActionKind::Flat, size)
                         .on_hover_text(aurora_i18n::tr!("update-check-hint"))
                         .clicked()
                 {
                     action = LoginAction::CheckUpdates;
                 }
-                if let VersionState::Available { url, .. } = &info.version
+                if !cfg!(feature = "auroratt-activation")
+                    && let VersionState::Available { url, .. } = &info.version
                     && !url.is_empty()
                     && widgets::action_button(
                         ui,
@@ -235,10 +277,12 @@ pub fn footer(ctx: &Context, p: &Palette, icons: &Icons, info: &LoginInfo, sideb
         .show(ctx, |ui| {
             ui.horizontal(|ui| {
                 ui.spacing_mut().item_spacing.x = 10.0;
-                let label = aurora_i18n::tr!("ui-login-aurora-viewer-v", value0 = aurora_version::version().to_string());
+                let label = format!("TT+ Early Access · v{}", aurora_version::version());
                 row_text(ui, icons, None, &label, p.muted);
-                let (icon, text, color) = update_state(p, info);
-                row_text(ui, icons, Some(icon), &text, color);
+                if !cfg!(feature = "auroratt-activation") && !matches!(info.version, VersionState::NotConfigured) {
+                    let (icon, text, color) = update_state(p, info);
+                    row_text(ui, icons, Some(icon), &text, color);
+                }
             });
         });
     ctx.data_mut(|d| d.insert_temp(state_width_id, state.response.rect.width()));

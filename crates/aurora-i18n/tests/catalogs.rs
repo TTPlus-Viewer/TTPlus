@@ -78,6 +78,27 @@ fn bundled_catalogs_use_english_keys_and_variables() {
     let english = catalogs.get("en").expect("English fallback");
     assert!(english.contains_key("language-name"));
     for (language, messages) in &catalogs {
+        if !language.starts_with("en-") {
+            let private_prefixes = [
+                "tt-",
+                "encounters-",
+                "ui-hud-viewer-language",
+                "ui-options-language-flags",
+                "ui-profile-aurora-bio-",
+                "ui-chat-translation-",
+                "translator-",
+                "ui-chat-translate-",
+                "app-im-translation-",
+                "avatar-reload-all-",
+                "ui-context-refresh-all-avatars",
+            ];
+            for key in english
+                .keys()
+                .filter(|key| private_prefixes.iter().any(|prefix| key.starts_with(*prefix)))
+            {
+                assert!(messages.contains_key(key), "{language}: missing {key}");
+            }
+        }
         assert!(messages.contains_key("language-name"), "{language}: missing language name");
         if matches!(*language, "en" | "fr" | "ja") {
             assert_eq!(messages, english, "{language}: keys or variables differ");

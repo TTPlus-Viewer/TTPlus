@@ -48,6 +48,101 @@ use super::super::cx::{Cx, Nothing, field, fields};
 use super::super::{COMBO_W, Folder, FolderChoice, parse_uuid_text, path_label, swatch, toggle, uuid_text};
 use egui::{RichText, Vec2};
 
+pub fn updates(cx: &mut Cx) {
+    use aurora_i18n::tr;
+    cx.group("TT+", |cx| {
+        let p = cx.p;
+        cx.section_body().row(tr!("update-settings"), "", &Nothing, |ui, _| {
+            ui.vertical(|ui| {
+                ui.set_width(ui.available_width().clamp(170.0, 620.0));
+                crate::ui::tt_updates::panel(ui, &p);
+            });
+            false
+        });
+    });
+}
+
+pub fn license(cx: &mut Cx) {
+    use aurora_i18n::tr;
+    cx.group(tr!("tt-status"), |cx| {
+        let p = cx.p;
+        cx.section_body().row(tr!("tt-license-title"), "", &Nothing, |ui, _| {
+            ui.vertical(|ui| {
+                ui.set_width(ui.available_width().clamp(170.0, 620.0));
+                #[cfg(feature = "auroratt-activation")]
+                crate::ui::license::panel(ui, &p);
+                #[cfg(not(feature = "auroratt-activation"))]
+                ui.colored_label(p.muted, tr!("tt-license-none"));
+            });
+            false
+        });
+    });
+}
+
+fn option(ui: &mut egui::Ui, p: &crate::theme::Palette, icon: &str, label: &str, hint: &str, on: &mut bool) -> bool {
+    ui.horizontal_top(|ui| {
+        let changed = crate::ui::widgets::switch(ui, p, on).changed();
+        crate::ui::widgets::glyph(ui, icon, p.violet_light, 17.);
+        ui.vertical(|ui| {
+            ui.set_width(ui.available_width().clamp(100., 540.));
+            ui.add(egui::Label::new(RichText::new(label).strong().color(p.ink)).wrap());
+            ui.add(egui::Label::new(RichText::new(hint).size(12.).color(p.muted)).wrap());
+        });
+        changed
+    })
+    .inner
+}
+
+pub fn tt_options(cx: &mut Cx) {
+    use crate::world::encounters::Mode;
+    use aurora_i18n::tr;
+    let p = cx.p;
+    macro_rules! setting {
+        ($cx:ident,$f:ident,$icon:literal,$name:literal,$hint:literal) => {{
+            $cx.section_body().row(tr!($name), tr!($hint), &field!($f), |ui, s| {
+                option(ui, &p, $icon, tr!($name), tr!($hint), &mut s.$f)
+            });
+        }};
+    }
+    cx.group(tr!("tt-status"), |cx| {
+        setting!(cx, tt_chat, "messages-filled", "tt-opt-chat", "tt-opt-chat-h");
+        setting!(cx, tt_bio, "user-filled", "ui-profile-aurora-bio-translate", "tt-opt-bio-h");
+        setting!(cx, tt_context, "history", "tt-opt-context", "tt-opt-context-h");
+        setting!(cx, tt_glossary, "book-filled", "ui-chat-translation-glossary", "tt-opt-glossary-h");
+        setting!(cx, tt_preview, "eye-filled", "translator-preview", "tt-opt-preview-h");
+    });
+    cx.group(tr!("common-interface"), |cx| {
+        setting!(
+            cx,
+            language_flags,
+            "world-filled",
+            "ui-options-language-flags",
+            "ui-options-language-flags-help"
+        );
+        setting!(cx, tt_rain, "code", "tt-opt-rain", "tt-opt-rain-h");
+    });
+    cx.group(tr!("encounters-tab"), |cx| {
+        for (mode, label, hint, icon) in [
+            (Mode::Nearby, tr!("encounters-menu"), tr!("encounters-nearby"), "map-pin-filled"),
+            (Mode::Direct, tr!("tt-opt-direct"), tr!("encounters-direct"), "message-filled"),
+        ] {
+            let mut active = cx.st.tt_mode == mode;
+            let logged = cx.st.tt_logged_in;
+            let mut request = None;
+            cx.section_body().row(label, hint, &Nothing, |ui, _| {
+                let changed = ui.add_enabled_ui(logged, |ui| option(ui, &p, icon, label, hint, &mut active)).inner;
+                if changed {
+                    request = Some(if active { mode } else { Mode::Off });
+                }
+                false
+            });
+            if request.is_some() {
+                cx.r.tt_mode = request;
+            }
+        }
+    });
+}
+
 pub fn page(cx: &mut Cx, tab: usize) {
     use aurora_i18n::tr;
     match tab {

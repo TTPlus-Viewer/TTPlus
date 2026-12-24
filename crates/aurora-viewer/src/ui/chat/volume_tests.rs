@@ -119,6 +119,9 @@ fn volume_emphasis_reaches_conversations_toasts_links_emoji_and_search() {
                                 times: false,
                                 moderators: None,
                                 me: &[],
+                                retryable: &Default::default(),
+                                translation_pairs: &[],
+                                session: None,
                                 out: &mut out,
                             };
                             thread::draw(ui, &mut env, &mut thread, &line, look, mark, true);

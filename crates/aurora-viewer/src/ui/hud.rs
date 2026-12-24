@@ -723,6 +723,13 @@ pub fn draw(
     hovered: Option<usize>,
 ) -> Vec<NameTag> {
     let painter = world_painter(ctx);
+    let flag = |id| {
+        if (settings.language_flags || world.demo_language_flags) && settings.use_bridge {
+            super::emoji::LanguageFlag::for_avatar(ctx, world, id)
+        } else {
+            None
+        }
+    };
     // FSHudTextUseHoverHighlight: the linkset under the pointer
     // (LLToolPie::handleHover, LLViewerObject::setTextIsHighlighted)
     let highlight_root = hovered
@@ -842,6 +849,7 @@ pub fn draw(
                 }
                 plate_tags.push(super::nameplate::Tag {
                     id,
+                    flag: flag(id),
                     anchor: sp - egui::vec2(0.0, lift),
                     at,
                     distance: d,
@@ -1072,8 +1080,10 @@ pub fn draw(
         let visualizer = audio.world_voice_visualizer(avatar == Some(world.agent_id), world.calls.active.is_some(), false);
         let no_voice = visualizer && in_voice.is_none();
         let voice_w = if no_voice { super::voice_tag::ICON_WIDTH } else { 0.0 };
-        let text_x = sp.x + voice_w * 0.5;
-        let w = max_w + 12.0 + super::voice_tag::TAG_EXTRA_WIDTH;
+        let language = avatar.and_then(flag);
+        let extra = language.as_ref().map_or(0.0, |_| super::emoji::LanguageFlag::SPACE);
+        let text_x = sp.x + (voice_w - extra) * 0.5;
+        let w = max_w + 12.0 + super::voice_tag::TAG_EXTRA_WIDTH + extra;
         let r = egui::Rect::from_min_size(Pos2::new(sp.x - w * 0.5, y - 3.0), egui::vec2(w, total_h + 6.0));
         if let Some(id) = avatar {
             name_tags.push(NameTag::new(id, r, at, proj));
@@ -1083,6 +1093,14 @@ pub fn draw(
             tag_radius,
             Color32::from_rgba_unmultiplied(p.bar.r(), p.bar.g(), p.bar.b(), (190.0 * fade) as u8),
         );
+        if let (Some(id), Some(language)) = (avatar, language) {
+            language.paint(
+                &painter,
+                id,
+                Pos2::new(text_x + max_w * 0.5 + extra - super::emoji::LanguageFlag::WIDTH * 0.5, r.center().y),
+                fade,
+            );
+        }
         // still loading: thin progress bar along the bottom of the tag
         // (violet -> turquoise, like the loading screens)
         if let Some(f) = progress {

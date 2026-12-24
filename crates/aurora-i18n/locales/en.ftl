@@ -71,7 +71,7 @@ anim-couple-switch = Edit this person.
 anim-couple-partner-left = Couple mode ended: Person B is no longer available. Their animation is kept among the drafts.
 anim-couple-title = Couple animation
 anim-couple-hint = Animate two people in one timeline. Select Person B from the residents nearby: they accept as for the Poser, and only you see the pose.
-anim-couple-ask-needs = They see the request only if they wear the Aurora bridge, stand in this region and their posing privacy allows you (Friends by default).
+anim-couple-ask-needs = They see the request only if they wear the TT+ bridge, stand in this region and their posing privacy allows you (Friends by default).
 anim-couple-partner = Person B: { $name }
 anim-couple-use = Use as B
 anim-couple-mirror = Mirror yourself
@@ -321,7 +321,7 @@ toolbar-interface-lock = Lock interface
 toolbar-locked-bars = Lock the bars
 toolbar-help = Drag buttons or menu entries to the top, bottom or side bars. Drop a button back here to remove it. Right-click any button to change its appearance.
 toolbar-help-classic = Drag buttons or menu entries to the top, bottom or side bars. Drop a button back here to remove it. Right-click any button to change its appearance.
-toolbar-help-modes = Choose icons, labels, both or the bar default for each button. Drag entries inside the Aurora menu to rearrange it.
+toolbar-help-modes = Choose icons, labels, both or the bar default for each button. Drag entries inside the TT+ menu to rearrange it.
 toolbar-search = Filter commands ({ $count })
 toolbar-in-dock = In the dock
 toolbar-in-bottom = In the bottom bar
@@ -790,7 +790,7 @@ director-library-imported-name = Imported
 director-library-exported = Exported: { $name }
 director-library-too-large = This file is too large to be a track or a montage.
 director-library-unreadable = This file is not a track nor a montage, or it is damaged.
-director-library-version = This file was made by a newer viewer (version { $version }): update Aurora to open it.
+director-library-version = This file was made by a newer viewer (version { $version }): update TT+ to open it.
 director-montage = Montage
 director-montage-empty = No shots yet: add saved tracks to play them one after the other.
 director-montage-shot-missing = missing, skipped
@@ -840,9 +840,9 @@ director-ffmpeg-still-missing = { $count ->
    *[other] Still not found ({ $count } tries). If you just installed it, choose its file with “Choose ffmpeg…”.
     }
 director-ffmpeg-pack = Download ffmpeg
-director-ffmpeg-pack-tip = Download the ffmpeg that the Aurora project publishes (its size is shown first).
+director-ffmpeg-pack-tip = Download the ffmpeg that the TT+ project publishes (its size is shown first).
 director-ffmpeg-pack-confirm = Download ffmpeg?
-director-ffmpeg-pack-confirm-text = The Aurora project’s ffmpeg is { $size } MB. It is checked once downloaded, then kept beside the media plugins.
+director-ffmpeg-pack-confirm-text = The TT+ project’s ffmpeg is { $size } MB. It is checked once downloaded, then kept beside the media plugins.
 director-ffmpeg-pack-download = Download
 director-ffmpeg-pack-progress = { $done } / { $total } MB
 director-ffmpeg-pack-preparing = Checking and installing…
@@ -1679,13 +1679,13 @@ ao-import = Import notecard
 ao-migrate = Migrate from Firestorm or Alchemy
 ao-migrate-confirm = Migrate this set
 ao-migrate-reload = Refresh sets
-ao-migrate-help = Copy one set into Aurora with its existing floating and swimming animations. Missing Aurora water states reuse matching animations from the set when available. The original set stays unchanged.
+ao-migrate-help = Copy one set into TT+ with its existing floating and swimming animations. Missing TT+ water states reuse matching animations from the set when available. The original set stays unchanged.
 ao-migrate-legacy = Firestorm
 ao-migrate-alchemy = Alchemy
 ao-migrate-source = Set in { $folder }
 ao-migrate-destination = New set name in #Aurora/Aurora AO
 ao-migrate-missing = No animation sets in { $folder }. Refresh the list to try again.
-ao-migrate-name-exists = Aurora already has a set with this name. Choose another name.
+ao-migrate-name-exists = TT+ already has a set with this name. Choose another name.
 ao-duplicate = Duplicate
 ao-loading = Loading animation folders…
 ao-saving = Updating inventory…
@@ -1808,7 +1808,7 @@ notecard-markdown-help-code = Use a ```lsl block for the script editor’s color
 notecard-markdown-help-intro = Buttons edit the source and the preview follows your changes. Click again to remove a style, heading, list or quote. Ctrl+Z undoes, Ctrl+Y redoes.
 notecard-markdown-help-extra = Headings: # through ######. Separate paragraphs with a blank line. For tables, separate columns with | and add a header row such as | --- | --- |. Images show their alt text; HTML stays text. Attachments are preserved when saving (Ctrl+S).
 notecard-markdown-demo =
-    # Welcome to Aurora
+    # Welcome to TT+
     A notecard with **bold**, *italic*, ~~strikethrough~~ and `code`.
 
     ## Your notes
@@ -1817,7 +1817,7 @@ notecard-markdown-demo =
 
     > Embedded items remain part of the notecard.
 
-    { "[" }Aurora Viewer](https://aurora-viewer.org)
+    { "[" }Second Life](https://secondlife.com)
 
     ```text
     A plain code block
@@ -1859,7 +1859,7 @@ notecard-save-failed = Could not save: { $reason }
 notecard-save-unconfirmed = The server saved the notecard, but the new asset could not be confirmed. Try again or reopen the notecard.
 notecard-demo-save-error = The demo server rejects this save.
 notecard-demo-text =
-    Welcome to Aurora!
+    Welcome to TT+!
 
     This notecard can be edited and saved.
     Accents: été, forêt. Emoji: 🐺
@@ -1899,21 +1899,21 @@ script-experiences-unavailable = Could not load your experiences. The current as
 script-experience-demo = Demo experience
 script-disconnected = Disconnected. The unsaved source has been kept; you can copy it, and the next login offers it back.
 script-recovery-title = Script recovery
-script-recovery-intro = Aurora Viewer has found scripts with unsaved changes, probably left by a crash or a lost connection. The scripts you recover are placed in the Lost And Found folder of your inventory.
+script-recovery-intro = TT+ has found scripts with unsaved changes, probably left by a crash or a lost connection. The scripts you recover are placed in the Lost And Found folder of your inventory.
 script-recovery-recover = Recover
 script-recovery-unknown = (Unknown script)
 script-recovery-no-folder = The Lost And Found folder is not loaded yet. Try again in a moment.
 script-recovery-failed = Could not recover { $name }: { $reason } Its copy is kept for the next login.
 script-recovery-demo-name = Demo door script
-exit-title = Quit Aurora Viewer?
+exit-title = Quit TT+?
 exit-world-body = Quit the viewer or return to the login screen?
-exit-login-body = Aurora Viewer will close.
+exit-login-body = TT+ will close.
 exit-waiting = Logging out…
 exit-logout = Log out
 exit-logout-hint = End the session and return to the login screen.
 exit-quit = Quit
 bug-browser-mode = In my browser
-bug-direct-mode = Send from Aurora
+bug-direct-mode = Send from TT+
 bug-open-github = Continue to GitHub
 bug-send-direct = Send public report
 bug-connect = Connect to GitHub
@@ -1941,7 +1941,7 @@ bug-github-unauthorized = The GitHub authorization expired or was revoked. Conne
 bug-github-rate-limit = GitHub’s request limit was reached. Try again later.
 bug-github-ambiguous = No creation confirmation received. Check GitHub issues before you try again: your report may already exist.
 bug-title = Report a bug
-bug-heading = Help improve Aurora
+bug-heading = Help improve TT+
 bug-public-warning = This report will be public on GitHub.
 bug-review-help = Describe the problem. You can add an image and choose which data to share.
 bug-description = Description
@@ -2161,7 +2161,7 @@ keybinds-numpad-3 = - (numpad)
 ui-land-dialogs-select = - Select -
 cli-fps-limit-requires-a-value-between-1-and-500 = --fps-limit requires a value between 1 and 500
 cli-login-requires-two-values = --login requires a first name and a last name
-cli-login-password-ignored = --login no longer takes a password: it is ignored. Aurora uses the password remembered for this account.
+cli-login-password-ignored = --login no longer takes a password: it is ignored. TT+ uses the password remembered for this account.
 cli-unknown-grid = Unknown grid for --grid: { $grid } (agni, aditi, a saved grid name or a login URI)
 keybinds-numpad-4 = . (numpad)
 keybinds-numpad-5 = / (numpad)
@@ -2457,7 +2457,7 @@ ui-options-dlss-retry = Try DLSS again
 ui-options-dlss-retry-help = Asks NVIDIA’s library to start DLSS again, for example after a driver update or once the video memory is free. FSR keeps drawing if it refuses again.
 ui-options-dlss-retry-button = Try again
 ui-options-dlss-rr = Ray Reconstruction
-ui-options-dlss-rr-help = Enable Ray Reconstruction to have DLSS also clean up the traced shadows, lights, indirect light and reflections when ray tracing is on, on top of Aurora’s own filtering: steadier light and finer detail, at a higher cost. With ray tracing or the shadows off, DLSS draws as usual. Experimental, off by default.
+ui-options-dlss-rr-help = Enable Ray Reconstruction to have DLSS also clean up the traced shadows, lights, indirect light and reflections when ray tracing is on, on top of TT+’s own filtering: steadier light and finer detail, at a higher cost. With ray tracing or the shadows off, DLSS draws as usual. Experimental, off by default.
 ui-options-dlss-rr-unavailable = DLSS Ray Reconstruction is unavailable on this graphics card or driver.
 ui-options-dlss-rr-refused = NVIDIA’s library refused Ray Reconstruction while the viewer runs: DLSS draws without it.
 ui-options-dlss-rr-idle = Not drawing now: Ray Reconstruction cleans up what is ray traced, so it draws while ray tracing and the shadows are on. DLSS draws as usual meanwhile.
@@ -2517,8 +2517,8 @@ ui-options-dlss-install = Install NVIDIA DLSS
 ui-options-dlss-install-help = Download DLSS from NVIDIA and set it up after you accept NVIDIA’s license.
 ui-options-dlss-install-button = Install…
 ui-options-dlss-install-fetching = Loading NVIDIA’s license…
-ui-options-dlss-install-intro-windows = DLSS is made by NVIDIA and is not part of Aurora. The viewer downloads it from NVIDIA (about 58 MB) and sets it up. Read and accept NVIDIA’s license first:
-ui-options-dlss-install-intro-linux = DLSS is made by NVIDIA and is not part of Aurora. The viewer downloads it from NVIDIA (about 118 MB) and builds its library with g++. Read and accept NVIDIA’s license first:
+ui-options-dlss-install-intro-windows = DLSS is made by NVIDIA and is not part of TT+. The viewer downloads it from NVIDIA (about 58 MB) and sets it up. Read and accept NVIDIA’s license first:
+ui-options-dlss-install-intro-linux = DLSS is made by NVIDIA and is not part of TT+. The viewer downloads it from NVIDIA (about 118 MB) and builds its library with g++. Read and accept NVIDIA’s license first:
 ui-options-dlss-install-accept = Accept and install
 ui-options-dlss-install-starting = Starting…
 ui-options-dlss-install-downloading = Downloading DLSS…
@@ -2737,7 +2737,7 @@ demo-map-beach = Beach { $n }
 demo-map-shop = Shop { $n }
 demo-map-spot = Spot { $n }
 demo-wolf-s-workshop-mesh-furniture = Wolf’s Workshop: mesh furniture
-demo-place-wolf-s-workshop-aurora-demo = Wolf’s Workshop, Aurora Demo
+demo-place-wolf-s-workshop-aurora-demo = Wolf’s Workshop, TT+ Demo
 demo-place-atlantis = Atlantis
 build-ui-general-pathfinding-attributes = Pathfinding attributes
 ui-inventory-attachment = Attachment
@@ -2808,15 +2808,15 @@ world-appearance-cloud-fix = The viewer has detected that you may appear as a cl
 ui-appearance-no-outfits-to-display = No outfits to display
 ui-texture-picker-no-textures-in-the-loaded-inventory = No textures in the loaded inventory.
 world-tphistory-today = Today
-app-aurora-elsewhere = Aurora Elsewhere
-common-aurora-demo = Aurora Demo
-demo-aurora-viewer-rust-vulkan = { "Aurora Viewer\u000ARust · Vulkan" }
-demo-aurora-viewer-rust-metal = { "Aurora Viewer\u000ARust · Metal" }
-ui-login-aurora-viewer-v = Aurora Viewer v{ $value0 }
-cli-aurora-viewer = { "Aurora Viewer " }{ $version }
-cli-aurora-viewer-2 = { "Aurora Viewer " }{ $version }{ " - " }{ $t }
-common-aurora-viewer = { "Aurora Viewer " }{ $value0 }
-app-aurora-viewer-unable-to-initialize-vulkan = { "Aurora Viewer: could not initialize Vulkan: " }{ $e }
+app-aurora-elsewhere = TT+ Elsewhere
+common-aurora-demo = TT+ Demo
+demo-aurora-viewer-rust-vulkan = { "TT+\u000ARust · Vulkan" }
+demo-aurora-viewer-rust-metal = { "TT+\u000ARust · Metal" }
+ui-login-aurora-viewer-v = TT+ v{ $value0 }
+cli-aurora-viewer = { "TT+ " }{ $version }
+cli-aurora-viewer-2 = { "TT+ " }{ $version }{ " - " }{ $t }
+common-aurora-viewer = { "TT+ " }{ $value0 }
+app-aurora-viewer-unable-to-initialize-vulkan = { "TT+: could not initialize Vulkan: " }{ $e }
 splash-starting = Starting…
 splash-settings = Loading the settings…
 splash-gpu = Preparing the graphics card…
@@ -2827,16 +2827,16 @@ splash-update-closing = Closing the previous version…
 splash-update-installing = Installing the update…
 splash-update-cache = Clearing the cache…
 splash-update-launching = Starting the new version…
-app-aurora-viewer-unable-to-initialize-metal = { "Aurora Viewer: could not initialize Metal: " }{ $e }
+app-aurora-viewer-unable-to-initialize-metal = { "TT+: could not initialize Metal: " }{ $e }
 app-graphics-start-memory-full-advice =
-    The graphics card has no video memory left for Aurora Viewer: another program holds it.
+    The graphics card has no video memory left for TT+: another program holds it.
 
     What to try:
-    • close the programs that use the graphics card (another viewer, a game, a video or 3D editor), then start Aurora Viewer again;
-    • on a laptop with two graphics cards, check which one Aurora Viewer runs on.
-app-graphics-start-failed-title = Could not start Aurora Viewer
+    • close the programs that use the graphics card (another viewer, a game, a video or 3D editor), then start TT+ again;
+    • on a laptop with two graphics cards, check which one TT+ runs on.
+app-graphics-start-failed-title = Could not start TT+
 app-graphics-start-failed-advice =
-    Aurora Viewer could not open a graphics card to draw its window.
+    TT+ could not open a graphics card to draw its window.
 
     What to try:
     • update the graphics card driver;
@@ -2846,98 +2846,98 @@ app-graphics-start-failed-advice =
 
     Details: { $e }
 app-graphics-start-log = The log of this start: { $log }
-app-graphics-start-log-session = Aurora Viewer could not write its log. This start's lines are in a copy that may be deleted once this message is closed: { $log }
-app-graphics-start-no-log = Aurora Viewer could not write a log of this start: its logs folder may be read-only, or the disk full.
+app-graphics-start-log-session = TT+ could not write its log. This start's lines are in a copy that may be deleted once this message is closed: { $log }
+app-graphics-start-no-log = TT+ could not write a log of this start: its logs folder may be read-only, or the disk full.
 app-graphics-start-lacks =
-    Aurora Viewer found { $gpu }, but can't use it: { $why }
+    TT+ found { $gpu }, but can't use it: { $why }
 
     What to try:
-    • install the newest driver for this card from its maker's website (intel.com, amd.com or nvidia.com): the driver from the computer's maker or from Windows Update can be older, or lack what Aurora Viewer needs;
+    • install the newest driver for this card from its maker's website (intel.com, amd.com or nvidia.com): the driver from the computer's maker or from Windows Update can be older, or lack what TT+ needs;
     • restart the PC.
 
-    If the newest driver still lacks it, this card is too old for Aurora Viewer.
+    If the newest driver still lacks it, this card is too old for TT+.
 app-graphics-start-lacks-other =
-    Aurora Viewer found { $gpu }, but can't use it: { $why }
+    TT+ found { $gpu }, but can't use it: { $why }
 
     What to try:
     • update the graphics driver: on Linux, a recent Mesa for Intel and AMD cards, or NVIDIA's own driver for an NVIDIA card;
     • restart the computer.
 
-    If the newest driver still lacks it, this card is too old for Aurora Viewer.
+    If the newest driver still lacks it, this card is too old for TT+.
 app-graphics-start-lacks-dozen =
-    Aurora Viewer can't use { $gpu }: { $why }
+    TT+ can't use { $gpu }: { $why }
 
-    At this start, Vulkan reached the card only through Windows' compatibility layer (Dozen, from Microsoft's “OpenCL, OpenGL, and Vulkan Compatibility Pack”), not through a driver from the card's maker, and that layer lacks what Aurora Viewer needs.
+    At this start, Vulkan reached the card only through Windows' compatibility layer (Dozen, from Microsoft's “OpenCL, OpenGL, and Vulkan Compatibility Pack”), not through a driver from the card's maker, and that layer lacks what TT+ needs.
 
     What to try:
     • install the graphics driver from the card maker's website (intel.com, amd.com or nvidia.com): the driver from the computer's maker or from Windows Update may come without Vulkan;
     • restart the PC.
 app-graphics-start-lacks-dozen-beside =
-    Aurora Viewer can't use { $gpu } through Windows' compatibility layer for Vulkan (Dozen, from Microsoft's “OpenCL, OpenGL, and Vulkan Compatibility Pack”): { $why }
+    TT+ can't use { $gpu } through Windows' compatibility layer for Vulkan (Dozen, from Microsoft's “OpenCL, OpenGL, and Vulkan Compatibility Pack”): { $why }
 
-    Vulkan also sees another graphics driver on this PC, but Aurora Viewer couldn't start with it either.
+    Vulkan also sees another graphics driver on this PC, but TT+ couldn't start with it either.
 
     What to try:
     • install the newest driver for this card from its maker's website (intel.com, amd.com or nvidia.com);
     • restart the PC.
-app-gpu-stall-title = Aurora Viewer: the graphics card is not responding
+app-gpu-stall-title = TT+: the graphics card is not responding
 app-gpu-stall =
-    The graphics card has not finished an image for { $seconds } seconds. Aurora still works (the world, the sound, the chat go on) but nothing can be drawn until the card answers again.
+    The graphics card has not finished an image for { $seconds } seconds. TT+ still works (the world, the sound, the chat go on) but nothing can be drawn until the card answers again.
 
     What to try:
     • wait a little: a graphics driver that resets itself can take several seconds;
     • update the graphics card driver;
     • turn off the overlays of other programs (Discord, Steam, MSI Afterburner…);
-    • at the next start, choose the safe graphics that Aurora will offer.
+    • at the next start, choose the safe graphics that TT+ will offer.
 
-    Keep waiting? Yes keeps waiting; No closes Aurora (you are logged out properly).
-app-gpu-stall-software-title = Aurora Viewer is drawing very slowly
+    Keep waiting? Yes keeps waiting; No closes TT+ (you are logged out properly).
+app-gpu-stall-software-title = TT+ is drawing very slowly
 app-gpu-stall-software =
-    No new image for { $seconds } seconds. No graphics card is drawing the viewer, so the processor (CPU) is doing it instead, and a busy scene can take this long. Aurora is still running: the world, sound and chat carry on.
+    No new image for { $seconds } seconds. No graphics card is drawing the viewer, so the processor (CPU) is doing it instead, and a busy scene can take this long. TT+ is still running: the world, sound and chat carry on.
 
     What you can do:
     • Wait a little: the image will come back, slowly.
-    • Next time you start Aurora, choose the safe graphics it offers.
+    • Next time you start TT+, choose the safe graphics it offers.
     • To use your graphics card again, find out why it isn't being used: the login screen and Preferences › Graphics › Graphics card explain.
 
-    Keep waiting? Yes keeps waiting; No closes Aurora and logs you out properly.
+    Keep waiting? Yes keeps waiting; No closes TT+ and logs you out properly.
 app-gpu-stall-software-chosen =
-    No new image for { $seconds } seconds. You've chosen a software renderer, so the processor (CPU) is drawing the viewer, and a busy scene can take this long. Aurora is still running: the world, sound and chat carry on.
+    No new image for { $seconds } seconds. You've chosen a software renderer, so the processor (CPU) is drawing the viewer, and a busy scene can take this long. TT+ is still running: the world, sound and chat carry on.
 
     What you can do:
     • Wait a little: the image will come back, slowly.
     • To use your graphics card from the next start, choose Automatic in Preferences › Graphics › Graphics card, and remove AURORA_GPU if it is set.
 
-    Keep waiting? Yes keeps waiting; No closes Aurora and logs you out properly.
+    Keep waiting? Yes keeps waiting; No closes TT+ and logs you out properly.
 app-gpu-software-title = The processor is drawing the viewer instead of a graphics card
-app-gpu-software-failed = Aurora couldn't open { $gpu }, so the processor (CPU) is drawing every image instead. The viewer will be very slow and may stop responding. The reason is below. A newer graphics driver may help, unless the card is incompatible with Aurora.
+app-gpu-software-failed = TT+ couldn't open { $gpu }, so the processor (CPU) is drawing every image instead. The viewer will be very slow and may stop responding. The reason is below. A newer graphics driver may help, unless the card is incompatible with TT+.
 app-gpu-software-cannot-present = { $gpu } can't draw to the viewer's window, so the processor (CPU) is drawing every image instead. The viewer will be very slow and may stop responding. Plug your monitor into the graphics card rather than the motherboard.
 app-gpu-software-no-gpu = Vulkan can't find a graphics card, so the processor (CPU) is drawing every image instead. The viewer will be very slow and may stop responding. The graphics driver may be missing or not loaded: reinstall it, then restart your computer.
 app-gpu-software-asked-gone = { $gpu }, the card chosen in Preferences or with AURORA_GPU, can't be found, and Vulkan sees no other graphics card, so the processor (CPU) is drawing every image instead. The viewer will be very slow and may stop responding. Its driver may be missing or not loaded: reinstall it, then restart your computer.
 app-gpu-software-chosen = You've chosen a software renderer (here or with AURORA_GPU), so the processor (CPU) draws every image and the viewer is very slow. To use the graphics card from the next start, choose Automatic here and remove AURORA_GPU if it is set.
 app-gpu-software-reason = Reason: { $why }
-app-gpu-software-lacks-descriptor-indexing = its graphics driver lacks descriptor indexing (texture binding arrays), which Aurora needs.
-app-gpu-software-lacks-first-instance = its graphics driver can't start an indirect draw at a chosen instance (indirect first instance), which Aurora needs.
-app-gpu-software-lacks-storage-buffers = its graphics driver allows { $found } storage buffers per shader stage; Aurora needs { $needed }.
+app-gpu-software-lacks-descriptor-indexing = its graphics driver lacks descriptor indexing (texture binding arrays), which TT+ needs.
+app-gpu-software-lacks-first-instance = its graphics driver can't start an indirect draw at a chosen instance (indirect first instance), which TT+ needs.
+app-gpu-software-lacks-storage-buffers = its graphics driver allows { $found } storage buffers per shader stage; TT+ needs { $needed }.
 app-gpu-software-dismiss = Got it
 app-gpu-recovered-title = The graphics card was reset
-app-gpu-recovered = The graphics card’s driver was reset (an image took too long to draw, its video memory was full, or another program took the card). Aurora reopened its window on the card again: you stayed logged in, and the world reloads in a moment.
-app-gpu-recovered-safe = The graphics card’s driver was reset again within a few minutes. Aurora reopened its window with the safe graphics (the Potato level) so that it does not happen again: you stayed logged in. Your graphics settings are kept: the login screen offers them back.
+app-gpu-recovered = The graphics card’s driver was reset (an image took too long to draw, its video memory was full, or another program took the card). TT+ reopened its window on the card again: you stayed logged in, and the world reloads in a moment.
+app-gpu-recovered-safe = The graphics card’s driver was reset again within a few minutes. TT+ reopened its window with the safe graphics (the Potato level) so that it does not happen again: you stayed logged in. Your graphics settings are kept: the login screen offers them back.
 app-vr-runtime-closed-title = VR software closed
-app-vr-runtime-closed = Your VR software (SteamVR, for example) was closed. Aurora reopened its window without it: you stayed logged in, and the world reloads in a moment. VR comes back at the next start of Aurora.
-app-vr-runtime-closed-at-start = Your VR software (SteamVR, for example) was closed. Aurora reopened its window without it: you stayed logged in, and the world reloads in a moment. VR comes back at the next start of Aurora. Aurora loads your VR software at every start: to stop that, disable Preferences › Camera › VR › Set up VR at startup.
-app-gpu-lost-title = Aurora Viewer: the graphics card was lost
+app-vr-runtime-closed = Your VR software (SteamVR, for example) was closed. TT+ reopened its window without it: you stayed logged in, and the world reloads in a moment. VR comes back at the next start of TT+.
+app-vr-runtime-closed-at-start = Your VR software (SteamVR, for example) was closed. TT+ reopened its window without it: you stayed logged in, and the world reloads in a moment. VR comes back at the next start of TT+. TT+ loads your VR software at every start: to stop that, disable Preferences › Camera › VR › Set up VR at startup.
+app-gpu-lost-title = TT+: the graphics card was lost
 app-gpu-lost =
-    The graphics card stopped working for Aurora: its driver was reset (it took too long to draw an image, or its video memory was full), or the card was removed or taken by another program. Nothing can be drawn any more: Aurora closes when you press OK (you are logged out properly).
+    The graphics card stopped working for TT+: its driver was reset (it took too long to draw an image, or its video memory was full), or the card was removed or taken by another program. Nothing can be drawn any more: TT+ closes when you press OK (you are logged out properly).
 
     What to try:
     • update the graphics card driver;
     • lower the size of very large photos, or the graphics quality;
     • close the other programs that use the graphics card a lot;
-    • at the next start, choose the safe graphics that Aurora will offer.
-cmdline-mod-aurora-does-not-have-an-animation-overrider-ao-yet = Aurora does not have an animation overrider (AO) yet.
+    • at the next start, choose the safe graphics that TT+ will offer.
+cmdline-mod-aurora-does-not-have-an-animation-overrider-ao-yet = TT+ does not have an animation overrider (AO) yet.
 cmdline-mod-zoffset-usage = Set your avatar’s hover height (usage: /zoffset value or +delta).
-ui-context-aurora-recommends-against-opening-this-link-if-it-asks = Aurora recommends against opening this link. If it asks you to log in or pay, it is very likely a scam: never give it your password or payment information.
+ui-context-aurora-recommends-against-opening-this-link-if-it-asks = TT+ recommends against opening this link. If it asks you to log in or pay, it is very likely a scam: never give it your password or payment information.
 demo-auto-blend = Automatic: blend
 demo-auto-mask = Automatic: mask
 ui-inventory-properties-permissions = Permissions
@@ -3055,7 +3055,7 @@ ui-profile-allow-to = { "Allow " }{ $name }{ " to:" }
 ui-land-options-other = Other
 ui-login-other-grid = Other grid…
 ui-login-grid-link-title = Change the login grid?
-ui-login-grid-link-text = A link opened from outside Aurora asks to log in to another grid. Your password goes to the grid you log in to: only switch if you trust this one.
+ui-login-grid-link-text = A link opened from outside TT+ asks to log in to another grid. Your password goes to the grid you log in to: only switch if you trust this one.
 ui-login-grid-link-switch = Switch grid
 ui-login-grid-link-add = Add in grid manager…
 ui-login-grid-link-add-hint = A grid that only answers over http is not reached from a link: add it once in the grid manager, then open the link again.
@@ -3104,13 +3104,13 @@ ui-appearance-items-right-forearm = Right forearm
 ui-appearance-items-left-forearm = Left forearm
 ui-options-avatars = Avatars
 ui-options-avatar-loading-mode = Other avatars while loading
-ui-options-avatar-loading-display-hint = Progressive display follows your cloud and progress bar settings. You can also show the Aurora logo in place of each avatar or hide the avatar until it’s ready. Your own avatar is unaffected.
+ui-options-avatar-loading-display-hint = Progressive display follows your cloud and progress bar settings. You can also show the TT+ logo in place of each avatar or hide the avatar until it’s ready. Your own avatar is unaffected.
 ui-options-avatar-loading-progressive = Progressive display
-ui-options-avatar-loading-logo = Aurora logo
+ui-options-avatar-loading-logo = TT+ logo
 ui-options-avatar-loading-hide = Hide until ready
 ui-options-loading-avatars = Loading avatars
 ui-options-avatar-cache = Avatars from the cache
-ui-options-avatar-cache-help = Draw an avatar’s shape, skin and objects as they were the last time it was seen (with the animations your own objects play on you), then the region’s own, while its appearance and worn objects are on their way (Aurora’s own; the Legacy Viewer shows a cloud until the region sends them).
+ui-options-avatar-cache-help = Draw an avatar’s shape, skin and objects as they were the last time it was seen (with the animations your own objects play on you), then the region’s own, while its appearance and worn objects are on their way (TT+’s own; the Legacy Viewer shows a cloud until the region sends them).
 ui-options-fully-rendered-avatars = Fully rendered avatars
 ui-perf-avatars-and-camera = Avatars and camera
 ui-sound-typing-avatars = Typing avatars
@@ -3157,7 +3157,7 @@ ui-environment-based-on-day-cycle = Based on day cycle
 build-ui-object-bias = Bias
 common-library = Library
 app-welcome = Welcome!
-demo-welcome-to-the-aurora-viewer-demo = Welcome to the Aurora Viewer demo! 🐺✨❤️
+demo-welcome-to-the-aurora-viewer-demo = Welcome to the TT+ demo! 🐺✨❤️
 demo-region-day-cycle = Nordic Dawn
 demo-region-telehub = Arrival point
 demo-region-telehub-object = Arrival stone
@@ -3166,9 +3166,9 @@ demo-region-xp-teleporters = Demo teleporters
 demo-region-xp-grid-game = Grid-wide game
 demo-region-notecard-rules = Estate rules
 demo-region-notecard-welcome = Welcome notecard
-demo-region-notecard-rules-text = Rules of the Aurora demo estate: build tidily, keep your scripts light, be kind to your neighbors.
-demo-region-notecard-welcome-text = Welcome to the Aurora demo estate! The plaza is open to everyone; parcels are rented by the week.
-demo-land-welcome-to-the-aurora-demo-estate-by-buying-land = { "Welcome to the Aurora Demo estate.\u000A\u000ABy buying land on this estate, you agree to the following rules:\u000A\u000A1. Builds must fit the estate’s Nordic theme.\u000A2. No advertising boards visible from neighboring parcels.\u000A3. Background sounds (parcel music, sound scripts) must stay within your parcel.\u000A4. Parcels left unused for 90 days may be reclaimed.\u000A\u000AThank you for keeping Aurora’s plaza welcoming to everyone." }
+demo-region-notecard-rules-text = Rules of the TT+ demo estate: build tidily, keep your scripts light, be kind to your neighbors.
+demo-region-notecard-welcome-text = Welcome to the TT+ demo estate! The plaza is open to everyone; parcels are rented by the week.
+demo-land-welcome-to-the-aurora-demo-estate-by-buying-land = { "Welcome to the TT+ Demo estate.\u000A\u000ABy buying land on this estate, you agree to the following rules:\u000A\u000A1. Builds must fit the estate’s Nordic theme.\u000A2. No advertising boards visible from neighboring parcels.\u000A3. Background sounds (parcel music, sound scripts) must stay within your parcel.\u000A4. Parcels left unused for 90 days may be reclaimed.\u000A\u000AThank you for keeping TT+’s plaza welcoming to everyone." }
 app-welcome-2 = { "Welcome, " }{ $value0 }{ " " }{ $value1 }.
 build-ui-object-bevel = Bevel
 ui-minimap-blue = Blue
@@ -3312,7 +3312,7 @@ ui-contacts-this-contact-set-is-empty = This contact set is empty.
 ui-inventory-dialogs-this-document-has-unsaved-changes = Unsaved changes
 world-appearance-this-outfit-folder-cannot-be-modified = This outfit folder cannot be modified.
 world-inventory-actions-this-folder-cannot-receive-the-selection = This folder cannot receive the selection.
-ui-context-this-link-leads-to-a-site-that-is-not = This link leads to a site that is not on Aurora’s trusted sites list. Beware of fake login pages and offers that sound too good to be true: never give it your password or payment information.
+ui-context-this-link-leads-to-a-site-that-is-not = This link leads to a site that is not on TT+’s trusted sites list. Beware of fake login pages and offers that sound too good to be true: never give it your password or payment information.
 ui-options-what-shiny-surfaces-reflect-as-in-firestorm = What shiny surfaces reflect (as in the Legacy Viewer)
 world-status-this-resident-has-enabled-do-not-disturb-and-will = This resident has enabled Do Not Disturb and will see your message later.
 link-trust-this-site-imitates-the-name-of-an-official-site = This site imitates the name of an official site.
@@ -3400,7 +3400,7 @@ world-inventory-demo-demo-shirt = Demo shirt
 world-appearance-spare-shirt = Spare shirt
 ui-worldmap-search = Search
 world-appearance-hair = Hair
-world-appearance-aurora-hair = Aurora hair
+world-appearance-aurora-hair = TT+ hair
 world-appearance-mesh-hair = Mesh hair
 ui-options-collisions-between-objects-and-avatars-as-in-firestorm-enabled = Collisions between objects and avatars (as in the Legacy Viewer, enabled by default)
 common-choose = Choose
@@ -3577,6 +3577,9 @@ avatar-render-anyone = You may not be rendered by anyone around you.
 ui-options-complexity-in-name-tags = Complexity in name tags
 ui-options-distance-in-name-tags = Distance in name tags
 ui-options-distance-in-name-tags-help = Show the distance after the name, in the color of its range: within chat, within a shout, farther.
+ui-hud-viewer-language = Viewer language · { $value0 }
+ui-options-language-flags = Language flags beside names
+ui-options-language-flags-help = Uses the Bridge to show shared viewer languages within 96 m in this region. A flag represents a language, not nationality.
 ui-options-names-by-distance = Names colored by distance
 ui-options-names-by-distance-help = Color names by range: within chat, within a shout, farther, as in the radar; a name colored by relation or by a contact set keeps its color.
 ui-options-maximum-avatar-complexity = Maximum avatar complexity
@@ -3647,9 +3650,9 @@ ui-options-script-errors-to-channel = Also say them on a chat channel
 ui-options-script-errors-to-channel-hint = Also send each script error on the channel below as “Object: error”, for a script that listens to it. A few per second at most.
 ui-options-script-errors-channel-hint = Choose any channel, negative ones included. 0 is nearby chat: everyone near you hears them.
 ui-options-group-emotes = Group emotes with the sender’s messages
-ui-options-group-emotes-hint = Group an emote (“/me waves”) under the same header as the messages its sender said just before or after, instead of opening its own. Aurora style.
+ui-options-group-emotes-hint = Group an emote (“/me waves”) under the same header as the messages its sender said just before or after, instead of opening its own. TT+ style.
 ui-options-chat-people-look = Look of people's messages
-ui-options-chat-people-look-hint = People's messages follow the Conversations style of Preferences › Aurora › Windows; the two compact rows of this page leave them as they are. Compact shows one row per message, without images, in the nearby chat and every conversation.
+ui-options-chat-people-look-hint = People's messages follow the Conversations style of Preferences › TT+ › Windows; the two compact rows of this page leave them as they are. Compact shows one row per message, without images, in the nearby chat and every conversation.
 ui-options-compact-automated-chat = Compact messages that do not come from a person
 ui-options-compact-automated-chat-hint = Compact what objects and scripts say and the viewer’s notifications into one small row with an icon of their kind; only people’s messages keep their full size. They no longer count as unread nor alert you (keyword sound, flash, system notification): only people’s messages do.
 ui-options-compact-im-system-lines = Compact conversations’ system lines too
@@ -3728,7 +3731,7 @@ ui-options-flash-conversations-nearby-hint = Flash the button for a resident’s
 ui-options-announce-incoming-im = Announce incoming IMs as soon as the sender starts typing
 ui-options-announce-incoming-im-hint = Open a resident’s conversation right away when they start typing an IM to you, with “Incoming message from” and their name, before the message arrives.
 ui-options-unread-ims-in-window-title = Show the number of unread IMs in the window title
-ui-options-unread-ims-in-window-title-hint = Show the unread count at the start of the window title, “(3) Aurora Viewer”, which the taskbar shows too.
+ui-options-unread-ims-in-window-title-hint = Show the unread count at the start of the window title, “(3) TT+”, which the taskbar shows too.
 ui-options-im-tab-order = Sort conversation tabs by type
 ui-options-im-tab-order-hint = Place a new conversation tab after the last tab of its type, in the order chosen below, instead of at the end. Tabs you moved by hand keep their place.
 ui-options-im-tab-order-kinds = Order
@@ -3934,7 +3937,7 @@ ui-options-direct = Direct
 ui-bars-available = Available
 ui-options-layout = Layout
 ui-options-slurl-links = Second Life links
-ui-options-slurl-links-open = Open SLurl and Hypergrid links in Aurora
+ui-options-slurl-links-open = Open SLurl and Hypergrid links in TT+
 ui-options-slurl-links-open-help = Register secondlife://, hop:// and x-grid-location-info:// for your computer account. Before login, a place selects its grid and start location; in the world, it opens its details.
 ui-options-slurl-links-other = These links currently open in { $program }.
 ui-options-backup = Backup
@@ -3944,12 +3947,12 @@ ui-options-backup-save-button = Back up…
 ui-options-backup-restore = Restore the settings
 ui-options-backup-restore-help = Read a backup file and put back the parts you choose, at once. This computer keeps its login, window size, folders, audio devices and GIF service keys.
 ui-options-backup-restore-button = Restore…
-ui-options-backup-file-type = Aurora settings backup
+ui-options-backup-file-type = TT+ settings backup
 ui-options-backup-saved = Settings backed up to { $path }.
 ui-options-backup-save-failed = Could not write the backup.
-ui-options-backup-not-a-backup = This file is not a backup of Aurora’s settings.
+ui-options-backup-not-a-backup = This file is not a backup of TT+’s settings.
 ui-options-backup-restore-title = Restore the settings?
-ui-options-backup-restore-from = Backup of { $date }, Aurora { $version }. The parts ticked replace the current ones.
+ui-options-backup-restore-from = Backup of { $date }, TT+ { $version }. The parts ticked replace the current ones.
 ui-options-backup-part-settings = Settings, with the colors, shortcuts and bars
 ui-options-backup-part-layout = Window layout
 ui-options-backup-part-skin = Skin (theme and layout files)
@@ -3961,11 +3964,11 @@ ui-options-backup-account-kept = The account logged in keeps its own files: rest
 ui-options-backup-restore-confirm = Restore
 ui-options-backup-restored = Settings restored from the backup.
 ui-options-backup-restore-failed = Could not write some files from the backup.
-ui-options-remove-aurora = Remove Aurora from this computer
-ui-options-remove-aurora-help = Removes what Aurora registered on this computer outside its own folders: the link handler, the keys and saved passwords of the system’s credential store, the Blender add-on. Then lists the folders that remain, for you to delete with the viewer.
+ui-options-remove-aurora = Remove TT+ from this computer
+ui-options-remove-aurora-help = Removes what TT+ registered on this computer outside its own folders: the link handler, the keys and saved passwords of the system’s credential store, the Blender add-on. Then lists the folders that remain, for you to delete with the viewer.
 ui-options-remove-aurora-button = Remove…
-uninstall-title = Remove Aurora from this computer?
-uninstall-text = Aurora removes the following, which it registered outside its own folders. It works until you quit it, but saved passwords are forgotten and the cache is downloaded again. A link handler that opens another program is left as it is.
+uninstall-title = Remove TT+ from this computer?
+uninstall-text = TT+ removes the following, which it registered outside its own folders. It works until you quit it, but saved passwords are forgotten and the cache is downloaded again. A link handler that opens another program is left as it is.
 uninstall-confirm = Remove
 uninstall-links = Link handler of secondlife://, hop:// and x-grid-location-info://
 uninstall-notification-id = Windows notification identity
@@ -3973,8 +3976,8 @@ uninstall-cache-key = Cache key, in the credential store
 uninstall-password = Saved password of { $user } ({ $grid }), in the credential store
 uninstall-second-factor = Second-factor authorization of { $user } ({ $grid }), in the credential store
 uninstall-crash-reports = GitHub authorization of crash reports, in the credential store
-uninstall-blender = Aurora’s add-on, in each Blender found that has it
-uninstall-window = Remove Aurora from this computer
+uninstall-blender = TT+’s add-on, in each Blender found that has it
+uninstall-window = Remove TT+ from this computer
 uninstall-running = Removing… Each Blender found is checked, which can take a minute.
 uninstall-dry-run = Demo mode: nothing was removed. This is what a real removal would do.
 uninstall-done = What was removed
@@ -3982,7 +3985,7 @@ uninstall-removed = Removed
 uninstall-absent = No items to remove
 uninstall-failed = Could not remove the item: { $error }
 uninstall-left = Still on this computer
-uninstall-left-text = Quit Aurora, then delete these folders and the viewer itself. They hold your settings, chat history, cache and logs.
+uninstall-left-text = Quit TT+, then delete these folders and the viewer itself. They hold your settings, chat history, cache and logs.
 uninstall-kind-settings = Settings
 uninstall-kind-cache = Cache
 uninstall-kind-chosen-cache = Cache (folder you chose)
@@ -3997,7 +4000,7 @@ uninstall-kind-dlss = NVIDIA DLSS files
 uninstall-kind-menu-entry = Desktop menu entry
 uninstall-kind-viewer = The viewer
 uninstall-open-folder = Open folder
-uninstall-quit = Quit Aurora
+uninstall-quit = Quit TT+
 common-distance = Distance
 common-draw-distance = Draw distance
 app-chat-commands-draw-distance-set-to-m = { "Draw distance set to " }{ $value0 }{ " m." }
@@ -4052,7 +4055,7 @@ ui-options-floating-text-background-hovered-why = Enable Highlight on hover to u
 ui-options-floating-text-background-all = All objects
 ui-options-floating-text-background-opacity = Background opacity
 ui-options-temporary-tags = Show name tags briefly
-ui-options-temporary-tags-help = Applies to Aurora plates and classic name tags. The timer restarts when an avatar returns to view.
+ui-options-temporary-tags-help = Applies to TT+ plates and classic name tags. The timer restarts when an avatar returns to view.
 ui-options-tag-show-time = Display duration
 ui-options-tag-show-time-help = Fade out over the final second, as in the Legacy Viewer.
 ui-minimap-far = Far
@@ -4068,7 +4071,7 @@ ui-context-give-my-calling-card = Give calling card
 ui-chat-give-object-coming-soon = Give object (coming soon)
 ui-contacts-give-this-resident-a-nickname = Give this resident a nickname
 ui-land-objects-deeded-to-group = Deeded to group
-ui-options-folder-containing-llplugin-blank-aurora-s-own-plugins = Choose the folder containing llplugin\ and SLPlugin, for example that of another installed viewer (blank: Aurora’s own plugins).
+ui-options-folder-containing-llplugin-blank-aurora-s-own-plugins = Choose the folder containing llplugin\ and SLPlugin, for example that of another installed viewer (blank: TT+’s own plugins).
 ui-options-plugins-folder-automatic = Automatic
 ui-options-plugins-folder = Plugins folder
 common-folder-not-found = Could not find the folder.
@@ -4171,7 +4174,7 @@ ui-options-chat-bubbles-hide-console-hint = Keep residents’ lines in the nearb
 ui-options-typing-bubbles = Typing in bubbles
 ui-options-typing-bubbles-hint = Show three dots in the bubble of a resident who types.
 ui-options-object-chat-bubbles = Chat in bubbles above objects
-ui-options-object-chat-bubbles-hint = Show what objects say nearby above them, for 24 seconds, in the Objects color of Appearance › Messages. Aurora only.
+ui-options-object-chat-bubbles-hint = Show what objects say nearby above them, for 24 seconds, in the Objects color of Appearance › Messages. TT+ only.
 ui-options-chat-bubble-opacity = Name tag and bubble opacity
 ui-options-toasts = Toasts
 ui-options-toast-friends-online = Friends online / offline
@@ -4180,10 +4183,10 @@ ui-options-friends-online-in-chat = Friends online / offline in nearby chat
 ui-options-friends-online-in-chat-hint = Also write a line in nearby chat when a friend logs in or out.
 ui-options-toast-friends-position = Place of the online / offline toasts
 ui-options-toast-friends-position-hint = Place the toasts beside the bars, never over them; at the top right they wait while the bell’s cards or list are open.
-ui-options-toast-friends-position-legacy = Legacy style shows the toasts in their own stack (Preferences › Aurora › Notifications)
+ui-options-toast-friends-position-legacy = Legacy style shows the toasts in their own stack (Preferences › TT+ › Notifications)
 ui-options-toast-friends-seconds = Online / offline toast duration
 ui-options-toast-friends-seconds-hint = Set how long toasts in Legacy style show a friend coming online or going offline.
-ui-options-toast-friends-seconds-aurora = For toasts in Legacy style (Preferences › Aurora › Notifications): Aurora’s notification center keeps its own timing.
+ui-options-toast-friends-seconds-aurora = For toasts in Legacy style (Preferences › TT+ › Notifications): TT+’s notification center keeps its own timing.
 ui-options-toast-gap = Gap between toasts
 ui-options-toast-gap-hint = The space between two stacked toasts and notification cards.
 ui-options-friend-request-prompt = Friendship offers in the middle of the screen
@@ -4227,12 +4230,12 @@ ui-options-script-dialog-limit-unlimited-huds = Unlimited for HUDs
 ui-options-script-dialog-limit-unlimited = Unlimited
 ui-options-attention = Taskbar and system notifications
 ui-options-flash-on-message = Flash for messages
-ui-options-flash-on-message-hint = Flash when Aurora is not in front: IMs, group chats, offers and mentions of your name.
+ui-options-flash-on-message-hint = Flash when TT+ is not in front: IMs, group chats, offers and mentions of your name.
 ui-options-flash-on-object-im = Also for objects
 ui-options-flash-on-script-dialog = Flash for script dialogs
-ui-options-flash-on-script-dialog-hint = Flash for the menus and text boxes of scripts while Aurora is not in front.
+ui-options-flash-on-script-dialog-hint = Flash for the menus and text boxes of scripts while TT+ is not in front.
 ui-options-system-notifications = System notifications
-ui-options-system-notifications-hint = Show a notification on your desktop while Aurora is in the background: IMs, mentions, offers, notices and alerts. Click one to come back to it.
+ui-options-system-notifications-hint = Show a notification on your desktop while TT+ is in the background: IMs, mentions, offers, notices and alerts. Click one to come back to it.
 ui-options-system-notifications-when-active = Even in front
 system-notification-open = Open
 ui-options-keywords = Keyword alerts
@@ -4449,7 +4452,7 @@ dev-toolbox-copied = Copied
 dev-toolbox-save = Save as .txt
 dev-toolbox-log = Log
 dev-toolbox-log-help = Write this text to the session log.
-dev-toolbox-nothing-sent = Aurora sends nothing: you choose where to paste this text.
+dev-toolbox-nothing-sent = TT+ sends nothing: you choose where to paste this text.
 dev-toolbox-no-avatar-target = No avatar for this target: stand within 3 m of one, or select what it wears
 dev-toolbox-no-target = Nothing to inspect for this target
 rlva-selftest-title = RLVa self-test
@@ -4537,7 +4540,7 @@ ui-place-details-location-details-2 = { "Location details: " }{ $value0 }
 common-expand = Expand
 ui-inventory-controls-expand-displayed-folders = Expand displayed folders
 ui-places-expand-all-folders = Expand all folders
-demo-aurora-viewer-developer = Aurora Viewer developer.
+demo-aurora-viewer-developer = TT+ developer.
 common-water = Water
 world-inventory-preview-water-haze-density-refraction-wave-scale-normal-texture = { "Water\u000A\u000AHaze density: " }{ $value0 }{ "\u000ARefraction: " }{ $value1 }{ "\u000AWave scale: " }{ $value2 }{ "\u000ANormal texture: " }{ $value3 }
 demo-env-turquoise-water = Turquoise water
@@ -4669,7 +4672,7 @@ ui-land-access-export = Export
 ui-options-exposure = Exposure
 ui-context-eject = Eject from parcel
 ui-inventory-properties-experience = Experience:
-demo-land-aurora-experience = Aurora experience
+demo-land-aurora-experience = TT+ experience
 demo-land-unknown-experience = Unknown experience
 ui-land-mod-experiences = Experiences
 world-mutes-external = External
@@ -4819,7 +4822,7 @@ ui-options-accessibility = Accessibility
 ui-options-vision = Vision
 ui-options-pointer = Cursor
 ui-options-pointer-size = Cursor size
-ui-options-pointer-size-help = Size of Aurora’s cursor styles in physical pixels. System uses your operating system’s cursor size.
+ui-options-pointer-size-help = Size of TT+’s cursor styles in physical pixels. System uses your operating system’s cursor size.
 ui-options-pointer-look = Cursor style
 ui-options-pointer-look-help = Shape used when no special action cursor is active. The theme arrow uses the active theme’s colors.
 ui-options-pointer-original = Theme arrow
@@ -4953,7 +4956,7 @@ ui-appearance-batch-open = Take portraits…
 ui-appearance-showcase-dismiss = Hide this message
 ui-appearance-showcase-pick = Select an outfit to see it here.
 ui-appearance-showcase-no-picture-yet = No picture yet
-ui-appearance-showcase-no-picture-hint = Aurora frames your avatar straight in front on a plain backdrop and takes the photo. An outfit you are not wearing is worn only if you ask, and yours can be worn again afterwards.
+ui-appearance-showcase-no-picture-hint = TT+ frames your avatar straight in front on a plain backdrop and takes the photo. An outfit you are not wearing is worn only if you ask, and yours can be worn again afterwards.
 ui-appearance-portrait-auto = Automatic portrait
 ui-appearance-portrait-new-photo = New photo (automatic portrait)
 ui-appearance-portrait-photo-mode = Photo mode, square frame
@@ -5070,7 +5073,7 @@ ui-appearance-batch-skipped-gone = Skipped: the outfit is gone
 ui-appearance-batch-skipped-empty = Skipped: no wearable items in the outfit
 ui-appearance-batch-failed = Could not complete the portrait: { $reason }
 ui-appearance-batch-settings = Portrait settings
-ui-appearance-batch-how = Aurora wears each outfit, waits until it has loaded (textures, layers), takes the portrait, then moves on to the next one.
+ui-appearance-batch-how = TT+ wears each outfit, waits until it has loaded (textures, layers), takes the portrait, then moves on to the next one.
 ui-appearance-batch-seen = Others see you change outfits.
 ui-appearance-batch-back = Your starting outfit comes back at the end, or as soon as you stop. Outfits locked by RLVa are skipped.
 ui-appearance-batch-unsaved = Save or undo the changes to your current outfit first: it is the one worn again at the end.
@@ -5153,7 +5156,7 @@ ui-appearance-items-left-eyeball = Left eyeball
 ui-options-glow = Glow
 ui-options-bloom = Bloom
 ui-experimental-tip = Experimental: work in progress, may change or cost more than expected.
-ui-options-bloom-help = A soft halo around the brightest parts of the image (sun on metal, lights), beside the glow; Aurora’s own, off by default.
+ui-options-bloom-help = A soft halo around the brightest parts of the image (sun on metal, lights), beside the glow; TT+’s own, off by default.
 ui-options-bloom-strength = Bloom strength
 ui-options-bloom-strength-help = How much of the light above white spreads into the halo.
 ui-options-dof = Depth of field
@@ -5181,7 +5184,7 @@ ui-options-dof-quality = Quality
 ui-options-dof-quality-help = Samples of the blur: higher is smoother and costs more. Default is 0.7.
 ui-options-motion-blur = Motion blur
 ui-options-motion-blur-enable = Motion blur
-ui-options-motion-blur-enable-help = Smears what moves, and the whole view when the camera turns, like a camera’s shutter; Aurora’s own, off by default.
+ui-options-motion-blur-enable-help = Smears what moves, and the whole view when the camera turns, like a camera’s shutter; TT+’s own, off by default.
 ui-options-motion-blur-strength = Strength
 ui-options-motion-blur-strength-help = How long the shutter stays open, as a share of a sixtieth of a second, at any frame rate. Default is 50%: a 180° shutter.
 demo-grab-move = Grab: move
@@ -5227,7 +5230,7 @@ demo-library-shape = Library shape
 demo-trigger-sound = Demo chime
 demo-clothes = Clothes
 demo-photo-album = Photo Album
-demo-photo-caption = Sunset over Aurora Plaza
+demo-photo-caption = Sunset over TT+ Plaza
 demo-place-nordheim-hall = Nordheim Hall
 demo-place-nordheim-hall-nordheim = Nordheim Hall, Nordheim
 ui-options-glow-around-glowing-faces-as-in-firestorm = Glow around glowing faces (as in the Legacy Viewer)
@@ -5480,18 +5483,18 @@ build-ui-floaters-intersections-up-to-meters = Intersections up to (meters)
 media-plugins-missing = Not installed
 media-plugins-not-downloaded = Not downloaded (about { $size } MB from GitHub)
 media-plugins-download = Download
-media-plugins-downloading = Downloading Aurora’s media plugins: { $received } / { $total } MB
+media-plugins-downloading = Downloading TT+’s media plugins: { $received } / { $total } MB
 media-plugins-installing = Installing the media plugins…
-media-plugins-error-network = Could not download the media plugins: check your connection. Aurora tries again by itself.
-media-plugins-error-integrity = Could not install the download: it does not match the expected file. Aurora tries again by itself.
+media-plugins-error-network = Could not download the media plugins: check your connection. TT+ tries again by itself.
+media-plugins-error-integrity = Could not install the download: it does not match the expected file. TT+ tries again by itself.
 media-plugins-error-filesystem = Could not install the media plugins: check the free space and the write permissions of the data folder.
-media-plugins-error-unsupported = This version of Aurora has no media plugins to download: choose a plugins folder above.
+media-plugins-error-unsupported = This version of TT+ has no media plugins to download: choose a plugins folder above.
 media-plugins-retry = Try again
 media-plugins-page-waiting = Downloading the media plugins: { $percent }%…
 media-plugins-page-failed = Could not download the media plugins yet (Preferences › Sound and voice › Media)
-media-plugins-page-offer = Web pages and media need Aurora’s web and media support (about { $size } MB).
+media-plugins-page-offer = Web pages and media need TT+’s web and media support (about { $size } MB).
 media-plugins-consent-title = Download web and media support?
-media-plugins-consent = Web pages (profiles, search, the web browser) and shared media need Aurora’s web and media support: about { $size } MB, downloaded once from GitHub and kept on this computer.
+media-plugins-consent = Web pages (profiles, search, the web browser) and shared media need TT+’s web and media support: about { $size } MB, downloaded once from GitHub and kept on this computer.
 media-plugins-consent-later = Not now
 media-plugins-consent-later-hint = You can download it later in Preferences › Sound and voice › Media, or where a web page or media would show.
 common-inventory = Inventory
@@ -5609,7 +5612,7 @@ ui-contacts-this-person-can-modify-delete-or-take-your-objects = This resident c
 ui-contacts-this-person-can-see-when-you-are-online = This resident can see when you are online.
 ui-contacts-this-person-can-locate-you = This resident can locate you.
 app-inventory-thumbnail-could-not-encode-the-picture = Could not encode the thumbnail.
-demo-aurora-beach = Aurora beach
+demo-aurora-beach = TT+ beach
 outfits-categories-could-not-read-the-outfit-back-refresh-before-trying = Could not read the outfit back. Refresh before trying again.
 outfits-the-outfit-is-incomplete-refresh-before-trying-again = The outfit is incomplete. Refresh before trying again.
 outfits-could-not-read-the-pick-back-refresh-before-trying = Could not read the pick back. Refresh before trying again.
@@ -5632,13 +5635,13 @@ world-appearance-the-outfit-exceeds-the-38-attachment-limit = The outfit exceeds
 world-appearance-the-outfit-exceeds-the-limit-of-60-layers-per = The outfit exceeds the limit of 60 layers per clothing type.
 world-appearance-clothing-layers-full = All 60 clothing layers are in use. Remove a layer before wearing this item.
 common-boreal-lagoon = Boreal Lagoon
-demo-place-aurora-lagoon = Aurora Lagoon
-demo-place-aurora-lagoon-boreal-lagoon = Aurora Lagoon, Boreal Lagoon
+demo-place-aurora-lagoon = TT+ Lagoon
+demo-place-aurora-lagoon-boreal-lagoon = TT+ Lagoon, Boreal Lagoon
 ui-land-options-allow-object-entry = Allow object entry
 ui-options-allow-scripts-to-start-parcel-media-permallowscriptedmedia-disabled-by = Allow scripts to start parcel media (PermAllowScriptedMedia, disabled by default as in the Legacy Viewer)
 ui-options-commands-dice-roll = Dice roll
 ui-appearance-items-tongue = Tongue
-demo-aurora-lantern = Aurora lantern
+demo-aurora-lantern = TT+ lantern
 ui-options-commands-platform-width = Platform width
 ui-options-commands-width-used-when-the-command-does-not-specify-one = Width used when the command does not specify one
 ui-bars-region-latency = Region latency
@@ -5888,10 +5891,10 @@ ui-options-avatar-physics-detail = Avatar physics level of detail
 ui-options-avatar-physics-detail-help = At 1 every avatar moves; lower, avatars small on screen keep their shape; 0 disables the physics (RenderAvatarPhysicsLODFactor).
 ui-options-limit-when-unfocused = Limit when unfocused
 ui-options-pause-when-card-busy = Pause the Render when the card is overloaded
-ui-options-pause-when-card-busy-tip = When another program keeps the graphics card busy while Aurora is behind, Aurora stops drawing the world until you click on it, so the card is not reset. With this disabled, Aurora can close with “the graphics card was lost”. Applies to every Aurora window open. On by default.
+ui-options-pause-when-card-busy-tip = When another program keeps the graphics card busy while TT+ is behind, TT+ stops drawing the world until you click on it, so the card is not reset. With this disabled, TT+ can close with “the graphics card was lost”. Applies to every TT+ window open. On by default.
 busy-pause-notice = Render paused: the graphics card is busy with another program. Click to resume.
 ui-options-gpu-recovery = Reopen after a graphics card reset
-ui-options-gpu-recovery-tip = When the graphics card’s driver is reset (often by another program that keeps the card busy), Aurora reopens its window on the card and you stay logged in, instead of closing. A second reset within a few minutes reopens with the safe graphics, a third closes. With this disabled, Aurora closes with “the graphics card was lost”. On by default.
+ui-options-gpu-recovery-tip = When the graphics card’s driver is reset (often by another program that keeps the card busy), TT+ reopens its window on the card and you stay logged in, instead of closing. A second reset within a few minutes reopens with the safe graphics, a third closes. With this disabled, TT+ closes with “the graphics card was lost”. On by default.
 busy-pause-window-title = { $title } — Paused
 video-memory-full-notice = Video memory is full and the world cannot be drawn. Close programs that use the graphics card: it comes back on its own.
 shader-notice-compiling = Compiling shader
@@ -5899,22 +5902,22 @@ shader-notice-loading = Loading shader
 video-memory-full-window-title = { $title } — Video memory full
 busy-pause-forced-notice = Render paused from the Dev Toolbox (R13). Press R13 again to resume.
 toolbar-command-gaming-mode = Gaming mode
-gaming-mode-notice = Gaming mode: Aurora is resting while you play. Come back to the window to resume.
-gaming-mode-notice-button = Gaming mode: Aurora is resting while you play. Press Gaming mode again to resume.
+gaming-mode-notice = Gaming mode: TT+ is resting while you play. Come back to the window to resume.
+gaming-mode-notice-button = Gaming mode: TT+ is resting while you play. Press Gaming mode again to resume.
 gaming-mode-window-title = { $title } — Gaming mode
-ui-options-gaming-mode-leave-on-focus = Leave gaming mode when Aurora comes back in front
-ui-options-gaming-mode-leave-on-focus-tip = Gaming mode (a toolbar button) stops drawing the world and slows Aurora down so a game gets the graphics card, while you stay logged in. With this on, it ends as soon as you come back to the window; off, only its button ends it. On by default.
+ui-options-gaming-mode-leave-on-focus = Leave gaming mode when TT+ comes back in front
+ui-options-gaming-mode-leave-on-focus-tip = Gaming mode (a toolbar button) stops drawing the world and slows TT+ down so a game gets the graphics card, while you stay logged in. With this on, it ends as soon as you come back to the window; off, only its button ends it. On by default.
 ui-options-low-power-limit = Limit in Low Power Mode
-ui-options-low-power-limit-tip = While Low Power Mode is on in System Settings, Aurora draws fewer frames per second to use less energy. The picture quality does not change. On by default.
+ui-options-low-power-limit-tip = While Low Power Mode is on in System Settings, TT+ draws fewer frames per second to use less energy. The picture quality does not change. On by default.
 ui-options-low-power-limit-value = Limit in Low Power Mode
 ui-options-heat-limit = Limit when the computer runs hot
-ui-options-heat-limit-tip = When macOS reports that the computer is running hot, Aurora draws fewer frames per second so that it can cool down before macOS slows it: this limit, kept for two more minutes while the computer is still warm, and { $critical } FPS at most when the heat is critical. The picture quality does not change. Experimental: off by default.
+ui-options-heat-limit-tip = When macOS reports that the computer is running hot, TT+ draws fewer frames per second so that it can cool down before macOS slows it: this limit, kept for two more minutes while the computer is still warm, and { $critical } FPS at most when the heat is critical. The picture quality does not change. Experimental: off by default.
 ui-options-heat-limit-value = Limit when hot
 ui-options-power-saving-low-power = Low Power Mode is on: the frame rate is limited to { $fps } FPS.
 ui-options-power-saving-heat = The computer is running hot: the frame rate is limited to { $fps } FPS.
 power-saving-title = Frame rate limited
-power-saving-low-power = Low Power Mode is on: Aurora draws { $fps } frames per second at most, to use less energy. The picture quality does not change. To change this, see “Limit in Low Power Mode” in Preferences › Graphics › Smoothness.
-power-saving-heat = The computer is running hot: Aurora draws { $fps } frames per second at most while it cools down. The picture quality does not change. To change this, see “Limit when the computer runs hot” in Preferences › Graphics › Smoothness.
+power-saving-low-power = Low Power Mode is on: TT+ draws { $fps } frames per second at most, to use less energy. The picture quality does not change. To change this, see “Limit in Low Power Mode” in Preferences › Graphics › Smoothness.
+power-saving-heat = The computer is running hot: TT+ draws { $fps } frames per second at most while it cools down. The picture quality does not change. To change this, see “Limit when the computer runs hot” in Preferences › Graphics › Smoothness.
 ui-land-sound-restrict-voice-chat-to-this-parcel = Restrict voice chat to this parcel
 ui-land-sound-restrict-gesture-and-object-sounds-to-this-parcel = Restrict gesture and object sounds to this parcel
 common-limits = Limits
@@ -6061,7 +6064,7 @@ ui-sound-menu-option-5-hovered = Menu: option 5 hovered
 ui-sound-menu-option-6-hovered = Menu: option 6 hovered
 ui-sound-menu-option-7-hovered = Menu: option 7 hovered
 ui-sound-menu-option-8-hovered = Menu: option 8 hovered
-ui-bars-aurora-menu = Aurora menu
+ui-bars-aurora-menu = TT+ menu
 ui-bars-menu-no-match = No entry matches “{ $query }”.
 ui-sound-context-menu-closed = Context menu closed
 ui-sound-context-menu-opened = Context menu opened
@@ -6426,7 +6429,7 @@ ui-options-deluxe-rt-warning-title = Enable Deluxe (RT)?
 ui-options-deluxe-rt-warning-text = Deluxe (RT) is High with the shadows and the indirect light traced by the graphics card. It needs a card with hardware ray tracing (NVIDIA RTX, AMD Radeon RX 6000 or later, Intel Arc) and an up-to-date driver, and it costs far more than High: on a mid-range card the frame rate can drop a lot in busy places. Ray tracing is still being tested: if the image looks wrong or the viewer slows down, go back to High. The Ray tracing tab holds its settings.
 ui-options-deluxe-rt-warning-turn-on = Enable
 ui-options-gpu-resets-warning-title = Raise the graphics now?
-ui-options-gpu-resets-warning-text = The graphics card was reset twice in the last few minutes, so Aurora switched to the safe graphics (the Potato level). One more reset in the next few minutes closes Aurora. Wait a few minutes, or restart Aurora, before raising the graphics.
+ui-options-gpu-resets-warning-text = The graphics card was reset twice in the last few minutes, so TT+ switched to the safe graphics (the Potato level). One more reset in the next few minutes closes TT+. Wait a few minutes, or restart TT+, before raising the graphics.
 ui-options-gpu-resets-warning-keep = Keep the safe graphics
 ui-options-gpu-resets-warning-raise = Raise anyway
 ui-options-ray-tracing-needs-shadows = Needs the shadows
@@ -6511,7 +6514,7 @@ ui-environment-day-cycle-settings = Day cycle settings
 ui-bars-sound-and-voice-settings = Sound and voice settings…
 demo-waterfront-parcel = Waterfront parcel
 world-mod-demo-parcel = Demo parcel
-demo-bars-parcel = Aurora Plaza · Firefly Garden
+demo-bars-parcel = TT+ Plaza · Firefly Garden
 demo-fav-fireflies-beach = Fireflies Beach
 demo-fav-nova-market = Nova Market
 demo-fav-mist-garden = Mist Garden
@@ -6524,8 +6527,8 @@ demo-fav-cats-island = Cats Island
 demo-fav-prism-gallery = Prism Gallery
 demo-fav-shadow-forest = Shadow Forest
 demo-fav-orbital-station = Orbital Station
-demo-land-aurora-viewer-s-offline-demo-parcel-visit-the-fountain = { "Aurora Viewer’s offline demo parcel.\u000AVisit the fountain, beach and hill." }
-demo-aurora-viewer-s-offline-demo-parcel = Aurora Viewer’s offline demo parcel.
+demo-land-aurora-viewer-s-offline-demo-parcel-visit-the-fountain = { "TT+’s offline demo parcel.\u000AVisit the fountain, beach and hill." }
+demo-aurora-viewer-s-offline-demo-parcel = TT+’s offline demo parcel.
 ui-parcel-icons-isolated-parcel-you-cannot-see-residents-on-other-parcels = Isolated parcel: you cannot see residents on other parcels, they cannot see you, and nearby chat does not cross the boundary.
 ui-parcel-icons-frozen-you-cannot-move-or-interact = Frozen by a parcel owner or an estate manager: you cannot move or interact with the world until you are released.
 ui-minimap-banned-parcels = Banned parcels
@@ -6636,7 +6639,7 @@ ui-land-options-no-pushing-region-rules-take-precedence = No pushing (region rul
 ui-audio-no-music-on-this-parcel = No music on this parcel
 ui-profile-no-web-profile-on-this-grid = No web profile on this grid.
 ui-options-camera-no-mouse-wheel-zoom = No mouse wheel zoom
-common-not-available-in-aurora-yet = Not available in Aurora yet
+common-not-available-in-aurora-yet = Not available in TT+ yet
 keybinds-strafe-right = Strafe right
 keybinds-strafe-left = Strafe left
 ui-land-general-not-for-sale = Not for sale
@@ -6693,7 +6696,7 @@ ui-pay-classic-message = Message:
 ui-contacts-pay = Pay…
 ui-contacts-pay-help = Give L$ to this resident.
 world-appearance-skin = Skin
-world-appearance-aurora-skin = Aurora skin
+world-appearance-aurora-skin = TT+ skin
 ui-appearance-items-right-pec = Right pec
 ui-appearance-items-left-pec-2 = Left pec
 common-performance = Performance
@@ -6736,12 +6739,12 @@ common-rotate = Rotate
 build-ui-tools-rotate-ctrl = Rotate (Ctrl)
 build-ui-floaters-pixel-area = Pixel area
 app-inventory-thumbnail-invalid-image-pixels = Invalid image pixels.
-common-aurora-plaza = Aurora Plaza
-demo-land-aurora-plaza-offline-demo = Aurora Plaza (offline demo)
+common-aurora-plaza = TT+ Plaza
+demo-land-aurora-plaza-offline-demo = TT+ Plaza (offline demo)
 ui-options-commands-place-a-world-map-beacon-at-a-position-cpcampos = Place a destination beacon at a position (cpcampos format) or on a nearby avatar
 ui-options-commands-move-the-camera-to-a-copied-position = Move the camera to a copied position
 ui-options-caps-frames-per-second-less-heat-and-noise-enabled = Limit the frame rate to reduce heat and noise. The limit is on by default. Default is 60 FPS.
-demo-place-aurora-beach = Aurora Beach
+demo-place-aurora-beach = TT+ Beach
 build-ui-object-plane = Plane
 build-ui-texture-planar = Planar
 build-ui-features-plastic = Plastic
@@ -6845,6 +6848,45 @@ ui-inventory-dialogs-object-properties = Object properties
 build-ui-general-waiting-for-simulator-properties = Loading object properties…
 world-appearance-physics-properties = Physics properties
 ui-inventory-context-lock = Lock
+tt-now = Just now
+tt-profile-local = Places where you met · Only visible to you
+tt-activity = Activity
+tt-developer = Developer
+tt-total = Translations
+tt-received = Received
+tt-sent = Sent
+tt-errors = Errors
+tt-response = Average response
+tt-recent = Last 7 days
+tt-logs = Open logs
+tt-export = Copy statistics
+tt-record = Log message text locally for this session
+tt-pairs = Language pairs
+tt-check = The test may use credits. Nothing is sent to chat.
+tt-status = Translator
+tt-calls = Requests
+tt-retry = Retries
+tt-copied = Statistics copied
+encounters-tab = Encounters
+encounters-menu = Encounter history
+encounters-summary = Total { $total } · Last { $last }
+encounters-storage-error = Storage error. Changes may be lost.
+encounters-private = History hidden by restrictions.
+encounters-options = Recording
+encounters-paused = Recording off
+encounters-exclude = Exclude this place
+encounters-first = First { $first } · Total { $total }
+encounters-empty = No encounters yet
+encounters-delete-selection = Delete all encounters for this selection?
+encounters-delete-all = Delete all encounters?
+encounters-mode = When to record
+encounters-nearby = Within 30 m for 60 seconds
+encounters-direct = Direct IM within 30 m
+encounters-local = Up to 10,000 encounters per account on this device. Saves avatar names, IDs, times and your location locally. No message content. Shortening retention deletes older entries.
+encounters-keep = Keep for (days)
+encounters-unlimited = No expiry
+encounters-excluded = Excluded places
+encounters-restore = Resume recording here
 ui-people-near-you = Near you
 build-ui-floaters-decimal-precision = Decimal precision
 common-previous = Previous
@@ -6858,7 +6900,7 @@ ui-options-camera-preset = Preset
 ui-options-warn-before-external-links = Warn before external links
 ui-options-link-previews = Link previews
 ui-options-link-previews-load = Load by themselves
-ui-options-link-previews-load-hint = Images and videos under links, in the Conversations window (Aurora, Compact and Bubbles styles). Known sites: those whose links have the green check. Another site would see your IP address, so its previews wait for a click. The links objects send and links to a region or a script always wait for a click.
+ui-options-link-previews-load-hint = Images and videos under links, in the Conversations window (TT+, Compact and Bubbles styles). Known sites: those whose links have the green check. Another site would see your IP address, so its previews wait for a click. The links objects send and links to a region or a script always wait for a click.
 ui-options-link-previews-never = Never
 ui-options-link-previews-trusted = Known sites
 ui-options-link-previews-all = All links
@@ -6965,7 +7007,7 @@ world-mod-someone = Someone
 demo-has-anyone-seen-the-new-eep-sky = Has anyone seen the new EEP sky?
 demo-conference-invitation = Anyone up for a tour of the plaza?
 common-quit = Quit
-ui-bars-quit-aurora-viewer = Quit Aurora Viewer
+ui-bars-quit-aurora-viewer = Quit TT+
 ui-options-camera-exit-with-mouse-wheel = Exit with mouse wheel
 ui-contacts-leave-group = Leave group
 ui-contacts-leave-group-2 = Leave group “{ $n }”?
@@ -7419,7 +7461,7 @@ ui-options-browser-home-page-help = The page the Web browser toolbar button open
 ui-options-browser-javascript = JavaScript
 ui-options-browser-javascript-help = JavaScript in the built-in browser, the media on objects and parcels, the profiles and the search. Off: the search and many pages no longer work. Applies to the pages opened afterwards.
 ui-options-browser-behavior = Preferred browser
-ui-options-browser-behavior-help = Where the web links of chat, profiles, notices and scripts open. With Second Life links only, the Second Life and Marketplace pages open in Aurora and other sites in your system browser. In every choice, links keep their safety warning, the toolbar’s Web browser button opens Aurora’s browser, and the Open in browser buttons open your system browser.
+ui-options-browser-behavior-help = Where the web links of chat, profiles, notices and scripts open. With Second Life links only, the Second Life and Marketplace pages open in TT+ and other sites in your system browser. In every choice, links keep their safety warning, the toolbar’s Web browser button opens TT+’s browser, and the Open in browser buttons open your system browser.
 ui-options-browser-system-all = Use the default system browser for all links
 ui-options-browser-second-life = Use the built-in browser for Second Life links only
 ui-options-browser-internal-all = Use the built-in browser for all links
@@ -7437,7 +7479,7 @@ ui-options-no-neighbour-regions = Only the region I am in
 ui-options-no-neighbour-regions-help = Do not connect to the neighboring regions: lighter on the network and the computer, but they are not shown, crossings on foot or in vehicles are less reliable and a teleport may be needed. Takes full effect after the next teleport.
 ui-perf-network-to-world = Network to world
 common-resident = Resident
-demo-resident-in-aurora-viewer-s-offline-demo = Resident in Aurora Viewer’s offline demo 🐺✨
+demo-resident-in-aurora-viewer-s-offline-demo = Resident in TT+’s offline demo 🐺✨
 ui-land-options-residential = Residential
 ui-options-residents = Residents
 ui-options-cascaded-shadow-resolution-and-distance = Cascaded shadow resolution and distance
@@ -7644,7 +7686,7 @@ report-abuse-screenshot-failed = Could not upload the report screenshot.
 report-abuse-send-failed = Could not send the abuse report. Try again.
 report-abuse-demo-sent = Demo: the report was not sent to anyone.
 world-appearance-silhouette = Silhouette
-world-appearance-aurora-silhouette = Aurora silhouette
+world-appearance-aurora-silhouette = TT+ silhouette
 world-inventory-demo-demo-silhouette = Demo silhouette
 demo-sit-sit-down = Sit: sit down
 ui-chat-trusted-site = Trusted site
@@ -7792,9 +7834,9 @@ stream-list-failed = Could not write or read the stream list file.
 ui-bars-market-data = L$ market data
 ui-bars-script-library = Script library
 ui-bars-message-of-the-day = Message of the day
-ui-bars-wiki = Aurora Viewer wiki
+ui-bars-wiki = TT+ wiki
 ui-bars-knowledge-base = Knowledge base
-ui-bars-about = About Aurora Viewer
+ui-bars-about = About TT+
 cmdline-dice-successes = { "Successes: " }{ $successes }
 build-manip-south = South
 common-next = Next
@@ -7855,8 +7897,8 @@ common-area = Area
 build-ui-tools-area-m2 = { "Area: " }{ $area }{ " m²" }
 ui-hud-area-m2 = { "Area: " }{ $value0 }{ " m²" }
 ui-hud-distance-m = { $value0 }{ " m" }
-nameplate-aurora-staff = Aurora Team
-nameplate-aurora-staff-tooltip = A member of the Aurora Viewer team
+nameplate-aurora-staff = TT+ Team
+nameplate-aurora-staff-tooltip = A member of the TT+ team
 nameplate-linden-lab = Linden Lab
 nameplate-linden-lab-tooltip = A Linden Lab employee
 ui-perf-weather = Weather
@@ -7864,7 +7906,7 @@ ui-perf-rain-and-wet-surfaces = Rain and wet surfaces
 ui-perf-water-surface-refraction-waves = Water surface (refraction, waves)
 ui-options-maximum-worn-surface-area = Maximum worn surface area
 ui-options-complexity-notices = Complexity notices
-ui-options-complexity-notices-help = Set how long notices about your avatar’s complexity stay on screen, including when other people may not see your avatar fully. Default is 0, which disables these notices. The Legacy Viewer uses 10 seconds for ShowMyComplexityChanges. Aurora reports your complexity at most once every 5 minutes.
+ui-options-complexity-notices-help = Set how long notices about your avatar’s complexity stay on screen, including when other people may not see your avatar fully. Default is 0, which disables these notices. The Legacy Viewer uses 10 seconds for ShowMyComplexityChanges. TT+ reports your complexity at most once every 5 minutes.
 ui-options-shiny-surfaces-expensive-disabled-by-default = Shiny surfaces; expensive, disabled by default
 ui-contacts-nickname = Nickname
 ui-contacts-set-nickname = Set nickname…
@@ -7880,11 +7922,11 @@ ui-options-graphics-card-automatic = Automatic
 ui-options-graphics-card-help = Automatic takes the dedicated card first. Applied at the next start.
 ui-options-graphics-card-in-use = In use: { $name }.
 ui-options-graphics-card-choice = Card to use
-ui-options-graphics-card-no-discrete = Only the integrated graphics is visible to the viewer. On a PC with an NVIDIA card, set “Preferred graphics processor” to the NVIDIA card for aurora-viewer.exe in the NVIDIA Control Panel, then restart the PC if the card still does not show.
+ui-options-graphics-card-no-discrete = Only the integrated graphics is visible to the viewer. On a PC with an NVIDIA card, set “Preferred graphics processor” to the NVIDIA card for TT+.exe in the NVIDIA Control Panel, then restart the PC if the card still does not show.
 ui-options-graphics-card-cannot-present = The dedicated card cannot draw the viewer’s window: plug the monitor into the dedicated card’s outputs, not the motherboard’s.
 ui-options-overlays = Overlays
 ui-options-allow-overlays = Allow other programs’ overlays
-ui-options-allow-overlays-help = The Steam overlay, RivaTuner (MSI Afterburner), the Epic Games overlay and others insert themselves into the viewer’s display and often cause crashes or a white window: they are kept out unless you allow them. OBS Studio’s Game Capture is kept out too: its Window Capture always works. Discord’s overlay cannot be kept out: if the window turns white, disable it for Aurora in Discord. Applied at the next start.
+ui-options-allow-overlays-help = The Steam overlay, RivaTuner (MSI Afterburner), the Epic Games overlay and others insert themselves into the viewer’s display and often cause crashes or a white window: they are kept out unless you allow them. OBS Studio’s Game Capture is kept out too: its Window Capture always works. Discord’s overlay cannot be kept out: if the window turns white, disable it for TT+ in Discord. Applied at the next start.
 ui-perf-vertical-synchronization-frame-rate-limit-presentation-render-thread-wait = Vertical synchronization, frame rate limit, presentation, render thread wait
 build-ui-texture-synchronize-materials = Synchronize materials
 common-system = System
@@ -7960,7 +8002,7 @@ ui-options-maximum-texture-resolution = Maximum texture resolution
 ui-options-world-textures-load-no-larger-more-fit-before-blurring = World textures load no larger than this: more of them fit in the texture memory before some turn blurry
 ui-options-texture-resolution-pixels = { $size } pixels
 ui-options-pbr-rendering = PBR rendering
-ui-options-pbr-rendering-hint = Turn this off to save video memory. Aurora keeps the base color and transparency (alpha) of objects and terrain and skips the secondary PBR texture maps.
+ui-options-pbr-rendering-hint = Turn this off to save video memory. TT+ keeps the base color and transparency (alpha) of objects and terrain and skips the secondary PBR texture maps.
 ui-options-adaptive-texture-loading = Adaptive texture loading
 ui-options-adaptive-texture-loading-auto = Automatic
 ui-options-adaptive-texture-loading-hint = To reduce stutter on arrival, during fast movement or when many objects load, new world textures start at lower detail, then sharpen. HUDs and your avatar’s baked textures keep their detail. Automatic applies with integrated graphics (except Apple silicon), under 2 GB of VRAM, under 8 GB of RAM or a 512 or 1024 pixel texture limit.
@@ -8129,7 +8171,7 @@ ui-options-page-was-reset = { $page }: default settings
 ui-options-all-were-reset = Every setting has been reset to its default
 ui-options-modified-were-reset = The modified settings have been reset to their defaults
 ui-options-changes-apply-immediately = Changes apply immediately
-ui-options-cache-folder-at-restart = The cache folder changes when you restart Aurora
+ui-options-cache-folder-at-restart = The cache folder changes when you restart TT+
 ui-options-search-settings = Search a setting…
 ui-options-search-title = Search
 ui-options-search-found = { $count ->
@@ -8181,9 +8223,9 @@ ui-options-fun = Just for fun
 ui-options-about-fun = Little things to play with, all off until you switch them on.
 ui-options-section-extras = Extras
 ui-options-fun-plates = Name plates
-ui-options-fun-classic-tags = These options play with name plates: the classic name tags chosen on the Aurora page stay as they are.
+ui-options-fun-classic-tags = These options play with name plates: the classic name tags chosen on the TT+ page stay as they are.
 ui-options-fun-reduced-motion = “Reduce animations” is on: the plates do not wobble, and the counter shows without its effects.
-ui-options-fun-classic-pay = The terminal belongs to the Aurora Pay window: the classic window chosen on the Aurora page pays at the click.
+ui-options-fun-classic-pay = The terminal belongs to the TT+ Pay window: the classic window chosen on the TT+ page pays at the click.
 ui-options-fun-jiggle = Jiggly name plates
 ui-options-fun-jiggle-help = A plate wobbles like a jelly every time the cursor reaches it, with no wait: the more you fidget, the more it shakes. A plate that grows springs past its size and settles.
 ui-options-fun-click-combo = Click combo counter
@@ -8198,7 +8240,7 @@ ui-fun-cat-warning-ask = Only continue if neither you nor anyone watching this s
 ui-fun-cat-warning-confirm = I am not epileptic: start
 ui-fun-cat-stop-hint = Esc stops it too.
 ui-fun-cat-unavailable = The spinning cat needs its music, which plays from YouTube: the viewer’s media plugins must be installed, and YouTube’s previews must not be hidden (Preferences › Chat).
-ui-options-about-confirmations = What Aurora asks before acting, the alerts of the region, and every warning you chose not to see again.
+ui-options-about-confirmations = What TT+ asks before acting, the alerts of the region, and every warning you chose not to see again.
 ui-options-about-inventory = Inventory window settings and where received items are filed.
 ui-options-about-controls = Sensitivity, double-click on the ground and movement keys.
 ui-options-about-commands = Commands typed in the chat bar. Hover a name for its help.
@@ -8215,7 +8257,7 @@ ui-options-tab-bars-and-windows = Bars and windows
 ui-options-tab-startup = Startup
 ui-options-aurora-redrawn-windows = Redrawn windows
 ui-options-aurora-in-the-world = In the world
-ui-options-aurora-water = Aurora water
+ui-options-aurora-water = TT+ water
 ui-options-distance-and-detail = Distance and detail
 ui-options-shadows = Shadows
 ui-options-exposure-and-glow = Exposure and glow
@@ -8249,18 +8291,13 @@ ui-options-filter = Filter
 ui-options-scripts-and-content = Scripts and content
 ui-options-privacy-photos = Photos
 ui-options-crash-reports = Crash reports
-ui-options-crash-reports-send = Send crash reports
-ui-options-crash-reports-send-hint = A crash report becomes a public GitHub issue under your GitHub account, with only the text the crash window shows. Always: the window opens straight on the report to publish; a few words on what you were doing are still needed. Never: the report stays on this computer.
-crash-reports-ask = Ask
-crash-reports-always = Always
-crash-reports-never = Never
 ui-options-crash-github = GitHub connection
 ui-options-crash-github-hint = Forgets the GitHub authorization kept on this computer for crash reports. It can also be revoked on github.com, in Settings › Applications.
 ui-options-crash-github-forget = Forget
 ui-options-your-data = Your data
 ui-options-privacy-policy = Privacy policy
-ui-options-privacy-policy-hint = What Aurora Viewer sends, to whom, and what it keeps on this computer, on aurora-viewer.org.
-ui-options-privacy-policy-open = Read
+ui-options-privacy-policy-hint = TT+
+tt-service-license-data = TT+ sends translation content to an external AI service and records the device ID, license reference and usage.
 ui-options-bars = Bars
 ui-options-at-startup = At startup
 ui-options-no-system-font = None (bundled font)
@@ -8358,7 +8395,7 @@ build-ui-floaters-download = Download
 ui-inventory-thumbnail-upload-from-your-computer = Upload from your computer
 ui-login-download-update = Download update
 login-driver-old-title = Your graphics driver is out of date
-login-driver-old-version = { $gpu } uses driver { $found }; Aurora needs { $minimum } or newer.
+login-driver-old-version = { $gpu } uses driver { $found }; TT+ needs { $minimum } or newer.
 login-driver-old-age = { $gpu } uses a driver installed on { $date }, more than two years ago.
 login-driver-old-why = Old drivers are the most common cause of crashes and broken images. Updating takes a few minutes.
 login-driver-download = Get the { $vendor } driver
@@ -8368,19 +8405,19 @@ login-safe-graphics-offer = Start with the safe graphics (the Potato level): a l
 login-safe-graphics-use = Use the safe graphics
 login-safe-graphics-keep = Keep my settings
 login-safe-graphics-active-title = Safe graphics are on
-login-safe-graphics-active = Aurora runs on the Potato level since the graphics card stopped answering. Once the cause is fixed (driver updated, overlays off), put your own settings back.
-login-safe-graphics-asked = Aurora started on the safe graphics (the Potato level), as --safe asked. Your own settings are kept aside: put them back here once the cause is fixed (driver updated, overlays off).
-login-safe-graphics-older = Aurora runs on the safe graphics (the Potato level), but your current settings could not be kept aside. Restore my graphics puts back older settings, kept aside before.
+login-safe-graphics-active = TT+ runs on the Potato level since the graphics card stopped answering. Once the cause is fixed (driver updated, overlays off), put your own settings back.
+login-safe-graphics-asked = TT+ started on the safe graphics (the Potato level), as --safe asked. Your own settings are kept aside: put them back here once the cause is fixed (driver updated, overlays off).
+login-safe-graphics-older = TT+ runs on the safe graphics (the Potato level), but your current settings could not be kept aside. Restore my graphics puts back older settings, kept aside before.
 login-safe-graphics-unread = Your settings kept aside could not be read, so nothing was changed. Try Restore my graphics again in a moment (another program may hold the file), or choose Keep the safe graphics to drop them.
-login-safe-graphics-not-kept = Aurora runs on the safe graphics (the Potato level), but your settings could not be kept aside, so there is nothing to put back. Once the cause is fixed (driver updated, overlays off), choose your level again in Preferences › Graphics.
+login-safe-graphics-not-kept = TT+ runs on the safe graphics (the Potato level), but your settings could not be kept aside, so there is nothing to put back. Once the cause is fixed (driver updated, overlays off), choose your level again in Preferences › Graphics.
 login-safe-graphics-restore = Restore my graphics
 login-safe-graphics-stay = Keep the safe graphics
 login-photo-quality-off-title = Photo quality is off
-login-photo-quality-off = Aurora closed unexpectedly last time while Photo quality had every graphics setting at its maximum. It is off now, so the photo window opens normally; your own graphics settings have not changed. You can enable it again in the photo window or in Preferences › Graphics.
+login-photo-quality-off = TT+ closed unexpectedly last time while Photo quality had every graphics setting at its maximum. It is off now, so the photo window opens normally; your own graphics settings have not changed. You can enable it again in the photo window or in Preferences › Graphics.
 login-photo-quality-off-ok = OK
 login-photo-quality-off-back-on = Enable photo quality
 login-vr-start-off-title = Started without VR
-login-vr-start-off = Aurora closed unexpectedly last time while your VR software (SteamVR, for example) was opening the graphics card, so it started without VR this time. “Set up VR at startup” is off now (Preferences › Camera › VR), and the VR button offers a restart into VR. Turn it back on whenever you want to try VR at startup again.
+login-vr-start-off = TT+ closed unexpectedly last time while your VR software (SteamVR, for example) was opening the graphics card, so it started without VR this time. “Set up VR at startup” is off now (Preferences › Camera › VR), and the VR button offers a restart into VR. Turn it back on whenever you want to try VR at startup again.
 login-vr-start-off-ok = OK
 login-vr-start-off-back-on = Set up VR at startup
 login-camera-limits-title = Camera limits are back on
@@ -8481,9 +8518,9 @@ common-empty-trash = Empty Trash
 ui-options-clear-cache = Clear cache
 ui-options-cache-folder = Location
 ui-options-cache-folder-help = The folder of the cache. A new folder applies at the next start; the cache in the old one is then removed, and downloaded again as needed.
-ui-options-cache-move-text = The cache will be moved to { $path } after you restart Aurora. Note: this will clear the cache, which is then downloaded again as needed.
+ui-options-cache-move-text = The cache will be moved to { $path } after you restart TT+. Note: this will clear the cache, which is then downloaded again as needed.
 ui-options-cache-move-title = The cache will be moved
-ui-options-cache-folder-pending = Moves here when you restart Aurora. Until then the cache stays in { $path }
+ui-options-cache-folder-pending = Moves here when you restart TT+. Until then the cache stays in { $path }
 ui-options-change-folder = Change folder
 ui-options-default-folder = Default folder
 ui-profile-real-life = Real life
@@ -8516,7 +8553,7 @@ demo-keywords-plain = Nice weather on the plaza today.
 demo-notifs-lantern = A paper lantern
 demo-notifs-fee-group-invitation = Tess Touch has invited you to join Lagoon Sailing Club.
 demo-notifs-fee-object = Tip jar
-demo-notifs-group-notice = Group notice from Aurora Builders: the plaza gets a new floor
+demo-notifs-group-notice = Group notice from TT+ Builders: the plaza gets a new floor
 demo-notifs-paid = Lune Exemple paid you L$50
 demo-scripted-textbox = Write your name for the guest book
 demo-scripted-url = Visit our web shop
@@ -8603,10 +8640,10 @@ demo-experience-door-hover = Club door: click to go up
 demo-experience-pad = Teleport pad
 demo-experience-pad-hover = Teleport pad: walk in
 demo-experience-greeter = Plaza greeter
-demo-experience-greeter-name = Aurora Plaza Welcome
+demo-experience-greeter-name = TT+ Plaza Welcome
 demo-experience-greeter-description = The plaza’s welcome: a greeting animation and the plaza’s own sky.
 demo-experience-greeter-done = Plaza greeter: welcome to the plaza!
-demo-experience-name = Aurora Club Teleport
+demo-experience-name = TT+ Club Teleport
 demo-experience-description = The doors of the demo club: one click takes you up to the dance floor.
 demo-experience-blocked = { $object }: you have blocked this experience.
 demo-experience-declined = { $object }: nothing happens without your permission.
@@ -8684,7 +8721,7 @@ hover-height-separate-crouching-tip = Sent to the region each time you crouch or
 hover-height-crouch-glide = Glide time (seconds)
 hover-height-crouch-glide-tip = How long your avatar takes to move between the standing and crouching heights in this viewer. 0 moves it at once. Other residents see the change as their own viewer draws it.
 hover-height-ground-automatic = Automatic ground sit height
-hover-height-ground-automatic-tip = Aurora only. Each time you sit on the ground, on a slope or a prim floor too, adjusts the height sent to the region so your body rests on the ground instead of floating or sinking. Everyone sees it, whatever their viewer. Limited by Maximum adjustment (Preferences › Avatars › Animations › Ground sit, 0.25 m by default). While it is on, it keeps the body on the ground, so a change to the on-ground height above is taken back at the next sit or animation.
+hover-height-ground-automatic-tip = TT+ only. Each time you sit on the ground, on a slope or a prim floor too, adjusts the height sent to the region so your body rests on the ground instead of floating or sinking. Everyone sees it, whatever their viewer. Limited by Maximum adjustment (Preferences › Avatars › Animations › Ground sit, 0.25 m by default). While it is on, it keeps the body on the ground, so a change to the on-ground height above is taken back at the next sit or animation.
 hover-height-ground-automatic-now = Automatic adjustment now: { $value } m
 hover-tips-bubble = Bubble
 hover-tips-card = Card
@@ -8867,7 +8904,7 @@ photo-quality-warning-ok = Enable anyway
 photo-quality-loading = Loading the details… ({ $count } textures)
 photo-quality-capped = Photo quality capped to keep video memory headroom
 photo-quality-off-after-crash = Disable photo quality after a crash
-photo-quality-off-after-crash-help = When Aurora crashes or is stopped while Photo quality is on, the next start disables it and says so on the login screen.
+photo-quality-off-after-crash-help = When TT+ crashes or is stopped while Photo quality is on, the next start disables it and says so on the login screen.
 photo-freeze-hint = Taken now and kept on screen until saved
 photo-freeze-world = Freeze the world
 photo-freeze-world-hint = Avatars, animations and everything that moves hold still while the camera moves on.
@@ -9018,7 +9055,7 @@ photo-knob-desaturate = Desaturation
 photo-knob-darken = Darkening
 photo-knob-subject-zone = Subject zone
 photo-looks-legacy = Legacy
-photo-looks-aurora = Aurora
+photo-looks-aurora = TT+
 photo-looks-luts = LUTs
 photo-looks-search = Search the filters
 photo-looks-no-result = No filter has that name
@@ -9040,7 +9077,7 @@ photo-lut-imported-many = { $count ->
    *[other] { $count } LUTs imported
     }
 photo-lut-pack = By { $creator }
-photo-lut-pack-tip = LUTs made by { $creator } and shared with everyone who uses Aurora.
+photo-lut-pack-tip = LUTs made by { $creator } and shared with everyone who uses TT+.
 world-look-title = World filters
 world-look-help = Filters and LUTs on the 3D view all the time, apart from the photos’ ones. The interface is never colored.
 world-look-on = Show the filters on the world
@@ -9083,7 +9120,7 @@ photo-look-a-keep-yellow = Yellow only
 photo-look-a-keep-green = Green only
 photo-look-a-keep-blue = Blue only
 photo-look-a-keep-tip = One color kept, everything else in black and white
-photo-look-a-duotone = Aurora duotone
+photo-look-a-duotone = TT+ duotone
 photo-look-a-duotone-tip = The brightness from deep blue to violet to aqua
 photo-look-a-sunset = Sunset duotone
 photo-look-a-sunset-tip = The brightness from purple to orange to pale yellow
@@ -9526,7 +9563,7 @@ ui-login-checking = Checking…
 common-clothing = Clothing
 ui-inventory-view-clothing-and-body = Clothing and body
 world-appearance-eyes = Eyes
-world-appearance-aurora-eyes = Aurora eyes
+world-appearance-aurora-eyes = TT+ eyes
 ui-parcel-icons-safe-zone-no-damage = Safe zone: no damage
 common-zoom = Zoom
 demo-zoom-frame-object = Zoom: frame object
@@ -9807,7 +9844,7 @@ common-for-sale = For sale
 ui-land-general-for-sale-to = For sale to:
 ui-profile-coming-soon = Coming soon
 ui-profile-aurora-my-profile = My profile
-ui-profile-aurora-help = A resident’s profile: who they are, what you can do with them, then their picks, classifieds, first life, web profile and your notes. Switch to the Legacy profile window in Preferences › Aurora › Profiles.
+ui-profile-aurora-help = A resident’s profile: who they are, what you can do with them, then their picks, classifieds, first life, web profile and your notes. Switch to the Legacy profile window in Preferences › TT+ › Profiles.
 ui-profile-aurora-conversation = Send IM
 ui-profile-aurora-call = Call
 ui-profile-aurora-add-friend = Add friend
@@ -9847,6 +9884,12 @@ ui-profile-aurora-sections = { $count ->
    *[other] { $count } sections
     }
 ui-profile-aurora-about = About
+ui-profile-aurora-bio-translate = Translate bio
+ui-profile-aurora-bio-translating = Translating…
+ui-profile-aurora-bio-original = Show original
+ui-profile-aurora-bio-show-translation = Show translation
+ui-profile-aurora-bio-retry = Retry translation
+ui-profile-aurora-bio-too-long = Bio too long to translate
 ui-profile-aurora-no-about = Nothing written yet.
 ui-profile-aurora-write = Write
 ui-profile-aurora-preview = Preview
@@ -10216,8 +10259,8 @@ hud-move-locked = Lock quick movement
 hud-local-scale-reset = Reset to 100%
 hud-local-scale-forget = Forget saved size
 hud-local-scale-help = Hold the HUD key: left drag to move, wheel to resize, Shift for finer steps. Size is saved on this computer by name and creator, for this account. While editing a HUD, the wheel without this key zooms the view of all HUDs.
-cli-usage-text = { "Aurora Viewer\u000A\u000AUsage: aurora-viewer [--title <text>] [--fps-limit <fps>] [--vr] [--language <code>] [--grid <name>]\u000A                     [--login <first> <last>] [--safe] [--version] [--uninstall] [<slurl>]\u000A\u000A  --title <text>   Name this window (\"Aurora Viewer <version> - <text>\") and its log\u000A                   file (aurora-<text>.log, aurora-demo-<text>.log in demo mode)\u000A  --fps-limit <fps>  Cap this process at 1..500 FPS without saving preferences\u000A  --language <code>  Override this process's UI language (" }{ $languages }{ ")\u000A  --grid <name>    Start on agni, aditi, a saved grid name or a login URI (also --loginuri <uri>)\u000A  --login <first> <last>  Log in at once with this account's remembered password\u000A  <slurl>, --url <slurl>  Start at this place; nothing after it is read. A viewer\u000A                   already running receives it instead\u000A  --vr             Enter VR once the world shows (headset connected)\u000A  --safe           Start on the safe graphics (the Potato level), your settings kept\u000A                   aside for the login screen to restore\u000A  -V, --version   Show the compiled viewer version without starting it\u000A  --uninstall      Remove what Aurora registered outside its folders (link handler,\u000A                   credential store, Blender add-on), print it and the folders left, then exit\u000A  -h, --help       Show this help\u000A\u000ATest switches are environment variables (AURORA_DEMO=1, AURORA_CAPTURE=...):\u000Asee README.md." }
-demo-media-page = { "data:text/html;charset=utf-8,<html><body style='margin:0;height:100vh;background:linear-gradient(135deg,%232a1f4a,%230f6d6d);color:white;font:56px sans-serif;text-align:center'><h1 style='margin:40px 0 10px'>Aurora media</h1><p id='t' style='font-size:90px;margin:10px'>--</p><button onclick=\"document.body.style.background='%237a3b9c';this.textContent='Clicked!'\" style='font-size:48px;padding:10px 40px'>Click</button><br><input placeholder='Type here' style='font-size:44px;margin-top:30px;width:70%'><script>setInterval(function(){document.getElementById('t').textContent=new Date().toLocaleTimeString()},250)</script></body></html>" }
+cli-usage-text = { "TT+\u000A\u000AUsage: TT+.exe [--title <text>] [--fps-limit <fps>] [--vr] [--language <code>] [--grid <name>]\u000A                     [--login <first> <last>] [--safe] [--version] [--uninstall] [<slurl>]\u000A\u000A  --title <text>   Name this window (\"TT+ <version> - <text>\") and its log\u000A                   file (aurora-<text>.log, aurora-demo-<text>.log in demo mode)\u000A  --fps-limit <fps>  Cap this process at 1..500 FPS without saving preferences\u000A  --language <code>  Override this process's UI language (" }{ $languages }{ ")\u000A  --grid <name>    Start on agni, aditi, a saved grid name or a login URI (also --loginuri <uri>)\u000A  --login <first> <last>  Log in at once with this account's remembered password\u000A  <slurl>, --url <slurl>  Start at this place; nothing after it is read. A viewer\u000A                   already running receives it instead\u000A  --vr             Enter VR once the world shows (headset connected)\u000A  --safe           Start on the safe graphics (the Potato level), your settings kept\u000A                   aside for the login screen to restore\u000A  -V, --version   Show the compiled viewer version without starting it\u000A  --uninstall      Remove what TT+ registered outside its folders (link handler,\u000A                   credential store, Blender add-on), print it and the folders left, then exit\u000A  -h, --help       Show this help\u000A\u000ATest switches are environment variables (AURORA_DEMO=1, AURORA_CAPTURE=...):\u000Asee README.md." }
+demo-media-page = { "data:text/html;charset=utf-8,<html><body style='margin:0;height:100vh;background:linear-gradient(135deg,%232a1f4a,%230f6d6d);color:white;font:56px sans-serif;text-align:center'><h1 style='margin:40px 0 10px'>TT+ media</h1><p id='t' style='font-size:90px;margin:10px'>--</p><button onclick=\"document.body.style.background='%237a3b9c';this.textContent='Clicked!'\" style='font-size:48px;padding:10px 40px'>Click</button><br><input placeholder='Type here' style='font-size:44px;margin-top:30px;width:70%'><script>setInterval(function(){document.getElementById('t').textContent=new Date().toLocaleTimeString()},250)</script></body></html>" }
 demo-nearby-media-page-cinema = { "data:text/html;charset=utf-8,<html><head><title>Plaza cinema</title></head><body style='margin:0;height:100vh;background:%23402060;color:white;font:64px sans-serif;text-align:center'><h1 style='margin-top:180px'>Cinema</h1></body></html>" }
 demo-nearby-media-page-next-door = { "data:text/html;charset=utf-8,<html><head><title>Parcel next door</title></head><body style='margin:0;height:100vh;background:%23205040;color:white;font:64px sans-serif;text-align:center'><h1 style='margin-top:180px'>Next door</h1></body></html>" }
 
@@ -10258,7 +10301,7 @@ status-fps-fps = { $fps }{ " FPS" }
 status-unknown = Unknown
 status-public = (public)
 status-readme-txt = README.txt
-status-aurora-viewer-skin-theme-json-colors = { "Aurora Viewer skin\u000A\u000Atheme.json  : colors (#RRGGBB), corners, font sizes\u000Alayout.json : toolbar buttons (icon + command), chat options\u000A(copy the *.example.json files to start with default values)\u000Aicons/      : PNG files replacing built-in icons (same filename)\u000A\u000AChanges are reloaded automatically while in-world.\u000ACommands: help, conversations, speak, fly, mouselook, people, friends, inventory,\u000Aappearance, search, worldmap, minimap, performance, sit, home, preferences.\u000A" }
+status-aurora-viewer-skin-theme-json-colors = { "TT+ skin\u000A\u000Atheme.json  : colors (#RRGGBB), corners, font sizes\u000Alayout.json : toolbar buttons (icon + command), chat options\u000A(copy the *.example.json files to start with default values)\u000Aicons/      : PNG files replacing built-in icons (same filename)\u000A\u000AChanges are reloaded automatically while in-world.\u000ACommands: help, conversations, speak, fly, mouselook, people, friends, inventory,\u000Aappearance, search, worldmap, minimap, performance, sit, home, preferences.\u000A" }
 status-area-m-l-price-l-m = { $value0 }{ "\u000A" }{ $area }{ " m² L$" }{ $price }{ " (L$" }{ $value1 }{ "/m²)" }
 status-days = { " days" }
 status-hours = { " hours" }
@@ -10399,7 +10442,7 @@ monitor-tile-vram = Video memory
 monitor-tile-net = Network
 monitor-tile-disk = Disk
 monitor-cores-used = { $used } cores
-monitor-unit-pct-aurora = % Aurora
+monitor-unit-pct-aurora = % TT+
 monitor-tile-cpu-sub = Media { $media } · machine { $machine }
 monitor-fps = { $fps } FPS
 perf-drawn = { $drawn } drawn
@@ -10512,8 +10555,8 @@ monitor-desc-meshes = Download and decoding of the meshes, geometry of the prims
 monitor-desc-avatars = Poses and skeletons, animations, complexity, attachments and the impostors of distant avatars, plus your camera and input.
 monitor-desc-scene = Culling and draw lists, synchronization of the objects received from the network, particles, lights and reflection probes.
 monitor-desc-world = UDP circuits with the region and its neighbors: object updates, movements, acknowledgments.
-monitor-desc-interface = Aurora’s windows and bars: preparation, layout and the interface’s rendering pass.
-monitor-desc-media = Parcel media, media faces and web pages: each runs in an SLPlugin process of its own, outside Aurora’s, with the processes it starts.
+monitor-desc-interface = TT+’s windows and bars: preparation, layout and the interface’s rendering pass.
+monitor-desc-media = Parcel media, media faces and web pages: each runs in an SLPlugin process of its own, outside TT+’s, with the processes it starts.
 monitor-desc-audio = Mixer of the world’s sounds (48 voices at most) and the parcel’s music stream.
 monitor-desc-voice = Nearby voice (WebRTC): capture, encoding and playback of the participants.
 monitor-desc-services = Inventory cache, capabilities and event queue, chat history and other logs written to disk.
@@ -10537,7 +10580,7 @@ monitor-setting-sounds = Sounds
 monitor-setting-voice = Voice
 monitor-setting-chat-logs = Chat history
 monitor-setting-cache-size = Cache size
-monitor-threads-sub = Aurora uses { $used } cores of { $cores } · { $threads } threads
+monitor-threads-sub = TT+ uses { $used } cores of { $cores } · { $threads } threads
 monitor-no-system-counters = The system’s counters cannot be read here.
 monitor-cores-title = Load per logical core
 monitor-whole-machine = whole machine · { $value }
@@ -10578,7 +10621,7 @@ monitor-thread-logs = Chat history and other logs
 monitor-thread-monitor = This monitor’s sampling
 monitor-thread-unnamed = Threads without a name (graphics driver, system)
 monitor-memory-sub = The process’s memory and the graphics card’s
-monitor-aurora-process = Aurora process
+monitor-aurora-process = TT+ process
 monitor-working-set = working set
 monitor-private = Private memory
 monitor-session-peak = Session peak
@@ -10783,8 +10826,8 @@ monitor-media-marketplace = Marketplace
 monitor-media-profile = Profile web page
 
 # Independent crash recovery window
-crash-title = Aurora Viewer — Crash report
-crash-heading = Aurora Viewer stopped unexpectedly
+crash-title = TT+ — Crash report
+crash-heading = TT+ stopped unexpectedly
 crash-explanation = Your session has ended. The details below can help identify the problem.
 crash-local-only = These details are saved on this computer. Nothing has been sent.
 crash-details = Technical details
@@ -10825,9 +10868,9 @@ crash-publish = Publish on GitHub
 crash-open-browser = Open in browser
 crash-body-copied = The report is in the clipboard: paste it into the issue that just opened.
 crash-back = Back
-crash-report-summary = Aurora Viewer crash
+crash-report-summary = TT+ crash
 crash-report-expected = The viewer should continue running.
-crash-report-actual = Aurora Viewer stopped unexpectedly.
+crash-report-actual = TT+ stopped unexpectedly.
 crash-report-reason = Crash type
 crash-report-exit-code = Process exit code
 bug-log-native = native exception
@@ -10836,7 +10879,7 @@ update-demo-badge = PREVIEW · DEMONSTRATION VERSIONS
 update-title = An update is available
 update-downloading-title = Downloading the update
 update-ready-title = Ready to update
-update-intro = A new version of Aurora is waiting for you.
+update-intro = A new version of TT+ is waiting for you.
 update-installed-version = You have { $version }
 update-released-installed = Released { $date } · you have { $version }
 update-release-notes = What’s new
@@ -10848,26 +10891,26 @@ update-cache-keep = Cache: preserved.
 update-cache-clear = Cache: cleared. Data will be downloaded again as needed.
 update-settings-migrate = Settings: preserved and migrated automatically as needed.
 update-settings-reset = Settings: reset to defaults. Your custom settings will be lost.
-update-effects-restart = Aurora will restart. If startup fails, the previous files will be restored.
+update-effects-restart = TT+ will restart. If startup fails, the previous files will be restored.
 update-demo-safe = Simulation: no files are downloaded or installed.
 update-skip = Skip this version
 update-skip-hint = Stop offering this version. Future versions will still be offered.
 update-later = Later
 update-later-hint = Offer this update again on the next launch.
 update-install = Update
-update-notice-title = Aurora { $version } is available
-update-notice-ready-title = Aurora { $version } is ready to install
-update-notice-body = A new version of Aurora is waiting for you: { $current } → { $version }.
+update-notice-title = TT+ { $version } is available
+update-notice-ready-title = TT+ { $version } is ready to install
+update-notice-body = A new version of TT+ is waiting for you: { $current } → { $version }.
 update-notice-install = Install…
 update-notice-how = How to update…
 update-demo-finish = Finish demo
 update-check = Check for updates
 update-check-hint = Show available updates, including skipped versions.
 update-required-title = An update is required
-update-required = This version is no longer supported. Update Aurora before logging in.
+update-required = This version is no longer supported. Update TT+ before logging in.
 update-grace = { $hours ->
-    [one] This version is no longer supported. You can still log in for { $hours } hour. After that, you will need to update Aurora.
-   *[other] This version is no longer supported. You can still log in for { $hours } hours. After that, you will need to update Aurora.
+    [one] This version is no longer supported. You can still log in for { $hours } hour. After that, you will need to update TT+.
+   *[other] This version is no longer supported. You can still log in for { $hours } hours. After that, you will need to update TT+.
     }
 update-grace-later = Log in anyway ({ $hours } h left)
 update-grace-later-hint = Close this window and log in. The update is offered again at the next launch.
@@ -10883,20 +10926,20 @@ update-notes-maintenance = Maintenance
 update-notes-docs = Documentation
 update-notes-other = Other changes
 update-preparing = Checking and preparing files…
-update-restart = Install and restart Aurora
+update-restart = Install and restart TT+
 update-restarting = Preparing to restart…
 update-open-release = Open the release page
 update-error-title = The update did not complete
 update-error-network = Could not download or check for updates. Check your connection and try again using “Check for updates”.
 update-error-integrity = The download does not match the published checksum. It was not installed.
-update-error-filesystem = Could not prepare the installation. Check free space and folder write permissions, and close other Aurora instances.
+update-error-filesystem = Could not prepare the installation. Check free space and folder write permissions, and close other TT+ instances.
 update-error-package = The package is incomplete or invalid. The current installation is preserved.
 update-error-unsupported = This release cannot be installed automatically from this folder. Download it from its page and extract it into a dedicated folder.
-update-error-protected = Aurora cannot replace itself here: this folder belongs to a sandboxed package (Flatpak, Snap, AppImage) or your account cannot write to it. Update it the way it was installed, or download the new version from its page.
-update-packaged = Your package manager installs Aurora’s updates: update Aurora through it.
-update-packaged-settings = Your package manager installs Aurora’s updates. Aurora only tells you when you need an update to log in.
-update-error-drive-root = Aurora cannot update itself in a folder at the root of a drive, like E:\Aurora Viewer. Move the folder one level down, for example to E:\Games\Aurora Viewer, start Aurora from there, then update.
-update-error-unsupported-macos = On macOS, a new version is installed by hand. Download it from its page, then replace Aurora Viewer in your Applications folder with the new one.
+update-error-protected = TT+ cannot replace itself here: this folder belongs to a sandboxed package (Flatpak, Snap, AppImage) or your account cannot write to it. Update it the way it was installed, or download the new version from its page.
+update-packaged = Your package manager installs TT+’s updates: update TT+ through it.
+update-packaged-settings = Your package manager installs TT+’s updates. TT+ only tells you when you need an update to log in.
+update-error-drive-root = TT+ cannot update itself in a folder at the root of a drive, like E:\TT+. Move the folder one level down, for example to E:\Games\TT+, start TT+ from there, then update.
+update-error-unsupported-macos = On macOS, a new version is installed by hand. Download it from its page, then replace TT+ in your Applications folder with the new one.
 update-error-startup = The update helper could not start. The current installation is preserved.
 update-rollback = The new version did not start correctly. The previous installation was restored.
 update-rollback-install = Could not install the new version. The previous installation was kept.
@@ -10911,7 +10954,7 @@ update-channel-help = Beta brings the changes a few days before the stable versi
 update-channel-stable = Stable
 update-channel-beta = Beta (built twice a day)
 update-interval = Check for new versions
-update-interval-help = After the check at launch, Aurora checks again at this interval while it is running. Aurora shows a notification when a new version is available. Nothing installs without your approval.
+update-interval-help = After the check at launch, TT+ checks again at this interval while it is running. TT+ shows a notification when a new version is available. Nothing installs without your approval.
 update-interval-10-minutes = Every 10 minutes
 update-interval-30-minutes = Every 30 minutes
 update-interval-1-hour = Every hour
@@ -10922,7 +10965,7 @@ update-beta-build = Built on { $date }, #{ $number }
 bug-compose-heading = 1. Prepare the report
 bug-send-heading = 2. Choose how to send
 bug-browser-help = Your browser will open the completed report. Review and publish it on GitHub. A GitHub account is required.
-bug-direct-help = Aurora will publish the report when you click Send. Connect your GitHub account below first.
+bug-direct-help = TT+ will publish the report when you click Send. Connect your GitHub account below first.
 bug-required-help = To continue, fill in a title and “What happened?” in Description.
 bug-other-actions = More actions
 bug-unavailable = Unavailable
@@ -11647,7 +11690,7 @@ ui-chat-menu-activate-group = Activate group
 ui-options-snap-windows = Snap windows
 ui-options-snap-windows-help = Hold Alt while moving a window to snap it to another window, a bar or a screen edge. Without Alt, moving creates no attachment. Attached windows move together; Alt detaches the window you drag and lets you attach it elsewhere. Resizing snaps automatically; Alt disables snapping during a resize.
 ui-options-display-recovery = Recover window placement when displays change
-ui-options-display-recovery-help = Restore the viewer and detached windows to their saved displays, adjusting positions for changes in display scaling. If a display is disconnected or a title bar would be off-screen, Aurora moves the window to a reachable display.
+ui-options-display-recovery-help = Restore the viewer and detached windows to their saved displays, adjusting positions for changes in display scaling. If a display is disconnected or a title bar would be off-screen, TT+ moves the window to a reachable display.
 ui-options-windows-stop-at-edges = Windows stop at the screen edges
 ui-options-windows-stop-at-edges-help = Checked, a window stays whole on the screen on that side. Unchecked, it can be moved past that edge; a part of its title bar always stays on the screen to bring it back. A window never goes above the top of the screen.
 ui-title-buttons-collapse = Collapse, or compact view
@@ -11693,18 +11736,18 @@ ui-texture-picker-uuid = UUID
 build-ui-tools-owner-group = group
 build-ui-tools-owner-others = others
 build-ui-tools-owner-public = public
-ui-options-aurora = Aurora
-ui-options-aurora-intro = What Aurora does differently from the Legacy Viewer. Each redrawn element can go back to its Legacy version if you prefer it.
+ui-options-aurora = TT+
+ui-options-aurora-intro = What TT+ does differently from the Legacy Viewer. Each redrawn element can go back to its Legacy version if you prefer it.
 ui-options-aurora-all-firestorm = All in Legacy version
-ui-options-aurora-all-aurora = All in Aurora version
+ui-options-aurora-all-aurora = All in TT+ version
 ui-options-aurora-appearance = Appearance
 ui-options-aurora-conversations = Conversations
-ui-options-aurora-conversations-help = Aurora: the messages grouped by author beside the list of conversations; Compact: one row per message; Bubbles; or lines of text like the Legacy Viewer.
+ui-options-aurora-conversations-help = TT+: the messages grouped by author beside the list of conversations; Compact: one row per message; Bubbles; or lines of text like the Legacy Viewer.
 ui-options-aurora-chat-lines = Nearby chat lines
 ui-options-aurora-chat-lines-help = Above the chat bar, nearby chat appears as cards grouped by sender, with each sender’s image, or as one line of text per message, as in the Legacy Viewer.
 ui-options-aurora-chat-lines-cards = Cards
 ui-options-aurora-chat-lines-classic = Lines (Legacy)
-ui-options-aurora-workspace = Aurora
+ui-options-aurora-workspace = TT+
 ui-options-aurora-compact = Compact
 ui-options-aurora-bubbles = Bubbles
 ui-options-aurora-lines = Lines (Legacy)
@@ -11737,8 +11780,8 @@ ui-options-aurora-places-help = A list with a preview that widens into a rail of
 ui-options-aurora-places-aurora = List and preview
 ui-options-aurora-places-classic = Tabs (Legacy)
 ui-options-aurora-destinations = Destinations
-ui-options-aurora-destinations-help = Aurora’s window lists the guide’s places with filters, a preview and actions; Legacy shows the guide’s web page. A grid whose guide is only a web page shows that page in both; on a grid without a guide the button stays dimmed.
-ui-options-aurora-destinations-aurora = Aurora
+ui-options-aurora-destinations-help = TT+’s window lists the guide’s places with filters, a preview and actions; Legacy shows the guide’s web page. A grid whose guide is only a web page shows that page in both; on a grid without a guide the button stays dimmed.
+ui-options-aurora-destinations-aurora = TT+
 ui-options-aurora-destinations-classic = Web page (Legacy)
 ui-options-aurora-people = People
 ui-options-aurora-people-help = Rows with an image, badges and range, or a table with columns like the Legacy Viewer’s radar.
@@ -11746,7 +11789,7 @@ ui-options-aurora-people-rows = Rich rows
 ui-options-aurora-people-table = Table (Legacy)
 ui-options-aurora-profiles = Profiles
 ui-options-aurora-profiles-help = A header with an image, badges and actions, with content in cards, or Legacy Viewer-style windows with tabs such as Second Life, Feed and Favorites. Both styles apply to avatars and groups.
-ui-options-aurora-profiles-aurora = Aurora
+ui-options-aurora-profiles-aurora = TT+
 ui-options-aurora-profiles-classic = Classic window (Legacy)
 ui-options-aurora-profiles-rights = Friendship rights
 ui-options-aurora-profiles-rights-help = On a friend’s profile, the Permissions line of Info: the permissions you grant them, then the ones they grant you. Hidden, they stay in the Contacts window.
@@ -11758,11 +11801,11 @@ ui-options-aurora-vf-controls-help = The lens rings, the focus choices and the c
 ui-options-aurora-vf-controls-always = Always
 ui-options-aurora-vf-controls-hover = On hover
 ui-options-aurora-vf-controls-hidden = Hidden
-ui-options-aurora-photo-panel = Aurora panel
+ui-options-aurora-photo-panel = TT+ panel
 ui-options-aurora-photo-classic = Classic window (Legacy)
 ui-options-aurora-about-land = About Land
 ui-options-aurora-about-land-help = An overview and settings grouped by what you want to do, or nine tabs like the Legacy Viewer’s.
-ui-options-aurora-about-land-aurora = Aurora
+ui-options-aurora-about-land-aurora = TT+
 ui-options-aurora-about-land-classic = Classic window (Legacy)
 ui-options-aurora-search-help = One field, type chips and details beside the results, or seven tabs like the Legacy Viewer’s.
 ui-options-aurora-search-classic = Tabs (Legacy)
@@ -11773,7 +11816,7 @@ ui-options-aurora-outfit-gallery-help = Appearance’s gallery as a showcase, wi
 ui-options-aurora-outfit-gallery-aurora = Showcase
 ui-options-aurora-outfit-gallery-classic = Tiles (Legacy)
 ui-options-aurora-build = Build tools
-ui-options-aurora-build-help = Aurora’s adjustable workspace, or a Legacy Viewer-style tool strip with General, Object, Features, Texture and Content tabs.
+ui-options-aurora-build-help = TT+’s adjustable workspace, or a Legacy Viewer-style tool strip with General, Object, Features, Texture and Content tabs.
 build-legacy-object = Object
 build-legacy-texture = Texture
 build-legacy-ruler = Ruler
@@ -11788,14 +11831,14 @@ build-legacy-link = Link
 build-legacy-unlink = Unlink
 ui-options-aurora-pay-window = Pay window
 ui-options-aurora-pay-window-help = Paying residents, groups and objects.
-ui-options-aurora-pay-aurora = Aurora
+ui-options-aurora-pay-aurora = TT+
 ui-options-aurora-pay-classic = Classic window (Legacy)
 ui-options-aurora-pay-contactless = Contactless payment
-ui-options-aurora-pay-contactless-help = In the Aurora window, pay by holding the click on your card until the terminal’s four lights are on, or with the Pay button, which holds it for you. Letting go sooner cancels. Off: the Pay button pays at the click.
+ui-options-aurora-pay-contactless-help = In the TT+ window, pay by holding the click on your card until the terminal’s four lights are on, or with the Pay button, which holds it for you. Letting go sooner cancels. Off: the Pay button pays at the click.
 ui-options-aurora-money-tracker-help = The L$ received and paid during the session.
 ui-options-aurora-controls = Camera and movement controls
 ui-options-aurora-controls-help = The Camera and Movement windows.
-ui-options-aurora-controls-aurora = Aurora
+ui-options-aurora-controls-aurora = TT+
 ui-options-aurora-controls-classic = Classic windows (Legacy)
 ui-options-aurora-controls-compact = Compact camera controls
 ui-options-aurora-controls-compact-help = The Controls window opens in compact mode on the Camera tab, with joysticks, zoom and roll. Its title bar button switches between compact and full and updates this setting. With Classic windows, the camera opens in a small Legacy Viewer-style window.
@@ -11810,17 +11853,17 @@ ui-options-aurora-rez-effect-help = An object or avatar appearing while you watc
 ui-options-aurora-rez-effect-aurora = Effect
 ui-options-aurora-rez-effect-classic = Gray (Legacy)
 ui-options-aurora-hover-tips = Hover tips
-ui-options-aurora-hover-tips-help = Aurora: a bubble, a card or a readout with icons and labels (choose its form in Preferences › Interface). Legacy: text with an “i” button, as in the Legacy Viewer.
+ui-options-aurora-hover-tips-help = TT+: a bubble, a card or a readout with icons and labels (choose its form in Preferences › Interface). Legacy: text with an “i” button, as in the Legacy Viewer.
 ui-options-aurora-hover-tips-legacy = Text (Legacy)
-ui-options-aurora-bridge = Aurora bridge
+ui-options-aurora-bridge = TT+ bridge
 ui-options-aurora-building = Building
 ui-options-aurora-move-hologram = Hologram while moving
 ui-options-aurora-move-hologram-help = While the move handles drag an object: Moving object draws it as a hologram until you let go; Where it started leaves a hologram at its starting place.
 ui-options-aurora-move-hologram-off = Off
 ui-options-aurora-move-hologram-moving = Moving object
 ui-options-aurora-move-hologram-start = Where it started
-ui-options-aurora-use-bridge = Use the Aurora bridge
-ui-options-aurora-use-bridge-help = Aurora makes and wears a small scripted attachment for Movelock, avatar heights in the radar, script and object information and pose requests. When you disable the bridge, Aurora stops making and wearing it and detaches it if you are wearing it. These features are then unavailable.
+ui-options-aurora-use-bridge = Use the TT+ bridge
+ui-options-aurora-use-bridge-help = TT+ makes and wears a small scripted attachment for Movelock, avatar heights in the radar, script and object information and pose requests. When you disable the bridge, TT+ stops making and wearing it and detaches it if you are wearing it. These features are then unavailable.
 ui-options-aurora-gaze = Gaze
 ui-options-aurora-aim = Where your gaze goes
 ui-options-aurora-aim-help = Your avatar looks at the exact point under the cursor, or turns its head toward the cursor’s side, as in the Legacy Viewer.
@@ -11833,24 +11876,24 @@ ui-options-aurora-own-motion-help = Your avatar moves as soon as you press a key
 ui-options-aurora-own-motion-instant = Instant
 ui-options-aurora-own-motion-server = Server (Legacy)
 ui-options-aurora-animations = Animations
-ui-options-aurora-ground-feet = Use Aurora foot placement
+ui-options-aurora-ground-feet = Use TT+ foot placement
 ui-options-aurora-ground-feet-moving = Also while moving
 ui-options-aurora-ground-feet-moving-help = Extend foot correction to walking, running and crouch-walking. When off, correction fades out during movement and resumes at rest.
 ui-options-aurora-ground-feet-height = Maximum foot adjustment
 ui-options-aurora-ground-feet-avatars = Maximum other avatars
 ui-options-aurora-ground-feet-avatars-help = Apply leg correction to the nearest avatars in view. Your own avatar does not count toward this limit. 0 disables leg correction for other avatars. Default is 5.
 ui-options-aurora-ground-feet-height-help = Maximum vertical movement of each foot relative to the animation. A larger value reaches more distant supports. Default is 0.4 m. The maximum is 1 m.
-ui-options-aurora-ground-feet-help = Replace Legacy Viewer-style foot placement with Aurora’s adaptation to slopes and individual steps. Foot lifts and high-priority poses keep control. When off, native standing, crouching and recovery animations use the standard behavior. The two corrections never accumulate.
+ui-options-aurora-ground-feet-help = Replace Legacy Viewer-style foot placement with TT+’s adaptation to slopes and individual steps. Foot lifts and high-priority poses keep control. When off, native standing, crouching and recovery animations use the standard behavior. The two corrections never accumulate.
 ui-options-aurora-ground-sit = Dynamic ground sit
-ui-options-aurora-ground-sit-help = Aurora only. Custom ground-sit animations are made for one body size and flat ground, so avatars float above the ground or sink into it. Brings the body down until its first contact (seat, knee or foot) touches the ground, in every phase of the animation, then bends a leg still floating over a slope (or sinking into one) to it. Squats and crouches on the feet keep foot placement when it is on. Applies to your avatar and to the nearest other avatars (Maximum other avatars, under Feet). Only Aurora users see it; Automatic ground sit height (Hover height window) sends your own sit's height so everyone does. Off by default.
+ui-options-aurora-ground-sit-help = TT+ only. Custom ground-sit animations are made for one body size and flat ground, so avatars float above the ground or sink into it. Brings the body down until its first contact (seat, knee or foot) touches the ground, in every phase of the animation, then bends a leg still floating over a slope (or sinking into one) to it. Squats and crouches on the feet keep foot placement when it is on. Applies to your avatar and to the nearest other avatars (Maximum other avatars, under Feet). Only TT+ users see it; Automatic ground sit height (Hover height window) sends your own sit's height so everyone does. Off by default.
 ui-options-aurora-ground-sit-experimental = Fit hands, knees and back (experimental)
-ui-options-aurora-ground-sit-experimental-help = Aurora only, experimental. On top of Dynamic ground sit: hands resting on the ground reach it, a raised knee straightens to bring its foot down, and a lying back bends to the slope. Some poses still look wrong with it; only upright and lying-on-the-back poses are fitted. Off by default.
+ui-options-aurora-ground-sit-experimental-help = TT+ only, experimental. On top of Dynamic ground sit: hands resting on the ground reach it, a raised knee straightens to bring its foot down, and a lying back bends to the slope. Some poses still look wrong with it; only upright and lying-on-the-back poses are fitted. Off by default.
 ui-options-aurora-ground-sit-height = Maximum adjustment
 ui-options-aurora-ground-sit-height-help = Largest vertical correction of a ground sit, up or down, for Dynamic ground sit and Automatic ground sit height. Default: 0.25 m; maximum: 0.5 m.
 ui-options-aurora-animation-clock = Animation timing
 ui-options-aurora-animation-clock-experimental = Experimental: synchronized playback is still being validated on the grid for avatars and Animesh. Legacy remains the default.
 ui-options-aurora-clouds = Clouds
-ui-options-aurora-clouds-help = Aurora draws the clouds as a volume at real cloud heights, lit by the sky’s sun and shaped by its cloud settings: heaps, sheets and shadowed bases instead of a flat layer like the Legacy Viewer’s. They stay in the sky and cannot be reached. Requires a recent graphics card.
+ui-options-aurora-clouds-help = TT+ draws the clouds as a volume at real cloud heights, lit by the sky’s sun and shaped by its cloud settings: heaps, sheets and shadowed bases instead of a flat layer like the Legacy Viewer’s. They stay in the sky and cannot be reached. Requires a recent graphics card.
 ui-options-aurora-clouds-experimental = Experimental: Legacy Viewer-style flat clouds stay the default until volumetric clouds have been tested on more graphics cards.
 ui-options-aurora-clouds-volumetric = Volumetric
 ui-options-aurora-clouds-flat = Flat layer
@@ -11892,7 +11935,7 @@ ui-options-chat-logs-nearby-help = Also writes the nearby chat to this account�
 ui-options-chat-logs-show = Show history on opening
 ui-options-chat-logs-show-help = When a conversation opens, the end of its file is shown grayed above the new messages.
 ui-options-chat-service-history = Chat Service history
-ui-options-chat-service-history-help = The grid keeps the history of your private conversations. This option chooses whether Aurora downloads it, keeps a copy with your chat history on this computer (only while IMs are saved) and shows it in the conversations. Disabling it deletes nothing from the grid. Read at login: a change applies from the next login.
+ui-options-chat-service-history-help = The grid keeps the history of your private conversations. This option chooses whether TT+ downloads it, keeps a copy with your chat history on this computer (only while IMs are saved) and shows it in the conversations. Disabling it deletes nothing from the grid. Read at login: a change applies from the next login.
 chat-service-delete-failed = Could not safely delete some local chat history. It stays hidden until you successfully delete it using “Delete chat history…”.
 chat-service-teleport-request-sent = { "Teleport request sent to " }{ $name }
 chat-service-inventory-offer-sent = { "Inventory " }{ $item }{ " offered to " }{ $name }
@@ -11905,12 +11948,12 @@ ui-options-open-on-offline = Open conversations when offline messages arrive
 ui-options-open-on-offline-help = Opens the conversations window when IMs or invitations sent while you were away arrive at login.
 ui-options-chat-logs-dated = Dated files
 ui-options-chat-logs-dated-help = One file per month for each conversation (name-2026-10) and one per day for the nearby chat (chat-2026-10-12), instead of a single growing file.
-ui-options-chat-logs-dated-shared = While sharing, Aurora adds to the files the Legacy Viewer reads, dated or not. Dated files applies to Aurora’s own folder only.
+ui-options-chat-logs-dated-shared = While sharing, TT+ adds to the files the Legacy Viewer reads, dated or not. Dated files applies to TT+’s own folder only.
 ui-options-chat-logs-note = These files are plain text, readable by anyone who can use this computer. They stay on this machine, apart for each account and each grid, and are never attached to a bug report.
 ui-options-chat-logs-open = Open folder
 ui-options-chat-logs-folder-help = This account’s files are moved to the new folder.
 ui-options-chat-logs-legacy-sharing = Sharing { $folder } with the Legacy Viewer
-ui-options-chat-logs-legacy-append-only = Both First Last.txt and first_last.txt are recognized. Aurora adds new lines to the existing files and never rewrites or renames them.
+ui-options-chat-logs-legacy-append-only = Both First Last.txt and first_last.txt are recognized. TT+ adds new lines to the existing files and never rewrites or renames them.
 ui-options-chat-logs-legacy-found = { $count ->
     [one] Found existing chat history in { $folder } ({ $count } file). Share it with the Legacy Viewer?
    *[other] Found existing chat history in { $folder } ({ $count } files). Share it with the Legacy Viewer?
@@ -11927,7 +11970,7 @@ ui-options-chat-logs-move-failed = Could not move the files: the previous folder
 ui-options-chat-logs-change-failed = Could not change the folder: the previous folder is kept.
 ui-options-chat-logs-erase = Delete chat history…
 ui-options-chat-logs-erase-title = Delete this account’s chat history?
-ui-options-chat-logs-erase-text = Every conversation file for this account on this grid will be deleted from this computer: IMs, group chats, conferences and nearby chat. This cannot be undone. Other accounts are unaffected. The grid keeps its copy of your IM conversations. Aurora stops showing messages from that copy that were sent before you deleted your chat history.
+ui-options-chat-logs-erase-text = Every conversation file for this account on this grid will be deleted from this computer: IMs, group chats, conferences and nearby chat. This cannot be undone. Other accounts are unaffected. The grid keeps its copy of your IM conversations. TT+ stops showing messages from that copy that were sent before you deleted your chat history.
 ui-options-chat-logs-erase-confirm = Delete
 ui-options-chat-logs-no-account = Log in to see this account’s folder.
 ui-options-chat-logs-erased = { $count ->
@@ -11955,7 +11998,7 @@ ui-options-chat-logs-import-files = { $count ->
     [one] { $count } conversation file
    *[other] { $count } conversation files
     }
-ui-options-chat-logs-import-same = Aurora already uses this folder: there is nothing to import.
+ui-options-chat-logs-import-same = TT+ already uses this folder: there is nothing to import.
 ui-options-chat-logs-import-empty = No conversation files in this folder.
 ui-options-chat-logs-import-choose = Choose a folder…
 ui-options-chat-logs-import-confirm = Import
@@ -11997,14 +12040,14 @@ ui-history-messages = { $count ->
    *[other] { $count } messages
     }
 ui-history-find-end = end of the history
-demo-chatlog-line-1 = Hi! Have you seen the new Aurora release?
+demo-chatlog-line-1 = Hi! Have you seen the new TT+ release?
 demo-chatlog-line-2 = Not yet, I’m logging in tonight.
 demo-chatlog-line-3 = The notes are here: https://example.invalid/notes
 demo-chatlog-line-4 = Shall we talk about it tomorrow?
-demo-chatlog-line-5 = Aurora plaza looks great at night.
+demo-chatlog-line-5 = TT+ plaza looks great at night.
 demo-chatlog-line-6 = Yes! Going back as soon as I can 🌌
 demo-chatlog-system = Your contact is online.
-demo-chatlog-new = I’m back! Meet you at Aurora plaza?
+demo-chatlog-new = I’m back! Meet you at TT+ plaza?
 demo-chatlog-offline-1 = Are you there?
 demo-chatlog-offline-2 = Leaving you a message for later.
 demo-chatlog-offline-3 = Ping me when you log in 🙂
@@ -13835,7 +13878,7 @@ buy-land-can-not-change = May not be joined or subdivided.
 buy-land-covenant-section = Estate covenant
 buy-land-must-agree = You must agree to the estate covenant:
 buy-land-agree-covenant = I agree to the covenant defined above.
-buy-land-cannot-close = You cannot close the “Buy land” window until Aurora Viewer estimates the cost of the purchase.
+buy-land-cannot-close = You cannot close the “Buy land” window until TT+ estimates the cost of the purchase.
 buy-land-nothing-selected = Cannot buy land: no parcel selected.
 buy-land-across-regions = Cannot buy land because the selection spans multiple regions. Select a smaller area and try again.
 buy-land-only-officer = Cannot buy land for the group: you do not have permission to buy land for your active group.
@@ -14040,7 +14083,7 @@ shape-discard = Discard
 shape-no-results = No matching shape controls.
 shape-edit-worn = Edit worn shape
 shape-help = Change your shape, preview the result and save it to inventory.
-shape-demo-name = Aurora Shape
+shape-demo-name = TT+ Shape
 shape-preview-loading = Preparing preview…
 shape-reset = Revert changes
 shape-param-1-label = Brow size
@@ -14332,7 +14375,7 @@ physics-close-title = Unsaved physics
 physics-other-editor = Save or discard the changes of the open editor first.
 physics-new-name = New Physics
 physics-creating = Creating a physics layer…
-physics-demo-name = Aurora Physics
+physics-demo-name = TT+ Physics
 
 # Compact texture and material library
 texture-library-title = Library
@@ -14400,7 +14443,7 @@ texture-library-demo-linen = Natural linen
 texture-library-demo-sources = Demo materials
 texture-library-folder-error = Could not load some folders.
 texture-library-manage = Organize in inventory
-texture-library-content-hint = Folder names are conventions: every supported type can be stored anywhere in Aurora Library.
+texture-library-content-hint = Folder names are conventions: every supported type can be stored anywhere in TT+ Library.
 texture-library-demo-polished = Polished
 
 texture-library-click-hint = Click to apply to the faces selected in Edit mode.
@@ -14513,8 +14556,8 @@ movement-animation-error = Could not prepare the swimming animation.
 movelock-options = Movelock options
 movelock-help = Choose how to hold your position when you stop. Movement releases the hold, which resumes automatically afterwards.
 movelock-mode = Lock method
-movelock-mode-bridge = Aurora bridge (classic method)
-movelock-mode-sit = Native sitting, with Aurora’s integrated AO
+movelock-mode-bridge = TT+ bridge (classic method)
+movelock-mode-sit = Native sitting, with TT+’s integrated AO
 movelock-bridge-help = The bridge holds your position against pushes. Sitting pauses the hold. This is the default method.
 movelock-sit-waiting = Native lock enabled · preparing standing animations
 movelock-sit-moving = Native lock enabled · moving freely
@@ -14523,13 +14566,13 @@ movelock-sit-suspended = Native lock paused · waiting for region arrival
 movelock-sit-water = Native lock paused · swimming or water walking
 movelock-sit-airborne = Native lock paused · jumping, falling or landing
 movelock-sit-travel = Native lock paused · another movement controller is active
-movelock-sit-needs-stand = Aurora’s integrated AO must be active with at least one compatible standing idle animation; otherwise, the classic system will be used instead.
+movelock-sit-needs-stand = TT+’s integrated AO must be active with at least one compatible standing idle animation; otherwise, the classic system will be used instead.
 movelock-sit-anchoring = Requesting native lock…
 movelock-sit-anchored = Position held · native sitting, standing AO
 movelock-sit-releasing = Releasing native lock…
 movelock-sit-timeout = Native lock unconfirmed · move or toggle to try again
 bridge-detached = The bridge was detached. Enable Movelock, wear the bridge again or use Repair to resume its functions.
-bridge-disabled = The Aurora bridge is turned off in Preferences › Aurora › Behavior.
+bridge-disabled = The TT+ bridge is turned off in Preferences › TT+ › Behavior.
 movelock-enable = Lock my position
 movelock-on = Movelock enabled
 movelock-off = Movelock disabled
@@ -14546,8 +14589,8 @@ movelock-short-anchored = Movelock active
 movelock-short-releasing = Releasing…
 movelock-short-timeout = Unconfirmed
 movelock-shortcut = Shortcut: { $shortcut }
-bridge-preparing = Preparing Aurora bridge…
-bridge-repair = Repair Aurora bridge
+bridge-preparing = Preparing TT+ bridge…
+bridge-repair = Repair TT+ bridge
 bridge-timeout = The bridge did not respond. Try repairing it.
 bridge-timeout-stage = The bridge timed out during this step: { $stage } Try repairing it.
 bridge-starting = Waiting for the bridge script to start…
@@ -14566,8 +14609,8 @@ bridge-stage-compile = Compiling the bridge script.
 bridge-library-missing = The library object needed to create the bridge is unavailable.
 bridge-inventory-failed = The bridge could not be created in your inventory. Try again.
 bridge-script-failed = The bridge script could not be installed or compiled. Try repairing it.
-bridge-reinstalling = The Aurora bridge stopped responding. Reinstalling it…
-bridge-stopped = The Aurora bridge keeps stopping. Try repairing it later.
+bridge-reinstalling = The TT+ bridge stopped responding. Reinstalling it…
+bridge-stopped = The TT+ bridge keeps stopping. Try repairing it later.
 bridge-url-unavailable = The region cannot provide a connection to the bridge yet.
 bridge-request-failed = The bridge did not confirm the command. Retrying.
 bridge-request-timeout = The bridge did not respond in time. Retrying.
@@ -14583,14 +14626,14 @@ ao-movement-help = Movement aids are configured independently of the AO’s othe
 movement-pass-enable = Obstacle passage
 
 # Authenticated read-only Aurora bridge queries.
-radar-opt-bridge = Correct missing altitudes with the Aurora bridge
-bridge-script-info-loading = Retrieving script information through the Aurora bridge…
+radar-opt-bridge = Correct missing altitudes with the TT+ bridge
+bridge-script-info-loading = Retrieving script information through the TT+ bridge…
 bridge-script-info-region = Script information is only available for an object in your current region.
 bridge-script-info-missing = The object is no longer available or is outside the bridge's range.
 bridge-script-info-result = Script info for “{ $name }”: { $running }/{ $total } running scripts; { $memory } KiB allocated memory; { $time } ms CPU. { $pathfinding }
 bridge-script-info-pathfinding = Pathfinding CPU: { $time } ms.
 bridge-script-info-failed = Script information unavailable: { $reason }
-bridge-object-info-loading = Retrieving object information through the Aurora bridge…
+bridge-object-info-loading = Retrieving object information through the TT+ bridge…
 bridge-object-info-region = Object information is only available for an object in your current region.
 bridge-object-info-failed = Object information unavailable: { $reason }
 bridge-object-info-group-owned = Group-owned
@@ -14630,7 +14673,7 @@ ao-duplicate-native = { $count ->
     [one] Another #Aurora/{ $folder } folder contains { $count } set. Merge it into the active AO folder?
    *[other] Another #Aurora/{ $folder } folder contains { $count } sets. Merge it into the active AO folder?
     }
-ao-native-already-exists = A native Aurora AO folder already exists. Choose it in the AO window instead of migrating again.
+ao-native-already-exists = A native TT+ AO folder already exists. Choose it in the AO window instead of migrating again.
 
 # Guided AO editor
 ao-combine-title = Combine animations
@@ -14649,8 +14692,8 @@ build-linked-next = Next linked prim
 build-linked-previous = Previous linked prim
 picker-inventory-tab = Inventory
 picker-local-tab = Local
-picker-aurora-tab = Aurora Library
-picker-empty-library = No items in Aurora Library yet.
+picker-aurora-tab = TT+ Library
+picker-empty-library = No items in TT+ Library yet.
 
 build-link-pending = Link request sent. Waiting for the server…
 build-link-unconfirmed = The server did not confirm linking.
@@ -14767,11 +14810,11 @@ poser-kind-consent = With their consent
 poser-edited-count = { $count } edited
 poser-nearby-section = Nearby avatars · with their consent
 poser-nearby-none = No avatar nearby
-poser-bridge-needed = Requests go through the Aurora bridge: wear it to ask.
-poser-bridge-disabled = Requests go through the Aurora bridge. The bridge is disabled in Preferences › Aurora › Behavior.
-poser-bridge-starting = The Aurora bridge is starting: you can ask in a few seconds.
-poser-bridge-silent = The Aurora bridge is worn, but its request script does not answer.
-poser-bridge-failed = The Aurora bridge is not working: requests cannot be sent.
+poser-bridge-needed = Requests go through the TT+ bridge: wear it to ask.
+poser-bridge-disabled = Requests go through the TT+ bridge. The bridge is disabled in Preferences › TT+ › Behavior.
+poser-bridge-starting = The TT+ bridge is starting: you can ask in a few seconds.
+poser-bridge-silent = The TT+ bridge is worn, but its request script does not answer.
+poser-bridge-failed = The TT+ bridge is not working: requests cannot be sent.
 poser-distance = { $distance } m
 poser-side = Side
 poser-side-left = Left
@@ -14933,7 +14976,7 @@ poser-sensitivity-hint = Adjust drag sensitivity for the trackball and the move,
 poser-fine-adjustment = Hold Shift while dragging for 10× finer rotation. Numeric rotation adjusts in 0.01° steps; position adjusts in 1 mm steps.
 poser-unlock-pelvis = Unlock pelvis in .bvh
 poser-overwrite = Ask before overwriting a pose
-poser-file-filter = Aurora or Legacy Viewer pose, native animation or BVH
+poser-file-filter = TT+ or Legacy Viewer pose, native animation or BVH
 poser-import-legacy = Import Legacy Viewer or Alchemy poses…
 poser-import-legacy-title = Folder of Legacy Viewer or Alchemy poses
 poser-legacy-invalid = This file is not a Legacy Viewer or Alchemy pose.
@@ -14943,7 +14986,7 @@ poser-saved-with-bvh = Pose saved to { $path }, and the .bvh to { $bvh }.
 poser-export-shown = The joints you changed now show what the export holds: your changes, without the animation that was playing.
 poser-lock-needs-export = Also .bvh is on: a joint can be locked once every joint its lock bends shows what the export holds. Turn these first: { $joints }.
 poser-save-as = Save as…
-poser-pose-filter = Aurora pose
+poser-pose-filter = TT+ pose
 poser-format-limits = The local pose format retains scales and collision volumes. Native animations and BVH do not contain scale tracks; BVH also omits collision volumes. Upload always opens the normal preview and fee confirmation.
 poser-body = Body
 poser-face = Face
@@ -15157,9 +15200,9 @@ anim-edit-auto-key-retime-limit = The retimed keyframes exceed the 60-second ani
 anim-edit-seconds-short = s
 anim-edit-open-project = Open editor project
 anim-edit-save-project = Save editor project
-anim-edit-project-filter = Aurora animation project
+anim-edit-project-filter = TT+ animation project
 anim-edit-upload = Prepare upload
-anim-edit-upload-hint = Opens Aurora’s upload inspector. Review the animation and any fee there before uploading.
+anim-edit-upload-hint = Opens TT+’s upload inspector. Review the animation and any fee there before uploading.
 anim-edit-import-hint = Open the ordinary import preview. Upload and payment remain separate actions in that window.
 anim-edit-file-filter = Second Life animation (.anim)
 anim-edit-bvh-filter = BVH motion capture (.bvh)
@@ -15642,7 +15685,7 @@ livemesh-shape-applied = Shape applied to the selected skeleton.
 livemesh-shape-tooltip = Check the worn shape’s Modify permissions and create a new rigged reference body in Blender or Maya.
 blender-shape-missing = The worn shape and its inventory permissions must be loaded first.
 blender-shape-no-modify = This shape cannot be modified in Second Life. Transfer is unavailable.
-livemesh-shape-connect = Connect the Aurora plugin in Blender or Maya first.
+livemesh-shape-connect = Connect the TT+ plugin in Blender or Maya first.
 livemesh-shape-update-plugin = Update the Blender plugin to 0.9.0 or later, or the Maya plugin to 0.3.0 or later, then reconnect it.
 blender-shape-sending = Transferring shape…
 blender-shape-changed = The worn shape or its Modify permissions changed. Transfer canceled.
@@ -15688,7 +15731,7 @@ blender-live-package-extension = Blender 4.2+ (extension)
 blender-live-package-legacy = Blender 2.93 to 4.1 (classic add-on)
 blender-live-addon-saved = Plugin saved. Install this ZIP in Blender’s preferences.
 blender-live-addon-error = Could not save the plugin: { $error }
-blender-live-maya-instructions = Save the ZIP and extract it, then drag install.mel into a Maya viewport. Open LiveMesh from the Aurora shelf, add your meshes and click Connect.
+blender-live-maya-instructions = Save the ZIP and extract it, then drag install.mel into a Maya viewport. Open LiveMesh from the TT+ shelf, add your meshes and click Connect.
 blender-live-save-maya = Save Maya plugin…
 blender-live-maya-saved = Plugin saved. Extract the ZIP and drag install.mel into a Maya viewport.
 blender-live-invalid-size = The LiveMesh snapshot exceeds its transfer or decoded size limit.
@@ -15706,7 +15749,7 @@ blender-live-invalid-weights = Unweighted vertex, invalid normal or invalid join
 blender-live-invalid-revision = Revisions must increase within a connection.
 blender-live-port = Port
 livemesh-plugin-connected = Plugin connected
-livemesh-token-refused = A program tried to connect without this preview’s key. Only the Aurora plugin in Blender or Maya can connect.
+livemesh-token-refused = A program tried to connect without this preview’s key. Only the TT+ plugin in Blender or Maya can connect.
 livemesh-waiting-plugin = Waiting for Blender or Maya…
 blender-live-stopped = Preview disabled
 blender-live-start = Enable preview
@@ -15722,7 +15765,7 @@ blender-live-counts =
     }
 blender-live-error = Preview: { $error }
 blender-live-no-avatar = Your avatar is temporarily unavailable. Send again after it appears.
-blender-live-instructions = In Blender, install Aurora LiveMesh, select your meshes, then open Sidebar › Aurora › Connect to Aurora.
+blender-live-instructions = In Blender, install TT+ LiveMesh, select your meshes, then open Sidebar › TT+ › Connect to TT+.
 blender-object-world = Local object in the world
 blender-object-detached = Not rezzed or attached
 blender-object-attached = Attached locally: { $point }
@@ -15796,7 +15839,7 @@ blender-live-tag-rigged = Rigged
 blender-live-where = Where
 blender-live-size-note = Size multiplies what the plugin sends, so later edits in Blender or Maya keep it.
 livemesh-shape-section = Your shape in Blender or Maya
-blender-live-plugins-help = Aurora installs the matching plugin in each Blender, keeps a backup of the previous one and never installs an older version.
+blender-live-plugins-help = TT+ installs the matching plugin in each Blender, keeps a backup of the previous one and never installs an older version.
 blender-live-ago-seconds = { $count } s
 blender-live-ago-minutes = { $count } min
 blender-live-ago-hours = { $count } h
@@ -15853,7 +15896,7 @@ livemesh-connected-blender = Blender { $version } connected
 livemesh-connected-maya = Maya { $version } connected
 livemesh-summary-changed = Revision { $revision } · changed { $ago } ago
 livemesh-summary-nothing = Nothing sent yet
-livemesh-summary-waiting = Connect from the Aurora panel in Blender or Maya
+livemesh-summary-waiting = Connect from the TT+ panel in Blender or Maya
 livemesh-summary-off = Enable it to see your meshes on you, live
 livemesh-figure-objects = Objects
 livemesh-figure-prims = Prims
@@ -15878,7 +15921,7 @@ livemesh-no-match-filter = No object of this kind: View shows only rigged or onl
 livemesh-empty-off = The preview is off
 livemesh-empty-off-text = Enable it above, then connect from Blender or Maya. Your meshes show on you, live.
 livemesh-empty-waiting = Nothing from the plugin yet
-livemesh-empty-waiting-text = In Blender, select your meshes, then open Sidebar › Aurora › Connect to Aurora. In Maya, open LiveMesh from the Aurora shelf.
+livemesh-empty-waiting-text = In Blender, select your meshes, then open Sidebar › TT+ › Connect to TT+. In Maya, open LiveMesh from the TT+ shelf.
 livemesh-open-setup = Open Setup
 livemesh-hide-object = Hide from the preview
 livemesh-show-object = Show in the preview
@@ -15904,9 +15947,9 @@ livemesh-shape-apply-text = Adapts the skeleton selected in Blender or Maya, and
 livemesh-get-started = Get started
 livemesh-get-started-note = about a minute
 livemesh-step-install = Install the plugin
-livemesh-step-install-text = Aurora finds Blender and installs it for you
+livemesh-step-install-text = TT+ finds Blender and installs it for you
 livemesh-step-connect = Connect from Blender
-livemesh-step-connect-text = Select your meshes, then Sidebar › Aurora › Connect to Aurora
+livemesh-step-connect-text = Select your meshes, then Sidebar › TT+ › Connect to TT+
 livemesh-step-see = See it on you, live
 livemesh-step-see-text = Every edit in Blender shows here within a moment. Only you see it.
 livemesh-blender = Blender
@@ -15916,7 +15959,7 @@ livemesh-maya-included = LiveMesh for Maya { $version }
 livemesh-not-searched = No Blender searched for yet.
 livemesh-up-to-date = Up to date
 livemesh-install-in-blender = Install in Blender
-livemesh-maya-plugin = Aurora LiveMesh for Maya
+livemesh-maya-plugin = TT+ LiveMesh for Maya
 livemesh-save-plugin = Save plugin
 livemesh-save-blender-plugin = Save Blender plugin
 livemesh-port-local = on 127.0.0.1, this computer only
@@ -15968,7 +16011,7 @@ parcel-environment-remove-all = Remove all
 parcel-environment-remove-all-title = Remove every environment saved for a parcel?
 parcel-environment-remove-all-text = The environments you saved for parcels on this grid are removed. Those of your other grids are not touched. This cannot be undone.
 demo-parcel-visibility-pinned = Always-visible neighbor
-demo-parcel-visibility-long = Aurora Observatory and Northern Gardens — Visitor Center and Exhibition Pavilion
+demo-parcel-visibility-long = TT+ Observatory and Northern Gardens — Visitor Center and Exhibition Pavilion
 portal-title = Portals
 portal-drop = Open a portal here
 portal-landmark-unavailable = Could not resolve this landmark’s destination. No portal was opened.
@@ -16293,9 +16336,9 @@ about-copied = Copied
 about-copy-hint = Copy all of the above in English, for a support request or a bug report.
 about-click-to-copy = Copy this value.
 about-build-pill = { $profile } build
-about-third-party-viewer = Aurora Viewer is a third-party viewer, not provided or supported by Linden Lab, the makers of Second Life.
+about-third-party-viewer = TT+ is a third-party viewer, not provided or supported by Linden Lab, the makers of Second Life.
 about-release-notes = Release notes
-about-licence-title = Aurora Viewer’s license
+about-licence-title = TT+’s license
 about-licence-gpl = GNU GPL v3
 about-source-code = Source code
 about-section-viewer = Viewer
@@ -16633,14 +16676,14 @@ import-source-folder-name-help = Name of the inventory folder for { $source }. T
 vr-view = VR view
 vr-unavailable = VR is unavailable. Check that an OpenXR runtime and headset are connected.
 vr-restart-title = Headset connected
-vr-restart-body = Your headset was connected after Aurora started. Aurora sets up VR when it starts: restart it to use VR. It will enter VR on its own once you are back in the world.
-vr-restart-body-set-up = Aurora sets up VR at startup and only after you have used VR. Restart the viewer to use VR. It will enter VR automatically once you are back in the world. Aurora will now load your VR software, such as SteamVR, at every startup. To stop this, disable “Set up VR at startup” in Preferences › Camera › VR.
+vr-restart-body = Your headset was connected after TT+ started. TT+ sets up VR when it starts: restart it to use VR. It will enter VR on its own once you are back in the world.
+vr-restart-body-set-up = TT+ sets up VR at startup and only after you have used VR. Restart the viewer to use VR. It will enter VR automatically once you are back in the world. TT+ will now load your VR software, such as SteamVR, at every startup. To stop this, disable “Set up VR at startup” in Preferences › Camera › VR.
 vr-restart-crashed-title = Restart in VR?
-vr-restart-crashed-body = Aurora started without VR this time, because it closed unexpectedly last time while your VR software was opening the graphics card. Restart to try VR again: “Set up VR at startup” is turned back on, and Aurora enters VR on its own once you are back in the world. If it closes again, the next start opens without VR once more.
+vr-restart-crashed-body = TT+ started without VR this time, because it closed unexpectedly last time while your VR software was opening the graphics card. Restart to try VR again: “Set up VR at startup” is turned back on, and TT+ enters VR on its own once you are back in the world. If it closes again, the next start opens without VR once more.
 vr-restart-confirm = Restart in VR
 ui-options-camera-vr = VR
 ui-options-camera-vr-at-start = Set up VR at startup
-ui-options-camera-vr-at-start-help = The VR button then enters VR at once. Off, Aurora does not load your VR software at startup, and the VR button offers a restart. Applies at the next start.
+ui-options-camera-vr-at-start-help = The VR button then enters VR at once. Off, TT+ does not load your VR software at startup, and the VR button offers a restart. Applies at the next start.
 
 app-vr-leave = Press { $key } to return to desktop mode
 god-mode-entering = Entering god mode, level { $level }
@@ -16675,8 +16718,8 @@ admin-kick-message = An administrator has logged you off.
 admin-freeze-message = You have been frozen. You cannot move or chat. An administrator will contact you via instant message (IM).
 admin-unfreeze-message = You are no longer frozen.
 
-ui-weather-aurora = Aurora Weather
-ui-bars-aurora-weather = Aurora Weather…
+ui-weather-aurora = TT+ Weather
+ui-bars-aurora-weather = TT+ Weather…
 ui-weather-precipitation = Falling
 ui-weather-rain = Rain
 ui-weather-snow = Snow
@@ -16709,13 +16752,13 @@ ui-weather-northern-lights-direction-tip = Compass direction of the aurora (0° 
 ui-weather-northern-lights-height = Height
 ui-weather-northern-lights-height-tip = How high the base of the aurora appears, from low on the horizon to high overhead.
 ui-weather-northern-lights-colours = Colors
-ui-weather-northern-lights-colours-choice-tip = Green throughout, green under violet, under red as in a strong storm, or Aurora's teal under violet
+ui-weather-northern-lights-colours-choice-tip = Green throughout, green under violet, under red as in a strong storm, or TT+'s teal under violet
 ui-weather-northern-lights-green = Green
 ui-weather-northern-lights-violet = Violet
 ui-weather-northern-lights-red = Red
-ui-weather-northern-lights-aurora = Aurora
+ui-weather-northern-lights-aurora = TT+
 ui-weather-window-tip = Rain, snow, wind, thunder and the northern lights, drawn for you only.
-ui-weather-window-help = The weather Aurora draws for you only: what falls and how hard, the wind, thunder and the northern lights. Other people see their own weather.
+ui-weather-window-help = The weather TT+ draws for you only: what falls and how hard, the wind, thunder and the northern lights. Other people see their own weather.
 ui-weather-amount = Amount
 ui-weather-amount-tip = How much falls: a drizzle on the left, a downpour on the right.
 ui-weather-wind = Wind
@@ -16777,7 +16820,7 @@ ui-sea-now-summary = Beaufort { $force } · { $speed } m/s · swell { $swell } m
 ui-sea-shape = Shape
 ui-sea-foam-spray = Foam and spray
 ui-sea-limits = Limits
-ui-sea-water-on = Aurora's own water draws the sea set on this page. The same switch is in Preferences › Graphics.
+ui-sea-water-on = TT+'s own water draws the sea set on this page. The same switch is in Preferences › Graphics.
 ui-sea-water-off = Off: Second Life's water. Turn it on for the sea set on this page and for wet avatars.
 ui-sea-wet-darken = Darkening
 ui-sea-wet-darken-tip = How much darker wet skin and clothes get. 100 % as drawn; to the left lighter, to the right darker
@@ -16933,7 +16976,7 @@ ui-weather-northern-lights-display = Great display
 ui-weather-northern-lights-night = Seen only after sunset.
 ui-weather-clean-up = Clean up
 ui-weather-snow-fill = Fill with snow
-ui-weather-enabled-tip = Aurora Weather on: rain or snow, wind, thunder and the northern lights as set below. Off, none of it is drawn; the settings are kept.
+ui-weather-enabled-tip = TT+ Weather on: rain or snow, wind, thunder and the northern lights as set below. Off, none of it is drawn; the settings are kept.
 ui-weather-now-off = Weather off
 ui-weather-precipitation-on-tip = Rain or snow falls as set below; off, nothing falls and there is no thunder.
 ui-weather-wind-on-tip = The weather’s wind blows the rain and snow and is heard outdoors; off, the air is calm.
@@ -16977,9 +17020,9 @@ toolbar-presets = Presets
 toolbar-interfaces = Interfaces
 toolbar-interfaces-shown = Shown in the Interfaces block
 toolbar-interfaces-hidden = Hidden from the Interfaces block
-toolbar-preset-light = Aurora
-toolbar-preset-old-school = Aurora OldSchool
-toolbar-preset-photographer = Aurora Photographer
+toolbar-preset-light = TT+
+toolbar-preset-old-school = TT+ OldSchool
+toolbar-preset-photographer = TT+ Photographer
 toolbar-preset-legacy = Legacy
 toolbar-import-textures = Import textures
 toolbar-import-sounds = Import sounds
@@ -17275,8 +17318,8 @@ ui-options-about-build-page = What new objects start as, how the build tools sel
 ui-options-build-tab-editing = Selection and editing
 ui-options-build-create-tool = Create tool
 ui-options-build-keep-creating-hint = The Create tool stays selected after each new object.
-ui-options-build-create-opens-build-hint = Opening the Create window opens the Build window too. Aurora style.
-ui-options-build-create-closes-hint = Closing the Build window closes the Create window too. Aurora style.
+ui-options-build-create-opens-build-hint = Opening the Create window opens the Build window too. TT+ style.
+ui-options-build-create-closes-hint = Closing the Build window closes the Create window too. TT+ style.
 ui-options-build-selection = Selection
 ui-options-build-limit-select = Limit select distance
 ui-options-build-limit-select-hint = Objects farther from your avatar than this distance cannot be selected, and a selection you walk away from is dropped.
@@ -17316,7 +17359,7 @@ ui-options-attached-particles-hint = Draw the particles of what avatars wear: sp
 ui-options-draw-distance-stepping = Progressive draw distance
 ui-options-draw-distance-stepping-hint = After logging in and after a teleport to another region, the draw distance starts at 32 m and doubles back up to yours, so that what is near loads first.
 ui-options-lod-repair = Repair poor levels of detail
-ui-options-lod-repair-hint = A mesh whose distant versions are nearly empty (it collapses or vanishes a few meters away), have another shape than the close one, or are as heavy as it gets versions generated by Aurora instead, within about a pixel of the original. These versions are computed by the processor in the background, the first time a mesh is seen, then kept in the cache: the processor works harder when you arrive somewhere new.
+ui-options-lod-repair-hint = A mesh whose distant versions are nearly empty (it collapses or vanishes a few meters away), have another shape than the close one, or are as heavy as it gets versions generated by TT+ instead, within about a pixel of the original. These versions are computed by the processor in the background, the first time a mesh is seen, then kept in the cache: the processor works harder when you arrive somewhere new.
 lod-repair-bar-show = { $count ->
     [0] No repaired object in view
     [one] Show the repaired object
@@ -17326,7 +17369,7 @@ lod-repair-bar-show-hint = Makes the objects drawn with a repaired level of deta
 lod-repair-bar-repaired = Repaired, LOD factor { $factor }: { $fps } fps · { $triangles } triangles
 lod-repair-bar-uploaded = As uploaded, LOD factor { $factor }: { $fps } fps · { $triangles } triangles
 ui-options-lod-lighten = Lighten dense meshes seen from a distance
-ui-options-lod-lighten-hint = A mesh with many triangles that does not fill the screen, and what an avatar wears from a few meters away, is drawn from a lighter version generated by Aurora, within about a pixel of the original. From up close it is drawn as uploaded. These versions are computed by the processor in the background, the first time a mesh is seen, then kept in the cache: the processor works harder when you arrive somewhere new.
+ui-options-lod-lighten-hint = A mesh with many triangles that does not fill the screen, and what an avatar wears from a few meters away, is drawn from a lighter version generated by TT+, within about a pixel of the original. From up close it is drawn as uploaded. These versions are computed by the processor in the background, the first time a mesh is seen, then kept in the cache: the processor works harder when you arrive somewhere new.
 lod-repair-bar-show-light = { $count ->
     [0] No lightened object in view
     [one] Show the lightened object
@@ -17401,7 +17444,7 @@ bug-copy-version = Copy viewer version
 
 toolbar-notecard-save = Save to a notecard…
 toolbar-notecard-load = Load from a notecard…
-toolbar-notecard-name = Aurora interface
+toolbar-notecard-name = TT+ interface
 toolbar-notecard-help = Layout and appearance of toolbars, buttons, drawers and menus.
 toolbar-notecard-saved = Interface layout saved in your inventory.
 toolbar-notecard-invalid = This notecard does not contain a compatible interface layout.
@@ -17421,8 +17464,8 @@ toolbar-preset-custom = Custom interface
 toolbar-preset-unsaved = Unsaved changes
 interface-notice-title = The interface is now modular
 interface-notice-intro = Bars, blocks and drawers can now be moved and rearranged, and the viewer comes with ready-made interfaces. Yours has not changed.
-interface-notice-offer = The { $interface } interface replaces your bars and gives the windows the Aurora look. Your bars are kept: “{ $previous }”, in “{ $customize }”, brings them back.
-interface-notice-later = The interfaces stay within reach in “{ $customize }”, in the Aurora menu.
+interface-notice-offer = The { $interface } interface replaces your bars and gives the windows the TT+ look. Your bars are kept: “{ $previous }”, in “{ $customize }”, brings them back.
+interface-notice-later = The interfaces stay within reach in “{ $customize }”, in the TT+ menu.
 interface-notice-try = Try the { $interface } interface
 interface-notice-keep = Keep mine
 toolbar-previous-interface = Previous interface
@@ -17689,6 +17732,645 @@ phototools-render-options = Render options
 
 ui-bars-clouds-paused = Clouds paused
 ui-bars-clouds-paused-tip = The clouds are held still for this session. Click to let them move again.
+
+# AuroraTT+ private extensions
+
+import-lod-combine = Combined generation
+
+import-lod-fast = Fast generation
+
+import-batch-limit = Limit reached (256 files per selection, 512 assets or 1 GiB per draft). Remove files or select fewer files before continuing.
+
+ui-context-refresh-all-avatars = Refresh all avatars
+
+avatar-reload-all-start = Refreshing { $count } avatars in the background. Their bakes, attachments, textures and meshes will be requested again.
+
+avatar-reload-all-complete = All avatars have been refreshed. Their appearance may take a few seconds to finish loading.
+
+avatar-reload-all-busy = All avatars are already being refreshed.
+
+avatar-reload-all-empty = There are no avatars to refresh.
+
+ui-login-thor-name = TT+
+
+dev-toolbox-j8 = IK state
+
+dev-toolbox-what-j8 = Local IK reception, activation and target resolution
+
+ui-chat-latest = Jump to the latest messages
+
+build-ui-texture-trouble = trouble
+
+ui-env-editor-weather-note = The weather of this sky's moment, for viewers that let regions set the weather (TT+'s "Let regions set the weather"). In a day cycle it blends with the key frames around it, as the colors do, and the day sets how often it may change. A sky without it is clear and calm. It is kept as a code at the end of the sky's name; other viewers show it as part of the name.
+
+ui-env-editor-weather-enable = This sky sets the weather
+
+ui-env-editor-weather-chance = Chance
+
+ui-env-editor-weather-chance-tip = How likely it is to rain or snow in each period
+
+ui-env-editor-weather-window = Every
+
+ui-env-editor-weather-window-tip = How long each period lasts: in each, it rains (or snows) or not, eased into the next over a few minutes
+
+ui-env-editor-weather-minutes = { $n } min
+
+ui-env-editor-weather-hours = { $n } h
+
+ui-env-editor-weather-amount-from = Lightest
+
+ui-env-editor-weather-amount-to = Heaviest
+
+ui-env-editor-weather-seed = Seed
+
+ui-env-editor-weather-seed-tip = 0: the region's own, so each region has its own weather. Any other number: the same weather wherever the same code is used, so parcels and regions can share a sky
+
+ui-env-editor-weather-code = Code in the name
+
+ui-env-editor-weather-name-cut = The name was shortened to make room for the weather code
+
+ui-env-editor-weather-preview = Preview
+
+ui-env-editor-weather-preview-tip = Show this weather on your screen only, while the editor is open, with the chance as set
+
+ui-env-editor-weather-falling = Falling now
+
+ui-env-editor-weather-falling-tip = Make it fall now, as hard as it can, whatever the chance
+
+ui-day-editor-weather-tip = The day's weather schedule: each sky's TT+ Weather (its key frame's TT+ Weather tab; a dot under the key frames that have one) gives the weather of its moment, blended between key frames like the colors. Here: how often it may change, and the seed that makes every viewer see the same
+
+ui-context-script-info = Script info
+
+script-fold-lines = lines
+
+ui-options-aurora-portal-sources = Show portals from
+
+ui-options-aurora-portal-sources-help = Portals that other residents open near you with their TT+ bridge. Your own portals and the way back from your trips always show. The first time you walk through a portal from someone who is not your friend, TT+ asks before you go. With groups, a resident counts once the grid lists them in one of your groups (their profile or a loaded member list).
+
+ui-options-aurora-portal-sources-nobody = Nobody
+
+ui-options-aurora-portal-sources-friends = Friends
+
+ui-options-aurora-portal-sources-groups = Friends and my groups
+
+ui-options-aurora-portal-sources-everyone = Everyone
+
+ui-options-plate-click-help = Action of a left click on someone's plate; the cursor turns into a hand.
+
+search-aurora-clear = Clear
+
+poser-privacy = Who can ask to pose my avatar
+
+poser-privacy-hint = Local photo posing requires your explicit consent for each session.
+
+poser-policy-everyone = Everyone
+
+poser-policy-friends = Friends
+
+poser-policy-nobody = Nobody
+
+poser-consent-request = { $name }, { $distance } m away, wants to pose your avatar
+
+poser-consent-explanation = Only they see the pose. They may take photos of you in this pose. Your consent ends when either leaves the region or logs out, and you can withdraw it at any time. The request expires after 60 seconds.
+
+poser-consent-block = Stop requests from this resident
+
+poser-consent-refuse = Refuse
+
+poser-consent-accept = Accept for this session
+
+poser-consent-reminder = { $name } can pose your avatar
+
+poser-consent-withdraw = Withdraw consent
+
+ik-edit-local = Local preview · animations frozen while this window is open.
+
+ik-edit-pole-offset = Bend target · relative to target prim (m)
+
+ik-edit-chain = IK · preserve lengths
+
+ik-edit-direct = Move this bone
+
+ik-edit-contact-settings = Offsets and contact
+
+ik-inspector-pose = Pose
+
+ik-inspector-target-frame = Target frame
+
+ik-inspector-target-offset = Target offset
+
+ik-inspector-chain = IK settings
+
+ik-binding-filter = Search bones or targets
+
+ik-binding-clear-filter = Clear search
+
+ik-binding-no-match = No matches
+
+ik-copy-done = Copied
+
+ik-smoothing-global = Profile smoothing
+
+ik-smoothing-global-hint = These durations apply to current and new bindings in this profile. Attachment distance remains specific to each binding. The object script chooses when to activate IK.
+
+ik-smoothing-mixed = Imported durations differ: editing smoothing applies these values to every binding.
+
+ik-activation-distance = Attachment distance
+
+ik-activation-distance-hint = Maximum distance between the animated bone contact and its target before starting IK. 0 means unlimited. Once active, the contact remains enabled until released.
+
+ik-activation-in = Activation
+
+ik-activation-out = Release
+
+ik-activation-smooth-hint = Duration of the smooth transition, in seconds. 0 changes the influence immediately. Restarting always discards the preceding correction and starts a fresh activation.
+
+ik-edit-copy-data-hint = Copies the string RIG = "…"; declaration, ready to paste into an LSL script, including bound bones, virtual controls, offsets, influence, rotation following and animations.
+
+ik-edit-pick = Pick target prim…
+
+ik-edit-picking = Click the target prim · click here to cancel
+
+ik-edit-target-name = Link name for script copies (optional)
+
+ik-edit-target-lost = Target is no longer available.
+
+ik-edit-invalid = Export needs a contact point within 0.3 m and a target offset within 64 m.
+
+ik-edit-offsets = Prim offsets: position (m) / rotation (XYZW).
+
+ik-edit-bindings = Bone / target bindings
+
+ik-edit-bind = Bind this bone to the target
+
+ik-edit-unbind = Remove binding and release bone
+
+ik-edit-export-limit = The script supports at most four bindings per configuration.
+
+ik-edit-bindings-hint = No saved associations yet.
+
+ik-edit-tab-bindings = Bindings
+
+ik-edit-tab-projects = Projects
+
+ik-edit-animation-priority = Asset priority: { $priority }
+
+ik-graph-tab = Controls
+
+ik-graph-source = Script source
+
+ik-graph-object-root = Object root
+
+ik-graph-prim = Prim
+
+ik-graph-bone = Bone
+
+ik-graph-node = Virtual control
+
+ik-graph-use-picked = Use edited prim
+
+ik-graph-link-name = Unique link name (blank for external UUID)
+
+ik-graph-link-name-hint = A name resolves a link in the script source. Leave blank to follow an external prim by UUID.
+
+ik-graph-self = My avatar
+
+ik-graph-avatar-id = Avatar UUID (blank = myself)
+
+ik-graph-target = Follow target
+
+ik-graph-cycle = Invalid hierarchy or circular dependency. Affected constraints are released.
+
+ik-graph-add = Add control
+
+ik-graph-delete = Delete branch
+
+ik-graph-control-name = Control { $number }
+
+ik-graph-parent = Parent
+
+ik-graph-offset = Parent-relative position / rotation (degrees)
+
+ik-graph-motion = Control animation
+
+ik-graph-pause = Pause
+
+ik-graph-play = Play
+
+ik-graph-rewind = Rewind
+
+ik-graph-auto-key = Auto key
+
+ik-graph-static = Static
+
+ik-graph-keys = Keyframes
+
+ik-graph-function = Function
+
+ik-graph-duration = Duration
+
+ik-graph-once = Once
+
+ik-graph-loop = Loop
+
+ik-graph-ping-pong = Ping-pong
+
+ik-graph-add-key = Key at current time
+
+ik-graph-remove-key = Remove key
+
+ik-graph-key-delta = Key translation / rotation delta (degrees)
+
+ik-graph-curve = Curve to next key
+
+ik-graph-position-amplitude = Position amplitude (metres)
+
+ik-graph-rotation-amplitude = Rotation amplitude (degrees)
+
+ik-graph-phase = Phase
+
+ik-graph-external-control = Wait for main script activation
+
+ik-graph-export-invalid = Check targets, hierarchy and export size (16 bindings, 16 controls, 64 keys, 8192 bytes maximum).
+
+ik-curve-step = Step
+
+ik-curve-linear = Linear
+
+ik-curve-smooth = Smooth
+
+ik-curve-bezier = Bézier
+
+ik-function-sine = Sine
+
+ik-function-triangle = Triangle
+
+ik-function-saw = Sawtooth
+
+ik-function-pulse = Pulse
+
+ik-function-ramp = Ramp
+
+ik-graph-demo-anchor = Grip anchor
+
+ik-graph-demo-control = Animated handle control
+
+ik-graph-bound-offset = Bound target offset: position / rotation (degrees)
+
+ik-graph-placement = Placement
+
+ik-edit-prim-edit-hint = IK and object editing can stay open together. Choose a scene target or use the single prim selected in Edit.
+
+ik-links-selected = Selected bone: { $bone }
+
+ik-links-options = Options
+
+ik-edit-prim-name-pending = Prim (loading name…)
+
+ik-links-bind-prim = Bind to a prim
+
+ik-links-bind-bone = Bind to a bone
+
+ik-links-source-hint = Click a skeleton bone to select the source.
+
+ik-links-add = Add an association
+
+ik-links-pick-prim = Select a prim
+
+ik-links-pick-bone = Select a bone
+
+ik-links-repick-prim = Reselect a prim
+
+ik-links-repick-bone = Reselect a bone
+
+ik-links-pick-prim-hint = Click the target prim. The source bone stays selected.
+
+ik-links-pick-bone-hint = Click a target bone on your skeleton. The source bone stays selected.
+
+ik-links-current-target = Target: { $target }
+
+ik-links-use-edited = Use edited prim: { $name }
+
+ik-links-pose-details = Adjust the pose / advanced settings
+
+ik-links-invalid-target = Choose another target: it is unavailable or would create a dependency cycle.
+
+ik-edit-tab-virtual = Virtual bones
+
+ik-edit-edit-target = Edit target
+
+ik-edit-script-section = Script IK
+
+ik-edit-ignore-scripts = Ignore script IK while editing
+
+ik-edit-ignore-scripts-hint = Hides received script constraints locally during editing. Runtime scripts keep running; closing the editor restores their current effects.
+
+ik-edit-import-scripts = Import active script bindings
+
+ik-seat-waiting = Waiting for the object's IK data…
+
+ik-seat-receiving = Receiving IK data…
+
+ik-seat-applied = Data applied: { $bindings } bindings, { $nodes } virtual bones.
+
+ik-seat-timeout = No complete response received. Check that the object contains the current IK script, then try again.
+
+ik-seat-inactive = The script's IK is inactive. Its data is loaded for editing.
+
+# Named IK authoring projects
+ik-profile-default = New IK profile
+
+ik-profile-numbered = { $name } ({ $number })
+
+ik-profile-copy-binding = Copy binding
+
+ik-profile-title = IK profile
+
+ik-profile-add = Create a new IK profile
+
+ik-profile-duplicate = Duplicate profile
+
+ik-profile-delete = Delete profile
+
+ik-profile-name = Name
+
+ik-profile-paste-binding = Paste binding
+
+ik-profile-invalid = Invalid or oversized profile or binding. Check the name, limits and clipboard data.
+
+ik-profile-animations = Base animations
+
+ik-project-title = Project
+
+ik-project-invalid = Invalid or unsupported IK project (maximum 64 KiB).
+
+ik-project-save = Save project to a file
+
+ik-project-file-export = Export file
+
+ik-project-open = Open a project file
+
+ik-project-notecard-save = Create a project notecard in inventory
+
+ik-project-notecard-open = Open a project from an inventory notecard
+
+ik-project-notecard-search = Find a project notecard
+
+ik-project-restore = Restore local draft
+
+ik-project-saved = Project saved.
+
+ik-project-loaded = Project loaded.
+
+ik-project-notecard-saved = Project notecard created in inventory.
+
+ik-project-timeout = No inventory response received. Try again.
+
+ik-project-keep = Keep current project
+
+ik-profile-rename = Rename profile
+
+# Named IK project library
+ik-library-title = IK project
+
+ik-library-default = New IK project
+
+ik-library-new = Create a new IK project
+
+ik-library-open = Load an IK project
+
+ik-library-import = Import an IK project
+
+ik-library-create = Create
+
+ik-library-copy = Duplicate
+
+ik-library-rename = Rename this project
+
+ik-library-duplicate = Duplicate this project and all its profiles
+
+ik-library-save = Save this project locally
+
+ik-library-reload = Reload the saved project
+
+ik-library-loading = Loading IK project…
+
+ik-library-limit = The local library holds up to 128 projects. Use file storage for additional projects.
+
+ik-library-duplicate-name = Another project already has this name. Choose a different name.
+
+ik-library-search = Find a project
+
+ik-library-notecard = Notecard
+
+ik-library-delete-confirm = Delete “{ $name }” from your local projects?
+
+ik-library-delete-confirm-button = Delete project
+
+ik-library-deleted = Local project deleted.
+
+# IK project object designation
+ik-project-target = Target object
+
+ik-project-target-none = Not selected
+
+ik-project-target-pick = Choose an object
+
+ik-project-target-edited = Use the edited object
+
+ik-project-target-hint = Click the object or one of its prims, including a worn attachment. Escape cancels.
+
+ik-project-target-missing = Object unavailable. Choose its replacement to reconnect the named prims.
+
+ik-project-target-unresolved = { $count } named targets unresolved: waiting for properties, missing names or duplicate names in this object.
+
+# New IK project sources
+ik-project-new-blank = Blank project…
+
+ik-project-new-object = From an object or attachment…
+
+ik-project-new-file = Import a local file…
+
+ik-project-new-notecard = Import a notecard…
+
+ik-object-pick-hint = Click an object or worn attachment to create a project from its IK data. Escape cancels.
+
+ik-object-cancelled = Import cancelled: the selected object is no longer available.
+
+portal-private = Private portal
+
+portal-drop-friends = Open a portal for you and your friends · Hold Shift for public
+
+portal-drop-public = Open a public portal · Release Shift for friends only
+
+portal-access = Who can use this portal?
+
+portal-everyone = Everyone
+
+portal-friends = Friends only
+
+portal-group = Group members only
+
+portal-select-group = Choose one of your groups
+
+portal-bridge-required = Your TT+ bridge must be ready to share portals.
+
+portal-share-failed = The bridge could not share the portal change. Other users’ copies will expire automatically.
+
+portal-restricted = You do not have access
+
+portal-cross-title = Go through this portal?
+
+portal-cross-text = { $name } opened this portal. It leads to { $destination }.
+
+portal-cross-go = Go
+
+ui-weather = Weather
+
+ui-weather-precipitation-tip = What falls from the sky, for your view only
+
+ui-env-editor-northern-lights-tip = This sky's night has an aurora, for the viewers that let regions set the weather; it fades in and out with the sky. Its code is three letters longer
+
+ui-weather-follow-region-tip = Restore to region settings: let the region set the weather (turns on “Let regions set the weather”). Where the region sets none, the sky is clear
+
+ui-weather-follow-region-on-tip = Following the region's weather. Turn it off with “Let regions set the weather” in the TT+ Weather window
+
+ui-weather-region = Let regions set the weather
+
+ui-weather-source-preview = An environment editor is showing its sky’s weather. These settings apply again when it closes.
+
+ui-weather-source-my-sky = The sky you applied to yourself sets the weather. These settings apply again when you return to the shared environment.
+
+ui-weather-source-region = This region sets the weather. These settings apply again when you use your own.
+
+ui-weather-source-use-mine = Use my own weather
+
+ui-weather-source-none = Regions set the weather, and this one sets none: the sky is clear here. These settings apply again when you use your own.
+
+ui-weather-region-tip = Regions and parcels whose environment carries an TT+ Weather code set the rain, snow, wind and thunder; everyone who lets them sees the same weather at the same time. Where a region sets none, the sky is clear
+
+ui-chat-translate-short = IT ↔ EN
+
+ui-chat-translate-private-hint = Only this conversation is translated. Off by default.
+ui-chat-translate-conference-hint = Translate this conference only. Everyone receives messages in the shared language. Off by default.
+
+ui-chat-translation-in-progress = Translating…
+
+ui-chat-translation-glossary = Personal glossary
+
+ui-chat-translation-glossary-hint = SL=Second Life; AO=animation override
+
+ui-chat-translation-diagnostics = Local diagnostics
+
+ui-chat-translation-status-errors = Service · Errors recorded
+ui-chat-translation-status-waiting = Service · Waiting for translations
+ui-chat-translation-status-ok = Service · No errors recorded
+ui-chat-translation-no-data = —
+ui-chat-translation-speed = Average speed · { $value }
+ui-chat-translation-reliability = Estimated reliability · { $value }
+ui-chat-translation-reliability-hint = A local indicator based on failed translations and quality retries, not a rating of wording. Shown after five requests.
+ui-chat-translation-details = Technical details
+
+ui-chat-translation-original-label = You wrote
+ui-chat-translation-result-label = Translation
+ui-chat-translation-retry = Retry translation
+ui-chat-translation-retry-send = Retry translation and send
+ui-chat-translation-outgoing-timing = Outgoing · queue { $queue } · service { $service }
+ui-chat-translation-incoming-timing = Incoming · queue { $queue } · service { $service }
+ui-chat-translation-direction-health = { $completed } checked · { $errors } errors · { $retries } network retries · { $quality } quality retries
+ui-chat-translation-outgoing-speed = Outgoing average · { $value } ({ $count } measured)
+ui-chat-translation-incoming-speed = Incoming average · { $value } ({ $count } measured)
+ui-chat-translation-outgoing-reliability = Outgoing reliability · { $value }
+ui-chat-translation-incoming-reliability = Incoming reliability · { $value }
+ui-chat-translation-outgoing-percentiles = Outgoing: typical { $median } · 95% within { $p95 }
+ui-chat-translation-incoming-percentiles = Incoming: typical { $median } · 95% within { $p95 }
+ui-chat-translation-percentiles-hint = Typical: last 5+ · 95%: last 20+ successful translations (up to 128).
+ui-chat-translation-last-error = Last error · { $time } · { $category }
+ui-chat-translation-error-not-configured = Translator not configured
+ui-chat-translation-error-authentication-short = Invalid API key
+ui-chat-translation-error-rate-short = Request limit
+ui-chat-translation-error-refused-short = Request refused
+ui-chat-translation-error-service-short = Service unavailable
+ui-chat-translation-error-network-short = Connection interrupted
+ui-chat-translation-error-response-short = Invalid translation
+
+ui-chat-translation-diagnostics-activity = Requests: { $requests }  ·  Cache: { $cache }  ·  Italian skipped: { $skipped }  ·  Bypassed: { $bypassed }
+
+ui-chat-translation-diagnostics-performance = Average: { $ms } ms  ·  Network retries: { $retries }  ·  Quality retries: { $quality }  ·  Errors: { $errors }
+
+ui-chat-translation-diagnostics-tokens = Tokens: { $input } in / { $output } out  ·  Estimated saved: { $saved }
+
+tt-network-retry = Translation unavailable. Check your connection and retry.
+
+ui-chat-translation-error-rate-limit = TT+ temporarily limited translation requests.
+
+ui-chat-translation-error-authentication = Translation service authentication failed.
+
+ui-chat-translation-error-refused = TT+ refused this translation request.
+
+ui-chat-translation-error-response = TT+ returned an unusable translation.
+
+ui-chat-translate-language-english = English
+
+ui-chat-translate-language-german = German
+
+ui-chat-translate-language-spanish = Spanish
+
+ui-chat-translate-language-russian = Russian
+
+ui-chat-translate-language-polish = Polish
+
+ui-chat-translate-language-portuguese = Portuguese
+
+ui-chat-translate-language-french = French
+
+ui-chat-translate-language-turkish = Turkish
+
+ui-chat-translate-language-greek = Greek
+
+
+app-im-translation-receive-failed = Translation is temporarily unavailable. The original message is still shown.
+
+ui-chat-translate-language-italian = Italian
+
+ui-chat-translation-my-language = My language
+
+ui-chat-translation-contact-language = Contact language
+ui-chat-translation-conference-language = Shared conversation language
+
+ui-chat-translation-my-gender = My grammatical gender
+
+ui-chat-translation-contact-gender = Contact's grammatical gender
+
+ui-chat-translation-gender-unspecified = Unspecified
+
+ui-chat-translation-gender-male = Male
+
+ui-chat-translation-gender-female = Female
+
+ui-chat-translation-tone = Outgoing tone
+
+ui-chat-translation-tone-adaptive = Adaptive
+
+ui-chat-translation-tone-aggressive = Aggressive
+
+ui-chat-translation-tone-gentle = Gentle
+
+ui-chat-translation-tone-flirt = Flirt
+
+ui-chat-translation-tone-comic = Comic
+
+ui-chat-translation-tone-custom = Custom
+
+ui-chat-translation-custom-hint = Describe how to speak to this contact
+
+ui-chat-translation-glossary-source = Original word or phrase
+
+ui-chat-translation-glossary-target = Preferred translation
+
+ui-chat-translation-glossary-add = Add
+
+ui-chat-translation-glossary-list = List
 phototools-tab-dof-glow = Depth of field and glow
 phototools-lights-shadows = Lights and shadows settings
 phototools-ambient-occlusion = Ambient occlusion settings
@@ -17870,6 +18552,70 @@ ao-cycle-off = Off
 ao-switches-every = Switches every { $time }
 ao-tile-swimming = Swimming
 ao-tile-water-walk = Walk on water
+
+
+# Private AuroraTT translator health and session usage.
+translator-panel-title = Translator: status and usage
+translator-check-running = Checking the translator…
+translator-check-explanation = The test may use credits. Nothing is sent to chat.
+translator-auto = Auto
+translator-preview = Preview before sending
+translator-check-button = Test the translator
+translator-check-configure = Missing key? Run aurora-translator.exe --configure from the viewer folder and enter it in the separate hidden prompt. After changing the key, test again.
+translator-session-title = This viewer session
+translator-session-completed = Measured chat translations: { $incoming } incoming · { $outgoing } outgoing
+translator-session-calls = Successful service replies: { $calls } · Tests requested: { $checks }
+translator-session-savings = Requests avoided: { $cache } from memory · { $bypass } unchanged · { $language } already in your language
+translator-session-tokens = Reported tokens: { $input } input · { $output } output · { $thought } thinking · { $cached } cached input (included in input)
+translator-session-estimated = Estimated source-text tokens avoided: { $saved }
+translator-session-time = Average service reply: { $ms } ms · Translation errors: { $errors } · Reported service retries: { $retries }
+translator-session-scope = Counters reset when the viewer closes. Tokens include successful profile translations and tests. Failed attempts and discarded quality retries may consume tokens not reported here. Saved tokens estimate source text only. These figures are not a bill or remaining quota; consult Google AI Studio for project usage, limits and billing.
+translator-studio-button = Open Google AI Studio usage
+translator-check-missing = Translator component missing: aurora-translator.exe must be beside the viewer.
+translator-demo-notice = Offline demonstration: simulated status and usage; no service request.
+
+# Private translator controls, numeric daily history and held-message recovery.
+translator-status-button = Translator status
+translator-held-title = Message not sent
+translator-held-explanation = Translation failed. This original has not been sent. Choose an action below.
+translator-held-retry = Retry translation
+translator-held-original = Send original
+translator-original-confirm = Send this message without translating it? Only the original shown below will be sent. Your current draft stays separate.
+translator-original-send-confirm = Confirm sending original
+translator-cost-title = Estimated spend in euros
+translator-cost-summary = Session { $session } · Today { $today } · Month { $month }
+translator-cost-month = Month · Average per translation { $mean } · TT+ cache savings { $saved } · Month-end forecast { $forecast }
+translator-cost-partial = * Partial data. Some responses lack model or token counts.
+translator-cost-scope = Standard prices on 2026-12-17 · €1 = USD 1.0711. Successful metered responses only. Taxes and discounts excluded. Forecast by elapsed days including today.
+translator-digits = Check numbers against the original
+translator-recovered = Automatically retried · check the meaning
+translator-history-title = Daily usage history
+translator-history-scope = Local calendar days, up to 366 activity dates. Successful service replies and failed jobs are counted from this update onward; skipped and cached messages are excluded. Only dates and numeric totals are saved, without message text or contact identifiers. Other running viewers appear after restarting. Token totals have the same limits as the session counters above.
+translator-history-counts = Successful translations: { $incoming } incoming · { $outgoing } outgoing · { $profiles } profiles · Checks: { $checks } · Errors: { $errors }
+translator-history-loading = Loading local history…
+translator-history-empty = No recorded usage yet.
+translator-history-failed = Some history could not be loaded or saved. The displayed totals may be incomplete.
+app-im-translation-held = Translation unavailable. Your message has not been sent. Choose Retry translation or Send original in the held-message window.
+translator-held-entry = Held message { $number }
+translator-held-recipient = Recipient: { $name }
+translator-available = Translator available
+translator-disabled = Translation disabled
+translator-problem = Translation problem
+ui-chat-translate-language-bulgarian = Bulgarian
+ui-chat-translate-language-czech = Czech
+ui-chat-translate-language-croatian = Croatian
+ui-chat-translate-language-danish = Danish
+ui-chat-translate-language-estonian = Estonian
+ui-chat-translate-language-finnish = Finnish
+ui-chat-translate-language-irish = Irish
+ui-chat-translate-language-latvian = Latvian
+ui-chat-translate-language-lithuanian = Lithuanian
+ui-chat-translate-language-dutch = Dutch
+ui-chat-translate-language-romanian = Romanian
+ui-chat-translate-language-slovak = Slovak
+ui-chat-translate-language-slovenian = Slovenian
+ui-chat-translate-language-swedish = Swedish
+ui-chat-translate-language-hungarian = Hungarian
 toolbar-item-source = Inventory item: { $name }
 toolbar-item-place = Looked for by its name in this account’s inventory, in: { $folder }
 toolbar-item-missing = This account has no “{ $name }” in { $folder }.
@@ -18406,3 +19152,67 @@ import-li-reason-near = Set by the download: mostly the { $level } level, seen f
 import-li-reason-download = Set by the download: the data viewers stream to show it.
 import-li-reason-physics = Set by physics: its collision shape is heavy to simulate.
 import-li-levels-head = Where the download weight comes from
+
+tt-license-title = License
+tt-license-code = Activation code
+tt-license-none = No license on this PC
+tt-license-active = Active
+tt-license-expired = Expired
+tt-license-suspended = Suspended
+tt-license-revoked = Revoked
+tt-license-empty = Quota exhausted
+tt-license-denied = Invalid code or unauthorized device
+tt-license-unreachable = Cannot reach the translation service. Check your connection and try again.
+tt-license-expiry = Expires
+tt-license-left = Units left
+tt-license-paused = Service paused
+
+tt-license-device-error = Cannot verify this device.
+
+tt-license-next = Next renewal
+tt-license-low = Credits running low
+tt-license-soon = Expires within 3 days
+tt-license-unlimited = Unlimited
+tt-license-guide = One code per computer. All avatars share the plan. Only translation stops when the plan expires.
+tt-license-estimate = Estimated credits
+tt-options-name = TT+ Options
+tt-options-about = Manage translation, encounters and appearance.
+tt-opt-chat = Chat translation
+tt-opt-chat-h = Allow translation in enabled chats and conferences. When off, messages are sent unchanged.
+tt-opt-bio-h = Show the translation button and credit estimate on profiles.
+tt-opt-context = Conversation context
+tt-opt-context-h = Use recent messages to clarify meaning.
+tt-opt-glossary-h = Apply saved terms to chat translations.
+tt-opt-preview-h = Always review translations before sending, for all contacts.
+
+tt-opt-direct = Direct encounters only
+tt-opt-rain = Matrix rain
+tt-opt-rain-h = Animate falling characters on the login screen.
+tt-opt-activate = Activate a code
+
+tt-release-ready = Download complete. Close all TT+ windows to install the update.
+tt-release-required = Update required to continue translating.
+tt-update-retry = Update failed. Check your connection and try again.
+
+tt-up-installed = Installed version
+tt-up-available = Available version
+tt-update-none = No updates published yet.
+tt-up-config = Update verification is not configured.
+tt-up-intro = You can now read TT+ news and download updates in Preferences › Updates.
+tt-up-check = Check for updates
+
+tt-news-important = Important
+tt-news-maintenance = Maintenance
+tt-news-offline = TT+ news is temporarily unavailable.
+
+tt-start-welcome = Welcome to TT+
+tt-start-data = AI translation sends messages or profiles and optional context to an external provider via TT+.
+tt-start-choice = Choose what to enable. You can change this in TT+ Options.
+tt-start-how = In a private chat, choose your language and your contact’s language. Turn on translation for that conversation.
+tt-start-skip = Continue without translation
+tt-start-finish = Save and continue
+tt-official-site = Website
+tt-join-community = Join the community
+tt-explore-project = Explore the project
+
+tt-about-base = Based on Aurora Viewer

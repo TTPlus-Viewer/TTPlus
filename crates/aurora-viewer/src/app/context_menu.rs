@@ -994,6 +994,14 @@ impl App {
                 }
             }
             CtxAction::Profile(id) => self.profile_ui.open(&mut self.world, id),
+            CtxAction::Encounters(id) => {
+                if self.world.encounters_allowed() && self.world.rlva_can_name(id) && !self.world.is_avatar_blocked(&id) {
+                    self.people_ui.show_encounters(id);
+                    self.panels.people_tab = crate::ui::people::TAB_ENCOUNTERS;
+                    self.panels.people = true;
+                    crate::ui::widgets::expand_floater(&self.egui_ctx, crate::ui::people::WINDOW);
+                }
+            }
             CtxAction::RosterProfile(id) => {
                 self.profile_ui.open_in(&mut self.world, crate::world::names::NameScope::Roster, id);
             }
@@ -1083,6 +1091,7 @@ impl App {
             CtxAction::RefreshAvatarTextures(id) => self.refresh_avatar_textures(id),
             CtxAction::Rebake => self.rebake(),
             CtxAction::ReloadAvatar(id) => self.reload_avatar(id),
+            CtxAction::ReloadAllAvatars => self.reload_all_avatars(),
             CtxAction::Take(id) | CtxAction::TakeCopy(id) => {
                 let copy = matches!(act, CtxAction::TakeCopy(_));
                 if let Some(idx) = self.world.objects.index_of_uuid(&id)

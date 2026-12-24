@@ -125,6 +125,9 @@ pub(super) fn show(
 ) {
     let who = identity(world, st);
     let width = ui.available_width();
+    let translation = st
+        .selected
+        .filter(|_| matches!(who.kind, Some(sidebar::Kind::Private | sidebar::Kind::Conference)) || st.demo_translator);
     let gap = crate::ui::widgets::two_lines_gap(ui, &egui::FontId::proportional(14.0), &egui::FontId::proportional(12.0), LINE_GAP);
     let (rect, _) = ui.allocate_exact_size(egui::vec2(width, HEIGHT + gap - LINE_GAP), egui::Sense::hover());
     ui.painter().hline(
@@ -216,7 +219,7 @@ pub(super) fn show(
     });
     // find
     let find_tip = aurora_i18n::tr!("ui-chat-find-in-conversation");
-    if tool(ui, p, slot(), "search-filled", find_tip, Tone::active(finding)).clicked() {
+    if (translation.is_none() || width >= 480.0) && tool(ui, p, slot(), "search-filled", find_tip, Tone::active(finding)).clicked() {
         let search = st.searches.entry(selected).or_default();
         if finding {
             search.find = None;
@@ -261,6 +264,7 @@ pub(super) fn show(
             // the friendship offer of FSFloaterIM's add_friend_btn, hidden
             // (not greyed, as there) once they are our friend
             if !world.social.is_friend(&other)
+                && (translation.is_none() || width >= 480.0)
                 && tool(ui, p, slot(), "user-plus", aurora_i18n::tr!("ui-chat-add-friend"), Tone::Plain).clicked()
             {
                 crate::ui::context::request(ui.ctx(), crate::ui::context::CtxAction::AddFriend(other));
@@ -273,7 +277,12 @@ pub(super) fn show(
             // for it leaves it to the row of the "…" menu
             let friend = world.social.is_friend(&other);
             let slots = 7 + usize::from(!friend) + usize::from(can_add_people(world, &other));
-            if request_fits(width, slots) {
+            let translator_space = if translation.is_some() {
+                if width < 640.0 { 144.0 } else { 250.0 }
+            } else {
+                0.0
+            };
+            if request_fits(width - translator_space - 24.0, slots) {
                 let request = if world.social.can_request_teleport(&other) {
                     Tone::Plain
                 } else {
@@ -299,12 +308,45 @@ pub(super) fn show(
     // (FSFloaterIM's add_participant_panel, isInviteAllowed)
     if let Some(other) = selected
         && can_add_people(world, &other)
+        // The same action remains in More; narrow private heads reserve
+        // their limited room for the contact and translator status.
+        && (translation.is_none() || width >= 480.0)
         && tool(ui, p, slot(), ADD_PEOPLE_ICON, aurora_i18n::tr!("ui-call-add-people"), Tone::Plain).clicked()
     {
         actions.push(ConvAction::PickPeople(other));
     }
     if let Some(other) = selected {
         call_tool(ui, p, slot(), world, st, actions, other);
+    }
+    // Aurora Thor's translator is deliberately controlled in each private
+    // conversation's head. Missing state is off: merely opening an IM never
+    // sends its text to the companion.
+    if let Some(conversation) = translation {
+        let compact = width < 640.0;
+        let translator_w = if compact { 144.0 } else { 250.0 };
+        // A little breathing room before the first action icon keeps the
+        // setting visually separate from call/profile controls.
+        x -= translator_w + 8.0;
+        let area = egui::Rect::from_center_size(egui::pos2(x + translator_w * 0.5, rect.center().y), egui::vec2(translator_w, TOOL));
+        let mut translator_ui = ui.new_child(
+            egui::UiBuilder::new()
+                .id_salt(("im_translator", conversation))
+                .max_rect(area)
+                .layout(egui::Layout::left_to_right(egui::Align::Center)),
+        );
+        super::translator_control(
+            &mut translator_ui,
+            p,
+            st,
+            conversation,
+            who.kind == Some(sidebar::Kind::Conference),
+            compact,
+        )
+        .on_hover_text(if who.kind == Some(sidebar::Kind::Conference) {
+            aurora_i18n::tr!("ui-chat-translate-conference-hint")
+        } else {
+            aurora_i18n::tr!("ui-chat-translate-private-hint")
+        });
     }
     if finding {
         // the field, from the picture's left to the actions, as tall as them
@@ -327,6 +369,11 @@ pub(super) fn show(
     // the names, up to the actions
     let text_left = pic.right() + 10.0;
     let text_right = x - 6.0;
+    // During the column animation there may briefly be no room for even an
+    // ellipsis. Keep the avatar's name tooltip rather than painting over tools.
+    if text_right - text_left < 12.0 {
+        return;
+    }
     let title_y = if who.subtitle.is_empty() {
         rect.center().y
     } else {

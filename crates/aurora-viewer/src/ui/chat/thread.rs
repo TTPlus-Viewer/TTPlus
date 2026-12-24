@@ -64,6 +64,8 @@ fn time_w(ctx: &egui::Context) -> f32 {
 const TEXT: f32 = 13.5;
 /// Room kept at the right of a row.
 const RIGHT: f32 = 14.0;
+const COMPACT_LEFT: f32 = 4.0;
+const COMPACT_GAP: f32 = 6.0;
 /// Space above the head of a group (roomy) or a row (compact).
 const GROUP_GAP: f32 = 12.0;
 const ROW_GAP: f32 = 2.0;
@@ -77,6 +79,9 @@ pub(super) struct Thread<'a> {
     pub moderators: Option<&'a HashSet<uuid::Uuid>>,
     /// Our names, lowercase, whose mention marks a message.
     pub me: &'a [String],
+    pub retryable: &'a std::collections::HashMap<std::time::SystemTime, super::TranslationProblem>,
+    pub translation_pairs: &'a [super::TranslationPair],
+    pub session: Option<uuid::Uuid>,
     /// What the rows asked of the conversation.
     pub out: &'a mut Vec<ThreadAction>,
 }
@@ -86,6 +91,7 @@ pub(super) struct Thread<'a> {
 pub(super) enum ThreadAction {
     /// "> text" for the field.
     Quote(String),
+    RetryTranslation(std::time::SystemTime),
 }
 
 /// A row of the thread: its day, its "New" line, then the message.
@@ -103,7 +109,11 @@ pub(super) fn draw(
     if let Some(day) = look.marker {
         day_separator(ui, p, &super::bubbles::day_text(day));
     }
-    let indent = if th.compact { time_w(ui.ctx()) + 8.0 } else { GUTTER };
+    let indent = if th.compact {
+        COMPACT_LEFT + if th.times { time_w(ui.ctx()) + COMPACT_GAP } else { 0.0 }
+    } else {
+        GUTTER
+    };
     if let ChatKind::Invite(invite) = line.kind {
         if look.new {
             new_separator(ui, p, 0.0);
@@ -157,6 +167,14 @@ pub(super) fn draw(
         super::object_row::draw(ui, env, line, mark, place, th.times);
         return;
     }
+    if !th.compact && th.session.is_some_and(|id| !env.world.is_group_session(&id)) && (line.kind == ChatKind::Im || line.kind.is_own()) {
+        if look.new {
+            new_separator(ui, p, 0.0);
+        }
+        let look = view::Look { marker: None, ..look };
+        super::bubbles::conversation(ui, env, line, look, mark, true, Some(th));
+        return;
+    }
     let head = look.header;
     if head && !look.first && look.marker.is_none() {
         let gap = if th.compact { ROW_GAP } else { GROUP_GAP };
@@ -175,11 +193,12 @@ pub(super) fn draw(
     let behind = ui.painter().add(egui::Shape::Noop);
     let name = sender_name(env.world, env.own_name, line);
     let who = Who::of(env, line);
-    let rect = if th.compact {
+    let mut rect = if th.compact {
         compact_row(ui, env, th, line, &name, &who, mark)
     } else {
         roomy_row(ui, env, th, line, head, &name, &who, mark, width)
     };
+    rect = translation_details(ui, p, th, line, indent, rect);
     // (the current match's marker: this message, not the lines above it)
     super::find::note_message(ui, top, Some(rect.bottom()));
     let rect = egui::Rect::from_min_max(egui::pos2(left, top), egui::pos2(left + width, rect.bottom() + ROW_GAP));
@@ -222,6 +241,77 @@ pub(super) fn draw(
             );
         }
     }
+}
+
+pub(super) fn translation_details(
+    ui: &mut egui::Ui,
+    p: &Palette,
+    th: &mut Thread,
+    line: &ChatLine,
+    indent: f32,
+    mut rect: egui::Rect,
+) -> egui::Rect {
+    if let Some(session) = th.session
+        && let Some(pair) = super::ChatUi::translation_pair(th.translation_pairs, session, line)
+    {
+        let label = if line.kind.is_own() {
+            aurora_i18n::tr!("ui-chat-translation-original-label")
+        } else {
+            aurora_i18n::tr!("ui-chat-translation-result-label")
+        };
+        rect = rect.union(translation_note(ui, p, indent, label, &pair.companion));
+        if let Some(reason) = super::translation_warning(
+            pair.visible.get(pair.body_start..).unwrap_or(&pair.visible),
+            &pair.companion,
+            pair.recovered,
+        ) {
+            let warning = ui.horizontal_wrapped(|ui| {
+                ui.add_space(indent);
+                ui.label(egui::RichText::new(reason).size(11.0).color(p.amber));
+            });
+            rect = rect.union(warning.response.rect);
+        }
+    }
+    if line.kind == ChatKind::Im
+        && line.origin == Origin::Live
+        && let Some(problem) = th.retryable.get(&line.time)
+    {
+        let retry = ui.horizontal_wrapped(|ui| {
+            ui.add_space(indent);
+            ui.label(egui::RichText::new(problem.text()).size(11.0).color(p.danger));
+            if ui.small_button(aurora_i18n::tr!("ui-chat-translation-retry")).clicked() {
+                th.out.push(ThreadAction::RetryTranslation(line.time));
+            }
+        });
+        rect = rect.union(retry.response.rect);
+    }
+    rect
+}
+
+/// A separate text column keeps soft wraps and explicit newlines out of the
+/// avatar/time gutter. An inline spacer only indents the first wrapped row.
+fn translation_note(ui: &mut egui::Ui, p: &Palette, indent: f32, label: &str, text: &str) -> egui::Rect {
+    let icon = label == aurora_i18n::tr!("ui-chat-translation-result-label") && crate::ui::icons::global("language").is_some();
+    let lead = if icon { 20.0 } else { 0.0 };
+    let width = (ui.available_width() - indent - lead - RIGHT).max(1.0);
+    ui.horizontal_top(|ui| {
+        ui.spacing_mut().item_spacing.x = 0.0;
+        ui.add_space(indent);
+        if icon {
+            ui.scope(|ui| crate::ui::widgets::glyph(ui, "language", p.violet_pale, 15.0))
+                .response
+                .on_hover_text(label);
+            ui.add_space(5.0);
+        }
+        ui.vertical(|ui| {
+            ui.set_width(width);
+            let caption = if icon { text.to_owned() } else { format!("{label}: {text}") };
+            let ink = if icon || indent == 0.0 { p.violet_pale } else { p.violet };
+            ui.add(egui::Label::new(RichText::new(caption).size(11.5).color(ink)).wrap());
+        });
+    })
+    .response
+    .rect
 }
 
 /// Who wrote a line, for its picture, its menu and its profile.
@@ -484,8 +574,8 @@ fn compact_row(
 ) -> egui::Rect {
     let p = env.p;
     let row = ui.horizontal_top(|ui| {
-        ui.spacing_mut().item_spacing.x = 6.0;
-        ui.add_space(4.0);
+        ui.spacing_mut().item_spacing.x = COMPACT_GAP;
+        ui.add_space(COMPACT_LEFT);
         if th.times {
             // the column grows with the chat's text size
             let k = chat_size(ui.ctx(), 1.0);
@@ -795,6 +885,16 @@ pub(super) fn message_menu(ui: &mut egui::Ui, env: &LineEnv, th: &mut Thread, ta
         let one_line = text.split_whitespace().collect::<Vec<_>>().join(" ");
         th.out.push(ThreadAction::Quote(format!("> {one_line} ")));
     }
+    if line.kind == ChatKind::Im
+        && line.origin == Origin::Live
+        && let Some(problem) = th.retryable.get(&line.time)
+    {
+        crate::ui::menu::separator(ui, p);
+        if crate::ui::menu::item(ui, p, "refresh", aurora_i18n::tr!("ui-chat-translation-retry")) {
+            th.out.push(ThreadAction::RetryTranslation(line.time));
+        }
+        ui.label(egui::RichText::new(problem.text()).size(11.0).color(p.muted));
+    }
     if !who.avatar.is_nil() {
         crate::ui::menu::separator(ui, p);
         crate::ui::context::chat_sender_menu(ui, p, env.world, who.avatar, env.names, line);
@@ -834,6 +934,55 @@ pub(super) fn names_in(text: &str, names: &[String]) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn wrapped_translations_keep_every_row_in_the_message_column() {
+        let p = crate::theme::Theme::default().palette();
+        let text = "This deliberately long translated message must wrap across several lines while keeping the message indentation. This extra sentence also forces a soft wrap in the widest test viewport, with enough text to exercise all of its rows.\nAn explicit new line must keep the same indentation too, with accented letters: perché, così, già.";
+        for width in [220.0, 360.0, 620.0] {
+            for indent in [
+                GUTTER,
+                COMPACT_LEFT,
+                TIME_W + COMPACT_LEFT + COMPACT_GAP,
+                TIME_W_12 + COMPACT_LEFT + COMPACT_GAP,
+            ] {
+                let mut frames = crate::ui::widgets::elide_tests::Frames::new();
+                let mut start = egui::Pos2::ZERO;
+                let shapes = frames.shapes(Vec::new(), |ui| {
+                    ui.set_width(width);
+                    start = ui.cursor().min;
+                    translation_note(ui, &p, indent, "Translation", text);
+                    ui.label("Following message");
+                });
+                let translated = shapes
+                    .iter()
+                    .find_map(|shape| match shape {
+                        egui::Shape::Text(t) if t.galley.text().contains("This deliberately long translated message") => Some(t),
+                        _ => None,
+                    })
+                    .expect("translated text painted");
+                let caption = translated.galley.text();
+                assert_eq!(caption.strip_prefix("Translation: ").unwrap_or(caption), text);
+                assert!(translated.galley.rows.len() > 2);
+                for row in &translated.galley.rows {
+                    let row = row.rect_without_leading_space().translate(translated.pos.to_vec2());
+                    assert!(row.left() >= start.x + indent - 0.5, "wrapped row escaped the gutter: {row:?}");
+                    assert!(
+                        row.right() <= start.x + width - RIGHT + 0.5,
+                        "wrapped row exceeded its column: {row:?}"
+                    );
+                }
+                let next = shapes
+                    .iter()
+                    .find_map(|shape| match shape {
+                        egui::Shape::Text(t) if t.galley.text() == "Following message" => Some(t),
+                        _ => None,
+                    })
+                    .expect("following message painted");
+                assert!(next.pos.y >= translated.pos.y + translated.galley.size().y);
+            }
+        }
+    }
 
     #[test]
     fn a_twelve_hours_time_fits_its_column() {

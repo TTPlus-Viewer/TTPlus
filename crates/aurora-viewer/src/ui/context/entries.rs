@@ -738,6 +738,7 @@ fn avatar_social_items(ui: &mut Builder, f: &Facts, id: Uuid) {
         named,
         CtxAction::Profile(id),
     );
+    ui.item_if("history", aurora_i18n::tr!("encounters-menu"), named, CtxAction::Encounters(id));
     avatar_navigation(ui, f, id);
     ui.item_if(
         "user-plus",
@@ -1257,6 +1258,11 @@ fn reload_avatar_item(ui: &mut Builder, avatar: Uuid) {
         aurora_i18n::tr!("ui-context-reload-avatar"),
         CtxAction::ReloadAvatar(avatar),
     );
+    ui.item(
+        "refresh",
+        aurora_i18n::tr!("ui-context-refresh-all-avatars"),
+        CtxAction::ReloadAllAvatars,
+    );
 }
 
 /// Avatar.ResetSkeleton / Avatar.ResetSkeletonAndAnimations: enabled for
@@ -1536,7 +1542,7 @@ mod tests {
     }
 
     #[test]
-    fn reload_avatar_is_offered_on_ourselves_and_on_others() {
+    fn reload_avatar_and_all_are_offered_on_ourselves_and_on_others() {
         let id = Uuid::from_u128(7);
         for own in [true, false] {
             for attachment in [None, Some(ID)] {
@@ -1547,6 +1553,10 @@ mod tests {
                         .iter()
                         .any(|e| matches!(e.kind, Kind::Action(CtxAction::ReloadAvatar(a)) if a == id)),
                     "a top-level row, own {own}, attachment {attachment:?}"
+                );
+                assert!(
+                    entries.iter().any(|e| matches!(e.kind, Kind::Action(CtxAction::ReloadAllAvatars))),
+                    "all avatars beside the targeted action"
                 );
             }
         }
@@ -1760,6 +1770,7 @@ mod tests {
             let f = Facts::default();
             let mut expected = tr(&[
                 "common-view-profile",
+                "encounters-menu",
                 "ui-context-go-to-avatar",
                 "common-follow",
                 "common-become-friends",
@@ -1782,6 +1793,7 @@ mod tests {
                 "ui-context-display-options>",
                 "ui-context-information-options>",
                 "ui-context-reload-avatar",
+                "ui-context-refresh-all-avatars",
                 "ui-context-reset-options>",
                 "ui-context-disturbance>",
             ]));

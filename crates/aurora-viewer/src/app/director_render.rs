@@ -666,7 +666,7 @@ impl App {
         finish.fade_out = 1.0;
         finish.titles = vec![
             director_titles::Title {
-                text: "Aurora Viewer\nDirector".to_owned(),
+                text: "TT+\nDirector".to_owned(),
                 ..Default::default()
             },
             director_titles::Title {

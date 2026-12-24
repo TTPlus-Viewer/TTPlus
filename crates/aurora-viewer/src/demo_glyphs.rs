@@ -92,7 +92,7 @@ pub const RTL_SAMPLES: &[Sample] = &[
         chat: "I love this place, شكرا جزيلا for the party!",
     },
     Sample {
-        title: "Aurora Viewer",
+        title: "TT+",
         display_name: "ليلى",
         chat: "الحفلة الساعة 8:30 مساءً في المنطقة رقم 42 (الطابق الثاني)",
     },
@@ -104,7 +104,7 @@ pub const RTL_SAMPLES: &[Sample] = &[
     Sample {
         title: "דניאל",
         display_name: "Dani דני",
-        chat: "ברוכים הבאים ל-Aurora Viewer, תהנו!",
+        chat: "ברוכים הבאים ל-TT+, תהנו!",
     },
     Sample {
         title: "رسالة طويلة",

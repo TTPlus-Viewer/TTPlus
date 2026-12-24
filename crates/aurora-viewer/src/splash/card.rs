@@ -10,7 +10,7 @@ use std::time::Duration;
 
 /// The card's size, in points.
 pub const SIZE: Vec2 = Vec2::new(420.0, 236.0);
-const LOGO: f32 = 56.0;
+const LOGO: f32 = 62.0;
 const BAR: f32 = 300.0;
 
 pub struct Card {
@@ -21,7 +21,7 @@ pub struct Card {
     background: Option<([usize; 2], Vec<u32>)>,
     /// The last frame drawn, 0x00RRGGBB, and its size.
     pixels: Vec<u32>,
-    size: [usize; 2],
+    pub(super) size: [usize; 2],
     logo: Option<egui::TextureHandle>,
     step: Step,
     forced: bool,
@@ -87,8 +87,8 @@ impl Card {
         if self.background.as_ref().is_none_or(|(d, _)| *d != size) {
             let rect = egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(size[0] as f32, size[1] as f32) / ppp);
             let clipped = context.tessellate(background(&self.palette, &context, rect), ppp);
-            let mut pixels = vec![0; size[0] * size[1]];
-            self.painter.fill_and_draw(&mut pixels, size, &clipped, ppp, self.palette.navy);
+            let mut pixels = startup_photo(&self.palette, size);
+            self.painter.draw(&mut pixels, size, &clipped, ppp);
             self.background = Some((size, pixels));
         }
         if let Some((_, background)) = &self.background {
@@ -151,19 +151,32 @@ impl Card {
         let fraction = self.bar.advance(self.step);
         let logo = self.logo();
         egui::CentralPanel::default().frame(egui::Frame::NONE).show(ui, |ui| {
-            ui.add_space(26.0);
+            ui.add_space(20.0);
             ui.vertical_centered(|ui| {
                 if let Some(logo) = &logo {
                     ui.add(egui::Image::new(logo).fit_to_exact_size(Vec2::splat(LOGO)));
                 }
                 ui.add_space(8.0);
-                ui.label(RichText::new("Aurora Viewer").size(19.0).strong().color(p.ink));
-                ui.label(RichText::new(&self.version).size(11.0).color(p.muted_dim));
-                ui.add_space(18.0);
-                ui.allocate_ui(Vec2::new(BAR, 30.0), |ui| {
-                    let text = format!("{{}} · {}", self.step.status());
-                    widgets::progress(ui, &p, "splash", fraction, BAR, &text, None);
-                });
+                ui.label(RichText::new("TT+").size(19.0).strong().color(p.ink));
+                ui.label(RichText::new(&self.version).size(10.0).color(p.muted_dim));
+                ui.add_space(14.0);
+                widgets::overlay_frame(ui.ctx(), &p)
+                    .fill(p.panel.gamma_multiply(0.74))
+                    .inner_margin(egui::Margin::symmetric(14, 10))
+                    .show(ui, |ui| {
+                        ui.set_width(BAR);
+                        let shown = ui.ctx().animate_value_with_time(ui.scope_id().with("startup_fraction"), fraction, 0.22);
+                        ui.horizontal(|ui| {
+                            let percent = aurora_i18n::number_text(&format!("{:.0} %", shown * 100.0));
+                            ui.add(widgets::elided_label(ui, RichText::new(self.step.status()).size(12.0).color(p.ink), BAR - 56.0));
+                            ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                                ui.label(RichText::new(percent).size(12.0).strong().color(p.teal));
+                            });
+                        });
+                        ui.add_space(3.0);
+                        widgets::progress_track(ui, &p, shown, BAR, None);
+                    });
+
             });
         });
     }
@@ -189,32 +202,46 @@ pub fn hold() -> Option<Duration> {
         .map(|s| Duration::from_secs_f32(s.min(600.0)))
 }
 
-/// The login screen's accent card over the whole window
-/// (`ui/login.rs`, `glass_card`): the aurora's sky out of focus with two of
-/// its lights under the panel tint, the brand line along the top, the
-/// border of the overlays. Painted once: the sky stands still here.
+/// Composite the Home photograph once per size, before Vulkan is available.
+/// Keep the centre dark for the logo and dissolve into navy under the status.
+fn startup_photo(p: &Palette, [w, h]: [usize; 2]) -> Vec<u32> {
+    let rgb = |c: egui::Color32| u32::from_be_bytes([0, c.r(), c.g(), c.b()]);
+    let mut pixels = vec![rgb(p.navy); w * h];
+    if w < 2 || h < 2 {
+        return pixels;
+    }
+    let Ok(photo) = image::load_from_memory(include_bytes!("../ui/login/tt-home.webp")) else {
+        return pixels;
+    };
+    // Cover the frame without stretching faces. Bias the crop towards the
+    // centre of the photo so both faces remain clear of the logo.
+    let scale = (w as f32 / photo.width() as f32).max(h as f32 / photo.height() as f32);
+    let fitted = photo.resize_exact(
+        ((photo.width() as f32 * scale).ceil() as u32).max(w as u32),
+        ((photo.height() as f32 * scale).ceil() as u32).max(h as u32),
+        image::imageops::FilterType::Triangle,
+    );
+    let left = (fitted.width() - w as u32) / 2;
+    let photo = fitted.into_rgb8();
+    let smooth = |t: f32| {
+        let t = t.clamp(0.0, 1.0);
+        t * t * (3.0 - 2.0 * t)
+    };
+    for (x, y, pixel) in photo.enumerate_pixels() {
+        if x < left || x >= left + w as u32 || y >= h as u32 { continue; }
+        let x = x - left;
+        let u = x as f32 / w as f32;
+        let v = y as f32 / h as f32;
+        let weight = (0.50 + 0.46 * smooth((u - 0.53) / 0.095)) * (1.0 - 0.50 * smooth((v - 0.50) / 0.30));
+        let [r, g, b] = pixel.0;
+        pixels[y as usize * w + x as usize] = rgb(p.navy.lerp_to_gamma(egui::Color32::from_rgb(r, g, b), weight));
+    }
+    pixels
+}
+
+/// Draw the shared accent and frame above the cached photograph.
 fn background(p: &Palette, ctx: &egui::Context, rect: egui::Rect) -> Vec<egui::epaint::ClippedShape> {
-    use crate::ui::aurora_bg;
-    let lights = vec![
-        aurora_bg::radial_glow_shape(
-            rect.left_top() + Vec2::new(rect.width() * 0.18, rect.height() * 0.12),
-            rect.width() * 0.95,
-            p.violet,
-            0.24,
-        ),
-        aurora_bg::radial_glow_shape(
-            rect.right_bottom() - Vec2::new(rect.width() * 0.12, rect.height() * 0.14),
-            rect.width() * 0.8,
-            p.teal,
-            0.13,
-        ),
-    ];
-    // the moment of the sky the login screen opens on
-    let mut shapes = aurora_bg::frosted_pane(p, rect, 12.0, rect, lights, 0.0);
-    shapes.push(crate::ui::login::strip(
-        egui::Rect::from_min_size(rect.min, Vec2::new(rect.width(), 2.0)),
-        &[(0.0, p.violet), (1.0, p.teal)],
-    ));
+    let mut shapes = Vec::new();
     let stroke = widgets::overlay_frame(ctx, p).stroke;
     let corners = ctx.global_style().visuals.window_corner_radius;
     shapes.push(egui::Shape::rect_stroke(rect, corners, stroke, egui::StrokeKind::Inside));

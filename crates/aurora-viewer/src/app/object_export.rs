@@ -1097,7 +1097,7 @@ impl App {
             self.object_export_done(&path, Err("no shapes available".into()));
             return Stage::Idle;
         }
-        let tool = format!("Aurora Viewer {}", aurora_version::version());
+        let tool = format!("TT+ {}", aurora_version::version());
         let author = Some(self.world.own_name())
             .filter(|n| !n.is_empty())
             .unwrap_or_else(|| "Unknown".into());

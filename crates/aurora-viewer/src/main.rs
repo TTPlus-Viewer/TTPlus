@@ -152,6 +152,7 @@ mod system_notify;
 mod text_validation;
 mod theme;
 mod tolerant;
+mod translation_usage;
 mod ui;
 mod ui_sound;
 mod ui_steady;

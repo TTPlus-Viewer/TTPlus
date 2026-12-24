@@ -41,8 +41,8 @@
 mod tabs;
 
 use super::{
-    Edit, PictureSlot, ProfileAction, TAB_CLASSIFIEDS, TAB_FEED, TAB_NOTES, TAB_PICKS, TAB_RL, TAB_SL, WebContext, Window, has_unsaved,
-    loading, rich, save_all,
+    Edit, PictureSlot, ProfileAction, TAB_CLASSIFIEDS, TAB_ENCOUNTERS, TAB_FEED, TAB_NOTES, TAB_PICKS, TAB_RL, TAB_SL, WebContext, Window,
+    has_unsaved, loading, rich, save_all,
 };
 use crate::theme::Palette;
 use crate::ui::context::{self, CtxAction};
@@ -95,6 +95,8 @@ pub(super) struct Env<'a, 'w> {
     pub pick_picture: &'a mut Option<(PictureSlot, Uuid)>,
     /// `Settings::profile_rights`.
     pub friend_rights: bool,
+    pub tt_hide_bio: bool,
+    pub bio_translations: &'a mut HashMap<Uuid, super::BioTranslation>,
 }
 
 pub(super) fn window_id(id: Uuid) -> String {
@@ -368,7 +370,7 @@ fn right_change(given: i32, bit: i32) -> RightChange {
 /// The tabs of the Aurora window, as the classic window's tab numbers.
 fn tabs_of() -> Vec<usize> {
     // The Legacy Viewer keeps the Notes tab on our own profile too.
-    vec![TAB_SL, TAB_PICKS, TAB_CLASSIFIEDS, TAB_RL, TAB_FEED, TAB_NOTES]
+    vec![TAB_SL, TAB_PICKS, TAB_CLASSIFIEDS, TAB_RL, TAB_FEED, TAB_NOTES, TAB_ENCOUNTERS]
 }
 
 /// What is edited and not saved, for the bar ("bio, 1 pick").
@@ -467,7 +469,10 @@ fn body(ui: &mut egui::Ui, env: &mut Env, w: &mut Window) {
             .layout(egui::Layout::top_down(egui::Align::Min)),
     );
     child.set_clip_rect(rect.intersect(ui.clip_rect()));
-    if w.tab == TAB_FEED {
+    if w.tab == TAB_ENCOUNTERS {
+        let mut inner = child.new_child(egui::UiBuilder::new().max_rect(rect.shrink2(Vec2::new(INSET, 0.0))));
+        crate::ui::people::encounters::profile(&mut inner, env.p, env.world, w.id);
+    } else if w.tab == TAB_FEED {
         // the browser takes the room left: no scrolling around it
         let mut inner = child.new_child(egui::UiBuilder::new().max_rect(rect.shrink2(Vec2::new(INSET, 0.0))));
         tabs::web(&mut inner, env, w);
@@ -1456,12 +1461,14 @@ fn tab_looks(env: &Env, w: &Window, own: bool) -> Vec<TabLook> {
     let profile = world.profiles.get(&w.id);
     tabs_of()
         .into_iter()
+        .filter(|&tab| tab != TAB_ENCOUNTERS || !own)
         .map(|tab| {
             let (icon, label) = match tab {
                 TAB_PICKS => ("map-pin-filled", aurora_i18n::tr!("ui-profile-aurora-tab-picks")),
                 TAB_CLASSIFIEDS => ("speakerphone", aurora_i18n::tr!("ui-profile-aurora-tab-classifieds")),
                 TAB_RL => ("user-heart", aurora_i18n::tr!("ui-profile-aurora-tab-first-life")),
                 TAB_FEED => ("world-filled", aurora_i18n::tr!("ui-profile-aurora-tab-web")),
+                TAB_ENCOUNTERS => ("history", aurora_i18n::tr!("encounters-tab")),
                 TAB_NOTES => ("lock-filled", aurora_i18n::tr!("common-notes")),
                 _ => ("id-filled", aurora_i18n::tr!("ui-profile-aurora-tab-profile")),
             };
@@ -1741,7 +1748,71 @@ fn about_card(ui: &mut egui::Ui, env: &mut Env, w: &mut Window, compact: bool) {
             );
         } else {
             ui.spacing_mut().item_spacing.y = 4.0;
-            rich(ui, p, env.emoji, world, env.want_names, &w.about.text);
+            if env.tt_hide_bio {
+                rich(ui, p, env.emoji, world, env.want_names, &w.about.text);
+                return;
+            }
+            let target = aurora_i18n::language();
+            if env.bio_translations.len() >= 128 && !env.bio_translations.contains_key(&w.id) {
+                env.bio_translations.clear();
+            }
+            let state = env.bio_translations.entry(w.id).or_default();
+            if state.original != w.about.text || state.target != target {
+                *state = super::BioTranslation {
+                    original: w.about.text.clone(),
+                    target: target.to_owned(),
+                    ..Default::default()
+                };
+            }
+            ui.horizontal_wrapped(|ui| {
+                let eligible = w.about.text.len() <= 32 * 1024;
+                let label = if !eligible {
+                    aurora_i18n::tr!("ui-profile-aurora-bio-too-long")
+                } else if state.pending {
+                    aurora_i18n::tr!("ui-profile-aurora-bio-translating")
+                } else if state.showing {
+                    aurora_i18n::tr!("ui-profile-aurora-bio-original")
+                } else if state.translated.is_some() {
+                    aurora_i18n::tr!("ui-profile-aurora-bio-show-translation")
+                } else if state.failed {
+                    aurora_i18n::tr!("ui-profile-aurora-bio-retry")
+                } else {
+                    aurora_i18n::tr!("ui-profile-aurora-bio-translate")
+                };
+                if ui
+                    .add_enabled_ui(eligible && !state.pending, |ui| widgets::flat_button(ui, p, label))
+                    .inner
+                    .clicked()
+                {
+                    if state.showing {
+                        state.showing = false;
+                    } else if state.translated.is_some() {
+                        state.showing = true;
+                    } else {
+                        state.pending = true;
+                        state.failed = false;
+                        env.actions.push(ProfileAction::TranslateBio {
+                            id: w.id,
+                            text: w.about.text.clone(),
+                            target,
+                        });
+                    }
+                }
+                #[cfg(feature = "auroratt-activation")]
+                if eligible && !state.pending && !state.showing && state.translated.is_none() {
+                    let cost = crate::ui::license::credits(&w.about.text);
+                    widgets::glyph(ui, "coin-filled", p.violet_light, 15.);
+                    ui.colored_label(p.violet_light, format!("{} · {cost}", aurora_i18n::tr!("tt-license-estimate")));
+                }
+            });
+            rich(
+                ui,
+                p,
+                env.emoji,
+                world,
+                env.want_names,
+                state.translated.as_deref().filter(|_| state.showing).unwrap_or(&w.about.text),
+            );
         }
     });
 }

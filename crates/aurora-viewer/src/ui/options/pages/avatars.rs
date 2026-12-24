@@ -126,6 +126,7 @@ pub fn page(cx: &mut Cx, tab: usize) {
                     tr!("ui-options-distance-in-name-tags-help"),
                     &field!(tag_distance),
                 );
+
                 cx.toggle(
                     tr!("ui-options-names-by-distance"),
                     tr!("ui-options-names-by-distance-help"),

@@ -29,6 +29,7 @@ use super::*;
 use crate::object_stage::Place;
 use crate::ui::area_search::{Action, Env, Facts, MenuLocks, Row};
 use crate::world::objects::{ObjKey, Object, ObjectStore};
+use aurora_net::InterestListMode;
 use aurora_net::build::{BuildCmd, ObjectProps};
 use rayon::prelude::*;
 use std::collections::{HashMap, VecDeque};
@@ -269,7 +270,35 @@ fn placement(store: &ObjectStore, original: &Object) -> Option<Placement> {
     }
     None
 }
+fn interest_list_mode(in_world: bool, area_search: bool, capture_360: bool, reload_avatar: bool) -> InterestListMode {
+    if in_world && (area_search || capture_360 || reload_avatar) {
+        InterestListMode::Capture360
+    } else {
+        InterestListMode::Default
+    }
+}
+
 impl App {
+    /// FSAreaSearch's constructor/destructor: show the simulator's 360°
+    /// interest list while the search is open, shared with panorama capture.
+    pub(super) fn sync_interest_list_mode(&mut self) {
+        let mode = interest_list_mode(
+            self.in_world(),
+            self.panels.area_search,
+            self.capture_360.interest,
+            self.avatar_reloads.interest_active(Instant::now()),
+        );
+        let active = mode == InterestListMode::Capture360;
+        if active == self.interest_list_360 {
+            return;
+        }
+        self.interest_list_360 = active;
+        log::info!(
+            "InterestList mode {} asked for Area Search / 360 capture / Reload avatar",
+            mode.as_str()
+        );
+        self.send(NetCommand::SetInterestListMode(mode));
+    }
     pub(super) fn area_search_build_properties(&self, props: Vec<ObjectProps>, area_reads: &HashSet<Uuid>) -> Vec<ObjectProps> {
         if area_reads.is_empty() {
             return props;
@@ -336,6 +365,7 @@ impl App {
     }
 
     pub(super) fn area_search_window(&mut self, ctx: &egui::Context, p: &crate::theme::Palette) {
+        self.sync_interest_list_mode();
         // touches already asked for go on once the window is closed
         self.area_search_touches(Instant::now());
         if !self.panels.area_search {
@@ -417,6 +447,7 @@ impl App {
         if let Some(action) = action {
             self.area_search_action(action, now);
         }
+        self.sync_interest_list_mode();
         let light = self.area_search_ui.stage.light;
         if light != self.settings.stage_light {
             self.settings.stage_light = light;
@@ -838,6 +869,16 @@ fn for_build(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn area_search_and_capture_hold_the_same_interest_list() {
+        assert_eq!(interest_list_mode(true, false, false, false), InterestListMode::Default);
+        assert_eq!(interest_list_mode(true, true, false, false), InterestListMode::Capture360);
+        assert_eq!(interest_list_mode(true, false, true, false), InterestListMode::Capture360);
+        assert_eq!(interest_list_mode(true, false, false, true), InterestListMode::Capture360);
+        assert_eq!(interest_list_mode(true, true, true, true), InterestListMode::Capture360);
+        assert_eq!(interest_list_mode(false, true, true, true), InterestListMode::Default);
+    }
     use glam::Quat;
 
     #[test]

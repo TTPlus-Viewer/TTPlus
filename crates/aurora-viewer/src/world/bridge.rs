@@ -49,7 +49,7 @@ pub const NAME: &str = "#Aurora Bridge v1.0";
 pub(crate) const POINT: u8 = 31;
 // Stable inventory/script names let upgrades replace the existing controller
 // instead of wearing two bridges with competing physics.
-const VERSION: &str = "1.45";
+const VERSION: &str = "1.47";
 /// The controller's and query script's owner-say tags, never shown in chat.
 /// `<auroraPortal>` is a 1.42 query script's, kept hidden until it is
 /// replaced: portals are this viewer's own and no longer relayed.
@@ -333,6 +333,7 @@ pub struct Bridge {
     /// At least one confirmed script write still needs an inventory save.
     save_pending: bool,
     user_detached: bool,
+    attach_retried: bool,
     mutation: Option<Uuid>,
     upload: Option<Uuid>,
     script: Uuid,
@@ -608,6 +609,7 @@ impl Bridge {
     fn enter(&mut self, phase: Phase, now: Instant) {
         log::info!("Aurora bridge: {:?} -> {:?}", self.phase, phase);
         self.phase = phase;
+        self.attach_retried = false;
         self.since = Some(now);
         self.poll = None;
         self.checked_script = None;
@@ -1167,7 +1169,29 @@ impl Bridge {
             self.reinstall(world, true, now);
             return;
         }
-        if self.since.is_some_and(|since| now.duration_since(since) > TIMEOUT) {
+        // Let an attachment received on the timeout frame advance normally.
+        if self.since.is_some_and(|since| now.duration_since(since) > TIMEOUT)
+            && !(self.phase == Phase::Attach
+                && world
+                    .worn_attachment(&self.item)
+                    .and_then(|i| world.objects.get(i))
+                    .is_some_and(|o| Some(o.key.region) == world.main_region))
+        {
+            // A busy login can lose the wear request. Replay only the same owned
+            // bridge once, never a copy, upload, restore or region handoff.
+            if self.phase == Phase::Attach
+                && !self.relocated
+                && !self.attach_retried
+                && world.worn_attachment(&self.item).is_none()
+                && world.inventory.items.get(&self.item).is_some_and(|item| {
+                    item.owner == world.agent_id && item.asset_type == 6 && item.name == NAME
+                })
+            {
+                log::info!("TT+ bridge: retrying attachment after timeout");
+                self.attach(world, Phase::Attach, now);
+                self.attach_retried = true;
+                return;
+            }
             self.fail(self.timeout_message());
             return;
         }

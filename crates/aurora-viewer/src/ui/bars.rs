@@ -877,7 +877,7 @@ fn render_types_menu(ui: &mut egui::Ui, p: &Palette, st: &StatusInfo, action: &m
     // Aurora's own: the objects not loaded at all (render_types::Hidden::unloaded)
     let mut loaded = !h.unloaded;
     if menu::identified(ui, "type-load-objects", |ui| {
-        menu::toggle(ui, p, "download", tr!("render-types-load-objects"), &mut loaded)
+        menu::toggle(ui, p, "download-filled", tr!("render-types-load-objects"), &mut loaded)
     }) {
         h.unloaded = !loaded;
         changed = true;
@@ -2005,8 +2005,8 @@ fn main_menus(ui: &mut egui::Ui, p: &Palette, panels: &mut Panels, st: &StatusIn
         // The grid's help shows only when the grid info gives a help page
         // (update_grid_help, llviewermenu.cpp).
         use super::context::{CtxAction, request};
-        if menu::command(ui, p, "ui-bars-wiki").item("book-filled", aurora_i18n::tr!("ui-bars-wiki")) {
-            request(ui.ctx(), CtxAction::OpenUrl(crate::links::WIKI.into()));
+        if menu::command(ui, p, "ui-bars-wiki").item("world-filled", aurora_i18n::tr!("tt-official-site")) {
+            super::tt_updates::website(ui.ctx(), false);
         }
         if let Some(help) = &st.grid_help
             && menu::command(ui, p, "ui-bars-knowledge-base").item_detail(
@@ -2029,7 +2029,7 @@ fn main_menus(ui: &mut egui::Ui, p: &Palette, panels: &mut Panels, st: &StatusIn
             *action = BarAction::CheckUpdates;
         }
         if menu::command(ui, p, "bug-title").item("bug-filled", aurora_i18n::tr!("bug-title")) {
-            *action = BarAction::ReportBug;
+            super::tt_updates::website(ui.ctx(), true);
         }
         if menu::command(ui, p, "report-abuse-title").item("flag-filled", aurora_i18n::tr!("report-abuse-title")) {
             *action = BarAction::ReportAbuse;

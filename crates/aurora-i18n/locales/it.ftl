@@ -73,7 +73,7 @@ anim-couple-switch = Fare clic per modificare questa persona
 anim-couple-partner-left = Modalità coppia terminata: la Persona B non è più disponibile. La sua animazione resta tra le bozze.
 anim-couple-title = Animazione di coppia
 anim-couple-hint = Animare due persone in un'unica timeline. Scegliere la Persona B tra i residenti vicini: accettano come per il Poser, e la posa è visibile solo sul proprio schermo.
-anim-couple-ask-needs = Vedono la richiesta solo se indossano il bridge di Aurora, si trovano in questa regione e la loro privacy di posa lo consente (Amici per impostazione predefinita).
+anim-couple-ask-needs = Vedono la richiesta solo se indossano il bridge di TT+, si trovano in questa regione e la loro privacy di posa lo consente (Amici per impostazione predefinita).
 anim-couple-partner = Persona B: { $name }
 anim-couple-use = Usa come B
 anim-couple-mirror = Usa il proprio riflesso
@@ -768,7 +768,7 @@ director-library-imported-name = Importata
 director-library-exported = Esportata: { $name }
 director-library-too-large = Questo file è troppo grande per essere una traccia o un montaggio.
 director-library-unreadable = Questo file non è una traccia né un montaggio, oppure è danneggiato.
-director-library-version = Questo file è stato creato da un viewer più recente (versione { $version }): aggiornare Aurora per aprirlo.
+director-library-version = Questo file è stato creato da un viewer più recente (versione { $version }): aggiornare TT+ per aprirlo.
 director-montage = Montaggio
 director-montage-empty = Ancora nessuna inquadratura: aggiungere tracce salvate per riprodurle una dopo l'altra.
 director-montage-shot-missing = mancante, saltata
@@ -818,9 +818,9 @@ director-ffmpeg-still-missing = { $count ->
    *[other] Ancora non trovato ({ $count } tentativi). Se è appena stato installato, sceglierne il file con “Scegli ffmpeg…”.
     }
 director-ffmpeg-pack = Scarica ffmpeg
-director-ffmpeg-pack-tip = Scarica l'ffmpeg pubblicato dal progetto Aurora (prima viene mostrata la dimensione)
+director-ffmpeg-pack-tip = Scarica l'ffmpeg pubblicato dal progetto TT+ (prima viene mostrata la dimensione)
 director-ffmpeg-pack-confirm = Scaricare ffmpeg?
-director-ffmpeg-pack-confirm-text = L'ffmpeg del progetto Aurora pesa { $size } MB. Viene verificato dopo il download, poi conservato accanto ai plugin multimediali.
+director-ffmpeg-pack-confirm-text = L'ffmpeg del progetto TT+ pesa { $size } MB. Viene verificato dopo il download, poi conservato accanto ai plugin multimediali.
 director-ffmpeg-pack-download = Scarica
 director-ffmpeg-pack-progress = { $done } di { $total } MB
 director-ffmpeg-pack-preparing = Verifica e installazione in corso…
@@ -1474,13 +1474,13 @@ ao-import = Importa un'annotazione
 ao-migrate = Migra da Firestorm o Alchemy
 ao-migrate-confirm = Migra questo set
 ao-migrate-reload = Ricarica i set
-ao-migrate-help = Copia un set in Aurora insieme alle sue animazioni esistenti di galleggiamento e nuoto. Gli stati dell'acqua di Aurora mancanti riutilizzano, se disponibili, le animazioni corrispondenti del set. Il set originale resta invariato.
+ao-migrate-help = Copia un set in TT+ insieme alle sue animazioni esistenti di galleggiamento e nuoto. Gli stati dell'acqua di TT+ mancanti riutilizzano, se disponibili, le animazioni corrispondenti del set. Il set originale resta invariato.
 ao-migrate-legacy = Firestorm
 ao-migrate-alchemy = Alchemy
 ao-migrate-source = Set in { $folder }
 ao-migrate-destination = Nome del nuovo set in #Aurora/Aurora AO
 ao-migrate-missing = Nessun set di animazioni è disponibile in { $folder }. Ricaricare l'elenco per riprovare.
-ao-migrate-name-exists = Aurora ha già un set con questo nome. Scegliere un altro nome.
+ao-migrate-name-exists = TT+ ha già un set con questo nome. Scegliere un altro nome.
 ao-duplicate = Duplica
 ao-loading = Caricamento delle cartelle di animazioni…
 ao-saving = Aggiornamento dell'inventario…
@@ -1602,7 +1602,7 @@ notecard-markdown-help-code = Usare un blocco ```lsl per i colori dell'editor de
 notecard-markdown-help-intro = I pulsanti modificano il sorgente e l'anteprima segue le modifiche. Fare di nuovo clic per rimuovere uno stile, un titolo, un elenco o una citazione. Ctrl+Z annulla, Ctrl+Y ripete.
 notecard-markdown-help-extra = Titoli: da # a ######. Separare i paragrafi con una riga vuota. Per le tabelle, separare le colonne con | e aggiungere una riga di intestazione come | --- | --- |. Le immagini mostrano il loro testo alternativo; l'HTML resta testo. Gli allegati vengono conservati al salvataggio (Ctrl+S).
 notecard-markdown-demo =
-    # Benvenuti in Aurora
+    # Benvenuti in TT+
     Un'annotazione con **grassetto**, *corsivo*, ~~barrato~~ e `codice`.
 
     ## Appunti
@@ -1611,7 +1611,7 @@ notecard-markdown-demo =
 
     > Gli oggetti incorporati restano parte dell'annotazione.
 
-    { "[" }Aurora Viewer](https://aurora-viewer.org)
+    { "[" }Second Life](https://secondlife.com)
 
     ```text
     Un semplice blocco di codice
@@ -1653,7 +1653,7 @@ notecard-save-failed = Salvataggio non riuscito: { $reason }
 notecard-save-unconfirmed = Il server ha salvato l'annotazione, ma la rilettura non ha confermato la nuova risorsa. Riprovare o riaprire l'annotazione.
 notecard-demo-save-error = Il server di prova rifiuta questo salvataggio.
 notecard-demo-text =
-    Benvenuti in Aurora!
+    Benvenuti in TT+!
 
     Questa annotazione può essere modificata e salvata.
     Accenti: è, à, ù. Emoji: 🐺
@@ -1693,21 +1693,21 @@ script-experiences-unavailable = Impossibile caricare le esperienze. L'associazi
 script-experience-demo = Esperienza di prova
 script-disconnected = Disconnesso. Il sorgente non salvato è stato conservato; è possibile copiarlo e verrà riproposto al prossimo accesso.
 script-recovery-title = Recupero degli script
-script-recovery-intro = Aurora Viewer ha trovato degli script con modifiche non salvate, probabilmente rimaste dopo un arresto anomalo o una connessione persa. Gli script recuperati vengono messi nella cartella Oggetti smarriti dell'inventario.
+script-recovery-intro = TT+ ha trovato degli script con modifiche non salvate, probabilmente rimaste dopo un arresto anomalo o una connessione persa. Gli script recuperati vengono messi nella cartella Oggetti smarriti dell'inventario.
 script-recovery-recover = Recupera
 script-recovery-unknown = (Script sconosciuto)
 script-recovery-no-folder = La cartella Oggetti smarriti non è ancora caricata. Riprovare tra un momento.
 script-recovery-failed = Non è stato possibile recuperare { $name }: { $reason } La sua copia viene conservata per il prossimo accesso.
 script-recovery-demo-name = Script di prova per una porta
-exit-title = Chiudere Aurora Viewer?
+exit-title = Chiudere TT+?
 exit-world-body = Uscire dal viewer o tornare alla schermata di accesso?
-exit-login-body = Uscire da Aurora Viewer?
+exit-login-body = Uscire da TT+?
 exit-waiting = Disconnessione…
 exit-logout = Disconnetti
 exit-logout-hint = Termina la sessione e torna alla schermata di accesso.
 exit-quit = Esci
 bug-browser-mode = Nel mio browser
-bug-direct-mode = Invia da Aurora
+bug-direct-mode = Invia da TT+
 bug-open-github = Continua su GitHub
 bug-send-direct = Invia la segnalazione pubblica
 bug-connect = Connetti a GitHub
@@ -1735,7 +1735,7 @@ bug-github-unauthorized = L'autorizzazione di GitHub è scaduta o è stata revoc
 bug-github-rate-limit = È stato raggiunto il limite di richieste di GitHub. Riprovare più tardi.
 bug-github-ambiguous = Nessuna conferma di creazione ricevuta. Controllare le issue su GitHub prima di riprovare: la segnalazione potrebbe già esistere.
 bug-title = Segnala un bug
-bug-heading = Ci aiuti a migliorare Aurora
+bug-heading = Ci aiuti a migliorare TT+
 bug-public-warning = Questa segnalazione sarà pubblica su GitHub.
 bug-review-help = Descrivere il problema. È possibile aggiungere un'immagine e scegliere quali dati condividere.
 bug-description = Descrizione
@@ -2375,7 +2375,7 @@ demo-map-beach = Spiaggia { $n }
 demo-map-shop = Negozio { $n }
 demo-map-spot = Luogo { $n }
 demo-wolf-s-workshop-mesh-furniture = Wolf's Workshop: mobili in mesh
-demo-place-wolf-s-workshop-aurora-demo = Wolf's Workshop, Aurora Demo
+demo-place-wolf-s-workshop-aurora-demo = Wolf's Workshop, TT+ Demo
 demo-place-atlantis = Atlantide
 build-ui-general-pathfinding-attributes = Attributi di pathfinding:
 ui-inventory-attachment = Attachment
@@ -2446,15 +2446,15 @@ world-appearance-cloud-fix = Il viewer ha rilevato che il suo avatar potrebbe ap
 ui-appearance-no-outfits-to-display = Nessun abito da mostrare
 ui-texture-picker-no-textures-in-the-loaded-inventory = Nessuna texture nell'inventario caricato.
 world-tphistory-today = Oggi
-app-aurora-elsewhere = Aurora altrove
-common-aurora-demo = Aurora Demo
-demo-aurora-viewer-rust-vulkan = { "Aurora Viewer\u000ARust · Vulkan" }
-demo-aurora-viewer-rust-metal = { "Aurora Viewer\u000ARust · Metal" }
-ui-login-aurora-viewer-v = Aurora Viewer v{ $value0 }
-cli-aurora-viewer = { "Aurora Viewer " }{ $version }
-cli-aurora-viewer-2 = { "Aurora Viewer " }{ $version }{ " - " }{ $t }
-common-aurora-viewer = { "Aurora Viewer " }{ $value0 }
-app-aurora-viewer-unable-to-initialize-vulkan = { "Aurora Viewer: impossibile inizializzare Vulkan: " }{ $e }
+app-aurora-elsewhere = TT+ altrove
+common-aurora-demo = TT+ Demo
+demo-aurora-viewer-rust-vulkan = { "TT+\u000ARust · Vulkan" }
+demo-aurora-viewer-rust-metal = { "TT+\u000ARust · Metal" }
+ui-login-aurora-viewer-v = TT+ v{ $value0 }
+cli-aurora-viewer = { "TT+ " }{ $version }
+cli-aurora-viewer-2 = { "TT+ " }{ $version }{ " - " }{ $t }
+common-aurora-viewer = { "TT+ " }{ $value0 }
+app-aurora-viewer-unable-to-initialize-vulkan = { "TT+: impossibile inizializzare Vulkan: " }{ $e }
 splash-starting = Avvio in corso…
 splash-settings = Lettura delle impostazioni…
 splash-gpu = Preparazione della scheda grafica…
@@ -2465,16 +2465,16 @@ splash-update-closing = Chiusura della versione precedente…
 splash-update-installing = Installazione dell'aggiornamento…
 splash-update-cache = Pulizia della cache…
 splash-update-launching = Avvio della nuova versione…
-app-aurora-viewer-unable-to-initialize-metal = { "Aurora Viewer: impossibile inizializzare Metal: " }{ $e }
+app-aurora-viewer-unable-to-initialize-metal = { "TT+: impossibile inizializzare Metal: " }{ $e }
 app-graphics-start-memory-full-advice =
-    La scheda grafica non ha più memoria video libera per Aurora Viewer: la occupa un altro programma.
+    La scheda grafica non ha più memoria video libera per TT+: la occupa un altro programma.
 
     Cosa provare:
-    • chiudere i programmi che usano la scheda grafica (un altro viewer, un gioco, un editor video o 3D), poi avviare di nuovo Aurora Viewer;
-    • su un portatile con due schede grafiche, verificare su quale delle due viene eseguito Aurora Viewer.
-app-graphics-start-failed-title = Aurora Viewer non riesce ad avviarsi
+    • chiudere i programmi che usano la scheda grafica (un altro viewer, un gioco, un editor video o 3D), poi avviare di nuovo TT+;
+    • su un portatile con due schede grafiche, verificare su quale delle due viene eseguito TT+.
+app-graphics-start-failed-title = TT+ non riesce ad avviarsi
 app-graphics-start-failed-advice =
-    Aurora Viewer non è riuscito ad aprire una scheda grafica per disegnare la sua finestra.
+    TT+ non è riuscito ad aprire una scheda grafica per disegnare la sua finestra.
 
     Cosa provare:
     • aggiornare il driver della scheda grafica;
@@ -2484,34 +2484,34 @@ app-graphics-start-failed-advice =
 
     Dettagli: { $e }
 app-graphics-start-log = Il registro di questo avvio: { $log }
-app-gpu-stall-title = Aurora Viewer: la scheda grafica non risponde
+app-gpu-stall-title = TT+: la scheda grafica non risponde
 app-gpu-stall =
-    La scheda grafica non ha completato un'immagine per { $seconds } secondi. Aurora continua a funzionare (il mondo, l'audio e la chat proseguono) ma non si può disegnare nulla finché la scheda non risponde di nuovo.
+    La scheda grafica non ha completato un'immagine per { $seconds } secondi. TT+ continua a funzionare (il mondo, l'audio e la chat proseguono) ma non si può disegnare nulla finché la scheda non risponde di nuovo.
 
     Cosa provare:
     • attendere un po': un driver grafico che si ripristina da solo può impiegare diversi secondi;
     • aggiornare il driver della scheda grafica;
     • disattivare le sovrapposizioni di altri programmi (Discord, Steam, MSI Afterburner…);
-    • al prossimo avvio, scegliere la grafica sicura che Aurora proporrà.
+    • al prossimo avvio, scegliere la grafica sicura che TT+ proporrà.
 
-    Continuare ad attendere? Sì continua ad attendere; No chiude Aurora (la disconnessione avviene correttamente).
+    Continuare ad attendere? Sì continua ad attendere; No chiude TT+ (la disconnessione avviene correttamente).
 app-gpu-recovered-title = La scheda grafica è stata ripristinata
-app-gpu-recovered = Il driver della scheda grafica è stato ripristinato (un'immagine ha impiegato troppo a essere disegnata, la sua memoria video era piena oppure un altro programma ha preso la scheda). Aurora ha riaperto la sua finestra sulla scheda: la connessione è rimasta attiva e il mondo si ricarica tra un momento.
-app-gpu-recovered-safe = Il driver della scheda grafica è stato ripristinato di nuovo nel giro di pochi minuti. Aurora ha riaperto la sua finestra con la grafica sicura (il livello Potato) perché non succeda ancora: la connessione è rimasta attiva. Le impostazioni grafiche vengono conservate: la schermata di accesso le ripropone.
+app-gpu-recovered = Il driver della scheda grafica è stato ripristinato (un'immagine ha impiegato troppo a essere disegnata, la sua memoria video era piena oppure un altro programma ha preso la scheda). TT+ ha riaperto la sua finestra sulla scheda: la connessione è rimasta attiva e il mondo si ricarica tra un momento.
+app-gpu-recovered-safe = Il driver della scheda grafica è stato ripristinato di nuovo nel giro di pochi minuti. TT+ ha riaperto la sua finestra con la grafica sicura (il livello Potato) perché non succeda ancora: la connessione è rimasta attiva. Le impostazioni grafiche vengono conservate: la schermata di accesso le ripropone.
 app-vr-runtime-closed-title = Software VR chiuso
-app-vr-runtime-closed = Il software VR (SteamVR, per esempio) è stato chiuso. Aurora ha riaperto la sua finestra senza di esso: la connessione è rimasta attiva e il mondo si ricarica tra un momento. La VR tornerà al prossimo avvio di Aurora.
-app-vr-runtime-closed-at-start = Il software VR (SteamVR, per esempio) è stato chiuso. Aurora ha riaperto la sua finestra senza di esso: la connessione è rimasta attiva e il mondo si ricarica tra un momento. La VR tornerà al prossimo avvio di Aurora. Aurora carica il software VR a ogni avvio: per evitarlo, disattivare Preferenze › Camera › VR › Configura la VR all'avvio.
-app-gpu-lost-title = Aurora Viewer: la scheda grafica è andata persa
+app-vr-runtime-closed = Il software VR (SteamVR, per esempio) è stato chiuso. TT+ ha riaperto la sua finestra senza di esso: la connessione è rimasta attiva e il mondo si ricarica tra un momento. La VR tornerà al prossimo avvio di TT+.
+app-vr-runtime-closed-at-start = Il software VR (SteamVR, per esempio) è stato chiuso. TT+ ha riaperto la sua finestra senza di esso: la connessione è rimasta attiva e il mondo si ricarica tra un momento. La VR tornerà al prossimo avvio di TT+. TT+ carica il software VR a ogni avvio: per evitarlo, disattivare Preferenze › Camera › VR › Configura la VR all'avvio.
+app-gpu-lost-title = TT+: la scheda grafica è andata persa
 app-gpu-lost =
-    La scheda grafica ha smesso di funzionare per Aurora: il suo driver è stato ripristinato (ha impiegato troppo a disegnare un'immagine, oppure la sua memoria video era piena), oppure la scheda è stata rimossa o presa da un altro programma. Non si può più disegnare nulla: Aurora si chiude quando si preme OK (la disconnessione avviene correttamente).
+    La scheda grafica ha smesso di funzionare per TT+: il suo driver è stato ripristinato (ha impiegato troppo a disegnare un'immagine, oppure la sua memoria video era piena), oppure la scheda è stata rimossa o presa da un altro programma. Non si può più disegnare nulla: TT+ si chiude quando si preme OK (la disconnessione avviene correttamente).
 
     Cosa provare:
     • aggiornare il driver della scheda grafica;
     • ridurre la dimensione delle foto molto grandi o la qualità grafica;
     • chiudere gli altri programmi che usano molto la scheda grafica;
-    • al prossimo avvio, scegliere la grafica sicura che Aurora proporrà.
-cmdline-mod-aurora-does-not-have-an-animation-overrider-ao-yet = Aurora non ha ancora un Animation Overrider (AO).
-ui-context-aurora-recommends-against-opening-this-link-if-it-asks = Aurora sconsiglia di aprire questo link. Se chiede di accedere o di pagare, è molto probabilmente una truffa: non fornire mai la password né i dati di pagamento.
+    • al prossimo avvio, scegliere la grafica sicura che TT+ proporrà.
+cmdline-mod-aurora-does-not-have-an-animation-overrider-ao-yet = TT+ non ha ancora un Animation Overrider (AO).
+ui-context-aurora-recommends-against-opening-this-link-if-it-asks = TT+ sconsiglia di aprire questo link. Se chiede di accedere o di pagare, è molto probabilmente una truffa: non fornire mai la password né i dati di pagamento.
 demo-auto-blend = Auto: miscela
 demo-auto-mask = Auto: maschera
 ui-inventory-properties-permissions = Permessi
@@ -2629,7 +2629,7 @@ ui-profile-allow-to = { "Consenti a " }{ $name }{ " di:" }
 ui-land-options-other = Altro
 ui-login-other-grid = Altra grid…
 ui-login-grid-link-title = Cambiare la grid di accesso?
-ui-login-grid-link-text = Un link aperto fuori da Aurora chiede di accedere a un'altra grid. La password viene inviata alla grid a cui si accede: cambiare grid solo se è attendibile.
+ui-login-grid-link-text = Un link aperto fuori da TT+ chiede di accedere a un'altra grid. La password viene inviata alla grid a cui si accede: cambiare grid solo se è attendibile.
 ui-login-grid-link-switch = Cambia grid
 ui-login-grid-link-add = Aggiungi nel gestore delle grid…
 ui-login-grid-link-add-hint = Una grid che risponde solo tramite http non è raggiungibile da un link: aggiungerla una volta nel gestore delle grid, poi aprire di nuovo il link.
@@ -2677,7 +2677,7 @@ ui-appearance-items-left-forearm = Avambraccio sx
 ui-options-avatars = Avatar
 ui-options-loading-avatars = Avatar in caricamento
 ui-options-avatar-cache = Avatar dalla cache
-ui-options-avatar-cache-help = Mentre arrivano l'aspetto e gli oggetti indossati di un avatar, vengono disegnati la sua forma, la sua pelle e i suoi oggetti com'erano l'ultima volta che è stato visto (con le animazioni che i propri oggetti riproducono sul proprio avatar), poi quelli della regione (funzione propria di Aurora; il Legacy Viewer mostra una nuvola finché la regione non li invia)
+ui-options-avatar-cache-help = Mentre arrivano l'aspetto e gli oggetti indossati di un avatar, vengono disegnati la sua forma, la sua pelle e i suoi oggetti com'erano l'ultima volta che è stato visto (con le animazioni che i propri oggetti riproducono sul proprio avatar), poi quelli della regione (funzione propria di TT+; il Legacy Viewer mostra una nuvola finché la regione non li invia)
 ui-options-fully-rendered-avatars = Avatar disegnati per intero
 ui-perf-avatars-and-camera = Avatar e camera
 ui-sound-typing-avatars = Avatar che digitano
@@ -2724,7 +2724,7 @@ ui-environment-based-on-day-cycle = In base al ciclo giornata
 build-ui-object-bias = Bias
 common-library = Biblioteca
 app-welcome = Benvenuti!
-demo-welcome-to-the-aurora-viewer-demo = Benvenuti nella demo di Aurora Viewer! 🐺✨❤️
+demo-welcome-to-the-aurora-viewer-demo = Benvenuti nella demo di TT+! 🐺✨❤️
 demo-region-day-cycle = Alba nordica
 demo-region-telehub = Punto di arrivo
 demo-region-telehub-object = Pietra d'arrivo
@@ -2733,9 +2733,9 @@ demo-region-xp-teleporters = Teletrasporti di prova
 demo-region-xp-grid-game = Gioco su tutta la grid
 demo-region-notecard-rules = Regolamento della proprietà
 demo-region-notecard-welcome = Annotazione di benvenuto
-demo-region-notecard-rules-text = Regolamento della proprietà demo di Aurora: costruire con ordine, mantenere leggeri gli script, essere gentili con i vicini.
-demo-region-notecard-welcome-text = Benvenuti nella proprietà demo di Aurora! La piazza è aperta a tutti; i lotti si affittano a settimana.
-demo-land-welcome-to-the-aurora-demo-estate-by-buying-land = { "Benvenuti nella proprietà Aurora Demo.\u000A\u000AAcquistando terreno in questa proprietà si accettano le seguenti regole:\u000A\u000A1. Le costruzioni devono adattarsi al tema nordico della proprietà.\u000A2. Nessun cartellone pubblicitario visibile dai lotti confinanti.\u000A3. I suoni di sottofondo (radio, script sonori) devono restare entro il proprio lotto.\u000A4. I lotti lasciati inutilizzati per 90 giorni possono essere recuperati.\u000A\u000AGrazie per mantenere la piazza di Aurora accogliente per tutti." }
+demo-region-notecard-rules-text = Regolamento della proprietà demo di TT+: costruire con ordine, mantenere leggeri gli script, essere gentili con i vicini.
+demo-region-notecard-welcome-text = Benvenuti nella proprietà demo di TT+! La piazza è aperta a tutti; i lotti si affittano a settimana.
+demo-land-welcome-to-the-aurora-demo-estate-by-buying-land = { "Benvenuti nella proprietà TT+ Demo.\u000A\u000AAcquistando terreno in questa proprietà si accettano le seguenti regole:\u000A\u000A1. Le costruzioni devono adattarsi al tema nordico della proprietà.\u000A2. Nessun cartellone pubblicitario visibile dai lotti confinanti.\u000A3. I suoni di sottofondo (radio, script sonori) devono restare entro il proprio lotto.\u000A4. I lotti lasciati inutilizzati per 90 giorni possono essere recuperati.\u000A\u000AGrazie per mantenere la piazza di TT+ accogliente per tutti." }
 app-welcome-2 = { "Le diamo il benvenuto, " }{ $value0 }{ " " }{ $value1 }.
 build-ui-object-bevel = Smusso
 ui-minimap-blue = Blu
@@ -2877,7 +2877,7 @@ ui-contacts-this-contact-set-is-empty = Questo set di contatti è vuoto.
 ui-inventory-dialogs-this-document-has-unsaved-changes = Questo documento ha modifiche non salvate.
 world-appearance-this-outfit-folder-cannot-be-modified = Questa cartella di abito non può essere modificata.
 world-inventory-actions-this-folder-cannot-receive-the-selection = Questa cartella non può ricevere la selezione.
-ui-context-this-link-leads-to-a-site-that-is-not = Questo link porta a un sito che non è nell'elenco dei siti attendibili di Aurora. Diffidare delle false pagine di accesso e delle offerte troppo belle per essere vere: non fornire mai la password né i dati di pagamento.
+ui-context-this-link-leads-to-a-site-that-is-not = Questo link porta a un sito che non è nell'elenco dei siti attendibili di TT+. Diffidare delle false pagine di accesso e delle offerte troppo belle per essere vere: non fornire mai la password né i dati di pagamento.
 ui-options-what-shiny-surfaces-reflect-as-in-firestorm = Ciò che riflettono le superfici lucide (come nel Legacy Viewer)
 world-status-this-resident-has-enabled-do-not-disturb-and-will = Questo residente ha attivato Non disturbare e vedrà il messaggio più tardi.
 link-trust-this-site-imitates-the-name-of-an-official-site = Questo sito imita il nome di un sito ufficiale.
@@ -2964,7 +2964,7 @@ world-inventory-demo-demo-shirt = Camicia di prova
 world-appearance-spare-shirt = Camicia di riserva
 ui-worldmap-search = Cerca
 world-appearance-hair = Capelli
-world-appearance-aurora-hair = Capelli Aurora
+world-appearance-aurora-hair = Capelli TT+
 world-appearance-mesh-hair = Capelli in mesh
 ui-options-collisions-between-objects-and-avatars-as-in-firestorm-enabled = Collisioni tra oggetti e avatar (come nel Legacy Viewer, attive per impostazione predefinita)
 common-choose = Scegli
@@ -3266,7 +3266,7 @@ ui-options-flash-conversations-nearby-hint = Anche la riga di un residente nella
 ui-options-announce-incoming-im = Annuncia gli IM in arrivo appena il mittente inizia a scrivere
 ui-options-announce-incoming-im-hint = Quando un residente inizia a scrivere un IM, la sua conversazione si apre subito con “Messaggio in arrivo da” e il suo nome, prima che arrivi il messaggio.
 ui-options-unread-ims-in-window-title = Mostra il numero di IM non letti nel titolo della finestra
-ui-options-unread-ims-in-window-title-hint = Finché IM, chat di gruppo o conferenze restano non letti, il loro conteggio compare per primo nel titolo della finestra, “(3) Aurora Viewer”, che mostra anche la barra delle applicazioni.
+ui-options-unread-ims-in-window-title-hint = Finché IM, chat di gruppo o conferenze restano non letti, il loro conteggio compare per primo nel titolo della finestra, “(3) TT+”, che mostra anche la barra delle applicazioni.
 ui-options-im-tab-order = Ordina le schede delle conversazioni per tipo
 ui-options-im-tab-order-hint = Una nuova scheda di conversazione va dopo l'ultima scheda del suo tipo, nell'ordine scelto qui sotto, invece che in fondo. Le schede spostate a mano mantengono il loro posto.
 ui-options-im-tab-order-kinds = Ordine
@@ -3466,7 +3466,7 @@ ui-options-direct = Diretto
 ui-bars-available = Disponibile
 ui-options-layout = Disposizione
 ui-options-slurl-links = Link di Second Life
-ui-options-slurl-links-open = Apri i link SLURL e Hypergrid in Aurora
+ui-options-slurl-links-open = Apri i link SLURL e Hypergrid in TT+
 ui-options-slurl-links-open-help = Registra secondlife://, hop:// e x-grid-location-info:// per questo utente. Prima dell'accesso, un luogo seleziona la sua grid e la posizione di partenza; nel mondo, ne apre i dettagli.
 ui-options-slurl-links-other = Questi link si aprono attualmente in { $program }.
 ui-options-backup = Backup
@@ -3476,12 +3476,12 @@ ui-options-backup-save-button = Esegui il backup…
 ui-options-backup-restore = Ripristina le impostazioni
 ui-options-backup-restore-help = Legge un file di backup e rimette subito le parti scelte. Questo PC mantiene il suo accesso, la dimensione delle finestre, le cartelle, i dispositivi audio e le chiavi dei servizi GIF.
 ui-options-backup-restore-button = Ripristina…
-ui-options-backup-file-type = Backup delle impostazioni di Aurora
+ui-options-backup-file-type = Backup delle impostazioni di TT+
 ui-options-backup-saved = Backup delle impostazioni eseguito in { $path }.
 ui-options-backup-save-failed = Non è stato possibile scrivere il backup.
-ui-options-backup-not-a-backup = Questo file non è un backup delle impostazioni di Aurora.
+ui-options-backup-not-a-backup = Questo file non è un backup delle impostazioni di TT+.
 ui-options-backup-restore-title = Ripristinare le impostazioni?
-ui-options-backup-restore-from = Backup del { $date }, Aurora { $version }. Le parti selezionate sostituiscono quelle attuali.
+ui-options-backup-restore-from = Backup del { $date }, TT+ { $version }. Le parti selezionate sostituiscono quelle attuali.
 ui-options-backup-part-settings = Preferenze, con colori, scorciatoie e barre
 ui-options-backup-part-layout = Disposizione delle finestre
 ui-options-backup-part-skin = Skin (file del tema e della disposizione)
@@ -3493,11 +3493,11 @@ ui-options-backup-account-kept = L'account connesso mantiene i suoi file: ripris
 ui-options-backup-restore-confirm = Ripristina
 ui-options-backup-restored = Impostazioni ripristinate dal backup.
 ui-options-backup-restore-failed = Non è stato possibile scrivere alcuni file del backup.
-ui-options-remove-aurora = Rimuovi Aurora da questo computer
-ui-options-remove-aurora-help = Rimuove ciò che Aurora ha registrato su questo computer fuori dalle proprie cartelle: il gestore dei link, le chiavi e le password salvate nell'archivio delle credenziali del sistema, il componente aggiuntivo di Blender. Poi elenca le cartelle rimaste, da eliminare insieme al viewer.
+ui-options-remove-aurora = Rimuovi TT+ da questo computer
+ui-options-remove-aurora-help = Rimuove ciò che TT+ ha registrato su questo computer fuori dalle proprie cartelle: il gestore dei link, le chiavi e le password salvate nell'archivio delle credenziali del sistema, il componente aggiuntivo di Blender. Poi elenca le cartelle rimaste, da eliminare insieme al viewer.
 ui-options-remove-aurora-button = Rimuovi…
-uninstall-title = Rimuovere Aurora da questo computer?
-uninstall-text = Aurora rimuove quanto segue, che ha registrato fuori dalle proprie cartelle. Continua a funzionare finché non viene chiuso, ma le password salvate vengono dimenticate e la cache viene scaricata di nuovo. Un gestore di link che apre un altro programma viene lasciato com'è.
+uninstall-title = Rimuovere TT+ da questo computer?
+uninstall-text = TT+ rimuove quanto segue, che ha registrato fuori dalle proprie cartelle. Continua a funzionare finché non viene chiuso, ma le password salvate vengono dimenticate e la cache viene scaricata di nuovo. Un gestore di link che apre un altro programma viene lasciato com'è.
 uninstall-confirm = Rimuovi
 uninstall-links = Gestore dei link secondlife://, hop:// e x-grid-location-info://
 uninstall-notification-id = Identità delle notifiche di Windows
@@ -3505,8 +3505,8 @@ uninstall-cache-key = Chiave della cache, nell'archivio delle credenziali
 uninstall-password = Password salvata di { $user } ({ $grid }), nell'archivio delle credenziali
 uninstall-second-factor = Autorizzazione del secondo fattore di { $user } ({ $grid }), nell'archivio delle credenziali
 uninstall-crash-reports = Autorizzazione GitHub per le segnalazioni di arresto anomalo, nell'archivio delle credenziali
-uninstall-blender = Componente aggiuntivo di Aurora, in ogni Blender trovato che lo ha
-uninstall-window = Rimuovi Aurora da questo computer
+uninstall-blender = Componente aggiuntivo di TT+, in ogni Blender trovato che lo ha
+uninstall-window = Rimuovi TT+ da questo computer
 uninstall-running = Rimozione in corso… Ogni Blender trovato viene controllato, e può volerci un minuto.
 uninstall-dry-run = Modalità demo: non è stato rimosso nulla. Questo è ciò che farebbe una vera rimozione.
 uninstall-done = Che cosa è stato rimosso
@@ -3514,7 +3514,7 @@ uninstall-removed = Rimosso
 uninstall-absent = Niente da rimuovere
 uninstall-failed = Non rimosso: { $error }
 uninstall-left = Ancora su questo computer
-uninstall-left-text = Chiudere Aurora, poi eliminare queste cartelle e il viewer stesso. Contengono le impostazioni, la cronologia delle conversazioni, la cache e i registri.
+uninstall-left-text = Chiudere TT+, poi eliminare queste cartelle e il viewer stesso. Contengono le impostazioni, la cronologia delle conversazioni, la cache e i registri.
 uninstall-kind-settings = Impostazioni
 uninstall-kind-cache = Cache
 uninstall-kind-chosen-cache = Cache (cartella scelta)
@@ -3525,7 +3525,7 @@ uninstall-kind-blender-backups = Backup delle preferenze di Blender fatti dall'i
 uninstall-kind-menu-entry = Voce del menu del desktop
 uninstall-kind-viewer = Il viewer
 uninstall-open-folder = Apri la cartella
-uninstall-quit = Chiudi Aurora
+uninstall-quit = Chiudi TT+
 common-distance = Distanza
 common-draw-distance = Distanza di disegno
 app-chat-commands-draw-distance-set-to-m = { "Distanza di disegno impostata a " }{ $value0 }{ " m." }
@@ -3577,7 +3577,7 @@ ui-options-floating-text-background-hovered-why = Richiede Evidenzia al passaggi
 ui-options-floating-text-background-all = Tutti gli oggetti
 ui-options-floating-text-background-opacity = Opacità dello sfondo
 ui-options-temporary-tags = Mostra i tag del nome brevemente
-ui-options-temporary-tags-help = Vale per le targhette di Aurora e per i tag classici. Il timer riparte quando un avatar torna in vista.
+ui-options-temporary-tags-help = Vale per le targhette di TT+ e per i tag classici. Il timer riparte quando un avatar torna in vista.
 ui-options-tag-show-time = Durata di visualizzazione
 ui-options-tag-show-time-help = Nell'ultimo secondo il tag sfuma gradualmente, come nel Legacy Viewer.
 ui-minimap-far = Lontano
@@ -3593,7 +3593,7 @@ ui-context-give-my-calling-card = Dai il mio biglietto da visita
 ui-chat-give-object-coming-soon = Dai un oggetto (prossimamente)
 ui-contacts-give-this-resident-a-nickname = Dai un soprannome a questo residente
 ui-land-objects-deeded-to-group = Ceduti al gruppo:
-ui-options-folder-containing-llplugin-blank-aurora-s-own-plugins = Cartella che contiene llplugin\ e SLPlugin, per esempio quella di un altro viewer installato (vuoto: i plugin di Aurora)
+ui-options-folder-containing-llplugin-blank-aurora-s-own-plugins = Cartella che contiene llplugin\ e SLPlugin, per esempio quella di un altro viewer installato (vuoto: i plugin di TT+)
 ui-options-plugins-folder-automatic = automatica
 ui-options-plugins-folder = Cartella dei plugin
 common-folder-not-found = Cartella non trovata.
@@ -3641,10 +3641,10 @@ ui-options-friends-online-in-chat = Amici online / offline nella chat locale
 ui-options-friends-online-in-chat-hint = Scrive anche una riga nella chat locale quando un amico accede o esce.
 ui-options-toast-friends-position = Posizione delle notifiche online / offline
 ui-options-toast-friends-position-hint = Accanto alle barre, mai sopra. In alto a destra restano in attesa finché le schede o l'elenco della campanella sono aperti.
-ui-options-toast-friends-position-legacy = le notifiche del Legacy Viewer le mostrano nella loro pila (Preferenze › Aurora › Notifiche)
+ui-options-toast-friends-position-legacy = le notifiche del Legacy Viewer le mostrano nella loro pila (Preferenze › TT+ › Notifiche)
 ui-options-toast-friends-seconds = Durata delle notifiche online / offline
 ui-options-toast-friends-seconds-hint = Per quanto tempo le notifiche del Legacy Viewer mostrano un amico che accede o esce
-ui-options-toast-friends-seconds-aurora = Per le notifiche del Legacy Viewer (Preferenze › Aurora › Notifiche): il centro notifiche di Aurora mantiene i suoi tempi
+ui-options-toast-friends-seconds-aurora = Per le notifiche del Legacy Viewer (Preferenze › TT+ › Notifiche): il centro notifiche di TT+ mantiene i suoi tempi
 ui-options-toast-gap = Spazio tra le notifiche
 ui-options-toast-gap-hint = Lo spazio tra le notifiche e le schede di notifica quando sono impilate.
 ui-options-friend-request-prompt = Offerte di amicizia al centro dello schermo
@@ -3688,12 +3688,12 @@ ui-options-script-dialog-limit-unlimited-huds = Illimitati per gli HUD
 ui-options-script-dialog-limit-unlimited = Illimitati
 ui-options-attention = Barra delle applicazioni e notifiche di sistema
 ui-options-flash-on-message = Lampeggia per i messaggi
-ui-options-flash-on-message-hint = Quando Aurora non è in primo piano: messaggi istantanei, chat di gruppo, offerte e menzioni del proprio nome
+ui-options-flash-on-message-hint = Quando TT+ non è in primo piano: messaggi istantanei, chat di gruppo, offerte e menzioni del proprio nome
 ui-options-flash-on-object-im = Anche per gli oggetti
 ui-options-flash-on-script-dialog = Lampeggia per i dialoghi degli script
-ui-options-flash-on-script-dialog-hint = Vale per i menu e le caselle di testo degli script quando Aurora non è in primo piano.
+ui-options-flash-on-script-dialog-hint = Vale per i menu e le caselle di testo degli script quando TT+ non è in primo piano.
 ui-options-system-notifications = Notifiche di sistema
-ui-options-system-notifications-hint = Una notifica sul desktop mentre Aurora è in secondo piano: messaggi istantanei, menzioni, offerte, avvisi e allarmi. Fare clic su una notifica per tornarci.
+ui-options-system-notifications-hint = Una notifica sul desktop mentre TT+ è in secondo piano: messaggi istantanei, menzioni, offerte, avvisi e allarmi. Fare clic su una notifica per tornarci.
 ui-options-system-notifications-when-active = Anche in primo piano
 system-notification-open = Apri
 ui-options-keywords = Avvisi per parole chiave
@@ -3902,7 +3902,7 @@ dev-toolbox-copied = Copiato
 dev-toolbox-save = Salva come .txt
 dev-toolbox-log = Registro
 dev-toolbox-log-help = Scrive questo testo nel registro della sessione
-dev-toolbox-nothing-sent = Aurora non invia nulla: si sceglie liberamente dove incollare questo testo.
+dev-toolbox-nothing-sent = TT+ non invia nulla: si sceglie liberamente dove incollare questo testo.
 dev-toolbox-no-avatar-target = Nessun avatar per questo bersaglio: avvicinarsi a meno di 3 m da uno, oppure selezionare ciò che indossa
 dev-toolbox-no-target = Niente da ispezionare per questo bersaglio
 rlva-selftest-title = Autotest RLVa
@@ -3989,7 +3989,7 @@ ui-place-details-location-details-2 = { "Dettagli del luogo: " }{ $value0 }
 common-expand = Espandi
 ui-inventory-controls-expand-displayed-folders = Espandi le cartelle visualizzate
 ui-places-expand-all-folders = Espandi tutte le cartelle
-demo-aurora-viewer-developer = Sviluppatore di Aurora Viewer.
+demo-aurora-viewer-developer = Sviluppatore di TT+.
 common-water = Acqua
 world-inventory-preview-water-haze-density-refraction-wave-scale-normal-texture = { "Acqua\u000A\u000ADensità della foschia: " }{ $value0 }{ "\u000ARifrazione: " }{ $value1 }{ "\u000AScala delle onde: " }{ $value2 }{ "\u000ATexture normale: " }{ $value3 }
 demo-env-turquoise-water = Acqua turchese
@@ -4116,7 +4116,7 @@ ui-land-access-export = Esporta
 ui-options-exposure = Esposizione
 ui-context-eject = Espelli dal lotto
 ui-inventory-properties-experience = Esperienza:
-demo-land-aurora-experience = Esperienza Aurora
+demo-land-aurora-experience = Esperienza TT+
 demo-land-unknown-experience = Esperienza sconosciuta
 ui-land-mod-experiences = Esperienze
 world-mutes-external = Esterno
@@ -4365,7 +4365,7 @@ ui-appearance-batch-open = Scatta i ritratti
 ui-appearance-showcase-dismiss = Nascondi questo messaggio
 ui-appearance-showcase-pick = Scegliere un abito per vederlo qui.
 ui-appearance-showcase-no-picture-yet = Ancora nessuna immagine
-ui-appearance-showcase-no-picture-hint = Aurora inquadra l'avatar di fronte su uno sfondo neutro e scatta la foto. Un abito non indossato viene messo solo su richiesta, e quello attuale può essere rimesso dopo.
+ui-appearance-showcase-no-picture-hint = TT+ inquadra l'avatar di fronte su uno sfondo neutro e scatta la foto. Un abito non indossato viene messo solo su richiesta, e quello attuale può essere rimesso dopo.
 ui-appearance-portrait-auto = Ritratto automatico
 ui-appearance-portrait-new-photo = Nuova foto (ritratto automatico)
 ui-appearance-portrait-photo-mode = Modalità foto, inquadratura quadrata
@@ -4475,7 +4475,7 @@ ui-appearance-batch-skipped-gone = Saltato: l'abito non esiste più
 ui-appearance-batch-skipped-empty = Saltato: non c'è nulla da indossare
 ui-appearance-batch-failed = Non riuscito: { $reason }
 ui-appearance-batch-settings = Impostazioni del ritratto
-ui-appearance-batch-how = Aurora indossa ogni abito, aspetta che sia caricato (texture, livelli), scatta il ritratto, poi passa al successivo.
+ui-appearance-batch-how = TT+ indossa ogni abito, aspetta che sia caricato (texture, livelli), scatta il ritratto, poi passa al successivo.
 ui-appearance-batch-seen = Gli altri vedono l'avatar cambiare abito.
 ui-appearance-batch-back = L'abito iniziale torna alla fine, o non appena si interrompe. Gli abiti bloccati da RLVa vengono saltati.
 ui-appearance-batch-unsaved = Salvare o annullare prima le modifiche all'abito attuale: è quello che viene rimesso alla fine.
@@ -4552,7 +4552,7 @@ ui-appearance-items-left-eyeball = Globo oculare sx
 ui-options-glow = Bagliore
 ui-options-bloom = Bloom
 ui-experimental-tip = Sperimentale: lavori in corso, può cambiare o costare più del previsto
-ui-options-bloom-help = Un alone morbido intorno alle parti più luminose dell'immagine (sole sul metallo, luci), in aggiunta al bagliore. È una funzione propria di Aurora, disattivata per impostazione predefinita.
+ui-options-bloom-help = Un alone morbido intorno alle parti più luminose dell'immagine (sole sul metallo, luci), in aggiunta al bagliore. È una funzione propria di TT+, disattivata per impostazione predefinita.
 ui-options-bloom-strength = Intensità del bloom
 ui-options-bloom-strength-help = Quanta della luce oltre il bianco si diffonde nell'alone
 ui-options-dof = Profondità di campo
@@ -4621,7 +4621,7 @@ demo-library-shape = Corpo della Biblioteca
 demo-trigger-sound = Campanello demo
 demo-clothes = Vestiti
 demo-photo-album = Album fotografico
-demo-photo-caption = Tramonto su Aurora Plaza
+demo-photo-caption = Tramonto su TT+ Plaza
 demo-place-nordheim-hall = Nordheim Hall
 demo-place-nordheim-hall-nordheim = Nordheim Hall, Nordheim
 ui-options-glow-around-glowing-faces-as-in-firestorm = Mostra un alone luminoso intorno alle facce con bagliore, come nel Legacy Viewer
@@ -4756,18 +4756,18 @@ build-ui-floaters-intersections-up-to-meters = Intersezioni fino a (metri)
 media-plugins-missing = Non installati
 media-plugins-not-downloaded = Non scaricati (circa { $size } MB da GitHub)
 media-plugins-download = Scarica
-media-plugins-downloading = Download dei plugin multimediali di Aurora: { $received } / { $total } MB
+media-plugins-downloading = Download dei plugin multimediali di TT+: { $received } / { $total } MB
 media-plugins-installing = Installazione dei plugin multimediali…
-media-plugins-error-network = Download non riuscito: controllare la connessione. Aurora riprova da sola.
-media-plugins-error-integrity = Il download non corrisponde al file previsto e non è stato installato. Aurora riprova da sola.
+media-plugins-error-network = Download non riuscito: controllare la connessione. TT+ riprova da sola.
+media-plugins-error-integrity = Il download non corrisponde al file previsto e non è stato installato. TT+ riprova da sola.
 media-plugins-error-filesystem = Impossibile installare: controllare lo spazio libero e i permessi di scrittura della cartella dei dati.
-media-plugins-error-unsupported = Questa versione di Aurora non ha plugin multimediali da scaricare: scegliere una cartella dei plugin qui sopra.
+media-plugins-error-unsupported = Questa versione di TT+ non ha plugin multimediali da scaricare: scegliere una cartella dei plugin qui sopra.
 media-plugins-retry = Riprova
 media-plugins-page-waiting = Download dei plugin multimediali: { $percent } %
 media-plugins-page-failed = Non è stato ancora possibile scaricare i plugin multimediali (Preferenze › Suono e voce › Multimedia)
-media-plugins-page-offer = Le pagine web e i contenuti multimediali richiedono il supporto web e multimediale di Aurora (circa { $size } MB).
+media-plugins-page-offer = Le pagine web e i contenuti multimediali richiedono il supporto web e multimediale di TT+ (circa { $size } MB).
 media-plugins-consent-title = Scaricare il supporto web e multimediale?
-media-plugins-consent = Le pagine web (profili, ricerca, browser web) e i contenuti multimediali sugli oggetti richiedono il supporto web e multimediale di Aurora: circa { $size } MB, scaricati una sola volta da GitHub e conservati su questo computer.
+media-plugins-consent = Le pagine web (profili, ricerca, browser web) e i contenuti multimediali sugli oggetti richiedono il supporto web e multimediale di TT+: circa { $size } MB, scaricati una sola volta da GitHub e conservati su questo computer.
 media-plugins-consent-later = Non ora
 media-plugins-consent-later-hint = È possibile scaricarlo più tardi in Preferenze › Suono e voce › Multimedia, oppure dove comparirebbe una pagina web o un contenuto multimediale.
 common-inventory = Inventario
@@ -4882,7 +4882,7 @@ ui-contacts-this-person-can-modify-delete-or-take-your-objects = Questa persona 
 ui-contacts-this-person-can-see-when-you-are-online = Questa persona può vedere quando sono online
 ui-contacts-this-person-can-locate-you = Questa persona può localizzarmi
 app-inventory-thumbnail-could-not-encode-the-picture = Non è stato possibile codificare l'immagine.
-demo-aurora-beach = Spiaggia di Aurora
+demo-aurora-beach = Spiaggia di TT+
 outfits-categories-could-not-read-the-outfit-back-refresh-before-trying = Non è stato possibile rileggere l'abito. Aggiornare prima di riprovare.
 outfits-the-outfit-is-incomplete-refresh-before-trying-again = L'abito è incompleto. Aggiornare prima di riprovare.
 outfits-could-not-read-the-pick-back-refresh-before-trying = Non è stato possibile rileggere il luogo preferito. Aggiornare prima di riprovare.
@@ -4903,13 +4903,13 @@ world-appearance-the-current-outfit-cannot-be-deleted = L'abito attuale non può
 world-appearance-the-outfit-exceeds-the-38-attachment-limit = L'abito supera il limite di 38 attachment.
 world-appearance-the-outfit-exceeds-the-limit-of-60-layers-per = L'abito supera il limite di 60 livelli per tipo di abbigliamento.
 common-boreal-lagoon = Laguna Boreale
-demo-place-aurora-lagoon = Laguna di Aurora
-demo-place-aurora-lagoon-boreal-lagoon = Laguna di Aurora, Laguna Boreale
+demo-place-aurora-lagoon = Laguna di TT+
+demo-place-aurora-lagoon-boreal-lagoon = Laguna di TT+, Laguna Boreale
 ui-land-options-allow-object-entry = Consenti l'ingresso di oggetti:
 ui-options-allow-scripts-to-start-parcel-media-permallowscriptedmedia-disabled-by = Consenti agli script di avviare i contenuti multimediali del lotto (PermAllowScriptedMedia, disattivato per impostazione predefinita come nel Legacy Viewer)
 ui-options-commands-dice-roll = Lancio di dadi
 ui-appearance-items-tongue = Lingua
-demo-aurora-lantern = Lanterna di Aurora
+demo-aurora-lantern = Lanterna di TT+
 ui-options-commands-platform-width = Larghezza della piattaforma
 ui-options-commands-width-used-when-the-command-does-not-specify-one = Larghezza usata quando il comando non ne specifica una
 ui-bars-region-latency = Latenza della regione
@@ -5143,20 +5143,20 @@ ui-options-avatar-physics-detail = Dettaglio della fisica degli avatar
 ui-options-avatar-physics-detail-help = Con 1 ogni avatar si muove; con valori più bassi gli avatar piccoli sullo schermo restano fermi nella loro forma; con 0 la fisica è ferma (RenderAvatarPhysicsLODFactor)
 ui-options-limit-when-unfocused = Limita quando non è in primo piano
 ui-options-pause-when-card-busy = Metti in pausa il disegno quando la scheda è sovraccarica
-ui-options-pause-when-card-busy-tip = Quando un altro programma tiene occupata la scheda grafica mentre Aurora è in secondo piano, Aurora smette di disegnare il mondo finché non si fa clic sulla sua finestra, così la scheda non viene reimpostata. Se disattivato, Aurora può chiudersi con “la scheda grafica è andata persa”. Vale per ogni finestra di Aurora aperta. Attivo per impostazione predefinita
+ui-options-pause-when-card-busy-tip = Quando un altro programma tiene occupata la scheda grafica mentre TT+ è in secondo piano, TT+ smette di disegnare il mondo finché non si fa clic sulla sua finestra, così la scheda non viene reimpostata. Se disattivato, TT+ può chiudersi con “la scheda grafica è andata persa”. Vale per ogni finestra di TT+ aperta. Attivo per impostazione predefinita
 busy-pause-notice = Disegno in pausa: la scheda grafica è occupata da un altro programma. Fare clic per riprendere.
 ui-options-gpu-recovery = Riapri dopo un reset della scheda grafica
-ui-options-gpu-recovery-tip = Quando il driver della scheda grafica viene reimpostato (spesso da un altro programma che tiene occupata la scheda), Aurora riapre la sua finestra sulla scheda senza disconnettersi, invece di chiudersi. Un secondo reset nel giro di pochi minuti riapre con la grafica sicura, un terzo chiude. Se disattivato, Aurora si chiude con “la scheda grafica è andata persa”. Attivo per impostazione predefinita
+ui-options-gpu-recovery-tip = Quando il driver della scheda grafica viene reimpostato (spesso da un altro programma che tiene occupata la scheda), TT+ riapre la sua finestra sulla scheda senza disconnettersi, invece di chiudersi. Un secondo reset nel giro di pochi minuti riapre con la grafica sicura, un terzo chiude. Se disattivato, TT+ si chiude con “la scheda grafica è andata persa”. Attivo per impostazione predefinita
 busy-pause-window-title = { $title } — In pausa
 video-memory-full-notice = La memoria video è piena e il mondo non può essere disegnato. Chiudere i programmi che usano la scheda grafica: il mondo ricomparirà da solo.
 video-memory-full-window-title = { $title } — Memoria video piena
 busy-pause-forced-notice = Disegno in pausa dal Dev Toolbox (R13). Premere di nuovo R13 per riprendere.
 toolbar-command-gaming-mode = Modalità gioco
-gaming-mode-notice = Modalità gioco: Aurora riposa durante il gioco. Tornare alla finestra per riprendere.
-gaming-mode-notice-button = Modalità gioco: Aurora riposa durante il gioco. Premere di nuovo “Modalità gioco” per riprendere.
+gaming-mode-notice = Modalità gioco: TT+ riposa durante il gioco. Tornare alla finestra per riprendere.
+gaming-mode-notice-button = Modalità gioco: TT+ riposa durante il gioco. Premere di nuovo “Modalità gioco” per riprendere.
 gaming-mode-window-title = { $title } — Modalità gioco
-ui-options-gaming-mode-leave-on-focus = Esci dalla modalità gioco quando Aurora torna in primo piano
-ui-options-gaming-mode-leave-on-focus-tip = La modalità gioco (un pulsante della barra degli strumenti) smette di disegnare il mondo e rallenta Aurora perché un gioco ottenga la scheda grafica, senza disconnettersi. Se attivo, termina appena si torna alla finestra; se disattivato, solo il suo pulsante la termina. Attivo per impostazione predefinita
+ui-options-gaming-mode-leave-on-focus = Esci dalla modalità gioco quando TT+ torna in primo piano
+ui-options-gaming-mode-leave-on-focus-tip = La modalità gioco (un pulsante della barra degli strumenti) smette di disegnare il mondo e rallenta TT+ perché un gioco ottenga la scheda grafica, senza disconnettersi. Se attivo, termina appena si torna alla finestra; se disattivato, solo il suo pulsante la termina. Attivo per impostazione predefinita
 ui-land-sound-restrict-voice-chat-to-this-parcel = Limita la chat vocale a questo lotto
 ui-land-sound-restrict-gesture-and-object-sounds-to-this-parcel = Limita i suoni dei gesti e degli oggetti a questo lotto
 common-limits = Limiti
@@ -5302,7 +5302,7 @@ ui-sound-menu-option-5-hovered = Menu: opzione 5 sotto il puntatore
 ui-sound-menu-option-6-hovered = Menu: opzione 6 sotto il puntatore
 ui-sound-menu-option-7-hovered = Menu: opzione 7 sotto il puntatore
 ui-sound-menu-option-8-hovered = Menu: opzione 8 sotto il puntatore
-ui-bars-aurora-menu = Menu di Aurora
+ui-bars-aurora-menu = Menu di TT+
 ui-bars-menu-no-match = Nessuna voce corrisponde a “{ $query }”.
 ui-sound-context-menu-closed = Menu contestuale chiuso
 ui-sound-context-menu-opened = Menu contestuale aperto
@@ -5710,7 +5710,7 @@ ui-environment-day-cycle-settings = Impostazioni del ciclo giornata
 ui-bars-sound-and-voice-settings = Impostazioni di suono e voce…
 demo-waterfront-parcel = Lotto sul lungomare
 world-mod-demo-parcel = Lotto demo
-demo-bars-parcel = Aurora Plaza · Giardino delle Lucciole
+demo-bars-parcel = TT+ Plaza · Giardino delle Lucciole
 demo-fav-fireflies-beach = Spiaggia delle Lucciole
 demo-fav-nova-market = Mercato Nova
 demo-fav-mist-garden = Giardino della Nebbia
@@ -5723,8 +5723,8 @@ demo-fav-cats-island = Isola dei Gatti
 demo-fav-prism-gallery = Galleria del Prisma
 demo-fav-shadow-forest = Foresta delle Ombre
 demo-fav-orbital-station = Stazione Orbitale
-demo-land-aurora-viewer-s-offline-demo-parcel-visit-the-fountain = { "Lotto demo offline di Aurora Viewer.\u000ADa visitare: la fontana, la spiaggia e la collina." }
-demo-aurora-viewer-s-offline-demo-parcel = Lotto demo offline di Aurora Viewer.
+demo-land-aurora-viewer-s-offline-demo-parcel-visit-the-fountain = { "Lotto demo offline di TT+.\u000ADa visitare: la fontana, la spiaggia e la collina." }
+demo-aurora-viewer-s-offline-demo-parcel = Lotto demo offline di TT+.
 ui-parcel-icons-isolated-parcel-you-cannot-see-residents-on-other-parcels = Lotto isolato: i residenti degli altri lotti non sono visibili e non la vedono, e la chat locale non attraversa il confine.
 ui-parcel-icons-frozen-you-cannot-move-or-interact = Immobilizzazione da parte di un proprietario di lotto o di un gestore della proprietà immobiliare: non è possibile muoversi né interagire con il mondo fino al rilascio.
 ui-minimap-banned-parcels = Lotti con divieto
@@ -5754,7 +5754,7 @@ ui-chat-head-group = Gruppo
 ui-chat-head-conference = Conferenza
 ui-chat-head-call-on = chiamata in corso
 ui-chat-head-offline-delivery = i messaggi saranno consegnati al prossimo accesso
-ui-chat-preview-you = Lei: { $text }
+ui-chat-preview-you = Tu: { $text }
 ui-chat-you-name = (Lei)
 ui-chat-sub-calls-you = chiamata in arrivo…
 ui-chat-sub-call-started = chiamata iniziata · partecipare?
@@ -5834,7 +5834,7 @@ ui-land-options-no-pushing-region-rules-take-precedence = Niente spinte (le rego
 ui-audio-no-music-on-this-parcel = Nessuna musica su questo lotto
 ui-profile-no-web-profile-on-this-grid = Nessun profilo web su questa grid.
 ui-options-camera-no-mouse-wheel-zoom = Nessuno zoom con la rotellina
-common-not-available-in-aurora-yet = Non ancora disponibile in Aurora
+common-not-available-in-aurora-yet = Non ancora disponibile in TT+
 keybinds-strafe-right = Passo laterale a destra
 keybinds-strafe-left = Passo laterale a sinistra
 ui-land-general-not-for-sale = Non in vendita
@@ -5876,7 +5876,7 @@ ui-pay-classic-message = Messaggio:
 ui-contacts-pay = Paga...
 ui-contacts-pay-help = Dai L$ a questa persona
 world-appearance-skin = Pelle
-world-appearance-aurora-skin = Pelle Aurora
+world-appearance-aurora-skin = Pelle TT+
 ui-appearance-items-right-pec = Pettorale dx
 ui-appearance-items-left-pec-2 = Pettorale sx
 common-performance = Prestazioni
@@ -5919,12 +5919,12 @@ common-rotate = Ruota
 build-ui-tools-rotate-ctrl = Ruota (Ctrl)
 build-ui-floaters-pixel-area = Area in pixel
 app-inventory-thumbnail-invalid-image-pixels = Pixel dell'immagine non validi.
-common-aurora-plaza = Aurora Plaza
-demo-land-aurora-plaza-offline-demo = Aurora Plaza (demo offline)
+common-aurora-plaza = TT+ Plaza
+demo-land-aurora-plaza-offline-demo = TT+ Plaza (demo offline)
 ui-options-commands-place-a-world-map-beacon-at-a-position-cpcampos = Posiziona un marcatore sulla mappa del mondo in una posizione (formato cpcampos) o su un avatar nei dintorni
 ui-options-commands-move-the-camera-to-a-copied-position = Sposta la camera in una posizione copiata
 ui-options-caps-frames-per-second-less-heat-and-noise-enabled = Limita i fotogrammi al secondo (meno calore e rumore). Attivo per impostazione predefinita a 60 FPS
-demo-place-aurora-beach = Spiaggia di Aurora
+demo-place-aurora-beach = Spiaggia di TT+
 build-ui-object-plane = Piano
 build-ui-texture-planar = Planare
 build-ui-features-plastic = Plastica
@@ -6041,7 +6041,7 @@ ui-options-camera-preset = Preset
 ui-options-warn-before-external-links = Avvisa prima dei link esterni
 ui-options-link-previews = Anteprime dei link
 ui-options-link-previews-load = Caricamento automatico
-ui-options-link-previews-load-hint = Immagini e video sotto i link, nella finestra Conversazioni (stili Aurora, Compatto e Fumetti). Siti noti: quelli i cui link hanno il segno di spunta verde. Un altro sito vedrebbe il suo indirizzo IP, quindi le sue anteprime aspettano un clic. I link inviati dagli oggetti, e quelli a una regione o a uno script, aspettano sempre un clic
+ui-options-link-previews-load-hint = Immagini e video sotto i link, nella finestra Conversazioni (stili TT+, Compatto e Fumetti). Siti noti: quelli i cui link hanno il segno di spunta verde. Un altro sito vedrebbe il suo indirizzo IP, quindi le sue anteprime aspettano un clic. I link inviati dagli oggetti, e quelli a una regione o a uno script, aspettano sempre un clic
 ui-options-link-previews-never = Mai
 ui-options-link-previews-trusted = Siti noti
 ui-options-link-previews-all = Tutti i link
@@ -6141,7 +6141,7 @@ world-mod-someone = Qualcuno
 demo-has-anyone-seen-the-new-eep-sky = Qualcuno ha visto il nuovo cielo EEP?
 demo-conference-invitation = Qualcuno ha voglia di un giro della piazza?
 common-quit = Esci
-ui-bars-quit-aurora-viewer = Esci da Aurora Viewer
+ui-bars-quit-aurora-viewer = Esci da TT+
 ui-options-camera-exit-with-mouse-wheel = Esci con la rotellina del mouse
 ui-contacts-leave-group = Lascia il gruppo
 ui-contacts-leave-group-2 = Lasciare il gruppo “{ $n }”?
@@ -6571,7 +6571,7 @@ ui-options-browser-home-page-help = La pagina che apre il pulsante Browser web d
 ui-options-browser-javascript = JavaScript
 ui-options-browser-javascript-help = JavaScript nel browser integrato, nei contenuti multimediali su oggetti e lotti, nei profili e nella ricerca. Se disattivato: la ricerca e molte pagine non funzionano più. Vale per le pagine aperte dopo.
 ui-options-browser-behavior = Browser preferito
-ui-options-browser-behavior-help = Dove si aprono i link web di chat, profili, avvisi e script. Con il browser integrato solo per i link di Second Life, le pagine di Second Life e del Marketplace si aprono in Aurora e gli altri siti nel browser di sistema. In ogni scelta, i link mantengono il loro avviso di sicurezza, il pulsante Browser web della barra degli strumenti apre il browser di Aurora e i pulsanti “Apri nel browser” aprono il browser di sistema.
+ui-options-browser-behavior-help = Dove si aprono i link web di chat, profili, avvisi e script. Con il browser integrato solo per i link di Second Life, le pagine di Second Life e del Marketplace si aprono in TT+ e gli altri siti nel browser di sistema. In ogni scelta, i link mantengono il loro avviso di sicurezza, il pulsante Browser web della barra degli strumenti apre il browser di TT+ e i pulsanti “Apri nel browser” aprono il browser di sistema.
 ui-options-browser-system-all = Usa il browser di sistema predefinito per tutti i link
 ui-options-browser-second-life = Usa il browser integrato solo per i link di Second Life
 ui-options-browser-internal-all = Usa il browser integrato per tutti i link
@@ -6589,7 +6589,7 @@ ui-options-no-neighbour-regions = Solo la regione in cui mi trovo
 ui-options-no-neighbour-regions-help = Non connettersi alle regioni vicine: più leggero per la rete e il computer, ma non vengono mostrate, gli attraversamenti a piedi o in veicolo sono meno affidabili e potrebbe servire un teleport. Ha pieno effetto dopo il prossimo teleport.
 ui-perf-network-to-world = Dalla rete al mondo
 common-resident = Residente
-demo-resident-in-aurora-viewer-s-offline-demo = Residente nella demo offline di Aurora Viewer 🐺✨
+demo-resident-in-aurora-viewer-s-offline-demo = Residente nella demo offline di TT+ 🐺✨
 ui-land-options-residential = Residenziale
 ui-options-residents = Residenti
 ui-options-cascaded-shadow-resolution-and-distance = Risoluzione e distanza delle ombre a cascata
@@ -6795,7 +6795,7 @@ report-abuse-screenshot-failed = Si è verificato un problema nel caricamento de
 report-abuse-send-failed = Non è stato possibile inviare la segnalazione di abuso. Riprovare.
 report-abuse-demo-sent = Demo: la segnalazione non è stata inviata a nessuno.
 world-appearance-silhouette = Sagoma
-world-appearance-aurora-silhouette = Sagoma Aurora
+world-appearance-aurora-silhouette = Sagoma TT+
 world-inventory-demo-demo-silhouette = Sagoma di prova
 demo-sit-sit-down = Sedersi: ci si siede
 ui-chat-trusted-site = Sito attendibile
@@ -6939,9 +6939,9 @@ stream-list-failed = Non è stato possibile scrivere o leggere il file dell'elen
 ui-bars-market-data = Dati di mercato dei L$
 ui-bars-script-library = Libreria di script
 ui-bars-message-of-the-day = Messaggio del giorno
-ui-bars-wiki = Wiki di Aurora Viewer
+ui-bars-wiki = Wiki di TT+
 ui-bars-knowledge-base = Knowledge base
-ui-bars-about = Informazioni su Aurora Viewer
+ui-bars-about = Informazioni su TT+
 cmdline-dice-successes = { "Successi: " }{ $successes }
 build-manip-south = Sud
 common-next = Avanti
@@ -7002,8 +7002,8 @@ common-area = Superficie:
 build-ui-tools-area-m2 = { "Area: " }{ $area }{ " m²" }
 ui-hud-area-m2 = { "Area: " }{ $value0 }{ " m²" }
 ui-hud-distance-m = { $value0 }{ " m" }
-nameplate-aurora-staff = Team di Aurora
-nameplate-aurora-staff-tooltip = Un membro del team di Aurora Viewer
+nameplate-aurora-staff = Team di TT+
+nameplate-aurora-staff-tooltip = Un membro del team di TT+
 nameplate-linden-lab = Linden Lab
 nameplate-linden-lab-tooltip = Un dipendente di Linden Lab
 ui-perf-weather = Meteo
@@ -7027,11 +7027,11 @@ ui-options-graphics-card-automatic = Automatica
 ui-options-graphics-card-help = Con Automatica viene scelta per prima la scheda dedicata. Si applica al prossimo avvio.
 ui-options-graphics-card-in-use = In uso: { $name }.
 ui-options-graphics-card-choice = Scheda da usare
-ui-options-graphics-card-no-discrete = Al viewer è visibile solo la grafica integrata. Su un PC con una scheda NVIDIA, impostare “Processore grafico preferito” sulla scheda NVIDIA per aurora-viewer.exe nel Pannello di controllo NVIDIA, poi riavviare il PC se la scheda non compare ancora.
+ui-options-graphics-card-no-discrete = Al viewer è visibile solo la grafica integrata. Su un PC con una scheda NVIDIA, impostare “Processore grafico preferito” sulla scheda NVIDIA per TT+.exe nel Pannello di controllo NVIDIA, poi riavviare il PC se la scheda non compare ancora.
 ui-options-graphics-card-cannot-present = La scheda dedicata non può disegnare la finestra del viewer: collegare il monitor alle uscite della scheda dedicata, non a quelle della scheda madre.
 ui-options-overlays = Overlay
 ui-options-allow-overlays = Consenti gli overlay di altri programmi
-ui-options-allow-overlays-help = L'overlay di Steam, RivaTuner (MSI Afterburner), l'overlay di Epic Games e altri si inseriscono nella visualizzazione del viewer e spesso causano arresti anomali o una finestra bianca: restano fuori a meno che non vengano consentiti. Anche la Game Capture di OBS Studio resta fuori: la sua Window Capture funziona sempre. L'overlay di Discord non può essere tenuto fuori: se la finestra diventa bianca, disattivarlo per Aurora in Discord. Applicato al prossimo avvio.
+ui-options-allow-overlays-help = L'overlay di Steam, RivaTuner (MSI Afterburner), l'overlay di Epic Games e altri si inseriscono nella visualizzazione del viewer e spesso causano arresti anomali o una finestra bianca: restano fuori a meno che non vengano consentiti. Anche la Game Capture di OBS Studio resta fuori: la sua Window Capture funziona sempre. L'overlay di Discord non può essere tenuto fuori: se la finestra diventa bianca, disattivarlo per TT+ in Discord. Applicato al prossimo avvio.
 ui-perf-vertical-synchronization-frame-rate-limit-presentation-render-thread-wait = Sincronizzazione verticale, limite della frequenza dei fotogrammi, presentazione, attesa del thread di disegno
 build-ui-texture-synchronize-materials = Sincronizza i materiali
 common-system = Sistema
@@ -7318,7 +7318,7 @@ ui-options-fun = Solo per divertimento
 ui-options-about-fun = Piccole cose con cui giocare, tutte disattivate finché non vengono attivate.
 ui-options-section-extras = Extra
 ui-options-fun-plates = Targhette dei nomi
-ui-options-fun-classic-tags = Queste opzioni giocano con le targhette dei nomi: i tag del nome classici scelti nella pagina Aurora restano come sono.
+ui-options-fun-classic-tags = Queste opzioni giocano con le targhette dei nomi: i tag del nome classici scelti nella pagina TT+ restano come sono.
 ui-options-fun-reduced-motion = “Riduci le animazioni” è attivo: le targhette non ondeggiano, e il contatore appare senza i suoi effetti.
 ui-options-fun-jiggle = Targhette gelatinose
 ui-options-fun-jiggle-help = Una targhetta ondeggia come una gelatina ogni volta che il puntatore la raggiunge, senza attesa: più ci si agita, più trema. Una targhetta che cresce rimbalza oltre la sua dimensione e si assesta.
@@ -7334,7 +7334,7 @@ ui-fun-cat-warning-ask = Continuare solo se né lei né chiunque guardi questo s
 ui-fun-cat-warning-confirm = Non soffro di epilessia: avvia
 ui-fun-cat-stop-hint = Anche Esc lo ferma.
 ui-fun-cat-unavailable = Il gatto che gira ha bisogno della sua musica, riprodotta da YouTube: i plugin multimediali del viewer devono essere installati, e le anteprime di YouTube non devono essere nascoste (Preferenze › Chat).
-ui-options-about-confirmations = Cosa chiede Aurora prima di agire, gli avvisi della regione e tutti gli avvisi che si è scelto di non vedere più.
+ui-options-about-confirmations = Cosa chiede TT+ prima di agire, gli avvisi della regione e tutti gli avvisi che si è scelto di non vedere più.
 ui-options-about-inventory = Le preferenze della finestra Inventario e l'archiviazione degli oggetti ricevuti.
 ui-options-about-controls = Sensibilità, doppio clic sul terreno e tasti di movimento.
 ui-options-about-commands = Comandi scritti nella barra della chat. Passare il puntatore su un nome per la sua guida.
@@ -7351,7 +7351,7 @@ ui-options-tab-bars-and-windows = Barre e finestre
 ui-options-tab-startup = Avvio
 ui-options-aurora-redrawn-windows = Finestre ridisegnate
 ui-options-aurora-in-the-world = Nel mondo
-ui-options-aurora-water = Acqua di Aurora
+ui-options-aurora-water = Acqua di TT+
 ui-options-distance-and-detail = Distanza e dettaglio
 ui-options-shadows = Ombre
 ui-options-exposure-and-glow = Esposizione e bagliore
@@ -7384,22 +7384,17 @@ ui-options-filter = Filtro
 ui-options-scripts-and-content = Script e contenuti
 ui-options-privacy-photos = Foto
 ui-options-crash-reports = Segnalazioni di arresto anomalo
-ui-options-crash-reports-send = Invia le segnalazioni di arresto anomalo
-ui-options-crash-reports-send-hint = Una segnalazione di arresto anomalo diventa una issue pubblica di GitHub con il proprio account GitHub, con solo il testo mostrato dalla finestra dell'arresto. Sempre: la finestra si apre direttamente sulla segnalazione da pubblicare; servono comunque due parole su cosa si stava facendo. Mai: la segnalazione resta su questo computer.
-crash-reports-ask = Chiedi
-crash-reports-always = Sempre
-crash-reports-never = Mai
 ui-options-crash-github = Connessione a GitHub
 ui-options-crash-github-hint = Dimentica l'autorizzazione GitHub conservata su questo computer per le segnalazioni di arresto anomalo. Può anche essere revocata su github.com, in Settings › Applications.
 ui-options-crash-github-forget = Dimentica
 ui-options-your-data = Dati personali
 ui-options-privacy-policy = Informativa sulla privacy
-ui-options-privacy-policy-hint = Cosa invia Aurora Viewer, a chi, e cosa conserva su questo computer, su aurora-viewer.org.
-ui-options-privacy-policy-open = Leggi
+ui-options-privacy-policy-hint = TT+
+tt-service-license-data = TT+ invia i contenuti da tradurre a un servizio IA esterno e registra ID dispositivo, riferimento della licenza e consumi.
 ui-options-bars = Barre
 ui-options-at-startup = All'avvio
 ui-options-no-system-font = Nessuno (carattere incluso)
-ui-options-system-font-help = Un carattere installato su questo computer, al posto di quelli forniti con Aurora.
+ui-options-system-font-help = Un carattere installato su questo computer, al posto di quelli forniti con TT+.
 ui-options-preview = Anteprima
 ui-options-skin-folder = Cartella della skin
 ui-options-all-colors = Tutti i colori
@@ -7490,7 +7485,7 @@ build-ui-floaters-download = Scarica
 ui-inventory-thumbnail-upload-from-your-computer = Carica dal computer
 ui-login-download-update = Scarica l'aggiornamento
 login-driver-old-title = Il driver grafico non è aggiornato
-login-driver-old-version = { $gpu } usa il driver { $found }; Aurora richiede la versione { $minimum } o successiva.
+login-driver-old-version = { $gpu } usa il driver { $found }; TT+ richiede la versione { $minimum } o successiva.
 login-driver-old-age = { $gpu } usa un driver installato il { $date }, più di due anni fa.
 login-driver-old-why = I driver vecchi sono la causa più comune di arresti anomali e immagini rotte. Aggiornare richiede pochi minuti.
 login-driver-download = Scarica il driver { $vendor }
@@ -7500,11 +7495,11 @@ login-safe-graphics-offer = Avvia con la grafica sicura (il livello Potato): un 
 login-safe-graphics-use = Usa la grafica sicura
 login-safe-graphics-keep = Mantieni le mie impostazioni
 login-safe-graphics-active-title = La grafica sicura è attiva
-login-safe-graphics-active = Aurora funziona al livello Potato da quando la scheda grafica ha smesso di rispondere. Una volta risolta la causa (driver aggiornato, overlay disattivati), rimettere le proprie impostazioni.
+login-safe-graphics-active = TT+ funziona al livello Potato da quando la scheda grafica ha smesso di rispondere. Una volta risolta la causa (driver aggiornato, overlay disattivati), rimettere le proprie impostazioni.
 login-safe-graphics-restore = Ripristina la mia grafica
 login-safe-graphics-stay = Mantieni la grafica sicura
 login-photo-quality-off-title = Qualità foto disattivata
-login-photo-quality-off = Aurora si è chiuso inaspettatamente l'ultima volta mentre la Qualità foto aveva ogni impostazione grafica al massimo. Ora è disattivata, così la finestra delle foto si apre normalmente; le impostazioni grafiche non sono cambiate. È possibile riattivarla nella finestra delle foto o in Preferenze › Grafica.
+login-photo-quality-off = TT+ si è chiuso inaspettatamente l'ultima volta mentre la Qualità foto aveva ogni impostazione grafica al massimo. Ora è disattivata, così la finestra delle foto si apre normalmente; le impostazioni grafiche non sono cambiate. È possibile riattivarla nella finestra delle foto o in Preferenze › Grafica.
 login-photo-quality-off-ok = OK
 login-photo-quality-off-back-on = Riattivala
 login-camera-limits-title = I limiti della camera sono di nuovo attivi
@@ -7635,7 +7630,7 @@ demo-keywords-plain = Bel tempo oggi sulla piazza.
 demo-notifs-lantern = Una lanterna di carta
 demo-notifs-fee-group-invitation = Invito di Tess Touch a unirsi al Lagoon Sailing Club.
 demo-notifs-fee-object = Barattolo delle mance
-demo-notifs-group-notice = Avviso di gruppo da Aurora Builders: la piazza avrà un nuovo pavimento
+demo-notifs-group-notice = Avviso di gruppo da TT+ Builders: la piazza avrà un nuovo pavimento
 demo-notifs-paid = Lune Exemple le ha pagato L$50
 demo-scripted-textbox = Scrivi il tuo nome per il libro degli ospiti
 demo-scripted-url = Visita il nostro negozio online
@@ -7712,10 +7707,10 @@ demo-experience-door-hover = Porta del club: fare clic per salire
 demo-experience-pad = Piattaforma di teleport
 demo-experience-pad-hover = Piattaforma di teleport: entraci
 demo-experience-greeter = Accoglienza della piazza
-demo-experience-greeter-name = Il benvenuto della piazza di Aurora
+demo-experience-greeter-name = Il benvenuto della piazza di TT+
 demo-experience-greeter-description = L'accoglienza della piazza: un'animazione di saluto e il cielo proprio della piazza.
 demo-experience-greeter-done = Accoglienza della piazza: benvenuti nella piazza!
-demo-experience-name = Teleport del club di Aurora
+demo-experience-name = Teleport del club di TT+
 demo-experience-description = Le porte del club demo: un clic porta su, alla pista da ballo.
 demo-experience-blocked = { $object }: questa esperienza è stata bloccata.
 demo-experience-declined = { $object }: non succede nulla senza il suo permesso.
@@ -7961,7 +7956,7 @@ photo-quality-warning-text = La Qualità foto porta ogni impostazione grafica al
 photo-quality-warning-ok = Attiva comunque
 photo-quality-loading = Caricamento dei dettagli… ({ $count } texture)
 photo-quality-off-after-crash = Disattiva la qualità foto dopo un arresto anomalo
-photo-quality-off-after-crash-help = Quando Aurora va in arresto anomalo o viene fermato mentre la Qualità foto è attiva, al prossimo avvio la disattiva e lo dice nella schermata di accesso.
+photo-quality-off-after-crash-help = Quando TT+ va in arresto anomalo o viene fermato mentre la Qualità foto è attiva, al prossimo avvio la disattiva e lo dice nella schermata di accesso.
 photo-freeze-hint = Scattato ora e tenuto a schermo finché non viene salvato
 photo-freeze-world = Congela il mondo
 photo-freeze-world-hint = Avatar, animazioni e tutto ciò che si muove restano fermi mentre la camera si muove.
@@ -8078,7 +8073,7 @@ photo-knob-desaturate = Desaturazione
 photo-knob-darken = Scurimento
 photo-knob-subject-zone = Zona del soggetto
 photo-looks-legacy = Legacy
-photo-looks-aurora = Aurora
+photo-looks-aurora = TT+
 photo-looks-luts = LUT
 photo-looks-search = Cerca tra i filtri
 photo-looks-no-result = Nessun filtro ha quel nome
@@ -8100,7 +8095,7 @@ photo-lut-imported-many = { $count ->
    *[other] { $count } LUT importate
     }
 photo-lut-pack = Di { $creator }
-photo-lut-pack-tip = LUT create da { $creator } e condivise con ogni utente di Aurora
+photo-lut-pack-tip = LUT create da { $creator } e condivise con ogni utente di TT+
 world-look-title = Filtri del mondo
 world-look-help = Filtri e LUT sulla vista 3D in ogni momento, separati da quelli delle foto. L'interfaccia non viene mai colorata.
 world-look-on = Mostra i filtri sul mondo
@@ -8143,7 +8138,7 @@ photo-look-a-keep-yellow = Solo giallo
 photo-look-a-keep-green = Solo verde
 photo-look-a-keep-blue = Solo blu
 photo-look-a-keep-tip = Un colore mantenuto, tutto il resto in bianco e nero
-photo-look-a-duotone = Duotone Aurora
+photo-look-a-duotone = Duotone TT+
 photo-look-a-duotone-tip = Dal più scuro al più chiaro, i toni vanno dal blu profondo al viola e all'acquamarina
 photo-look-a-sunset = Duotone tramonto
 photo-look-a-sunset-tip = Dal più scuro al più chiaro, i toni vanno dal viola all'arancione e al giallo pallido
@@ -8473,7 +8468,7 @@ ui-contacts-do-you-want-to-remove-from-your-friends-list = { "Rimuovere " }{ $va
 ui-places-do-you-really-want-to-clear-your-teleport-history = Cancellare davvero la cronologia dei teleport?
 ui-context-do-you-really-want-to-teleport-to = { "Teletrasportarsi davvero a " }{ $region }?
 ui-contacts-would-you-like-to-be-my-friend = Vuoi essere mio amico?
-build-ui-floaters-you = Lei:
+build-ui-floaters-you = Tu:
 world-groups-you-were-invited-to-an-ad-hoc-conference-by = { "È arrivato un invito a una conferenza ad hoc da " }{ $value0 }, ma è stato ignorato automaticamente a causa delle impostazioni.
 ui-contacts-looking-for-a-group-to-join-try-search = Cerca un gruppo a cui unirsi? Provi la ricerca.
 cmdline-dice-provide-positive-values-for-dice-max-100-and-faces = Indicare valori positivi per i dadi (max 100) e le facce (max 1000).
@@ -8562,7 +8557,7 @@ ui-login-checking = Verifica in corso…
 common-clothing = Vestiti
 ui-inventory-view-clothing-and-body = Vestiti e corpo
 world-appearance-eyes = Occhi
-world-appearance-aurora-eyes = Occhi Aurora
+world-appearance-aurora-eyes = Occhi TT+
 ui-parcel-icons-safe-zone-no-damage = Zona sicura: nessun danno
 common-zoom = Zoom
 demo-zoom-frame-object = Zoom: inquadra l'oggetto
@@ -8815,7 +8810,7 @@ common-for-sale = In vendita:
 ui-land-general-for-sale-to = In vendita a:
 ui-profile-coming-soon = Prossimamente
 ui-profile-aurora-my-profile = Il mio profilo
-ui-profile-aurora-help = Il profilo di un residente: chi è, le azioni disponibili, poi i suoi luoghi preferiti, gli annunci, la vita reale, il profilo web e le note personali. Preferenze › Aurora › Profili riporta la finestra del Legacy Viewer.
+ui-profile-aurora-help = Il profilo di un residente: chi è, le azioni disponibili, poi i suoi luoghi preferiti, gli annunci, la vita reale, il profilo web e le note personali. Preferenze › TT+ › Profili riporta la finestra del Legacy Viewer.
 ui-profile-aurora-conversation = Conversazione
 ui-profile-aurora-call = Chiama
 ui-profile-aurora-add-friend = Aggiungi agli amici
@@ -8855,6 +8850,12 @@ ui-profile-aurora-sections = { $count ->
    *[other] { $count } sezioni
     }
 ui-profile-aurora-about = Informazioni
+ui-profile-aurora-bio-translate = Traduci bio
+ui-profile-aurora-bio-translating = Traduzione in corso…
+ui-profile-aurora-bio-original = Mostra originale
+ui-profile-aurora-bio-show-translation = Mostra traduzione
+ui-profile-aurora-bio-retry = Riprova traduzione
+ui-profile-aurora-bio-too-long = Bio troppo lunga da tradurre
 ui-profile-aurora-no-about = Ancora nulla di scritto.
 ui-profile-aurora-write = Scrivi
 ui-profile-aurora-preview = Anteprima
@@ -9220,7 +9221,7 @@ hud-move-locked = Blocca lo spostamento rapido
 hud-local-scale-reset = Ripristina al 100%
 hud-local-scale-forget = Dimentica la dimensione salvata
 hud-local-scale-help = Tenere premuto il tasto HUD: trascinamento sinistro per spostare, rotellina per ridimensionare, Maiusc per passi più fini. La dimensione viene salvata su questo PC per nome e creatore, per questo account. Durante la modifica di un HUD, la rotellina senza questo tasto ingrandisce la vista di tutti gli HUD.
-demo-media-page = { "data:text/html;charset=utf-8,<html><body style='margin:0;height:100vh;background:linear-gradient(135deg,%232a1f4a,%230f6d6d);color:white;font:56px sans-serif;text-align:center'><h1 style='margin:40px 0 10px'>Aurora media</h1><p id='t' style='font-size:90px;margin:10px'>--</p><button onclick=\"document.body.style.background='%237a3b9c';this.textContent='Cliccato!'\" style='font-size:48px;padding:10px 40px'>Clic</button><br><input placeholder='Scrivi qui' style='font-size:44px;margin-top:30px;width:70%'><script>setInterval(function(){document.getElementById('t').textContent=new Date().toLocaleTimeString()},250)</script></body></html>" }
+demo-media-page = { "data:text/html;charset=utf-8,<html><body style='margin:0;height:100vh;background:linear-gradient(135deg,%232a1f4a,%230f6d6d);color:white;font:56px sans-serif;text-align:center'><h1 style='margin:40px 0 10px'>TT+ media</h1><p id='t' style='font-size:90px;margin:10px'>--</p><button onclick=\"document.body.style.background='%237a3b9c';this.textContent='Cliccato!'\" style='font-size:48px;padding:10px 40px'>Clic</button><br><input placeholder='Scrivi qui' style='font-size:44px;margin-top:30px;width:70%'><script>setInterval(function(){document.getElementById('t').textContent=new Date().toLocaleTimeString()},250)</script></body></html>" }
 demo-nearby-media-page-cinema = { "data:text/html;charset=utf-8,<html><head><title>Cinema della piazza</title></head><body style='margin:0;height:100vh;background:%23402060;color:white;font:64px sans-serif;text-align:center'><h1 style='margin-top:180px'>Cinema</h1></body></html>" }
 demo-nearby-media-page-next-door = { "data:text/html;charset=utf-8,<html><head><title>Lotto accanto</title></head><body style='margin:0;height:100vh;background:%23205040;color:white;font:64px sans-serif;text-align:center'><h1 style='margin-top:180px'>Accanto</h1></body></html>" }
 status-none-touch-touch = NONE / TOUCH: tocca
@@ -9259,7 +9260,7 @@ status-fps-fps = { $fps }{ " fps" }
 status-unknown = (sconosciuto)
 status-public = (pubblico)
 status-readme-txt = README.txt
-status-aurora-viewer-skin-theme-json-colors = { "Skin di Aurora Viewer\u000A\u000Atheme.json  : colori (#RRGGBB), angoli, dimensioni dei caratteri\u000Alayout.json : pulsanti della barra degli strumenti (icona + comando), opzioni della chat\u000A(copiare i file *.example.json per partire dai valori predefiniti)\u000Aicons/      : file PNG che sostituiscono le icone incluse (stesso nome di file)\u000A\u000ALe modifiche vengono ricaricate automaticamente mentre si è nel mondo.\u000AComandi: help, conversations, speak, fly, mouselook, people, friends, inventory,\u000Aappearance, search, worldmap, minimap, performance, sit, home, preferences.\u000A" }
+status-aurora-viewer-skin-theme-json-colors = { "Skin di TT+\u000A\u000Atheme.json  : colori (#RRGGBB), angoli, dimensioni dei caratteri\u000Alayout.json : pulsanti della barra degli strumenti (icona + comando), opzioni della chat\u000A(copiare i file *.example.json per partire dai valori predefiniti)\u000Aicons/      : file PNG che sostituiscono le icone incluse (stesso nome di file)\u000A\u000ALe modifiche vengono ricaricate automaticamente mentre si è nel mondo.\u000AComandi: help, conversations, speak, fly, mouselook, people, friends, inventory,\u000Aappearance, search, worldmap, minimap, performance, sit, home, preferences.\u000A" }
 status-area-m-l-price-l-m = { $value0 }{ "\u000A" }{ $area }{ " m² L$ " }{ $price }{ " (" }{ $value1 }{ " L$/m²)" }
 status-days = { " giorni" }
 status-hours = { " ore" }
@@ -9393,7 +9394,7 @@ monitor-tile-vram = Memoria video
 monitor-tile-net = Rete
 monitor-tile-disk = Disco
 monitor-cores-used = { $used } core
-monitor-unit-pct-aurora = % Aurora
+monitor-unit-pct-aurora = % TT+
 monitor-tile-cpu-sub = Multimedia { $media } · macchina { $machine }
 monitor-fps = { $fps } FPS
 monitor-unit-ms-frame = ms per fotogramma
@@ -9499,8 +9500,8 @@ monitor-desc-meshes = Download e decodifica delle mesh, geometria dei prim, geom
 monitor-desc-avatars = Pose e scheletri, animazioni, complessità, attachment e impostori degli avatar lontani; la camera e gli input dell'agente.
 monitor-desc-scene = Culling e liste di disegno, sincronizzazione degli oggetti ricevuti dalla rete, particelle, luci e sonde di riflessione.
 monitor-desc-world = Circuiti UDP con la regione e le sue vicine: aggiornamenti degli oggetti, movimenti, conferme.
-monitor-desc-interface = Finestre e barre di Aurora: preparazione, layout e passaggio di resa dell'interfaccia.
-monitor-desc-media = Contenuti multimediali del lotto, facce multimediali e pagine web: ognuno gira in un processo SLPlugin a sé, fuori da Aurora, con i processi che avvia.
+monitor-desc-interface = Finestre e barre di TT+: preparazione, layout e passaggio di resa dell'interfaccia.
+monitor-desc-media = Contenuti multimediali del lotto, facce multimediali e pagine web: ognuno gira in un processo SLPlugin a sé, fuori da TT+, con i processi che avvia.
 monitor-desc-audio = Mixer dei suoni del mondo (48 voci al massimo) e stream musicale del lotto.
 monitor-desc-voice = Voce spaziale (WebRTC): cattura, codifica e riproduzione dei partecipanti.
 monitor-desc-services = Cache dell'inventario, capacità e coda di eventi, log delle chat e cronologie scritti su disco.
@@ -9524,7 +9525,7 @@ monitor-setting-sounds = Suoni
 monitor-setting-voice = Voce
 monitor-setting-chat-logs = Log delle chat
 monitor-setting-cache-size = Dimensione della cache
-monitor-threads-sub = Aurora usa { $used } core su { $cores } · { $threads } thread
+monitor-threads-sub = TT+ usa { $used } core su { $cores } · { $threads } thread
 monitor-no-system-counters = I contatori del sistema non possono essere letti qui.
 monitor-cores-title = Carico per core logico
 monitor-whole-machine = intera macchina · { $value }
@@ -9565,7 +9566,7 @@ monitor-thread-logs = Log delle chat e cronologie
 monitor-thread-monitor = Campionamento di questo monitor
 monitor-thread-unnamed = Thread senza nome (driver grafico, sistema)
 monitor-memory-sub = La memoria del processo e quella della scheda grafica
-monitor-aurora-process = Processo Aurora
+monitor-aurora-process = Processo TT+
 monitor-working-set = working set
 monitor-private = Memoria privata
 monitor-session-peak = Picco della sessione
@@ -9759,8 +9760,8 @@ monitor-media-face = Faccia multimediale · { $what }
 monitor-media-search = Pagina di ricerca
 monitor-media-marketplace = Marketplace
 monitor-media-profile = Pagina web del profilo
-crash-title = Aurora Viewer — Segnalazione di arresto anomalo
-crash-heading = Aurora Viewer si è fermato inaspettatamente
+crash-title = TT+ — Segnalazione di arresto anomalo
+crash-heading = TT+ si è fermato inaspettatamente
 crash-explanation = La sessione è terminata. I dettagli qui sotto possono aiutare a individuare il problema.
 crash-local-only = Questi dettagli sono salvati su questo computer. Non è stato inviato nulla.
 crash-details = Dettagli tecnici
@@ -9801,9 +9802,9 @@ crash-publish = Pubblica su GitHub
 crash-open-browser = Apri nel browser
 crash-body-copied = La segnalazione è negli appunti: incollarla nella issue che si è appena aperta.
 crash-back = Indietro
-crash-report-summary = Arresto anomalo di Aurora Viewer
+crash-report-summary = Arresto anomalo di TT+
 crash-report-expected = Il viewer avrebbe dovuto continuare a funzionare.
-crash-report-actual = Aurora Viewer si è fermato inaspettatamente.
+crash-report-actual = TT+ si è fermato inaspettatamente.
 crash-report-reason = Tipo di arresto anomalo
 crash-report-exit-code = Codice di uscita del processo
 bug-log-native = eccezione nativa
@@ -9811,7 +9812,7 @@ update-demo-badge = ANTEPRIMA · VERSIONI DIMOSTRATIVE
 update-title = È disponibile un aggiornamento
 update-downloading-title = Download dell'aggiornamento
 update-ready-title = Pronto per l'aggiornamento
-update-intro = È pronta una nuova versione di Aurora.
+update-intro = È pronta una nuova versione di TT+.
 update-release-notes = Novità
 update-downloading = Download in corso…
 update-transfer = { $downloaded } / { $total } MB
@@ -9821,22 +9822,22 @@ update-cache-keep = Cache: conservata.
 update-cache-clear = Cache: cancellata. I dati verranno scaricati di nuovo se necessario.
 update-settings-migrate = Impostazioni: conservate e migrate automaticamente se necessario.
 update-settings-reset = Impostazioni: ripristinate ai valori predefiniti. Le preferenze personalizzate andranno perse.
-update-effects-restart = Aurora si riavvierà. Se l'avvio fallisce, i file precedenti verranno ripristinati.
+update-effects-restart = TT+ si riavvierà. Se l'avvio fallisce, i file precedenti verranno ripristinati.
 update-demo-safe = Simulazione: nessun file viene scaricato o installato.
 update-skip = Salta questa versione
 update-skip-hint = Non propone più questa versione. Le versioni future verranno comunque proposte.
 update-later = Più tardi
 update-later-hint = Propone di nuovo questo aggiornamento al prossimo avvio.
 update-install = Aggiorna
-update-notice-title = Aurora { $version } è disponibile
-update-notice-ready-title = Aurora { $version } è pronto per l'installazione
-update-notice-body = È pronta una nuova versione di Aurora: { $current } → { $version }.
+update-notice-title = TT+ { $version } è disponibile
+update-notice-ready-title = TT+ { $version } è pronto per l'installazione
+update-notice-body = È pronta una nuova versione di TT+: { $current } → { $version }.
 update-notice-install = Installa…
 update-demo-finish = Termina la demo
 update-check = Cerca aggiornamenti
 update-check-hint = Mostra gli aggiornamenti disponibili, comprese le versioni saltate.
 update-required-title = Serve un aggiornamento
-update-required = Questa versione non è più supportata. Aggiornare Aurora prima di accedere.
+update-required = Questa versione non è più supportata. Aggiornare TT+ prima di accedere.
 update-grace = Questa versione non è più supportata. È ancora possibile accedere per { $hours } h, poi l'aggiornamento sarà necessario.
 update-grace-later = Accedi comunque ({ $hours } h rimaste)
 update-grace-later-hint = Chiudere questa finestra e accedere. L'aggiornamento viene proposto di nuovo al prossimo avvio.
@@ -9845,18 +9846,18 @@ update-login-checking = Ricerca di aggiornamenti prima dell'accesso…
 update-login-test = Installazione di prova: l'accesso alla grid è disattivato.
 update-no-notes = Consultare la pagina della release per le novità.
 update-preparing = Verifica e preparazione dei file…
-update-restart = Installa e riavvia Aurora
+update-restart = Installa e riavvia TT+
 update-restarting = Preparazione al riavvio…
 update-open-release = Apri la pagina della release
 update-error-title = L'aggiornamento non è stato completato
 update-error-network = Download o verifica non riusciti. Controllare la connessione e riprovare con “Cerca aggiornamenti”.
 update-error-integrity = Il download non corrisponde al checksum pubblicato. Non è stato installato.
-update-error-filesystem = Impossibile preparare l'installazione. Controllare lo spazio libero e i permessi di scrittura della cartella, e chiudere le altre istanze di Aurora.
+update-error-filesystem = Impossibile preparare l'installazione. Controllare lo spazio libero e i permessi di scrittura della cartella, e chiudere le altre istanze di TT+.
 update-error-package = Il pacchetto è incompleto o non valido. L'installazione attuale viene conservata.
 update-error-unsupported = Questa release non può essere installata automaticamente da questa cartella. Scaricarla dalla sua pagina ed estrarla in una cartella dedicata.
-update-error-protected = Aurora non può sostituirsi da sola qui: questa cartella appartiene a un pacchetto isolato (Flatpak, Snap, AppImage) oppure l'account in uso non ha i permessi di scrittura. Aggiornarlo nel modo in cui è stato installato, oppure scaricare la nuova versione dalla sua pagina.
-update-error-drive-root = Aurora non può aggiornarsi da sola in una cartella nella radice di un'unità, come E:\Aurora Viewer. Spostare la cartella di un livello più in basso, per esempio in E:\Games\Aurora Viewer, avviare Aurora da lì, poi aggiornare.
-update-error-unsupported-macos = Su macOS, una nuova versione si installa a mano. Scaricarla dalla sua pagina, poi sostituire Aurora Viewer nella cartella Applicazioni con quella nuova.
+update-error-protected = TT+ non può sostituirsi da sola qui: questa cartella appartiene a un pacchetto isolato (Flatpak, Snap, AppImage) oppure l'account in uso non ha i permessi di scrittura. Aggiornarlo nel modo in cui è stato installato, oppure scaricare la nuova versione dalla sua pagina.
+update-error-drive-root = TT+ non può aggiornarsi da sola in una cartella nella radice di un'unità, come E:\TT+. Spostare la cartella di un livello più in basso, per esempio in E:\Games\TT+, avviare TT+ da lì, poi aggiornare.
+update-error-unsupported-macos = Su macOS, una nuova versione si installa a mano. Scaricarla dalla sua pagina, poi sostituire TT+ nella cartella Applicazioni con quella nuova.
 update-error-startup = L'helper di aggiornamento non è riuscito ad avviarsi. L'installazione attuale viene conservata.
 update-rollback = La nuova versione non si è avviata correttamente. L'installazione precedente è stata ripristinata.
 update-rollback-install = La nuova versione non ha potuto essere installata. L'installazione precedente è stata mantenuta.
@@ -9871,7 +9872,7 @@ update-channel-help = La Beta porta le modifiche qualche giorno prima della vers
 update-channel-stable = Stabile
 update-channel-beta = Beta (compilata due volte al giorno)
 update-interval = Cerca nuove versioni
-update-interval-help = Mentre Aurora è in esecuzione, dopo il controllo all'avvio. Una nuova versione mostra un avviso; nulla si installa senza approvazione.
+update-interval-help = Mentre TT+ è in esecuzione, dopo il controllo all'avvio. Una nuova versione mostra un avviso; nulla si installa senza approvazione.
 update-interval-10-minutes = Ogni 10 minuti
 update-interval-30-minutes = Ogni 30 minuti
 update-interval-1-hour = Ogni ora
@@ -9882,7 +9883,7 @@ update-beta-build = Compilata il { $date }, #{ $number }
 bug-compose-heading = 1. Preparare la segnalazione
 bug-send-heading = 2. Scegliere come inviare
 bug-browser-help = Il browser aprirà la segnalazione completata. Controllarla e pubblicarla su GitHub. È necessario un account GitHub.
-bug-direct-help = Aurora pubblicherà la segnalazione con un clic su Invia. Prima connettere qui sotto il proprio account GitHub.
+bug-direct-help = TT+ pubblicherà la segnalazione con un clic su Invia. Prima connettere qui sotto il proprio account GitHub.
 bug-required-help = Per continuare, compilare un titolo e “Cosa è successo?” nella Descrizione.
 bug-other-actions = Altre azioni
 bug-unavailable = Non disponibile
@@ -10562,18 +10563,18 @@ ui-texture-picker-uuid = UUID
 build-ui-tools-owner-group = gruppo
 build-ui-tools-owner-others = altri
 build-ui-tools-owner-public = pubblico
-ui-options-aurora = Aurora
-ui-options-aurora-intro = Cosa fa Aurora in modo diverso dal Legacy Viewer. Ogni elemento ridisegnato può tornare alla sua versione Legacy, se la si preferisce.
+ui-options-aurora = TT+
+ui-options-aurora-intro = Cosa fa TT+ in modo diverso dal Legacy Viewer. Ogni elemento ridisegnato può tornare alla sua versione Legacy, se la si preferisce.
 ui-options-aurora-all-firestorm = Tutto in versione Legacy
-ui-options-aurora-all-aurora = Tutto in versione Aurora
+ui-options-aurora-all-aurora = Tutto in versione TT+
 ui-options-aurora-appearance = Aspetto
 ui-options-aurora-conversations = Conversazioni
-ui-options-aurora-conversations-help = Aurora: i messaggi raggruppati per autore accanto all'elenco delle conversazioni; Compatto: una riga per messaggio; Fumetti; oppure righe di testo come nel Legacy Viewer.
+ui-options-aurora-conversations-help = TT+: i messaggi raggruppati per autore accanto all'elenco delle conversazioni; Compatto: una riga per messaggio; Fumetti; oppure righe di testo come nel Legacy Viewer.
 ui-options-aurora-chat-lines = Righe della chat locale
 ui-options-aurora-chat-lines-help = La chat locale mostrata sopra la barra della chat: schede raggruppate per mittente con la loro immagine, oppure una riga di testo per messaggio come nel Legacy Viewer.
 ui-options-aurora-chat-lines-cards = Schede
 ui-options-aurora-chat-lines-classic = Righe (Legacy)
-ui-options-aurora-workspace = Aurora
+ui-options-aurora-workspace = TT+
 ui-options-aurora-compact = Compatto
 ui-options-aurora-bubbles = Fumetti
 ui-options-aurora-lines = Righe (Legacy)
@@ -10606,8 +10607,8 @@ ui-options-aurora-places-help = Un elenco con un'anteprima che si allarga in una
 ui-options-aurora-places-aurora = Elenco e anteprima
 ui-options-aurora-places-classic = Schede (Legacy)
 ui-options-aurora-destinations = Destinazioni
-ui-options-aurora-destinations-help = La finestra di Aurora elenca i luoghi della guida con filtri, un'anteprima e azioni; Legacy mostra la pagina web della guida. Una grid la cui guida è solo una pagina web mostra quella pagina in entrambi i casi; su una grid senza guida il pulsante resta attenuato.
-ui-options-aurora-destinations-aurora = Aurora
+ui-options-aurora-destinations-help = La finestra di TT+ elenca i luoghi della guida con filtri, un'anteprima e azioni; Legacy mostra la pagina web della guida. Una grid la cui guida è solo una pagina web mostra quella pagina in entrambi i casi; su una grid senza guida il pulsante resta attenuato.
+ui-options-aurora-destinations-aurora = TT+
 ui-options-aurora-destinations-classic = Pagina web (Legacy)
 ui-options-aurora-people = Persone
 ui-options-aurora-people-help = Righe con immagine, distintivi e distanza, oppure una tabella con colonne come il radar del Legacy Viewer.
@@ -10615,7 +10616,7 @@ ui-options-aurora-people-rows = Righe estese
 ui-options-aurora-people-table = Tabella (Legacy)
 ui-options-aurora-profiles = Profili
 ui-options-aurora-profiles-help = Un'intestazione con immagine, distintivi e azioni, il contenuto in schede; oppure finestre con schede Second Life, Feed, Preferiti… come nel Legacy Viewer. Per avatar e gruppi.
-ui-options-aurora-profiles-aurora = Aurora
+ui-options-aurora-profiles-aurora = TT+
 ui-options-aurora-profiles-classic = Finestra classica (Legacy)
 ui-options-aurora-profiles-rights = Diritti di amicizia
 ui-options-aurora-profiles-rights-help = Nel profilo di un amico, la riga Permessi di Info: i diritti concessi all'amico, poi quelli che l'amico concede. Se nascosta, restano nella finestra Contatti.
@@ -10627,11 +10628,11 @@ ui-options-aurora-vf-controls-help = Gli anelli dell'obiettivo, le scelte di mes
 ui-options-aurora-vf-controls-always = Sempre
 ui-options-aurora-vf-controls-hover = Al passaggio del mouse
 ui-options-aurora-vf-controls-hidden = Nascosti
-ui-options-aurora-photo-panel = Pannello Aurora
+ui-options-aurora-photo-panel = Pannello TT+
 ui-options-aurora-photo-classic = Finestra classica (Legacy)
 ui-options-aurora-about-land = Informazioni sul terreno
 ui-options-aurora-about-land-help = Una panoramica e impostazioni raggruppate per ciò che si vuole fare, oppure le 9 schede del Legacy Viewer.
-ui-options-aurora-about-land-aurora = Aurora
+ui-options-aurora-about-land-aurora = TT+
 ui-options-aurora-about-land-classic = Finestra classica (Legacy)
 ui-options-aurora-search-help = Un solo campo, chip di tipo e i dettagli accanto ai risultati; oppure le 7 schede del Legacy Viewer.
 ui-options-aurora-search-classic = Schede (Legacy)
@@ -10642,7 +10643,7 @@ ui-options-aurora-outfit-gallery-help = La galleria di Aspetto come vetrina, con
 ui-options-aurora-outfit-gallery-aurora = Vetrina
 ui-options-aurora-outfit-gallery-classic = Tessere (Legacy)
 ui-options-aurora-build = Strumenti di costruzione
-ui-options-aurora-build-help = Lo spazio di lavoro regolabile di Aurora, oppure la barra degli strumenti del Legacy Viewer e le schede Generale, Oggetto, Caratteristiche, Texture e Contenuto.
+ui-options-aurora-build-help = Lo spazio di lavoro regolabile di TT+, oppure la barra degli strumenti del Legacy Viewer e le schede Generale, Oggetto, Caratteristiche, Texture e Contenuto.
 build-legacy-object = Oggetto
 build-legacy-texture = Texture
 build-legacy-ruler = Righello
@@ -10657,12 +10658,12 @@ build-legacy-link = Collega
 build-legacy-unlink = Scollega
 ui-options-aurora-pay-window = Finestra di pagamento
 ui-options-aurora-pay-window-help = Pagamento di residenti, gruppi e oggetti.
-ui-options-aurora-pay-aurora = Aurora
+ui-options-aurora-pay-aurora = TT+
 ui-options-aurora-pay-classic = Finestra classica (Legacy)
 ui-options-aurora-money-tracker-help = I L$ ricevuti e pagati durante la sessione.
 ui-options-aurora-controls = Comandi di camera e movimento
 ui-options-aurora-controls-help = Le finestre Camera e Movimento.
-ui-options-aurora-controls-aurora = Aurora
+ui-options-aurora-controls-aurora = TT+
 ui-options-aurora-controls-classic = Finestre classiche (Legacy)
 ui-options-aurora-restart-alert = Avviso di riavvio
 ui-options-aurora-restart-alert-help = Una scheda con il conto alla rovescia, oppure la casella gialla al centro del Legacy Viewer.
@@ -10673,17 +10674,17 @@ ui-options-aurora-rez-effect-help = Un oggetto o un avatar che appare sotto gli 
 ui-options-aurora-rez-effect-aurora = Effetto
 ui-options-aurora-rez-effect-classic = Grigio (Legacy)
 ui-options-aurora-hover-tips = Suggerimenti nel mondo
-ui-options-aurora-hover-tips-help = Aurora: un fumetto, una scheda o una lettura con icone ed etichette (la forma in Preferenze › Interfaccia). Legacy: il testo del Legacy Viewer, con il suo pulsante “i”.
+ui-options-aurora-hover-tips-help = TT+: un fumetto, una scheda o una lettura con icone ed etichette (la forma in Preferenze › Interfaccia). Legacy: il testo del Legacy Viewer, con il suo pulsante “i”.
 ui-options-aurora-hover-tips-legacy = Testo (Legacy)
-ui-options-aurora-bridge = Bridge di Aurora
+ui-options-aurora-bridge = Bridge di TT+
 ui-options-aurora-building = Costruzione
 ui-options-aurora-move-hologram = Ologramma durante lo spostamento
 ui-options-aurora-move-hologram-help = Mentre le maniglie di spostamento trascinano un oggetto: “Oggetto in movimento” lo disegna come ologramma finché non lo si rilascia; “Dove è partito” lascia un ologramma nel suo punto di partenza.
 ui-options-aurora-move-hologram-off = Disattivato
 ui-options-aurora-move-hologram-moving = Oggetto in movimento
 ui-options-aurora-move-hologram-start = Dove è partito
-ui-options-aurora-use-bridge = Usa il bridge di Aurora
-ui-options-aurora-use-bridge-help = Un piccolo attachment con script che Aurora crea e indossa automaticamente: blocco della posizione, altezze degli avatar nel radar, informazioni su script e oggetti e richieste di posa. Se disattivato, Aurora non lo crea né lo indossa più e toglie quello indossato: queste funzioni non sono allora disponibili.
+ui-options-aurora-use-bridge = Usa il bridge di TT+
+ui-options-aurora-use-bridge-help = Un piccolo attachment con script che TT+ crea e indossa automaticamente: blocco della posizione, altezze degli avatar nel radar, informazioni su script e oggetti e richieste di posa. Se disattivato, TT+ non lo crea né lo indossa più e toglie quello indossato: queste funzioni non sono allora disponibili.
 ui-options-aurora-gaze = Sguardo
 ui-options-aurora-aim = Dove va lo sguardo
 ui-options-aurora-aim-help = L'avatar guarda il punto esatto sotto il cursore, oppure gira la testa verso il lato del cursore come nel Legacy Viewer.
@@ -10696,18 +10697,18 @@ ui-options-aurora-own-motion-help = L'avatar si muove appena si preme un tasto e
 ui-options-aurora-own-motion-instant = Istantaneo
 ui-options-aurora-own-motion-server = Simulatore (Legacy)
 ui-options-aurora-animations = Animazioni
-ui-options-aurora-ground-feet = Usa il posizionamento dei piedi di Aurora
+ui-options-aurora-ground-feet = Usa il posizionamento dei piedi di TT+
 ui-options-aurora-ground-feet-moving = Anche in movimento
 ui-options-aurora-ground-feet-moving-help = Estende la correzione dei piedi a camminata, corsa e camminata accovacciata. Se disattivato, la correzione svanisce durante il movimento e riprende a riposo.
 ui-options-aurora-ground-feet-height = Regolazione massima dei piedi
 ui-options-aurora-ground-feet-avatars = Massimo di altri avatar
 ui-options-aurora-ground-feet-avatars-help = Applica la correzione delle gambe agli avatar più vicini in vista. Il proprio avatar non conta per questo limite. 0: solo il proprio avatar. Predefinito: 5.
 ui-options-aurora-ground-feet-height-help = Movimento verticale massimo di ogni piede rispetto all'animazione. Un valore più grande raggiunge appoggi più lontani. Predefinito: 0,4 m; massimo: 1 m.
-ui-options-aurora-ground-feet-help = Sostituisce il posizionamento standard dei piedi del Legacy Viewer con l'adattamento di Aurora a pendenze e singoli passi. Sollevamenti dei piedi e pose ad alta priorità mantengono il controllo. Se disattivato, le animazioni native in piedi, accovacciato e di recupero usano il comportamento standard. Le due correzioni non si accumulano mai.
+ui-options-aurora-ground-feet-help = Sostituisce il posizionamento standard dei piedi del Legacy Viewer con l'adattamento di TT+ a pendenze e singoli passi. Sollevamenti dei piedi e pose ad alta priorità mantengono il controllo. Se disattivato, le animazioni native in piedi, accovacciato e di recupero usano il comportamento standard. Le due correzioni non si accumulano mai.
 ui-options-aurora-animation-clock = Temporizzazione delle animazioni
 ui-options-aurora-animation-clock-experimental = Sperimentale: la riproduzione sincronizzata è ancora in fase di convalida sulla grid per avatar e animesh. Legacy resta il predefinito.
 ui-options-aurora-clouds = Nuvole
-ui-options-aurora-clouds-help = Aurora disegna le nuvole come un volume alle altezze reali delle nuvole, illuminate dal sole del cielo e plasmate dalle impostazioni delle nuvole del cielo: ammassi, strati e basi in ombra invece dello strato piatto del Legacy Viewer. Restano nel cielo e non si possono raggiungere. Richiede una scheda grafica recente.
+ui-options-aurora-clouds-help = TT+ disegna le nuvole come un volume alle altezze reali delle nuvole, illuminate dal sole del cielo e plasmate dalle impostazioni delle nuvole del cielo: ammassi, strati e basi in ombra invece dello strato piatto del Legacy Viewer. Restano nel cielo e non si possono raggiungere. Richiede una scheda grafica recente.
 ui-options-aurora-clouds-experimental = Sperimentale: nuovo, e lo strato piatto del Legacy Viewer resta il predefinito finché non sarà provato su più schede grafiche.
 ui-options-aurora-clouds-volumetric = Volumetrico
 ui-options-aurora-clouds-flat = Strato piatto
@@ -10748,7 +10749,7 @@ ui-options-chat-logs-nearby-help = Scrive anche la chat locale nel file “chat�
 ui-options-chat-logs-show = Mostra la cronologia all'apertura
 ui-options-chat-logs-show-help = Quando si apre una conversazione, la fine del suo file viene mostrata in grigio sopra i nuovi messaggi.
 ui-options-chat-service-history = Cronologia del Chat Service
-ui-options-chat-service-history-help = La grid conserva la cronologia delle conversazioni private. Questa opzione stabilisce se Aurora la scarica, ne conserva una copia con le trascrizioni su questo computer (solo finché i messaggi istantanei vengono salvati) e la mostra nelle conversazioni. Disattivarla non elimina nulla dalla grid. Letta all'accesso: una modifica si applica dal prossimo accesso.
+ui-options-chat-service-history-help = La grid conserva la cronologia delle conversazioni private. Questa opzione stabilisce se TT+ la scarica, ne conserva una copia con le trascrizioni su questo computer (solo finché i messaggi istantanei vengono salvati) e la mostra nelle conversazioni. Disattivarla non elimina nulla dalla grid. Letta all'accesso: una modifica si applica dal prossimo accesso.
 chat-service-delete-failed = Non è stato possibile eliminare in modo sicuro parte della cronologia locale. La cronologia resta nascosta finché “Cancella trascrizioni” non riesce.
 ui-options-reopen-ims = Riapri le conversazioni all'accesso
 ui-options-reopen-ims-help = Riapre le conversazioni private e di gruppo lasciate aperte alla fine dell'ultima sessione. Le conferenze sono escluse; le chat di gruppo bloccate restano chiuse.
@@ -10768,7 +10769,7 @@ ui-options-chat-logs-moved = { $count ->
 ui-options-chat-logs-move-failed = Impossibile spostare i file: la cartella precedente viene mantenuta.
 ui-options-chat-logs-erase = Cancella la cronologia di questo account…
 ui-options-chat-logs-erase-title = Cancellare la cronologia di questo account?
-ui-options-chat-logs-erase-text = Ogni file di conversazione di questo account su questa grid viene rimosso dal disco: messaggi istantanei, gruppi, conferenze e chat locale. Non si può annullare. Gli altri account non vengono toccati. La copia delle conversazioni private conservata dalla grid non viene eliminata: Aurora smette di mostrarne i messaggi precedenti a questa cancellazione.
+ui-options-chat-logs-erase-text = Ogni file di conversazione di questo account su questa grid viene rimosso dal disco: messaggi istantanei, gruppi, conferenze e chat locale. Non si può annullare. Gli altri account non vengono toccati. La copia delle conversazioni private conservata dalla grid non viene eliminata: TT+ smette di mostrarne i messaggi precedenti a questa cancellazione.
 ui-options-chat-logs-erase-confirm = Cancella
 ui-options-chat-logs-no-account = Accedere per vedere la cartella di questo account.
 ui-options-chat-logs-erased = { $count ->
@@ -10796,7 +10797,7 @@ ui-options-chat-logs-import-files = { $count ->
     [one] { $count } file di conversazione
    *[other] { $count } file di conversazione
     }
-ui-options-chat-logs-import-same = Aurora usa già questa cartella: non c'è nulla da importare.
+ui-options-chat-logs-import-same = TT+ usa già questa cartella: non c'è nulla da importare.
 ui-options-chat-logs-import-empty = Nessun file di conversazione in questa cartella.
 ui-options-chat-logs-import-choose = Scegli una cartella…
 ui-options-chat-logs-import-confirm = Importa
@@ -10838,14 +10839,14 @@ ui-history-messages = { $count ->
    *[other] { $count } messaggi
     }
 ui-history-find-end = fine della cronologia
-demo-chatlog-line-1 = Ciao! Hai visto la nuova release di Aurora?
+demo-chatlog-line-1 = Ciao! Hai visto la nuova release di TT+?
 demo-chatlog-line-2 = Non ancora, accedo stasera.
 demo-chatlog-line-3 = Le note sono qui: https://example.invalid/notes
 demo-chatlog-line-4 = Ne parliamo domani?
-demo-chatlog-line-5 = La piazza di Aurora è bellissima di notte.
+demo-chatlog-line-5 = La piazza di TT+ è bellissima di notte.
 demo-chatlog-line-6 = Sì! Ci torno appena posso 🌌
 demo-chatlog-system = Il contatto è online.
-demo-chatlog-new = Sono tornato! Ci vediamo alla piazza di Aurora?
+demo-chatlog-new = Sono tornato! Ci vediamo alla piazza di TT+?
 demo-chatlog-offline-1 = Ci sei?
 demo-chatlog-offline-2 = Ti lascio un messaggio per dopo.
 demo-chatlog-offline-3 = Fammi un cenno quando accedi 🙂
@@ -12371,7 +12372,7 @@ buy-land-can-not-change = Non può essere unito né suddiviso.
 buy-land-covenant-section = Regolamento della proprietà
 buy-land-must-agree = È necessario accettare il regolamento della proprietà:
 buy-land-agree-covenant = Accetto il regolamento definito qui sopra.
-buy-land-cannot-close = Non è possibile chiudere la finestra Acquista terreno finché Aurora Viewer non ha stimato il prezzo di questa transazione.
+buy-land-cannot-close = Non è possibile chiudere la finestra Acquista terreno finché TT+ non ha stimato il prezzo di questa transazione.
 buy-land-nothing-selected = Impossibile acquistare il terreno: nessun lotto selezionato.
 buy-land-across-regions = Impossibile acquistare il terreno perché la selezione si estende su più regioni. Selezionare un'area più piccola e riprovare.
 buy-land-only-officer = Impossibile acquistare il terreno per il gruppo: non si dispone del permesso di acquistare terreno per il gruppo attivo.
@@ -12570,7 +12571,7 @@ shape-discard = Scarta
 shape-no-results = Nessun parametro corrispondente.
 shape-edit-worn = Modifica il corpo indossato
 shape-help = Cambiare il corpo, vedere l'anteprima del risultato e salvarlo nell'inventario.
-shape-demo-name = Corpo Aurora
+shape-demo-name = Corpo TT+
 shape-preview-loading = Preparazione dell'anteprima…
 shape-reset = Annulla le modifiche
 shape-param-1-label = Dimensione delle sopracciglia
@@ -12860,7 +12861,7 @@ physics-close-title = Fisica non salvata
 physics-other-editor = Salvare o scartare prima le modifiche dell'editor aperto.
 physics-new-name = Nuova fisica
 physics-creating = Creazione di un livello di fisica…
-physics-demo-name = Fisica Aurora
+physics-demo-name = Fisica TT+
 texture-library-title = Libreria
 resource-preview-fit = Adatta alla finestra
 resource-preview-custom-ratio = Proporzioni personalizzate
@@ -12925,7 +12926,7 @@ texture-library-demo-linen = Lino naturale
 texture-library-demo-sources = Materiali demo
 texture-library-folder-error = Non è stato possibile caricare alcune cartelle.
 texture-library-manage = Organizza nell'inventario
-texture-library-content-hint = I nomi delle cartelle sono convenzioni: ogni tipo supportato può essere salvato ovunque in Aurora Library.
+texture-library-content-hint = I nomi delle cartelle sono convenzioni: ogni tipo supportato può essere salvato ovunque in TT+ Library.
 texture-library-demo-polished = Lucido
 texture-library-click-hint = Fare clic per applicare alle facce selezionate in modalità Modifica.
 texture-library-no-copy-multiple = Una texture o un materiale non copiabile può essere applicato a un solo oggetto alla volta.
@@ -13033,8 +13034,8 @@ movement-animation-error = Non è stato possibile preparare l'animazione di nuot
 movelock-options = Opzioni del blocco della posizione
 movelock-help = Scegliere come mantenere la posizione quando ci si ferma. Il movimento rilascia il blocco, che riprende automaticamente dopo.
 movelock-mode = Metodo di blocco
-movelock-mode-bridge = Bridge di Aurora (metodo classico)
-movelock-mode-sit = Seduta nativa, con l'AO integrato di Aurora
+movelock-mode-bridge = Bridge di TT+ (metodo classico)
+movelock-mode-sit = Seduta nativa, con l'AO integrato di TT+
 movelock-bridge-help = Il bridge mantiene la posizione contro le spinte. Sedersi mette in pausa il blocco. Questo è il metodo predefinito.
 movelock-sit-waiting = Blocco nativo attivo · preparazione delle animazioni in piedi
 movelock-sit-moving = Blocco nativo attivo · movimento libero
@@ -13043,13 +13044,13 @@ movelock-sit-suspended = Blocco nativo in pausa · in attesa dell'arrivo nella r
 movelock-sit-water = Blocco nativo in pausa · nuoto o camminata sull'acqua
 movelock-sit-airborne = Blocco nativo in pausa · salto, caduta o atterraggio
 movelock-sit-travel = Blocco nativo in pausa · è attivo un altro controllo del movimento
-movelock-sit-needs-stand = L'AO integrato di Aurora deve essere attivo con almeno un'animazione di attesa in piedi compatibile; altrimenti verrà usato il sistema classico.
+movelock-sit-needs-stand = L'AO integrato di TT+ deve essere attivo con almeno un'animazione di attesa in piedi compatibile; altrimenti verrà usato il sistema classico.
 movelock-sit-anchoring = Richiesta del blocco nativo…
 movelock-sit-anchored = Posizione mantenuta · seduta nativa, AO in piedi
 movelock-sit-releasing = Rilascio del blocco nativo…
 movelock-sit-timeout = Blocco nativo non confermato · muoversi o riattivare per riprovare
 bridge-detached = Il bridge è stato staccato. Attivare il blocco della posizione, indossare di nuovo il bridge o usare Ripara per riprenderne le funzioni.
-bridge-disabled = Il bridge di Aurora è disattivato in Preferenze › Aurora › Comportamento.
+bridge-disabled = Il bridge di TT+ è disattivato in Preferenze › TT+ › Comportamento.
 movelock-enable = Blocca la mia posizione
 movelock-on = Blocco della posizione attivato
 movelock-off = Blocco della posizione disattivato
@@ -13066,8 +13067,8 @@ movelock-short-anchored = Blocco posizione attivo
 movelock-short-releasing = Rilascio…
 movelock-short-timeout = Non confermato
 movelock-shortcut = Scorciatoia: { $shortcut }
-bridge-preparing = Preparazione del bridge di Aurora…
-bridge-repair = Ripara il bridge di Aurora
+bridge-preparing = Preparazione del bridge di TT+…
+bridge-repair = Ripara il bridge di TT+
 bridge-timeout = Il bridge non ha risposto. Provare a ripararlo.
 bridge-timeout-stage = Il bridge è andato in timeout durante questo passaggio: { $stage } Provare a ripararlo.
 bridge-starting = In attesa dell'avvio dello script del bridge…
@@ -13086,8 +13087,8 @@ bridge-stage-compile = Compilazione dello script del bridge.
 bridge-library-missing = L'oggetto della Biblioteca necessario per creare il bridge non è disponibile.
 bridge-inventory-failed = Non è stato possibile creare il bridge nell'inventario. Riprovare.
 bridge-script-failed = Non è stato possibile installare o compilare lo script del bridge. Provare a ripararlo.
-bridge-reinstalling = Il bridge di Aurora ha smesso di rispondere. Reinstallazione in corso…
-bridge-stopped = Il bridge di Aurora continua a fermarsi. Provare a ripararlo più tardi.
+bridge-reinstalling = Il bridge di TT+ ha smesso di rispondere. Reinstallazione in corso…
+bridge-stopped = Il bridge di TT+ continua a fermarsi. Provare a ripararlo più tardi.
 bridge-url-unavailable = La regione non può ancora fornire una connessione al bridge.
 bridge-request-failed = Il bridge non ha confermato il comando. Nuovo tentativo.
 bridge-request-timeout = Il bridge non ha risposto in tempo. Nuovo tentativo.
@@ -13098,14 +13099,14 @@ bridge-request-response = Il bridge ha restituito uno stato illeggibile o incomp
 bridge-request-sequence = La risposta del bridge non corrisponde al comando inviato. Nuovo tentativo.
 ao-movement-help = Gli aiuti al movimento si configurano indipendentemente dalle altre animazioni dell'AO.
 movement-pass-enable = Attraversamento di ostacoli
-radar-opt-bridge = Correggi le altitudini mancanti con il bridge di Aurora
-bridge-script-info-loading = Recupero delle informazioni sullo script tramite il bridge di Aurora…
+radar-opt-bridge = Correggi le altitudini mancanti con il bridge di TT+
+bridge-script-info-loading = Recupero delle informazioni sullo script tramite il bridge di TT+…
 bridge-script-info-region = Le informazioni sugli script sono disponibili solo per un oggetto nella regione attuale.
 bridge-script-info-missing = L'oggetto non è più disponibile o è fuori dalla portata del bridge.
 bridge-script-info-result = Info sugli script di “{ $name }”: { $running }/{ $total } script in esecuzione; { $memory } KiB di memoria allocata; { $time } ms di CPU. { $pathfinding }
 bridge-script-info-pathfinding = CPU del pathfinding: { $time } ms.
 bridge-script-info-failed = Informazioni sullo script non disponibili: { $reason }
-bridge-object-info-loading = Recupero delle informazioni sull'oggetto tramite il bridge di Aurora…
+bridge-object-info-loading = Recupero delle informazioni sull'oggetto tramite il bridge di TT+…
 bridge-object-info-region = Le informazioni sull'oggetto sono disponibili solo per un oggetto nella regione attuale.
 bridge-object-info-failed = Informazioni sull'oggetto non disponibili: { $reason }
 bridge-object-info-group-owned = Di proprietà del gruppo
@@ -13148,8 +13149,8 @@ build-linked-next = Prim collegato successivo
 build-linked-previous = Prim collegato precedente
 picker-inventory-tab = Inventario
 picker-local-tab = Locale
-picker-aurora-tab = Aurora Library
-picker-empty-library = L'Aurora Library è vuota.
+picker-aurora-tab = TT+ Library
+picker-empty-library = L'TT+ Library è vuota.
 build-link-pending = Richiesta di collegamento inviata — in attesa del simulatore.
 build-link-unconfirmed = Il collegamento non è stato confermato dal simulatore.
 water-effects-title = Acqua
@@ -13248,11 +13249,11 @@ poser-kind-consent = Con il suo consenso
 poser-edited-count = { $count } modificate
 poser-nearby-section = Avatar vicini · con il loro consenso
 poser-nearby-none = Nessun avatar vicino
-poser-bridge-needed = Le richieste passano dal bridge di Aurora: indossarlo per chiedere.
-poser-bridge-disabled = Le richieste passano dal bridge di Aurora, disattivato in Preferenze › Aurora › Comportamento.
-poser-bridge-starting = Il bridge di Aurora si sta avviando: sarà possibile chiedere tra qualche secondo.
-poser-bridge-silent = Il bridge di Aurora è indossato, ma il suo script delle richieste non risponde.
-poser-bridge-failed = Il bridge di Aurora non funziona: non è possibile inviare richieste.
+poser-bridge-needed = Le richieste passano dal bridge di TT+: indossarlo per chiedere.
+poser-bridge-disabled = Le richieste passano dal bridge di TT+, disattivato in Preferenze › TT+ › Comportamento.
+poser-bridge-starting = Il bridge di TT+ si sta avviando: sarà possibile chiedere tra qualche secondo.
+poser-bridge-silent = Il bridge di TT+ è indossato, ma il suo script delle richieste non risponde.
+poser-bridge-failed = Il bridge di TT+ non funziona: non è possibile inviare richieste.
 poser-distance = { $distance } m
 poser-side = Lato
 poser-side-left = Sinistro
@@ -13409,14 +13410,14 @@ poser-sensitivity-hint = Scala la sensibilità del trascinamento per la trackbal
 poser-fine-adjustment = Tenere premuto Maiusc durante il trascinamento per una rotazione 10 volte più fine. La rotazione numerica si regola a passi di 0,01°; la posizione a passi di 1 mm.
 poser-unlock-pelvis = Sblocca il bacino nel .bvh
 poser-overwrite = Conferma prima di sovrascrivere una posa
-poser-file-filter = Posa di Aurora o del Legacy Viewer, animazione nativa o BVH
+poser-file-filter = Posa di TT+ o del Legacy Viewer, animazione nativa o BVH
 poser-import-legacy = Importa pose del Legacy Viewer o di Alchemy…
 poser-import-legacy-title = Cartella di pose del Legacy Viewer o di Alchemy
 poser-legacy-invalid = Questo file non è una posa del Legacy Viewer o di Alchemy.
 poser-imported = Pose aggiunte alla libreria: { $added }. Già presenti, mantenute: { $kept }. Illeggibili: { $unreadable }.
 poser-saved-to = Posa salvata in { $path }.
 poser-save-as = Salva con nome…
-poser-pose-filter = Posa di Aurora
+poser-pose-filter = Posa di TT+
 poser-format-limits = Il formato di posa locale conserva scale e volumi di collisione. Le animazioni native e il BVH non contengono tracce di scala; il BVH omette anche i volumi di collisione. Il caricamento apre sempre la normale anteprima e la conferma del prezzo.
 poser-body = Corpo
 poser-face = Viso
@@ -13619,9 +13620,9 @@ anim-edit-auto-key-retime-limit = Le chiavi ritemporizzate superano il limite di
 anim-edit-seconds-short = s
 anim-edit-open-project = Apri un progetto dell'editor
 anim-edit-save-project = Salva il progetto dell'editor
-anim-edit-project-filter = Progetto di animazione Aurora
+anim-edit-project-filter = Progetto di animazione TT+
 anim-edit-upload = Prepara il caricamento
-anim-edit-upload-hint = Apre l'ispettore di caricamento di Aurora. Controllare lì l'animazione ed eventuali costi prima del caricamento.
+anim-edit-upload-hint = Apre l'ispettore di caricamento di TT+. Controllare lì l'animazione ed eventuali costi prima del caricamento.
 anim-edit-import-hint = Apre la normale anteprima di importazione. Il caricamento e il pagamento restano azioni separate in quella finestra.
 anim-edit-file-filter = Animazione Second Life (.anim)
 anim-edit-bvh-filter = Motion capture BVH (.bvh)
@@ -14102,7 +14103,7 @@ blender-live-counts =
     }
 blender-live-error = Anteprima: { $error }
 blender-live-no-avatar = L'avatar non è ancora disponibile. Inviare di nuovo quando compare.
-blender-live-instructions = In Blender, installare Aurora LiveMesh, selezionare le mesh, poi aprire Barra laterale › Aurora › Connect to Aurora.
+blender-live-instructions = In Blender, installare TT+ LiveMesh, selezionare le mesh, poi aprire Barra laterale › TT+ › Connect to TT+.
 blender-object-world = Oggetto locale nel mondo
 blender-object-detached = Non rezzato né attaccato
 blender-object-attached = Attaccato in locale: { $point }
@@ -14190,7 +14191,7 @@ parcel-visibility-always-visible-help = Questi lotti restano visibili durante il
 parcel-visibility-add-selected = Aggiungi il lotto selezionato
 parcel-visibility-empty = Nessun lotto aggiunto
 demo-parcel-visibility-pinned = Lotto vicino sempre visibile
-demo-parcel-visibility-long = Osservatorio Aurora e Giardini del Nord — Centro visitatori e Padiglione espositivo
+demo-parcel-visibility-long = Osservatorio TT+ e Giardini del Nord — Centro visitatori e Padiglione espositivo
 portal-title = Portali
 portal-drop = Apri un portale qui
 portal-landmark-unavailable = Non è stato possibile risolvere la destinazione di questo segnaposto. Nessun portale è stato aperto.
@@ -14484,9 +14485,9 @@ about-copied = Copiato
 about-copy-hint = Copia tutto quanto sopra in inglese, per una richiesta di assistenza o una segnalazione di bug.
 about-click-to-copy = Fare clic per copiare questo valore
 about-build-pill = Build { $profile }
-about-third-party-viewer = Aurora Viewer è un viewer di terze parti, non fornito né supportato da Linden Lab, i creatori di Second Life.
+about-third-party-viewer = TT+ è un viewer di terze parti, non fornito né supportato da Linden Lab, i creatori di Second Life.
 about-release-notes = Note di rilascio
-about-licence-title = Licenza di Aurora Viewer
+about-licence-title = Licenza di TT+
 about-licence-gpl = GNU GPL v3
 about-source-code = Codice sorgente
 about-section-viewer = Viewer
@@ -14718,12 +14719,12 @@ import-source-folder-name-help = Nome della cartella dell'inventario per { $sour
 vr-view = Vista VR
 vr-unavailable = La VR non è disponibile. Verificare che un runtime OpenXR e un visore siano collegati.
 vr-restart-title = Visore collegato
-vr-restart-body = Il visore è stato collegato dopo l'avvio di Aurora. Aurora configura la VR all'avvio: riavviarlo per usare la VR. Entrerà nella VR da solo al ritorno nel mondo.
-vr-restart-body-set-up = Aurora configura la VR all'avvio, e solo dopo che la VR è stata usata: riavviarlo per usare la VR. Entrerà nella VR da solo al ritorno nel mondo. D'ora in poi Aurora caricherà anche il software VR (SteamVR, ad esempio) a ogni avvio: Preferenze › Camera › VR › Configura la VR all'avvio lo disattiva.
+vr-restart-body = Il visore è stato collegato dopo l'avvio di TT+. TT+ configura la VR all'avvio: riavviarlo per usare la VR. Entrerà nella VR da solo al ritorno nel mondo.
+vr-restart-body-set-up = TT+ configura la VR all'avvio, e solo dopo che la VR è stata usata: riavviarlo per usare la VR. Entrerà nella VR da solo al ritorno nel mondo. D'ora in poi TT+ caricherà anche il software VR (SteamVR, ad esempio) a ogni avvio: Preferenze › Camera › VR › Configura la VR all'avvio lo disattiva.
 vr-restart-confirm = Riavvia in VR
 ui-options-camera-vr = VR
 ui-options-camera-vr-at-start = Configura la VR all'avvio
-ui-options-camera-vr-at-start-help = Se attivo, il pulsante VR entra subito nella VR. Se disattivato, Aurora non carica il software VR all'avvio e il pulsante VR propone un riavvio. Vale dal prossimo avvio.
+ui-options-camera-vr-at-start-help = Se attivo, il pulsante VR entra subito nella VR. Se disattivato, TT+ non carica il software VR all'avvio e il pulsante VR propone un riavvio. Vale dal prossimo avvio.
 app-vr-leave = Premere { $key } per tornare alla modalità desktop
 god-mode-entering = Entrata in modalità god, livello { $level }
 god-mode-leaving = Uscita dalla modalità god, livello { $level }
@@ -14756,8 +14757,8 @@ admin-unfreeze-question = Scongelare { $name } con quale messaggio?
 admin-kick-message = Un amministratore ha chiuso la sua sessione.
 admin-freeze-message = Il suo avatar è stato immobilizzato. Non è possibile muoversi né chattare. Un amministratore la contatterà tramite IM.
 admin-unfreeze-message = Il suo avatar non è più immobilizzato.
-ui-weather-aurora = Meteo di Aurora
-ui-bars-aurora-weather = Meteo di Aurora…
+ui-weather-aurora = Meteo di TT+
+ui-bars-aurora-weather = Meteo di TT+…
 ui-weather-precipitation = Precipitazioni
 ui-weather-rain = Pioggia
 ui-weather-snow = Neve
@@ -14781,7 +14782,7 @@ ui-weather-deep-snow = Neve profonda
 ui-weather-deep-snow-tip = La neve depositata vista con profondità: i suoi cumuli e le impronte che contiene si alzano dal suolo quando li si guarda di sbieco (parallasse). Richiede più risorse grafiche
 ui-weather-deep-snow-reach = Distanza della neve profonda
 ui-weather-deep-snow-reach-tip = Fino a che distanza intorno all'avatar viene disegnata la neve profonda. Più lontano costa un po' di più: verso il bordo i dettagli diventano più grossolani, ma l'aspetto resta lo stesso
-ui-weather-northern-lights = Aurora boreale
+ui-weather-northern-lights = TT+ boreale
 ui-weather-northern-lights-tip = Un'aurora nel cielo notturno: tende di luce che si piegano e vanno alla deriva, visibili solo dopo il tramonto. Solo in questo viewer
 ui-weather-northern-lights-brightness = Luminosità
 ui-weather-northern-lights-brightness-tip = Quanto è luminosa l'aurora, da un debole bagliore a un forte spettacolo
@@ -14794,7 +14795,7 @@ ui-weather-northern-lights-green = Verde
 ui-weather-northern-lights-violet = Viola
 ui-weather-northern-lights-red = Rosso
 ui-weather-window-tip = Pioggia, neve, vento, tuoni e aurora boreale, disegnati solo per lei
-ui-weather-window-help = Il meteo che Aurora disegna solo per lei: cosa cade e con quale intensità, il vento, i tuoni e l'aurora boreale. Gli altri vedono il loro meteo
+ui-weather-window-help = Il meteo che TT+ disegna solo per lei: cosa cade e con quale intensità, il vento, i tuoni e l'aurora boreale. Gli altri vedono il loro meteo
 ui-weather-amount = Quantità
 ui-weather-amount-tip = Quanto cade: una pioggerella a sinistra, un acquazzone a destra
 ui-weather-wind = Vento
@@ -14860,7 +14861,7 @@ ui-weather-northern-lights-display = Grande spettacolo
 ui-weather-northern-lights-night = Visibile solo dopo il tramonto.
 ui-weather-clean-up = Pulisci
 ui-weather-snow-fill = Riempi di neve
-ui-weather-enabled-tip = Meteo di Aurora attivo: pioggia o neve, vento, tuoni e aurora boreale come impostato qui sotto. Se disattivato, non viene disegnato nulla; le impostazioni vengono mantenute
+ui-weather-enabled-tip = Meteo di TT+ attivo: pioggia o neve, vento, tuoni e aurora boreale come impostato qui sotto. Se disattivato, non viene disegnato nulla; le impostazioni vengono mantenute
 ui-weather-now-off = Meteo disattivato
 ui-weather-precipitation-on-tip = Pioggia o neve cadono come impostato qui sotto; se disattivato, non cade nulla e non ci sono tuoni
 ui-weather-wind-on-tip = Il vento del meteo spinge pioggia e neve e si sente all'aperto; se disattivato, l'aria è calma
@@ -15252,3 +15253,3716 @@ game-control-action-boom-down = Braccio ↓
 game-control-action-escape = ESC
 picker-local-newest = Prima i più recenti
 picker-local-name = Nome A–Z
+
+# AuroraTT+ private extensions
+
+import-lod-combine = Generazione combinata
+
+import-lod-fast = Generazione rapida
+
+import-batch-limit = Limite raggiunto (256 file per selezione, 512 risorse o 1 GiB per bozza). Rimuovi alcuni file o selezionane meno prima di continuare.
+
+ui-context-refresh-all-avatars = Aggiorna tutti gli avatar
+
+avatar-reload-all-start = Aggiornamento di { $count } avatar in background. Verranno richiesti di nuovo bake, allegati, texture e mesh.
+
+avatar-reload-all-complete = Tutti gli avatar sono stati aggiornati. Potrebbero servire alcuni secondi per completarne l'aspetto.
+
+avatar-reload-all-busy = È già in corso l'aggiornamento di tutti gli avatar.
+
+avatar-reload-all-empty = Non ci sono avatar da aggiornare.
+
+ui-login-thor-name = TT+
+
+dev-toolbox-j8 = Stato IK
+
+dev-toolbox-what-j8 = Ricezione IK locale, attivazione e risoluzione dei bersagli
+
+ui-chat-latest = Vai ai messaggi più recenti
+
+build-ui-texture-trouble = problema
+
+ui-env-editor-weather-note = Il meteo di questo momento del cielo, per chi lascia che le regioni impostino il meteo (opzione “Lascia che le regioni impostino il meteo” di TT+). In un ciclo giornaliero si mescola con i fotogrammi chiave vicini, come i colori, e il giorno stabilisce ogni quanto può cambiare. Un cielo senza meteo è sereno e calmo. Il codice è aggiunto alla fine del nome del cielo; altri viewer lo mostrano come parte del nome.
+
+ui-env-editor-weather-enable = Questo cielo imposta il meteo
+
+ui-env-editor-weather-chance = Probabilità
+
+ui-env-editor-weather-chance-tip = Probabilità di pioggia o neve in ciascun periodo
+
+ui-env-editor-weather-window = Ogni
+
+ui-env-editor-weather-window-tip = Durata di ogni periodo: può piovere o nevicare oppure no, con una transizione graduale verso il successivo nell'arco di pochi minuti
+
+ui-env-editor-weather-minutes = { $n } min
+
+ui-env-editor-weather-hours = { $n } h
+
+ui-env-editor-weather-amount-from = Più lieve
+
+ui-env-editor-weather-amount-to = Più intensa
+
+ui-env-editor-weather-seed = Seme
+
+ui-env-editor-weather-seed-tip = 0: usa il seme della regione, così ogni regione ha il suo meteo. Qualsiasi altro numero: stesso meteo ovunque sia usato lo stesso codice, così particelle e regioni possono condividere un cielo.
+
+ui-env-editor-weather-code = Codice nel nome
+
+ui-env-editor-weather-name-cut = Il nome è stato abbreviato per lasciare spazio al codice meteo
+
+ui-env-editor-weather-preview = Anteprima
+
+ui-env-editor-weather-preview-tip = Mostra questo meteo solo sul tuo schermo mentre l'editor è aperto, con la probabilità impostata
+
+ui-env-editor-weather-falling = Precipitazioni in corso
+
+ui-env-editor-weather-falling-tip = Fai piovere o nevicare subito alla massima intensità, indipendentemente dalla probabilità
+
+ui-day-editor-weather-tip = Programmazione meteo del giorno: il Meteo TT+ di ogni cielo (nella scheda Meteo TT+ del suo fotogramma chiave, segnalato da un punto) definisce il tempo di quel momento e si mescola con i fotogrammi vicini come i colori. Qui imposti la frequenza dei cambiamenti e il seme che fa vedere a tutti lo stesso tempo.
+
+ui-context-script-info = Informazioni sullo script
+
+script-fold-lines = righe
+
+ui-options-aurora-portal-sources = Mostra i portali di
+
+ui-options-aurora-portal-sources-help = Portali aperti vicino a te da altri residenti tramite il loro bridge di TT+. I tuoi portali e il ritorno dai tuoi viaggi sono sempre visibili. La prima volta che attraversi il portale di una persona che non è tua amica, TT+ ti chiede conferma. Per i gruppi, un residente viene riconosciuto come membro quando il servizio lo elenca in uno dei tuoi gruppi (nel profilo o in un elenco membri caricato).
+
+ui-options-aurora-portal-sources-nobody = Nessuno
+
+ui-options-aurora-portal-sources-friends = Amici
+
+ui-options-aurora-portal-sources-groups = Amici e miei gruppi
+
+ui-options-aurora-portal-sources-everyone = Tutti
+
+ui-options-plate-click-help = Azione di un clic sinistro sulla targhetta di qualcuno; il cursore diventa una mano.
+
+search-aurora-clear = Cancella
+
+poser-privacy = Chi può chiedere di mettere in posa il mio avatar
+
+poser-privacy-hint = Per mettere in posa il tuo avatar per una foto locale serve il tuo consenso esplicito per ogni sessione.
+
+poser-policy-everyone = Tutti
+
+poser-policy-friends = Amici
+
+poser-policy-nobody = Nessuno
+
+poser-consent-request = { $name }, a { $distance } m di distanza, vuole mettere in posa il tuo avatar
+
+poser-consent-explanation = Solo questa persona vede la posa. Potrebbe fotografarti in questa posa. Il tuo consenso termina quando uno dei due lascia la regione o si disconnette e puoi revocarlo in qualsiasi momento. La richiesta scade dopo 60 secondi.
+
+poser-consent-block = Blocca le richieste di questo residente
+
+poser-consent-refuse = Rifiuta
+
+poser-consent-accept = Accetta per questa sessione
+
+poser-consent-reminder = { $name } può mettere in posa il tuo avatar
+
+poser-consent-withdraw = Revoca il consenso
+
+ik-edit-local = Anteprima locale · le animazioni restano ferme mentre questa finestra è aperta.
+
+ik-edit-pole-offset = Bersaglio di piegatura · relativo al prim bersaglio (m)
+
+ik-edit-chain = IK · conserva le lunghezze
+
+ik-edit-direct = Sposta questo osso
+
+ik-edit-contact-settings = Offset e contatto
+
+ik-inspector-pose = Posa
+
+ik-inspector-target-frame = Riferimento del bersaglio
+
+ik-inspector-target-offset = Offset del bersaglio
+
+ik-inspector-chain = Impostazioni IK
+
+ik-binding-filter = Cerca ossa o bersagli
+
+ik-binding-clear-filter = Cancella la ricerca
+
+ik-binding-no-match = Nessuna corrispondenza
+
+ik-copy-done = Copiato
+
+ik-smoothing-global = Transizione graduale del profilo
+
+ik-smoothing-global-hint = Queste durate si applicano alle associazioni attuali e nuove del profilo. La distanza dell'allegato resta specifica per ogni associazione. Lo script dell'oggetto decide quando attivare l'IK.
+
+ik-smoothing-mixed = Le durate importate sono diverse: modificare la transizione graduale applica questi valori a ogni associazione.
+
+ik-activation-distance = Distanza dell'allegato
+
+ik-activation-distance-hint = Distanza massima tra il punto di contatto dell'osso animato e il suo bersaglio prima di attivare l'IK. 0 significa illimitata. Una volta attivo, il contatto resta abilitato finché non viene rilasciato.
+
+ik-activation-in = Attivazione
+
+ik-activation-out = Rilascio
+
+ik-activation-smooth-hint = Durata della transizione graduale, in secondi. 0 modifica subito l'influenza. Un riavvio scarta sempre la correzione precedente e avvia una nuova attivazione.
+
+ik-edit-copy-data-hint = Copia la dichiarazione RIG = "…", pronta da incollare in uno script LSL, con ossa associate, controlli virtuali, offset, influenza, seguito della rotazione e animazioni.
+
+ik-edit-pick = Seleziona il prim bersaglio…
+
+ik-edit-picking = Clicca sul prim bersaglio · clicca qui per annullare
+
+ik-edit-target-name = Nome del link per le copie dello script (facoltativo)
+
+ik-edit-target-lost = Il bersaglio non è più disponibile.
+
+ik-edit-invalid = Per esportare serve un punto di contatto entro 0,3 m e un offset del bersaglio entro 64 m.
+
+ik-edit-offsets = Offset del prim: posizione (m) / rotazione (XYZW).
+
+ik-edit-bindings = Associazioni osso / bersaglio
+
+ik-edit-bind = Associa questo osso al bersaglio
+
+ik-edit-unbind = Rimuovi l'associazione e rilascia l'osso
+
+ik-edit-export-limit = Lo script supporta al massimo quattro associazioni per configurazione.
+
+ik-edit-bindings-hint = Nessuna associazione salvata.
+
+ik-edit-tab-bindings = Associazioni
+
+ik-edit-tab-projects = Progetti
+
+ik-edit-animation-priority = Priorità della risorsa: { $priority }
+
+ik-graph-tab = Controlli
+
+ik-graph-source = Sorgente dello script
+
+ik-graph-object-root = Radice dell'oggetto
+
+ik-graph-prim = Prim
+
+ik-graph-bone = Osso
+
+ik-graph-node = Controllo virtuale
+
+ik-graph-use-picked = Usa il prim in modifica
+
+ik-graph-link-name = Nome univoco del link (vuoto per UUID esterno)
+
+ik-graph-link-name-hint = Il nome individua un link nel codice dello script. Lascialo vuoto per seguire un prim esterno tramite UUID.
+
+ik-graph-self = Il mio avatar
+
+ik-graph-avatar-id = UUID dell'avatar (vuoto = il mio)
+
+ik-graph-target = Segui bersaglio
+
+ik-graph-cycle = Gerarchia non valida o dipendenza circolare. I vincoli interessati vengono rilasciati.
+
+ik-graph-add = Aggiungi controllo
+
+ik-graph-delete = Elimina ramo
+
+ik-graph-control-name = Controllo { $number }
+
+ik-graph-parent = Genitore
+
+ik-graph-offset = Posizione / rotazione relativa al genitore (gradi)
+
+ik-graph-motion = Animazione del controllo
+
+ik-graph-pause = Pausa
+
+ik-graph-play = Riproduci
+
+ik-graph-rewind = Riavvolgi
+
+ik-graph-auto-key = Chiave automatica
+
+ik-graph-static = Statico
+
+ik-graph-keys = Fotogrammi chiave
+
+ik-graph-function = Funzione
+
+ik-graph-duration = Durata
+
+ik-graph-once = Una volta
+
+ik-graph-loop = Ripeti
+
+ik-graph-ping-pong = Avanti e indietro
+
+ik-graph-add-key = Chiave al tempo attuale
+
+ik-graph-remove-key = Rimuovi chiave
+
+ik-graph-key-delta = Variazione di posizione / rotazione della chiave (gradi)
+
+ik-graph-curve = Curva fino alla chiave successiva
+
+ik-graph-position-amplitude = Ampiezza della posizione (metri)
+
+ik-graph-rotation-amplitude = Ampiezza della rotazione (gradi)
+
+ik-graph-phase = Fase
+
+ik-graph-external-control = Attendi l'attivazione dello script principale
+
+ik-graph-export-invalid = Controlla bersagli, gerarchia e dimensione dell'esportazione (massimo 16 associazioni, 16 controlli, 64 chiavi e 8192 byte).
+
+ik-curve-step = A gradini
+
+ik-curve-linear = Lineare
+
+ik-curve-smooth = Morbida
+
+ik-curve-bezier = Bézier
+
+ik-function-sine = Seno
+
+ik-function-triangle = Triangolo
+
+ik-function-saw = Dente di sega
+
+ik-function-pulse = Impulso
+
+ik-function-ramp = Rampa
+
+ik-graph-demo-anchor = Punto di presa
+
+ik-graph-demo-control = Controllo animato della maniglia
+
+ik-graph-bound-offset = Offset del bersaglio associato: posizione / rotazione (gradi)
+
+ik-graph-placement = Posizionamento
+
+ik-edit-prim-edit-hint = Puoi tenere aperte insieme le finestre IK e Modifica oggetto. Scegli un bersaglio nella scena o usa il singolo prim selezionato in Modifica.
+
+ik-links-selected = Osso selezionato: { $bone }
+
+ik-links-options = Opzioni
+
+ik-edit-prim-name-pending = Prim (caricamento nome…)
+
+ik-links-bind-prim = Associa a un prim
+
+ik-links-bind-bone = Associa a un osso
+
+ik-links-source-hint = Clicca su un osso dello scheletro per selezionare la sorgente.
+
+ik-links-add = Aggiungi un'associazione
+
+ik-links-pick-prim = Seleziona un prim
+
+ik-links-pick-bone = Seleziona un osso
+
+ik-links-repick-prim = Seleziona di nuovo un prim
+
+ik-links-repick-bone = Seleziona di nuovo un osso
+
+ik-links-pick-prim-hint = Clicca sul prim bersaglio. L'osso sorgente resta selezionato.
+
+ik-links-pick-bone-hint = Clicca su un osso bersaglio dello scheletro. L'osso sorgente resta selezionato.
+
+ik-links-current-target = Bersaglio: { $target }
+
+ik-links-use-edited = Usa il prim in modifica: { $name }
+
+ik-links-pose-details = Regola la posa / impostazioni avanzate
+
+ik-links-invalid-target = Scegli un altro bersaglio: non è disponibile o creerebbe una dipendenza circolare.
+
+ik-edit-tab-virtual = Ossa virtuali
+
+ik-edit-edit-target = Modifica bersaglio
+
+ik-edit-script-section = IK dello script
+
+ik-edit-ignore-scripts = Ignora l'IK degli script durante la modifica
+
+ik-edit-ignore-scripts-hint = Nasconde localmente i vincoli ricevuti dagli script durante la modifica. Gli script continuano a funzionare; chiudendo l'editor vengono ripristinati i loro effetti attuali.
+
+ik-edit-import-scripts = Importa le associazioni degli script attivi
+
+ik-seat-waiting = In attesa dei dati IK dell'oggetto…
+
+ik-seat-receiving = Ricezione dei dati IK…
+
+ik-seat-applied = Dati applicati: { $bindings } associazioni, { $nodes } ossa virtuali.
+
+ik-seat-timeout = Nessuna risposta completa ricevuta. Controlla che l'oggetto contenga lo script IK attuale, poi riprova.
+
+ik-seat-inactive = L'IK dello script non è attivo. I suoi dati sono stati caricati per la modifica.
+
+# Named IK authoring projects
+ik-profile-default = Nuovo profilo IK
+
+ik-profile-numbered = { $name } ({ $number })
+
+ik-profile-copy-binding = Copia associazione
+
+ik-profile-title = Profilo IK
+
+ik-profile-add = Crea un nuovo profilo IK
+
+ik-profile-duplicate = Duplica profilo
+
+ik-profile-delete = Elimina profilo
+
+ik-profile-name = Nome
+
+ik-profile-paste-binding = Incolla associazione
+
+ik-profile-invalid = Profilo o associazione non valida o troppo grande. Controlla nome, limiti e dati negli appunti.
+
+ik-profile-animations = Animazioni di base
+
+ik-project-title = Progetto
+
+ik-project-invalid = Progetto IK non valido o non supportato (massimo 64 KiB).
+
+ik-project-save = Salva il progetto in un file
+
+ik-project-file-export = Esporta file
+
+ik-project-open = Apri un file di progetto
+
+ik-project-notecard-save = Crea una nota del progetto nell'inventario
+
+ik-project-notecard-open = Apri un progetto da una nota nell'inventario
+
+ik-project-notecard-search = Cerca una nota del progetto
+
+ik-project-restore = Ripristina la bozza locale
+
+ik-project-saved = Progetto salvato.
+
+ik-project-loaded = Progetto caricato.
+
+ik-project-notecard-saved = Nota del progetto creata nell'inventario.
+
+ik-project-timeout = Nessuna risposta dall'inventario. Riprova.
+
+ik-project-keep = Mantieni il progetto attuale
+
+ik-profile-rename = Rinomina profilo
+
+# Named IK project library
+ik-library-title = Progetto IK
+
+ik-library-default = Nuovo progetto IK
+
+ik-library-new = Crea un nuovo progetto IK
+
+ik-library-open = Carica un progetto IK
+
+ik-library-import = Importa un progetto IK
+
+ik-library-create = Crea
+
+ik-library-copy = Duplica
+
+ik-library-rename = Rinomina questo progetto
+
+ik-library-duplicate = Duplica questo progetto e tutti i suoi profili
+
+ik-library-save = Salva questo progetto in locale
+
+ik-library-reload = Ricarica il progetto salvato
+
+ik-library-loading = Caricamento progetto IK…
+
+ik-library-limit = La libreria locale contiene al massimo 128 progetti. Per aggiungerne altri, salvali su file.
+
+ik-library-duplicate-name = Esiste già un progetto con questo nome. Scegline un altro.
+
+ik-library-search = Cerca un progetto
+
+ik-library-notecard = Nota
+
+ik-library-delete-confirm = Eliminare “{ $name }” dai progetti locali?
+
+ik-library-delete-confirm-button = Elimina progetto
+
+ik-library-deleted = Progetto locale eliminato.
+
+# IK project object designation
+ik-project-target = Oggetto bersaglio
+
+ik-project-target-none = Non selezionato
+
+ik-project-target-pick = Scegli un oggetto
+
+ik-project-target-edited = Usa l'oggetto in modifica
+
+ik-project-target-hint = Clicca sull'oggetto o su uno dei suoi prim, anche se è un allegato indossato. Esc annulla.
+
+ik-project-target-missing = Oggetto non disponibile. Scegli un sostituto per ricollegare i prim identificati per nome.
+
+ik-project-target-unresolved = { $count } bersagli con nome non risolti: in attesa delle proprietà, nomi mancanti o duplicati nell'oggetto.
+
+# New IK project sources
+ik-project-new-blank = Progetto vuoto…
+
+ik-project-new-object = Da un oggetto o un allegato…
+
+ik-project-new-file = Importa un file locale…
+
+ik-project-new-notecard = Importa una nota…
+
+ik-object-pick-hint = Clicca su un oggetto o un allegato indossato per creare un progetto dai suoi dati IK. Esc annulla.
+
+ik-object-cancelled = Importazione annullata: l'oggetto selezionato non è più disponibile.
+
+portal-private = Portale privato
+
+portal-drop-friends = Apri un portale per te e i tuoi amici · Tieni premuto Maiusc per renderlo pubblico
+
+portal-drop-public = Apri un portale pubblico · Rilascia Maiusc per limitarlo agli amici
+
+portal-access = Chi può usare questo portale?
+
+portal-everyone = Tutti
+
+portal-friends = Solo amici
+
+portal-group = Solo membri del gruppo
+
+portal-select-group = Scegli uno dei tuoi gruppi
+
+portal-bridge-required = Il bridge di TT+ deve essere pronto per condividere i portali.
+
+portal-share-failed = Il bridge non è riuscito a condividere la modifica del portale. Le copie degli altri utenti scadranno automaticamente.
+
+portal-restricted = Non hai accesso
+
+portal-cross-title = Attraversare questo portale?
+
+portal-cross-text = { $name } ha aperto questo portale. Porta a { $destination }.
+
+portal-cross-go = Vai
+
+ui-weather = Meteo
+
+ui-weather-precipitation-tip = Ciò che cade dal cielo, visibile solo a te
+
+ui-env-editor-northern-lights-tip = La notte di questo cielo presenta un'aurora per chi lascia che le regioni impostino il meteo; compare e svanisce insieme al cielo. Il suo codice è più lungo di tre lettere.
+
+ui-weather-follow-region-tip = Ripristina le impostazioni della regione: lascia che imposti il meteo (attiva “Lascia che le regioni impostino il meteo”). Se non ne imposta uno, il cielo è sereno.
+
+ui-weather-follow-region-on-tip = Stai seguendo il meteo della regione. Puoi disattivarlo con “Lascia che le regioni impostino il meteo” nella finestra Meteo TT+.
+
+ui-weather-region = Lascia che le regioni impostino il meteo
+
+ui-weather-source-preview = Un editor dell'ambiente sta mostrando il meteo del proprio cielo. Queste impostazioni tornano alla chiusura dell'editor.
+
+ui-weather-source-my-sky = Il cielo che hai applicato a te stesso imposta il meteo. Queste impostazioni tornano quando passi all'ambiente condiviso.
+
+ui-weather-source-region = Questa regione imposta il meteo. Queste impostazioni tornano quando usi il tuo ambiente.
+
+ui-weather-source-use-mine = Usa il mio meteo
+
+ui-weather-source-none = Il meteo è impostato dalle regioni e questa non ne imposta uno: qui il cielo è sereno. Queste impostazioni tornano quando usi il tuo ambiente.
+
+ui-weather-region-tip = Le regioni e le particelle il cui ambiente contiene un codice Meteo TT+ impostano pioggia, neve, vento e tuoni; chi lo permette vede lo stesso meteo nello stesso momento. Dove la regione non imposta nulla, il cielo è sereno.
+
+ui-chat-translate-short = IT ↔ EN
+
+ui-chat-translate-private-hint = La traduzione vale solo per questa conversazione. Disattivata per impostazione predefinita.
+ui-chat-translate-conference-hint = Traduce solo questa conference. Tutti ricevono i messaggi nella lingua condivisa. Disattivata per impostazione predefinita.
+
+ui-chat-translation-in-progress = Traduzione in corso…
+
+ui-chat-translation-glossary = Glossario personale
+
+ui-chat-translation-glossary-hint = SL=Second Life; AO=sostituzione delle animazioni
+
+ui-chat-translation-diagnostics = Diagnostica locale
+
+ui-chat-translation-status-errors = Servizio · Errori registrati
+ui-chat-translation-status-waiting = Servizio · In attesa di traduzioni
+ui-chat-translation-status-ok = Servizio · Nessun errore registrato
+ui-chat-translation-no-data = —
+ui-chat-translation-speed = Velocità media · { $value }
+ui-chat-translation-reliability = Affidabilità stimata · { $value }
+ui-chat-translation-reliability-hint = Indicatore locale basato su traduzioni fallite e tentativi di correzione, non un voto allo stile. Appare dopo cinque richieste.
+ui-chat-translation-details = Dettagli tecnici
+
+ui-chat-translation-original-label = Hai scritto
+ui-chat-translation-result-label = Traduzione
+ui-chat-translation-retry = Riprova traduzione
+ui-chat-translation-retry-send = Riprova traduzione e invia
+ui-chat-translation-outgoing-timing = Uscita · coda { $queue } · servizio { $service }
+ui-chat-translation-incoming-timing = Entrata · coda { $queue } · servizio { $service }
+ui-chat-translation-direction-health = { $completed } completate · { $errors } errori · { $retries } tentativi di rete · { $quality } tentativi di qualità
+ui-chat-translation-outgoing-speed = In uscita · media { $value } ({ $count } misurate)
+ui-chat-translation-incoming-speed = In entrata · media { $value } ({ $count } misurate)
+ui-chat-translation-outgoing-reliability = Affidabilità in uscita · { $value }
+ui-chat-translation-incoming-reliability = Affidabilità in entrata · { $value }
+ui-chat-translation-outgoing-percentiles = Uscita: tipico { $median } · 95% entro { $p95 }
+ui-chat-translation-incoming-percentiles = Entrata: tipico { $median } · 95% entro { $p95 }
+ui-chat-translation-percentiles-hint = Tipico: ultime 5+ · 95%: ultime 20+ traduzioni riuscite (max 128).
+ui-chat-translation-last-error = Ultimo errore · { $time } · { $category }
+ui-chat-translation-error-not-configured = Traduttore non configurato
+ui-chat-translation-error-authentication-short = Chiave API non valida
+ui-chat-translation-error-rate-short = Limite richieste
+ui-chat-translation-error-refused-short = Richiesta rifiutata
+ui-chat-translation-error-service-short = Servizio non disponibile
+ui-chat-translation-error-network-short = Connessione interrotta
+ui-chat-translation-error-response-short = Traduzione non valida
+
+ui-chat-translation-diagnostics-activity = Richieste: { $requests }  ·  Cache: { $cache }  ·  Italiano ignorato: { $skipped }  ·  Escluse: { $bypassed }
+
+ui-chat-translation-diagnostics-performance = Media: { $ms } ms  ·  Nuovi tentativi di rete: { $retries }  ·  Nuovi tentativi qualità: { $quality }  ·  Errori: { $errors }
+
+ui-chat-translation-diagnostics-tokens = Token: { $input } in / { $output } out  ·  Risparmio stimato: { $saved }
+
+tt-network-retry = Traduzione non disponibile. Controlla la connessione e riprova.
+
+ui-chat-translation-error-rate-limit = TT+ ha limitato temporaneamente le richieste di traduzione.
+
+ui-chat-translation-error-authentication = Autenticazione del servizio di traduzione non riuscita.
+
+ui-chat-translation-error-refused = TT+ ha rifiutato questa richiesta di traduzione.
+
+ui-chat-translation-error-response = TT+ ha restituito una traduzione inutilizzabile.
+
+ui-chat-translate-language-english = Inglese
+
+ui-chat-translate-language-german = Tedesco
+
+ui-chat-translate-language-spanish = Spagnolo
+
+ui-chat-translate-language-russian = Russo
+
+ui-chat-translate-language-polish = Polacco
+
+ui-chat-translate-language-portuguese = Portoghese
+
+ui-chat-translate-language-french = Francese
+
+ui-chat-translate-language-turkish = Turco
+
+ui-chat-translate-language-greek = Greco
+
+
+app-im-translation-receive-failed = Traduzione temporaneamente non disponibile. Il messaggio originale resta visibile.
+
+ui-chat-translate-language-italian = Italiano
+
+ui-chat-translation-my-language = La mia lingua
+
+ui-chat-translation-contact-language = Lingua del contatto
+ui-chat-translation-conference-language = Lingua condivisa della conversazione
+
+ui-chat-translation-my-gender = Il mio genere grammaticale
+
+ui-chat-translation-contact-gender = Genere grammaticale del contatto
+
+ui-chat-translation-gender-unspecified = Non specificato
+
+ui-chat-translation-gender-male = Maschile
+
+ui-chat-translation-gender-female = Femminile
+
+ui-chat-translation-tone = Tono dei messaggi inviati
+
+ui-chat-translation-tone-adaptive = Adattivo
+
+ui-chat-translation-tone-aggressive = Aggressivo
+
+ui-chat-translation-tone-gentle = Gentile
+
+ui-chat-translation-tone-flirt = Flirt
+
+ui-chat-translation-tone-comic = Comico
+
+ui-chat-translation-tone-custom = Personalizzato
+
+ui-chat-translation-custom-hint = Descrivi come vuoi parlare con questo contatto
+
+ui-chat-translation-glossary-source = Parola o frase originale
+
+ui-chat-translation-glossary-target = Traduzione preferita
+
+ui-chat-translation-glossary-add = Aggiungi
+
+ui-chat-translation-glossary-list = Elenco
+
+# Aurora 0.9.12 additions
+content-perms-nested = Includi gli oggetti contenuti in altri oggetti
+content-perms-nested-help = Modifica anche gli oggetti presenti in questi contenuti, fino a 5 livelli di profondità. Ogni oggetto viene rezzato 2 m sopra il prim che lo contiene; i suoi script vengono fermati, i contenuti modificati, gli script riavviati e l'oggetto salvato di nuovo nei contenuti. I permessi dell'oggetto restituito vengono impostati e verificati prima di eliminare la copia rezzata. Gli oggetti che non puoi copiare, trasferire o modificare restano chiusi. Servono i diritti di costruzione nel punto in cui gli oggetti vengono rezzati.
+content-perms-nested-preview =
+    { $objects ->
+        [one] Verrà aperto { $objects } oggetto nei contenuti; ignorati: { $skipped }.
+       *[other] Verranno aperti { $objects } oggetti nei contenuti; ignorati: { $skipped }.
+    }
+content-perms-nested-entry = { $name } ({ $reason })
+content-perms-nested-separator = { ", " }
+content-perms-nested-skip-no-copy = non copiabile o non trasferibile
+content-perms-nested-skip-no-modify = non modificabile
+content-perms-nested-skip-depth = oltre 5 livelli di profondità
+content-perms-nested-rezzing = Creazione di “{ $name }” nel mondo (livello { $level })…
+content-perms-nested-stopping = Arresto degli script di “{ $name }”…
+content-perms-nested-applying = Modifica dei contenuti di “{ $name }”…
+content-perms-nested-restoring = Riavvio degli script di “{ $name }”…
+content-perms-nested-saving = Salvataggio di “{ $name }” nei contenuti…
+content-perms-nested-deleting = Eliminazione della copia rezzata di “{ $name }”…
+content-perms-nested-finished = Aggiornati { $count } elementi in { $objects } oggetti contenuti in altri oggetti; ignorati: { $skipped }.
+content-perms-nested-kept-next =
+    { $kept ->
+        [one] { $kept } elemento mantenuto accanto all'originale: i nomi erano diversi.
+       *[other] { $kept } elementi mantenuti accanto agli originali: i nomi erano diversi.
+    }
+content-perms-nested-stopped = Operazione interrotta: le copie rezzate sono state eliminate; gli elementi originali sono rimasti invariati.
+content-perms-nested-stop-help = Elimina le copie ancora rezzate nel mondo e termina l'operazione. Gli elementi originali restano invariati; gli oggetti già salvati nei contenuti mantengono le modifiche.
+content-perms-nested-scripts-warning = Ogni oggetto viene rezzato nel mondo, quindi le azioni dei suoi script all'atto della creazione possono avvenire (un'esplosione, un teletrasporto, la consegna di un elemento…) prima che gli script possano essere fermati. Per impedirle, attiva prima Disabilita script in Regione / Proprietà su una regione che gestisci, poi disattivala al termine.
+content-perms-nested-original-kept = “{ $name }” è stato salvato nei contenuti, ma non è stato possibile rimuovere l'elemento originale: ora sono presenti entrambi.
+content-perms-nested-copy-left = Non è stato possibile eliminare la copia rezzata di “{ $name }”: eliminala manualmente.
+content-perms-nested-save-unconfirmed = il salvataggio nei contenuti non è stato confermato
+content-perms-nested-saved-perms-unconfirmed = Operazione interrotta: non è stato possibile verificare i permessi dell'oggetto salvato nel contenitore. Le copie rezzate di lavoro sono state conservate; controllale prima di rimuoverle.
+content-perms-nested-timeout = il simulatore non ha risposto in tempo
+content-perms-nested-rez-refused = Operazione interrotta: il simulatore ha rifiutato la creazione di “{ $name }” nel mondo ({ $reason }).
+content-perms-nested-rez-timeout = Operazione interrotta: “{ $name }” non è apparso entro 15 secondi. Se appare più tardi sopra il prim, eliminalo.
+content-perms-nested-not-ours = Operazione interrotta: l'oggetto rezzato per “{ $name }” non proviene da questi contenuti ed è stato lasciato nel mondo.
+content-perms-nested-unverified = Operazione interrotta: non è stato possibile verificare che l'oggetto apparso per “{ $name }” provenga da questi contenuti; è stato lasciato nel mondo.
+content-perms-nested-group-split = Operazione interrotta: “{ $name }” (più oggetti salvati come uno) è tornato come singolo oggetto. Le sue parti rezzate sono state lasciate nel mondo: selezionale tutte e raccoglile per ricreare il gruppo.
+content-perms-nested-failed = “{ $name }” è rimasto invariato: { $reason }.
+content-perms-nested-original-gone = “{ $name }” resta nel mondo: il salvataggio nei contenuti non è stato confermato e l'elemento originale è scomparso.
+content-perms-nested-gone = l'oggetto ha lasciato il mondo
+content-perms-nested-land-denied = Operazione interrotta: non puoi costruire sopra questo prim, dove verrebbero rezzati gli oggetti.
+content-perms-nested-parcel-full = Operazione interrotta: la particella non ha spazio per le copie rezzate.
+content-perms-nested-rlva = Operazione interrotta: la creazione di oggetti nel mondo è limitata (RLVa).
+content-perms-nested-too-many = troppi script
+content-perms-nested-unreadable = impossibile leggere i suoi contenuti
+content-perms-demo-chest = Baule
+content-perms-demo-notes = Note del baule
+content-perms-demo-outer = Scatola esterna
+content-perms-demo-glow = Script di luminosità
+content-perms-demo-readme = Istruzioni
+content-perms-demo-inner = Scatola interna
+content-perms-demo-inner-note = Nota interna
+content-perms-demo-tiny = Scatola piccola
+content-perms-demo-spin = Script di rotazione
+content-perms-demo-heirloom = Cimelio
+content-perms-demo-sealed = Scatola sigillata
+content-perms-demo-linked = Scatola collegata
+content-perms-demo-pebble = Scatola dei sassolini
+content-perms-demo-stack = Pila di casse
+ui-environment-sort-by-name = Ordina dalla A alla Z
+ui-environment-sorted-by-name = Ordine dalla A alla Z. Clicca per mostrare l'ordine dell'inventario.
+ui-environment-in-inventory-order = Ordine dell'inventario. Clicca per ordinare dalla A alla Z.
+demo-teleport-access-neighbour = Regione vicina per adulti (demo)
+world-teleport-access-blocked-title = Teletrasporto bloccato
+world-teleport-access-adults-only = La regione che stai cercando di visitare contiene contenuti { $rating }, accessibili solo agli adulti.
+world-teleport-access-change-and-reteleport = La regione che stai cercando di visitare contiene contenuti { $rating }, ma le tue preferenze li escludono. Possiamo modificare le preferenze e proseguire con il teletrasporto, oppure puoi annullarlo.
+world-teleport-access-change = La regione che stai cercando di visitare contiene contenuti { $rating }, ma le tue preferenze li escludono. Possiamo modificare le preferenze, oppure puoi annullare il teletrasporto. Dopo la modifica dovrai riprovare a teletrasportarti.
+world-teleport-access-out-of-sync = Il teletrasporto presenta problemi tecnici perché le tue preferenze non sono sincronizzate con il server.
+world-teleport-access-rated = Il luogo scelto ha una classificazione { $rating }.
+world-teleport-access-allow = La tua preferenza per i contenuti non include la classificazione { $rating }. Consentirla aggiornerà la preferenza.
+world-teleport-access-allow-button = Consenti contenuti { $rating }
+world-teleport-access-not-on-account = La regione che stai cercando di visitare ha una classificazione { $rating }, non disponibile per il tuo tipo di account.
+world-teleport-access-change-and-continue = Modifica e continua
+world-teleport-access-change-preferences = Modifica le preferenze
+world-teleport-access-preference-changed-title = Classificazione dei contenuti modificata
+world-teleport-access-preference-changed = Non riceverai altre notifiche prima di visitare una regione con contenuti { $rating }. Potrai modificare le preferenze dei contenuti in Preferenze › Privacy.
+ui-options-plate-click-own-help = Azione di un clic sinistro sulla targhetta di un avatar; il puntatore diventa una mano. Un clic sulla tua targhetta apre il profilo o il menu, se hai scelto una di queste opzioni; tenere premuto il pulsante continua a far ruotare l'avatar.
+phototools-environment-settings = Impostazioni dell'ambiente
+phototools-quick-environments = Ambienti rapidi
+phototools-environment-presets = Ambienti preimpostati
+phototools-general-render = Impostazioni generali di rendering
+phototools-render-options = Opzioni di rendering
+ui-bars-clouds-paused = Nuvole in pausa
+ui-bars-clouds-paused-tip = Le nuvole sono ferme per questa sessione. Clicca per farle muovere di nuovo.
+
+# Private AuroraTT translator health and session usage.
+translator-panel-title = Traduttore: stato e consumi
+translator-check-running = Verifica del traduttore in corso…
+translator-check-explanation = Il test può consumare crediti. Nessun messaggio in chat.
+translator-auto = Auto
+translator-preview = Anteprima prima dell'invio
+translator-check-button = Verifica il traduttore
+translator-check-configure = Chiave mancante? Esegui aurora-translator.exe --configure dalla cartella del viewer e inseriscila nel prompt separato e nascosto. Dopo aver cambiato la chiave, ripeti il test.
+translator-session-title = Questa sessione del viewer
+translator-session-completed = Traduzioni chat misurate: { $incoming } ricevute · { $outgoing } inviate
+translator-session-calls = Risposte riuscite del servizio: { $calls } · Test richiesti: { $checks }
+translator-session-savings = Richieste evitate: { $cache } dalla memoria · { $bypass } testo invariato · { $language } già nella tua lingua
+translator-session-tokens = Token comunicati: { $input } in ingresso · { $output } in uscita · { $thought } ragionamento · { $cached } ingresso in cache (inclusi nell’ingresso)
+translator-session-estimated = Token del testo originale evitati, stimati: { $saved }
+translator-session-time = Tempo medio di risposta: { $ms } ms · Errori di traduzione: { $errors } · Tentativi aggiuntivi comunicati: { $retries }
+translator-session-scope = I contatori ripartono alla chiusura del viewer. I token includono traduzioni dei profili e test riusciti. Tentativi falliti e traduzioni scartate possono consumare token non riportati qui. I token risparmiati stimano il solo testo originale. Questi dati non sono una fattura né la quota residua: consulta Google AI Studio per consumi del progetto, limiti e fatturazione.
+translator-studio-button = Apri i consumi di Google AI Studio
+translator-check-missing = Componente mancante: aurora-translator.exe deve trovarsi accanto al viewer.
+translator-demo-notice = Dimostrazione offline: stato e consumi simulati; nessuna richiesta al servizio.
+
+# Private translator controls, numeric daily history and held-message recovery.
+translator-status-button = Stato traduttore
+translator-held-title = Messaggio non inviato
+translator-held-explanation = Traduzione non riuscita. Questo originale non è stato inviato. Scegli come procedere.
+translator-held-retry = Riprova traduzione
+translator-held-original = Invia originale
+translator-original-confirm = Vuoi inviare questo messaggio senza tradurlo? Sarà inviato solo l'originale mostrato sotto. La bozza attuale resta separata.
+translator-original-send-confirm = Conferma invio originale
+translator-cost-title = Spesa stimata in euro
+translator-cost-summary = Sessione { $session } · Oggi { $today } · Mese { $month }
+translator-cost-month = Mese · Media per traduzione { $mean } · Risparmio cache TT+ { $saved } · Proiezione a fine mese { $forecast }
+translator-cost-partial = * Dati parziali. Mancano modello o token per alcune risposte.
+translator-cost-scope = Prezzi standard del 17/12/2026 · 1 € = 1,0711 USD. Solo risposte riuscite con token. Escluse imposte e agevolazioni. Proiezione sui giorni trascorsi, incluso oggi.
+translator-digits = Controlla i numeri rispetto al testo originale
+translator-recovered = Traduzione ripetuta automaticamente · verifica il senso
+translator-history-title = Storico giornaliero dei consumi
+translator-history-scope = Giorni locali, fino a 366 date di attività. Si contano le risposte riuscite del servizio e le operazioni fallite a partire da questo aggiornamento; messaggi saltati e in memoria sono esclusi. Si salvano solo date e totali numerici, senza testi o identificativi dei contatti. Altri viewer aperti compaiono dopo il riavvio. I token hanno gli stessi limiti dei contatori di sessione sopra.
+translator-history-counts = Traduzioni riuscite: { $incoming } ricevute · { $outgoing } inviate · { $profiles } profili · Test: { $checks } · Errori: { $errors }
+translator-history-loading = Caricamento dello storico locale…
+translator-history-empty = Nessun consumo ancora registrato.
+translator-history-failed = Una parte dello storico non è stata caricata o salvata. I totali mostrati potrebbero essere incompleti.
+app-im-translation-held = Traduzione non disponibile. Il messaggio non è stato inviato. Scegli Riprova traduzione o Invia originale nella finestra del messaggio trattenuto.
+translator-held-entry = Messaggio trattenuto { $number }
+translator-held-recipient = Destinatario: { $name }
+translator-available = Traduttore disponibile
+translator-disabled = Traduzione disattivata
+translator-problem = Problema di traduzione
+ui-chat-translate-language-bulgarian = Bulgaro
+ui-chat-translate-language-czech = Ceco
+ui-chat-translate-language-croatian = Croato
+ui-chat-translate-language-danish = Danese
+ui-chat-translate-language-estonian = Estone
+ui-chat-translate-language-finnish = Finlandese
+ui-chat-translate-language-irish = Irlandese
+ui-chat-translate-language-latvian = Lettone
+ui-chat-translate-language-lithuanian = Lituano
+ui-chat-translate-language-dutch = Neerlandese (olandese)
+ui-chat-translate-language-romanian = Rumeno
+ui-chat-translate-language-slovak = Slovacco
+ui-chat-translate-language-slovenian = Sloveno
+ui-chat-translate-language-swedish = Svedese
+ui-chat-translate-language-hungarian = Ungherese
+
+## AuroraTT+
+ui-hud-viewer-language = Lingua del viewer · { $value0 }
+ui-options-language-flags = Mostra le bandiere della lingua accanto ai nomi
+ui-options-language-flags-help = Tramite il Bridge mostra la lingua condivisa dagli avatar entro 96 m nella regione. La bandiera indica la lingua, non la nazionalità.
+encounters-tab = Incontri
+encounters-menu = Cronologia incontri
+encounters-summary = Totale { $total } · Ultimo { $last }
+encounters-storage-error = Errore di salvataggio. Le modifiche potrebbero andare perse.
+encounters-private = Cronologia nascosta dalle restrizioni.
+encounters-options = Registrazione
+encounters-paused = Registrazione disattivata
+encounters-exclude = Escludi questo luogo
+encounters-first = Primo incontro { $first } · Totale { $total }
+encounters-empty = Nessun incontro registrato
+encounters-delete-selection = Eliminare tutti gli incontri della selezione?
+encounters-delete-all = Eliminare tutti gli incontri?
+encounters-mode = Quando registrare
+encounters-nearby = Entro 30 metri per almeno un minuto
+encounters-direct = Messaggi privati entro 30 metri
+encounters-local = Fino a 10.000 incontri per account. Nomi, ID, date e luoghi restano sul dispositivo. I messaggi sono esclusi. Ridurre la durata elimina i dati più vecchi.
+encounters-keep = Conservazione in giorni
+encounters-unlimited = Nessuna scadenza
+encounters-excluded = Luoghi esclusi
+encounters-restore = Riprendi la registrazione qui
+tt-now = Poco fa
+tt-profile-local = Luoghi in cui vi siete incontrati · Visibili solo a te
+tt-activity = Attività
+tt-developer = Sviluppatore
+tt-total = Traduzioni
+tt-received = Ricevute
+tt-sent = Inviate
+tt-errors = Errori
+tt-response = Risposta media
+tt-recent = Ultimi 7 giorni
+tt-logs = Apri cartella dei log
+tt-export = Copia statistiche
+tt-record = Salva localmente i testi dei messaggi per questa sessione
+tt-pairs = Coppie di lingue
+tt-check = Il test può consumare crediti. Nessun messaggio in chat.
+tt-status = Traduttore
+tt-calls = Richieste
+tt-retry = Nuovi tentativi
+tt-copied = Statistiche copiate
+
+tt-license-title = Licenza
+tt-license-code = Codice di attivazione
+tt-license-none = Nessuna licenza su questo PC
+tt-license-active = Attiva
+tt-license-expired = Scaduta
+tt-license-suspended = Sospesa
+tt-license-revoked = Revocata
+tt-license-empty = Quota esaurita
+tt-license-denied = Codice non valido o dispositivo non autorizzato
+tt-license-unreachable = Servizio di traduzione non raggiungibile. Controlla la connessione e riprova.
+tt-license-expiry = Scadenza
+tt-license-left = Unità residue
+tt-license-paused = Servizio sospeso
+
+tt-license-device-error = Impossibile verificare questo dispositivo.
+
+tt-license-next = Al prossimo rinnovo
+tt-license-low = Crediti in esaurimento
+tt-license-soon = Scade entro 3 giorni
+tt-license-unlimited = Illimitato
+tt-license-guide = Un codice per PC. Il piano è condiviso tra gli avatar. Alla scadenza si ferma solo la traduzione.
+tt-license-estimate = Crediti stimati
+tt-options-name = TT+ Option
+tt-options-about = Gestisci traduzioni, incontri e aspetto.
+tt-opt-chat = Traduzione chat
+tt-opt-chat-h = Consenti la traduzione nelle chat e conferenze abilitate. Se disattivi, invii il testo originale.
+tt-opt-bio-h = Mostra il pulsante di traduzione e la stima dei crediti nei profili.
+tt-opt-context = Contesto della conversazione
+tt-opt-context-h = Usa i messaggi recenti per chiarire il significato.
+tt-opt-glossary-h = Applica i termini salvati alle traduzioni in chat.
+tt-opt-preview-h = Controlla la traduzione prima di inviarla a qualsiasi contatto.
+
+tt-opt-direct = Solo incontri diretti
+tt-opt-rain = Pioggia Matrix
+tt-opt-rain-h = Anima i caratteri in caduta nella schermata di accesso.
+tt-opt-activate = Attiva un codice
+
+tt-release-ready = Download completato. Chiudi tutte le finestre di TT+ per installare l’aggiornamento.
+tt-release-required = Aggiornamento necessario per continuare a tradurre.
+tt-update-retry = Aggiornamento non riuscito. Controlla la connessione e riprova.
+
+tt-up-installed = Versione installata
+tt-up-available = Versione disponibile
+tt-update-none = Non ci sono ancora aggiornamenti pubblicati.
+tt-up-config = Verifica degli aggiornamenti non configurata.
+tt-up-intro = Ora puoi controllare le novità di TT+ e scaricare gli aggiornamenti anche da Preferenze › Aggiornamenti.
+tt-up-check = Verifica aggiornamenti
+
+tt-news-important = Importante
+tt-news-maintenance = Manutenzione
+tt-news-offline = Novità TT+ temporaneamente non disponibili.
+
+tt-start-welcome = Benvenuto in TT+
+tt-start-data = Per tradurre, TT+ invia i messaggi o le biografie a un servizio IA esterno. Se attivi il contesto, include anche i messaggi recenti.
+tt-start-choice = Scegli cosa attivare. Puoi modificare le tue scelte nelle opzioni TT+.
+tt-start-how = In una chat privata scegli la tua lingua e quella del contatto. Attiva il traduttore per quella conversazione.
+tt-start-skip = Continua senza traduzione
+tt-start-finish = Salva e continua
+tt-official-site = Sito ufficiale
+tt-join-community = Unisciti alla community
+tt-explore-project = Scopri il progetto
+
+tt-about-base = Basato su Aurora Viewer
+
+# Additional viewer interface messages
+render-types-load-objects = Caricamento di oggetti
+render-features-menu = Caratteristiche di rendering
+render-features-ui = UI
+toolbar-interface-lock = Blocca interfaccia
+toolbar-undo = Annulla (Ctrl+Z)
+toolbar-redo = Ripeti (Ctrl+Y)
+toolbar-confirm-restore-undoable = Ripristinare i pulsanti e le barre degli strumenti predefiniti? Puoi tornare alla configurazione attuale con Annulla.
+toolbar-confirm-clear-undoable = Riportare tutti i pulsanti in questa finestra e svuotare le barre degli strumenti? Puoi ripristinare la configurazione con Annulla.
+toolbar-command-ao-mini = Mini AO
+area-search-scope-heading = Dove
+area-search-scope-parcel = Parcella
+area-search-scope-region = Regione
+area-search-scope-neighbours = Regioni vicine
+area-search-objects-heading = Tipo di oggetti
+director-motion-blur = Sfocatura di movimento
+director-motion-blur-hint = Gli oggetti in movimento e le rotazioni della telecamera producono strisce. Questo vale quando la finestra è aperta, anche durante la registrazione dal vivo. Il rendering offline campiona diversi momenti per fotogramma e richiede proporzionalmente più tempo.
+director-shutter = Otturatore
+director-shutter-tip = Regolare l’angolo dell’otturatore al frame rate del film: 180° è quello del cinema, più piccolo è più nitido, oltre 360° le striature sono più lunghe di un fotogramma.
+login-news-all = Tutte le novità
+login-news-read = Leggi l'articolo
+import-local-gpu-refused = La memoria video non ha spazio per questa texture; riprovare a breve.
+import-base-ao = AO
+import-animation-model-own = Il mio avatar
+import-animation-model-own-away = Il tuo avatar non è ancora nel mondo: Standard lo rappresenta.
+import-preview-in-world = Anteprima nel mondo
+import-preview-in-world-short = Nel mondo virtuale
+import-preview-in-world-tip = Anche il tuo avatar nel mondo lo riproduce, solo nel tuo viewer
+import-preview-in-world-locked = Acceso mentre la colonna di anteprima è nascosta: il tuo avatar nel mondo è l'anteprima.
+import-preview-card = Anteprima
+import-preview-card-help = La colonna di anteprima è nascosta
+import-animation-time = { $at } s / { $length } s
+import-animation-base = Posa di base
+import-map-from-inventory = Dal tuo inventario
+keybinds-ui-feature = Mostra / nascondi l'intera interfaccia (Funzionalità di rendering › UI)
+import-menu-textures = Texture
+import-menu-animations = Animazioni
+import-menu-sounds = Suoni
+import-menu-materials = Materiali
+import-menu-meshes = Mesh
+import-menu-options = Opzioni di importazione
+import-animation-seek = Spostare la testina di riproduzione dell'animazione
+import-sound-seek = Spostare la testina di riproduzione dell'anteprima
+import-wav-file-size-limit = Il file WAV è troppo grande. La dimensione massima è { $limit } MiB per file.
+import-empty-title = Niente da caricare ancora
+import-empty-add = Aggiungi file o una cartella: le loro impostazioni vengono mostrate qui.
+build-default-object-permissions-failed = Impossibile salvare le autorizzazioni predefinite dell'oggetto: { $reason }. Provare a impostare le autorizzazione predefinite in seguito.
+import-confirm-sound-pieces = { $count ->
+    [one] 1 clip audio verrà caricato.
+   *[other] Saranno caricati { $count } clip audio.
+}
+import-confirm-hidden = { $count ->
+    [one] Nascosto dal filtro delle categorie, caricato anche: { $names }
+   *[other] Nascosto dal filtro delle categorie, anche caricato ({ $count }): { $names }
+}
+import-confirm-hidden-more = { $count } più
+import-upload-payment-title = Carica
+import-upload-payment = Hai pagato L${ $cost } per caricare.
+import-quick-textures = { $count ->
+    [one] Importare 1 texture per L${ $cost }?
+   *[other] Importare { $count } texture per L${ $cost }?
+}
+import-quick-materials = { $count ->
+    [one] Importare 1 materiale per L${ $cost }?
+   *[other] Importare { $count } materiali per L${ $cost }?
+}
+import-quick-sounds = { $count ->
+    [one] Importare 1 suono per L${ $cost }?
+   *[other] Importare suoni { $count } per L${ $cost }?
+}
+import-quick-textures-size = { $count ->
+    [one] Questa texture può essere caricata a 2048 × 2048. Scegli la sua dimensione:
+   *[other] Alcuni di questi { $count } Le texture possono essere caricate a 2048 × 2048. Scegli la loro taglia:
+}
+import-quick-materials-size = { $count ->
+    [one] Questo materiale ha immagini che possono essere caricate a 2048 × 2048. Scegli la loro taglia:
+   *[other] Questi { $count } I materiali hanno immagini che possono essere caricate a 2048 × 2048. Scegli la loro taglia:
+}
+import-quick-size-choice = { $size } px · L${ $cost }
+import-quick-free-full-size = Carica immagini gratuite a 2048 × 2048 Senza chiedere
+import-quick-preview = Mostra un'anteprima dell'immagine prima di caricare "Import textures"
+import-quick-preview-position = Immagine { $index } di { $count }
+import-quick-preview-upload = { $count ->
+    [one] Caricamento in corso (L${ $cost })
+   *[other] Carica { $count } immagini (L${ $cost })
+}
+import-image-size-limit = Dimensione massima dell'immagine
+import-image-size-single = Dimensione massima dell'immagine
+import-image-size-inherit = Impostazioni globali ({ $size } px)
+import-image-size-pixels = { $size } px
+import-image-size-options-help = L'impostazione globale segue la dimensione massima dell'immagine nelle Opzioni della finestra di importazione, il cui valore corrente viene visualizzato tra parentesi. Le immagini più grandi vengono automaticamente ridotte al limite selezionato.
+import-image-size-global-help = Dimensione massima dell'immagine per l'importazione. Le singole scelte di immagine e materiale hanno la priorità.
+import-sound-mp3-info = MP3 · { $duration } s · Canali: { $channels }
+inventory-copy-selection-count = { $count ->
+    [one] Copia 1 elemento
+   *[other] Copia { $count } articoli
+}
+inventory-link-selection-count = { $count ->
+    [one] Link 1 Prodotto
+   *[other] Link { $count } articoli
+}
+inventory-drop-move-here = Spostarsi qui
+inventory-drop-copy-here = Copia qui il testo
+inventory-drop-link-here = Crea collegamenti qui
+inventory-sort-description = Descrizione
+inventory-sort-reversed = { $order } (invertito)
+inventory-column-creator = Creatore
+inventory-column-count = Elementi
+inventory-columns-fit = Dimensionare tutte le colonne per adattarsi
+inventory-columns-reset-widths = Reimposta le larghezze delle colonne
+inventory-back = Indietro
+inventory-forward = Avanti
+inventory-up = Su di un livello
+keybinds-inventory-root = Torna in alto
+keybinds-inventory-search = Cerca nell'inventario
+keybinds-inventory-filter = Filtrare la cartella
+keybinds-inventory-preview = Mostra il riquadro di anteprima
+keybinds-inventory-view-large = Grandi miniature
+keybinds-inventory-view-medium = Miniature medie
+keybinds-inventory-view-small = Piccole miniature
+keybinds-inventory-view-compact = Vista compatta
+keybinds-inventory-view-details = Dettagli vista
+keybinds-inventory-view-tiles = Vista delle piastrelle
+keybinds-inventory-toggle = Selezionare o deselezionare la riga attiva
+keybinds-inventory-menu = Aprire il menu della selezione
+keybinds-inventory-purge = Eliminare definitivamente dal Cestino
+keybinds-inventory-refused = { $keys } è riservato per l'elenco dell'inventario. Scegli un'altra scorciatoia.
+inventory-path-edit = Digitare un percorso
+inventory-path-subfolders = Sottocartelle
+inventory-copy-path = Copia percorso
+inventory-show-in-folder = Mostra nella cartella
+inventory-pin = Accesso rapido
+inventory-unpin = Sbloccare da Accesso rapido
+inventory-quick-access = Accesso rapido
+inventory-quick-access-drop = Trascinare una cartella qui per aggiungerla
+inventory-invert-selection = Inverti la selezione
+inventory-undo = Annulla
+inventory-redo = Ripeti
+inventory-undo-step = Annulla { $what }
+inventory-redo-step = Ripeti { $what }
+inventory-history-move = { $count ->
+    [one] movimento di 1 elemento
+   *[other] Spostamento di oggetti { $count }
+    }
+inventory-history-delete = { $count ->
+    [one] cancellare di 1 elemento
+   *[other] Eliminazione di elementi { $count }
+    }
+inventory-history-rename = rinomina
+inventory-history-new-folder = Crea una nuova cartella
+inventory-history-copy = { $count ->
+    [one] Copia di 1 articolo
+   *[other] Copia di { $count } articoli
+    }
+inventory-history-link = { $count ->
+    [one] Link a 1 articolo
+   *[other] Link a { $count } articoli
+    }
+inventory-undo-nothing = Nessuna azione da annullare: gli elementi sono stati spostati o sono spariti.
+inventory-redo-nothing = Nessuna azione da rifare: quegli elementi sono stati spostati o sono spariti.
+inventory-undo-empty = Nessuna azione da annullare.
+inventory-redo-empty = Nessuna azione da rifare.
+inventory-undo-dropped = L'ultimo passaggio è stato saltato perché gli elementi sono stati spostati o sono scomparsi Scegliere di nuovo Annulla per annullare il passaggio precedente.
+inventory-redo-dropped = Il passaggio successivo è stato saltato perché i relativi elementi sono stati spostati o sono scomparsi.
+inventory-undo-folder-not-empty = Questa nuova cartella contiene gli elementi messi lì da: spostarli prima, o eliminare la cartella da soli.
+inventory-undo-kept-out = Questi oggetti sono nel vestito corrente o nelle inserzioni del Mercato ora: cambiali lì.
+inventory-restore-to = Ripristinare a “{ $folder }”
+inventory-restore-to-origins = Ripristinare nelle loro cartelle
+inventory-purge-no-undo = Undo non può riportarli indietro.
+inventory-new-tab = Nuova scheda
+inventory-close-tab = Chiudi scheda
+inventory-next-tab = Scheda successiva
+inventory-previous-tab = Previous tab Next tab
+inventory-open-in-new-tab = Apri in una nuova scheda
+inventory-tabs-limit = Al massimo { $count } schede.
+inventory-copy-to-other-pane = Copia in un altro riquadro
+inventory-move-to-other-pane = Spostarsi in un altro riquadro
+inventory-resize-columns-first = Fai doppio clic per restituire alla prima colonna la sua larghezza abituale.
+inventory-sort-by-column = Ordina in base a questa colonna; fai clic di nuovo per invertire l'ordine. Trascina per spostare la colonna.
+inventory-filter-hint = Filtrare questa cartella…
+inventory-filter-close = Chiudere il filtro (Esc)
+inventory-filter-nothing = Niente qui corrisponde al filtro
+inventory-view-compact = Vista compatta
+inventory-view-tiles = Vista delle piastrelle
+inventory-view-per-folder = Ricorda la vista di ogni cartella
+inventory-group-by = Raggruppare per
+inventory-group-none = Nessuna
+inventory-group-folders = Cartelle
+inventory-group-unknown-creator = Creatore non ancora noto
+inventory-group-today = Oggi
+inventory-group-yesterday = Ieri
+inventory-group-this-week = Negli ultimi 7 giorni
+inventory-group-this-month = Negli ultimi 30 giorni
+inventory-group-this-year = All'inizio di quest'anno
+inventory-group-earlier = Molto tempo fa
+inventory-group-no-date = Nessuna data
+inventory-search-no-copy = senza copia
+inventory-search-no-modify = senza modifica
+inventory-search-no-transfer = Nessun trasferimento
+rez-marketplace-listed-stock = Utilizza un oggetto del tuo inventario normale per ridurlo o aggiungerlo al contenuto dell'oggetto, oppure usa un oggettosoggetto del tuo inventario normale per ridurlo o aggiungerla al contenuto.
+ui-profile-pick-saving = Salvando la scelta…
+ui-profile-pick-location-pending = Aspettando la posizione del pick
+ui-profile-pick-unconfirmed = La posizione della selezione non è stata confermata: potrebbe non essere stata salvata. Riprova chiede di nuovo; le modifiche possono essere salvate una volta che la posizione è nota.
+cli-login-requires-two-values = --login richiede un nome e un cognome
+cli-login-password-ignored = --login non richiede più una password: viene ignorata, TT+ usa la password memorizzata per questo account.
+build-ui-texture-align-current-layer = Allineare il livello di texture corrente sulle facce selezionate
+ui-options-dlss-note = NVIDIA DLSS riduce le dimensioni del mondo, quindi lo ricostruisce in modo nitide alle dimensioni della finestra, per un frame rate più elevato.Solo schede grafiche NVIDIA, con i file DLSS installati.
+ui-options-dlss-quality = Modalità DLSS
+ui-options-dlss-quality-help = DLAA mantiene le dimensioni della finestra e ne sfuma solo i bordi, mentre DLAA+ mantiene la dimensione della finestra e sfuma solo gli spigoli.
+ui-options-dlss-dlaa = DLAA (100%)
+ui-options-dlss-fallback = DLSS non può iniziare, quindi FSR disegna invece: { $why }
+ui-options-dlss-no-device = I file DLSS sono installati, ma la scheda grafica o il driver non hanno aperto DLSS, il log spiega il motivo.
+ui-options-dlss-failed = Impossibile eseguire DLSS su questa scheda grafica mentre il viewer era in esecuzione: la libreria NVIDIA non l'ha accettata.Il log spiega il motivo.
+ui-options-dlss-off = DLSS è disattivato per questa esecuzione (AURORA_DLSS=0).
+ui-options-metalfx = Apple MetalFX
+ui-options-metalfx-fallback = MetalFX non può pescare, quindi FSR pesca invece: { $why }
+ui-options-metalfx-no-device = La grafica di questo Mac o la sua versione di macOS non ha un upscaler MetalFX.
+ui-options-metalfx-failed = MetalFX non è stato in grado di scalare a questa dimensione della finestra o modalità di qualità.
+ui-options-dlss-model = Modello DLSS
+ui-options-dlss-model-help = Scegli la rete neurale con cui disegnare DLSS. Automatico consente a NVIDIA di scegliere quella per ogni modalità, e un aggiornamento del driver potrebbe cambiarla. K è la più leggera. L e M danno un'immagine più nitida e stabile a un costo più elevato, meglio sulle schede RTX 40 e successive.
+ui-options-dlss-model-auto = Automatico (scelta di NVIDIA)
+ui-options-dlss-model-k = K (più leggero)
+ui-options-dlss-model-l = L (più nitida)
+ui-options-dlss-model-m = M (tagliente, più leggero di L)
+ui-options-dlss = NVIDIA DLSS
+ui-options-dlss-vr = I file DLSS sono installati, ma il dispositivo del visore VR è stato aperto senza ciò di cui il DLSS ha bisogno, quindi FSR disegna mentre il visore è in uso.
+ui-options-dlss-busy = La scheda grafica è stata resettata mentre la libreria di NVIDIA era ancora occupata, quindi il DLSS è disattivato fino al riavvio del viewer.
+ui-options-dlss-retry = Provare nuovamente DLSS
+ui-options-dlss-retry-help = Chiede alla libreria NVIDIA di riavviare il DLSS, ad esempio dopo un aggiornamento del driver o una volta che la memoria video è libera.
+ui-options-dlss-retry-button = Riprova
+ui-options-dlss-rr = Ricostruzione di Ray
+ui-options-dlss-rr-help = Abilita Ray Reconstruction per far sì che DLSS pulisca anche le ombre tracciate, le luci, la luce indiretta e i riflessi quando il ray tracing è attivo, oltre al filtro di TT+: luce più stabile e dettagli più fini, a un costo più elevato. Con il ray tracking o le ombre disattivate, DLSS disegna come al solito.
+ui-options-dlss-rr-unavailable = La ricostruzione DLSS Ray non è disponibile su questa scheda grafica o driver.
+ui-options-dlss-rr-refused = La libreria di NVIDIA rifiutava Ray Reconstruction mentre il viewer era in esecuzione: DLSS disegna senza di essa.
+ui-options-dlss-rr-idle = Non disegnare ora: Ray Reconstruction pulisce ciò che è tracciato dai raggi, quindi disegna mentre il ray tracing e le ombre sono attivi.
+ui-options-dlss-rr-snapshot-refused = Impossibile utilizzare Ray Reconstruction per una foto o un filmato: foto e filmati utilizzano DLSS senza di esso fino a quando non si riprova; la vista lo mantiene.
+ui-options-dlss-rr-snapshot-waits = Non è stato possibile utilizzare Ray Reconstruction per una foto o un film: foto e film utilizzano DLSS senza di esso fino a quando non si prende uno con abbastanza memoria video libera, che lo prova di nuovo da solo.
+ui-options-dlss-rr-model = Modello Ray Reconstruction
+ui-options-dlss-rr-model-help = Scegli la rete neurale con cui Ray Reconstruction esegue il denoise e l'upscaling. Automatico lascia a NVIDIA la scelta, e un aggiornamento del driver potrebbe cambiarla. F è Ray Reconstruct 2, la scelta attuale di NVIDIA. D ed E sono i primi modelli di trasformatore.
+ui-options-dlss-rr-model-d = D (primo trasformatore)
+ui-options-dlss-rr-model-e = E (trasformatore)
+ui-options-dlss-rr-model-f = F (Raggio di ricostruzione 2)
+ui-options-dlss-fg = Generazione di frame
+ui-options-dlss-fg-help = DLSS crea un fotogramma tra ogni due che lo spettatore disegna e lo mostra, per un movimento più fluido allo stesso costo del disegno. Lo schermo accelera i fotogrammi: lo spettatrice disegna alla metà della sua frequenza di aggiornamento e mostra ogni aggiornamento, con la sincronizzazione verticale attivata e il limite di frame rate impostato da parte mentre è in esecuzione. Aggiunge una piccola latenza di input. Sperimentale, disattivato per impostazione predefinita.
+ui-options-dlss-fg-help-windows = DLSS crea un fotogramma tra ogni due che il viewer disegna e lo mostra, per un movimento più fluido allo stesso costo del disegno. La libreria di NVIDIA presenta i fotogrammi da sola, con Reflex per mantenere bassa la latenza di input; la sincronizzazione verticale non viene applicata durante l'esecuzione. L'attivazione ha effetto dopo un riavvio; la disattivazione la arresta immediatamente e la libreria di Nvidia rilascia la finestra al riavvio successivo. Richiede Windows 10 (20H1) o versione successiva con schedulazione GPU accelerata hardware attivata. Sperimentale, disattivato per impostazione predefinita.
+ui-options-dlss-fg-restart = Riavviare il viewer per applicare questa modifica.
+ui-options-dlss-fg-unavailable = La generazione di frame DLSS non è disponibile qui: è necessaria una scheda grafica NVIDIA che lo abbia e una libreria DLSS con generazione di fotogrammi.
+ui-options-dlss-fg-unavailable-gpu-scheduling = La generazione di fotogrammi DLSS richiede la pianificazione GPU accelerata hardware di Windows, che è disattivata: attivala in Impostazioni › Sistema › Visualizzazione › Grafica, quindi riavvia il computer.
+ui-options-dlss-fg-unavailable-windows = La generazione di frame DLSS richiede Windows 10 (20H1) o versioni successive.
+ui-options-dlss-fg-unavailable-driver = La generazione di frame DLSS richiede un driver NVIDIA più recente.
+ui-options-dlss-fg-unavailable-files = La generazione di fotogrammi DLSS non è disponibile in questo caso: la cartella DLSS è priva di libreria di generazione fotogrammi, altrimenti non verrebbe caricata.
+ui-options-dlss-fg-unavailable-other = La generazione di frame DLSS non è disponibile qui: la libreria NVIDIA ha risposto { $reason }.
+ui-options-dlss-fg-status-not-running = Non in esecuzione al momento: la generazione dei frame viene eseguita mentre la finestra del viewer è davanti e DLSS disegna il mondo.
+ui-options-dlss-fg-status-presenter = Esecuzione: generazione di frame DLSS, mostrata dal presentatore di sl-ngx su una swapchain propria.
+ui-options-dlss-fg-status-streamline = Esecuzione: generazione di frame DLSS, mostrata da NVIDIA Streamline.
+ui-options-dlss-fg-status-streamline-off = Non in esecuzione: Semplifica la generazione di frame disabilitata a questa dimensione della finestra ({ $status }). Torna ad un'altra dimensione.
+ui-options-dlss-fg-status-fallback = Eseguire il fallback: il viewer presenta entrambi i fotogrammi da solo, quindi disegna alla metà della frequenza di aggiornamento dello schermo e Reflex è disattivato. Perché: { $why }
+ui-options-dlss-fg-why-old-sl-ngx = Il sl-ngx installato è più vecchio del suo presentatore.
+ui-options-dlss-fg-why-no-queue = La scheda grafica non ha dato una seconda coda per il presentatore.
+ui-options-dlss-fg-why-second-camera = La seconda telecamera tiene la finestra. Il presentatore inizia una volta che si chiude.
+ui-options-dlss-fg-why-stalled = Disattivare e riattivare la generazione di fotogrammi per riprovare.Disable and re-enable frame generation to try again.
+ui-options-dlss-fg-why-failed = Impossibile eseguire il presentatore ({ $detail }).
+ui-options-dlss-fg-why-none = Questa build non ha un presentatore.
+ui-options-dlss-fg-status-reflex-off = Reflex: off, poiché il driver grafico non dispone di VK_NV_low_latency2; la latenza di input è leggermente più alta.
+ui-options-dlss-fg-status-held-small = Non in esecuzione: la finestra è più piccola di { $min } pixel su un lato, la generazione di frame richiede meno tempo e ritorna ad una dimensione maggiore.
+ui-options-dlss-fg-status-held-memory = Non in esecuzione: la memoria video non aveva spazio per le copie di generazione di fotogrammi della profondità e del movimento.
+ui-options-dlss-fg-status-held-no-copy = Non in esecuzione: le letture DLSS di profondità o movimento non possono essere copiate per la generazione di fotogrammi.
+ui-options-dlss-fg-status-held-room = Non in esecuzione per ora: la memoria video non ha spazio per la generazione di frame, si avvia da solo quando c'è abbastanza; una memoria Texture inferiore, una finestra più piccola o la chiusura di altri programmi che utilizzano la scheda video fa spazio.
+ui-options-dlss-fg-status-gave-up = Non in esecuzione: la generazione di frame è fallita molte volte di seguito (il log spiega perché), quindi il viewer l'ha disattivata, provando ancora una volta da solo, poi di nuovo con una finestra di dimensioni diverse, o quando la disattivi e la attivi qui.
+ui-options-dlss-fg-status-gave-up-again = Non in esecuzione: la generazione dei frame è fallita molte volte di seguito (il log spiega perché), quindi il viewer l'ha disattivata, riprovando ad aprire una finestra di dimensioni diverse, o quando la disattivi e la attivi qui.
+ui-options-dlss-fg-status-present-mode = Esecuzione del fallback: AURORA_PRESENT_MODE forza una modalità di presentazione diversa dal Fifo del presentatore, quindi lo spettatore presenta entrambi i fotogrammi da solo, in quella modalità, e Reflex è disattivato.
+ui-options-dlss-fg-status-reflex-failed = Reflex: off, in quanto una delle sue chiamate è fallita (il log dice quale); la latenza di input è un po' più alta.
+ui-options-dlss-reflex = Riflesso
+ui-options-dlss-reflex-help = Attivare NVIDIA Reflex per ridurre il tempo tra l'input e lo schermo, evitando che la scheda grafica metta in coda i fotogrammi. On + Boost mantiene anche i clock della scheda alti mentre il processore lo trattiene, utilizzando più potenza. La generazione di fotogrammi mantiene Reflex almeno On, come richiesto da NVIDIA. Su Windows, riavviare il viewer per applicare la modifica quando si attiva Reflex da Off, a meno che la generazione di frame non fosse attivata all'inizio. Su Linux, il presentatore di sl-ngx viene eseguito su una propria swapchain, che presenta con sincronizzazione verticale qualsiasi impostazione, con una copia di ogni fotogramma. Sperimentale, disattivato per impostazione predefinita.
+ui-options-dlss-reflex-off = Disattivato
+ui-options-dlss-reflex-on = Attivo
+ui-options-dlss-reflex-boost = Accensione + Boost
+ui-options-dlss-reflex-kept-on = La generazione di fotogrammi è in esecuzione, quindi Reflex rimane attivo: NVIDIA lo richiede.
+ui-options-dlss-reflex-present-mode = Reflex è disattivato: AURORA_PRESENT_MODE fornisce un’altra modalità di presentazione rispetto al Fifo del presentatore di sl-ngx, che esegue Reflex su Linux.
+ui-options-dlss-reflex-refused = Reflex è disattivato: il presentatore di sl-ngx, che esegue Reflex su Linux, non può essere eseguito. Perché: { $why }
+ui-options-dlss-reflex-unavailable = Reflex non è disponibile qui: ha bisogno di una scheda grafica NVIDIA e di un driver che lo abbia, e di sl.reflex.dll, sl.pcl.dll e NvLowLatencyVk.dll di NVIDIA nella cartella DLSS (lo script di installazione DLSS li aggiunge: eseguitelo di nuovo).
+ui-options-dlss-reflex-unavailable-linux = Reflex non è disponibile qui: su Linux gira sul presentatore di sl-ngx, che ha bisogno di un sl-ngX costruito con esso, una seconda coda sulla scheda grafica e un driver grafico con VK_NV_low_latency2.
+ui-options-dlss-update-running = Compilazione di sl-ngx per questa versione del viewer in background… Viene utilizzato dall’avvio successivo.
+ui-options-dlss-update-done = sl-ngx è stato aggiornato per questa versione del viewer. Riavviare il viewer per utilizzarlo.
+ui-options-dlss-update-licence = sl-ngx non è stato aggiornato: la licenza DLSS di NVIDIA è cambiata da quando è stata installata, esegui { $script } per leggerla e aggiornare.
+ui-options-dlss-update-failed = Impossibile aggiornare sl-ngx per questa versione del viewer ({ $why }). Eseguire { $script } --update.
+ui-options-dlss-not-installed = I file DLSS di NVIDIA non sono ancora installati. Installa NVIDIA DLSS qui sotto per scaricarli da NVIDIA una volta accettata la licenza di NVIdia. Riavvia il viewer per avviare DLSS. I file vanno in { $folder }.
+ui-options-dlss-install = Installazione di NVIDIA DLSS
+ui-options-dlss-install-help = Scarica DLSS da NVIDIA e configuralo dopo aver accettato la licenza NVIDIA.
+ui-options-dlss-install-button = Installa…
+ui-options-dlss-install-fetching = Caricamento della licenza NVIDIA…
+ui-options-dlss-install-intro-windows = Il DLSS è prodotto da NVIDIA e non fa parte di TT+. Il viewer lo scarica da NVIdia (circa 58 MB) e lo configura. Leggere e accettare prima la licenza di NVIDIA:
+ui-options-dlss-install-intro-linux = DLSS è prodotto da NVIDIA e non fa parte di TT+. Il viewer lo scarica da NVIDIO (circa 118 MB) e costruisce la libreria con g++. Leggere e accettare prima la licenza di NVIDIA:
+ui-options-dlss-install-accept = Accettare e installare
+ui-options-dlss-install-starting = Avvio in corso…
+ui-options-dlss-install-downloading = Scaricamento in corso DLSS…
+ui-options-dlss-install-building = Creazione della libreria DLSS…
+ui-options-dlss-install-installing = Installazione in corso...
+ui-options-dlss-install-done = NVIDIA DLSS è installato. Riavviare il viewer per abilitarlo.
+ui-options-dlss-install-restart = Riavvia ora
+ui-options-dlss-install-later = Più tardi
+ui-options-dlss-install-failed = Impossibile installare DLSS: { $why }
+ui-options-dlss-install-needs-gxx = Per compilare la libreria di DLSS è necessario installare g++, che non è installato, quindi riprovare (Debian, Ubuntu: sudo apt install g++; Fedora: sudo dnf install gcc-c++; Arch: sudo pacman -S gcc).
+dlss-update-title = NVIDIA DLSS aggiornato
+dlss-update-failed-title = NVIDIA DLSS non aggiornato
+dlss-update-logout = Il riavvio ti disconnette prima dal mondo.
+dlss-update-restart = Riavvia ora
+dlss-update-later = Più tardi
+ui-options-fsr-fg = Generazione del telaio FSR
+ui-options-fsr-fg-help = Utilizzare l'interpolazione dei frame AMD FidelityFX per visualizzare fino al doppio dei fotogrammi sullo schermo (con la sincronizzazione verticale, i fotogrammi disegnati si sistemano alla metà della frequenza di aggiornamento). Aggiunge circa mezzo fotogramma di ritardo e il movimento veloce o nuove particelle possono lasciare artefatti.
+ui-options-fsr-fg-needs = La generazione di frame FSR richiede TAA o FSR 3.1 in Anti-aliasing.
+ui-options-metalfx-reactive = Maschera reattiva MetalFX
+ui-options-metalfx-reactive-help = MetalFX prende il vetro, le particelle e l'acqua di ogni fotogramma mentre vengono disegnati, in modo che non lascino traccia dietro di loro. Sperimentale e disattivato di default: costa un po 'di percentuale del fotogramma, e nessun guadagno visibile è stato mostrato ancora.
+ui-options-metalfx-reactive-needs = La maschera reattiva MetalFX richiede macOS 14.4 o versioni successive.
+ui-options-frame-generation = Generazione di frame
+ui-options-metalfx-fg = Interpolazione dei frame MetalFX
+ui-options-metalfx-fg-help = Utilizza l'interpolazione dei fotogrammi Apple MetalFX per visualizzare fino al doppio dei fotogramma sullo schermo: ne crea uno tra ogni due che lo spettatore disegna. Aggiunge circa mezzo fotogramma di ritardo e il movimento veloce o nuove particelle possono lasciare artefatti. Non utilizzato in VR o per le foto.
+ui-options-metalfx-fg-no-device = La grafica di questo Mac o la sua versione di macOS non ha l'interpolazione dei frame MetalFX: richiede macOS 26 o successivo.
+ui-options-metalfx-fg-failed = MetalFX non è riuscito ad interpolare i frame a queste dimensioni di finestra. Il log spiega il perché.
+ui-options-metalfx-fg-power-saving = In pausa quando la modalità a basso consumo o il calore del computer limitano la frequenza dei fotogrammi, riprende da solo quando il limite termina.
+ui-options-sun-rays = Raggi del sole e della luna
+ui-options-sun-rays-help = La luce del sole, e della luna di notte, attraversa l'immagine quando si guarda verso di essa, tagliata da ciò che si trova di fronte: alberi, edifici, nuvole. Nessuna foschia visibile. Differisce dal Legacy Viewer.
+ui-options-sun-rays-strength = Intensità
+ui-options-sun-rays-strength-help = Regolare la luminosità dei raggi.
+ui-options-planet-curvature = Curvatura del pianeta
+ui-options-planet-curvature-help = Disegna il mondo su un pianeta rotondo: l'acqua libera cade verso un orizzonte reale invece di scorrere all'altezza degli occhi, con il cielo sottostante. Solo la vista cambia: le regioni, la fisica e ciò che gli altri vedono rimangono piatte. Sulla Terra la goccia all'interno della distanza di disegno è di pochi centimetri; si vede sul mare lontano.
+ui-options-planet-radius = Raggio del pianeta
+ui-options-planet-radius-help = Regolare il raggio del pianeta disegnato, in chilometri. Il raggio della Terra è di 6.371 km: da 10 m in su, il mare finisce a circa 11 km di distanza.
+ui-options-far-terrain = Terreno lontano
+ui-options-far-terrain-help = Mostra la terra lontana oltre la distanza di disegno: coste, colline e montagne al posto della nebbia. All'inizio è tutto piatto: una regione prende la sua forma reale una volta che l'hai visitata con questa opzione attivata, e questo PC la mantiene per la prossima volta. Le regioni che non hai visitato rimangono terra piatta disegnata dalla mappa del mondo. Gli avatar non sono mostrati così lontano, gli oggetti solo con Oggetti sul terreno lontano, e niente lì può essere cliccato.
+ui-options-far-terrain-distance = Distanza lontana del terreno
+ui-options-far-terrain-distance-help = Quanto lontano si estende la terra lontana, in chilometri. 0,25 km riempie circa una regione intorno a te. Con la curvatura del pianeta finisce all'orizzonte
+ui-options-far-objects = Oggetti sul terreno lontano
+ui-options-far-objects-help = Mostra copie semplici degli edifici e di altri grandi oggetti delle regioni che hai visitato, fino a circa 2,5 km di distanza, e non più lontano della distanza del terreno lontano. Sono salvati su questo PC mentre sei lì, quindi possono essere obsoleti. Non possono essere cliccati. Differisce da Tempesta di fuoco
+ui-options-far-regions = Regioni salvate
+ui-options-far-regions-help = Le regioni le cui terre e oggetti questo PC conserva per il terreno lontano, sulla griglia su cui ti trovi: quando ciascuna è stata vista e quanto spazio occupa.Dimentica di cancellarne una; viene salvata di nuovo alla tua prossima visita
+ui-options-far-regions-open = Mostra
+far-regions-title = Regioni salvate
+far-regions-help = Le regioni che questo PC mantiene per il terreno lontano su questa griglia, l'ultima vista prima. Forget cancella ciò che è conservato di una regione, per esempio una salvata mentre era ancora in caricamento; viene salvata di nuovo quando la visiterai di nuovo.
+far-regions-offline = Accedi per vedere le regioni salvate per quella griglia.
+far-regions-reading = Lettura delle regioni salvate…
+far-regions-none = Niente è salvato per { $grid } Non ancora. Le regioni vengono salvate mentre le visiti con il terreno lontano attivo.
+far-regions-summary = { $count ->
+    [one] 1 regione, { $size }
+   *[other] Regioni { $count }, { $size }
+    }
+far-regions-search = Ricerca per nome della regione
+far-regions-land = Terreno
+far-regions-land-objects = Terreni e oggetti
+far-regions-forget = Dimentica
+far-regions-forget-sure = Eliminare?
+ui-context-online-status-visible-to-selected-friends = Stato online visibile agli amici selezionati
+ui-context-invisible-to-all-friends = Invisibile a tutti gli amici
+app-graphics-start-log-session = TT+ non è riuscito a scrivere il suo log, le righe di questo start sono in una copia che potrebbe essere cancellata una volta chiuso questo messaggio: { $log }
+app-graphics-start-no-log = TT+ non è riuscito a scrivere un log di questo avvio: la cartella log potrebbe essere di sola lettura o il disco potrebbe essere pieno.
+app-graphics-start-lacks = TT+ ha trovato { $gpu }, ma non può usarlo: { $why }
+app-graphics-start-lacks-other = TT+ ha trovato { $gpu }, ma non può usarlo: { $why }
+app-graphics-start-lacks-dozen = TT+ non può usare { $gpu }: { $why }
+app-graphics-start-lacks-dozen-beside = TT+ non può usare { $gpu } attraverso lo strato di compatibilità di Windows per Vulkan (Dozen, da Microsoft "OpenCL, OpenGL, e Vulkan Compatibility Pack"): { $why }
+app-gpu-stall-software-title = TT+ disegna molto lentamente
+app-gpu-stall-software = Nessuna nuova immagine per { $seconds } secondi. Nessuna scheda grafica sta disegnando il viewer, quindi il processore (CPU) lo sta facendo invece, e una scena affollata può richiedere questo tempo. TT+ è ancora in esecuzione: il mondo, il suono e la chat continuano.
+app-gpu-stall-software-chosen = Nessuna nuova immagine per { $seconds } secondi. Hai scelto un software renderer, quindi il processore (CPU) sta disegnando il viewer, e una scena affollata può richiedere questo tempo.TT+ è ancora in esecuzione: il mondo, il suono e la chat continuano.
+app-gpu-software-title = Il processore sta disegnando il viewer invece di una scheda grafica
+app-gpu-software-failed = TT+ non è riuscito ad aprire { $gpu }, quindi il processore (CPU) sta disegnando ogni immagine al suo posto. Il viewer sarà molto lento e potrebbe smettere di rispondere. Il motivo è sotto. Un driver grafico più recente può aiutare, a meno che la scheda non sia incompatibile con TT+.
+app-gpu-software-cannot-present = Il { $gpu } non può disegnare nella finestra del viewer, quindi il processore (CPU) disegna invece ogni immagine. Il viewer sarà molto lento e potrebbe smettere di rispondere.Collegare il monitor alla scheda grafica piuttosto che alla scheda madre.
+app-gpu-software-no-gpu = Vulkan non riesce a trovare una scheda grafica, quindi il processore (CPU) disegna ogni immagine. Il viewer sarà molto lento e potrebbe smettere di rispondere. Il driver grafico potrebbe essere mancante o non caricato: reinstallarlo, quindi riavviare il computer.
+app-gpu-software-asked-gone = { $gpu }, la scheda scelta in Preferenze o con AURORA_GPU, non può essere trovata, e Vulkan non vede nessun'altra scheda grafica, quindi il processore (CPU) disegna ogni immagine al suo posto. Il viewer sarà molto lento e potrebbe smettere di rispondere, il suo driver potrebbe essere mancante o non caricato: reinstallalo, quindi riavvia il computer.
+app-gpu-software-chosen = Avete scelto un software renderer (qui o con AURORA_GPU), quindi il processore (CPU) disegna ogni immagine e il viewer è molto lento.Per utilizzare la scheda grafica dall'avvio successivo, scegliere Automatic qui e rimuovere AURORA _GPU se è impostato.
+app-gpu-software-reason = Motivo: { $why }
+app-gpu-software-lacks-descriptor-indexing = Il suo driver grafico manca di indicizzazione dei descrittori (array di binding delle texture), di cui TT+ ha bisogno.
+app-gpu-software-lacks-first-instance = Il suo driver grafico non può avviare un disegno indiretto in un'istanza scelta (prima istanza indiretta), che TT+ ha bisogno.
+app-gpu-software-lacks-storage-buffers = Il suo driver grafico permette { $found } storage buffer per shader stage; TT+ ha bisogno di { $needed }.
+app-gpu-software-dismiss = Capito
+cmdline-mod-zoffset-usage = Imposta l’altezza del tuo avatar (uso: /zoffset value o +delta).
+ui-options-avatar-loading-mode = Altri avatar durante il caricamento
+ui-options-avatar-loading-display-hint = La visualizzazione progressiva segue le impostazioni della nuvola e della barra di avanzamento. Puoi anche mostrare il logo TT+ al posto di ogni avatar o nascondere l'avatar finché non è pronto.
+ui-options-avatar-loading-progressive = Display a progressivo
+ui-options-avatar-loading-logo = Logo TT+
+ui-options-avatar-loading-hide = Nascondi fino a quando non sei pronto
+voice-data-channel-closed = Canale dati vocali chiuso
+voice-join-failed = Impossibile entrare nel canale vocale
+ui-options-commands-change-frame-rate-limit = Regola il limite di frame rate (+n o -n: relativo, 0 disabilita il limite)
+ui-options-camera-frame-while-posing = Incornicia l'avatar mentre stai posando
+ui-options-camera-frame-while-posing-tip = Aprire il poser inquadra l'avatar, e cliccando su un joint si avvicina la telecamera, mentre trascinare un joint non sposta mai la telecamera.
+ui-options-camera-still-while-posing = Mantenere la fotocamera ferma mentre si posa
+ui-options-camera-still-while-posing-tip = Mentre si posa, la fotocamera smette di seguire l'avatar, la messa a fuoco e le parti del corpo, e camminare non la resetta.Orbita, zoom, panoramica e preset funzionano ancora.
+ui-chat-applink-preferences-tip = Aprire questa impostazione in Preferenze.
+ui-options-chat-usernames = Mostra i nomi utente in chat
+ui-options-chat-usernames-hint = Il nome utente accanto al nome visualizzato in ogni messaggio, nelle chat vicine e in ogni conversazione. I tag del nome e la barra superiore di una conversazione lo mantengono.
+ui-options-show-recent-emojis-legacy-places-hint = Mostra le emoji utilizzate di recente sotto il campo Conversazioni e sopra il campo della barra della chat in stile chat Legacy.Disattivato per impostazione predefinita, poiché il viewer Legacy mantiene la riga chiusa.
+ui-options-recent-emojis-toggle = Mostrare e nascondere le emoji recenti con
+ui-options-recent-emojis-toggle-hint = Cosa attiva e disattiva la riga delle emoji recenti dalla barra della chat e dalle Conversazioni Con solo Preferenze, la riga segue l'interruttore sopra.
+ui-options-recent-emojis-toggle-arrow = La freccia prima del pulsante emoji
+ui-options-recent-emojis-toggle-right-click = Un clic destro sul pulsante emoji
+ui-options-recent-emojis-toggle-off = Solo le preferenze
+ui-options-group-emotes = Emote di gruppo con i messaggi del mittente
+ui-options-group-emotes-hint = Raggruppa un'emozione ("/me waves") sotto la stessa intestazione dei messaggi che il suo mittente ha detto appena prima o dopo, invece di aprirne uno nuovo. TT+ Stile.
+ui-options-chat-people-look = Aspetto dei messaggi delle persone
+ui-options-chat-people-look-hint = I messaggi delle persone seguono lo stile Conversazioni di Preferenze › TT+ › Windows; le due righe compatte di questa pagina li lasciano così come sono, mostrando una riga per messaggio, senza immagini, nella chat vicina e in ogni conversazione.
+ui-options-bento-idle = Fix Bento animazione inattiva
+ui-options-bento-idle-hint = Gioca una priorità 0 Bento animazione sotto tutte le altre, quindi mani, bocca, ali e coda tornano ad una posa naturale invece di rimanere bloccati dopo un'animazione; altri lo vedono anche.
+ui-options-unread-mark = Conversazioni non lette nell'elenco
+ui-options-unread-mark-hint = Come l'elenco Conversazioni contrassegna una conversazione con messaggi non letti: un segno di spunta sul bordo sinistro, un impulso grigio dietro la voce o un bagliore grigio intorno alla sua immagine.L'impulso e il bagliore si spostano quando arriva un messaggio, quindi rimangono deboli fino a quando la conversazione non viene letta.
+ui-options-unread-mark-tick = Tick
+ui-options-unread-mark-pulse = Impulso
+ui-options-unread-mark-glow = Bagliore
+ui-options-chat-thumbnails-scroll = Scorrere le miniature con le frecce
+ui-options-chat-thumbnails-scroll-hint = Scorrere le miniature delle conversazioni con due frecce quando sono aperte più conversazioni di quelle che possono essere inserite, e mantenere in posizione i pulsanti al centro della barra inferiore. Disattivato: un quadrato "+N" elenca gli altri, e le miniature spingono i pulsanti da parte.
+build-ui-copied-object-uuids = { $count ->
+    [one] UUID dell'oggetto copiato
+   *[other] UUID degli oggetti copiati
+    }
+ui-contacts-message-optional-hint = Il tuo messaggio (facoltativo)
+ui-contacts-enter-confirms-tip = Inserisci conferma, come il pulsante qui sotto.
+uninstall-kind-instances = File di stato dei visualizzatori in esecuzione
+uninstall-kind-ffmpeg-pack = ffmpeg scaricato per la registrazione del regista
+uninstall-kind-blender-live = Tasti di connessione LiveMesh (Blender e Maya)
+uninstall-kind-dlss = File NVIDIA DLSS
+app-chat-commands-frame-rate-limit-set = Limite di frame rate impostato su { $limit } FPS.
+app-chat-commands-frame-rate-limit-off = Limite di frame rate disabilitato.
+ui-options-chat-lines-direction = Linee di chat vicino alla barra di chat
+ui-options-chat-lines-direction-hint = Mostra le linee di chat vicine in tutto il mondo dalla barra di chat.Automatico: sopra la barra, o sotto di essa quando c'è più spazio lì.
+ui-options-chat-lines-direction-auto = Automatica
+ui-options-chat-lines-direction-up = Sopra la barra della chat
+ui-options-chat-lines-direction-down = Sotto la barra della chat
+ui-options-object-chat-bubbles = Chat in bolle sopra gli oggetti
+ui-options-object-chat-bubbles-hint = Mostra cosa dicono gli oggetti vicini sopra di loro, per 24 Secondi, nel colore Oggetti di Aspetto › Messaggi. TT+ solo.
+dev-toolbox-kind-action = Azione
+dev-toolbox-n4 = Caricamento dell'inventario
+dev-toolbox-o10 = Hitbox di Avatar
+dev-toolbox-t2 = Ricarica gli shaders
+dev-toolbox-shader-reload-started = Ricaricamento degli shader dal checkout sorgente…
+dev-toolbox-shader-reload-done = Shaders ricaricati in { $ms } ms. Modificato: { $files }
+dev-toolbox-shader-reload-failed = Il ricaricamento dello shader non è riuscito, gli shader attuali vengono mantenuti: { $error }
+dev-toolbox-what-n4 = Le cartelle sono state lette, fallite e lasciate, il caricatore legge in volo e riprova; nessun nome
+monitor-gpu-by-pass = Passo per passaggio cronometrato su questa scheda grafica: terreno e cielo sono conteggiati in Oggetti e avatar, e la superficie dell'acqua, il bagliore e il terreno bagnato in oggetti e particelle trasparenti
+ui-chat-recent-emojis-show = Mostra le emoji recenti
+ui-chat-recent-emojis-hide = Nascondere emoji recenti
+ui-chat-recent-emojis-right-click-show = Clic destro: mostra emoji recenti
+ui-chat-recent-emojis-right-click-hide = Clic destro: nascondi le emoji recenti
+build-ui-features-physics-none-root-hint = Solo le prime figlie di un linkset possono usare la forma fisica None: la prima radice, o una prima da sola, mantiene Prim o Convex hull.
+ui-options-pointer = Puntatore
+ui-options-pointer-size = Dimensione del cursore
+ui-options-pointer-size-help = Dimensione degli stili del cursore di TT+ in pixel fisici. Sistema utilizza la dimensione del cursore del sistema operativo.
+ui-options-pointer-look = Stile del cursore
+ui-options-pointer-look-help = La freccia del tema utilizza i colori del tema attivo.The theme arrow uses the active theme colors.
+ui-options-pointer-original = Freccia del tema
+ui-options-pointer-arrow = Freccia
+ui-options-pointer-crosshair = Mirino
+ui-options-pointer-ring = Anello
+ui-options-pointer-system = Originale cursore di sistema
+ui-options-touch-cursor = Toccare il cursore
+ui-options-touch-size = Toccare cursore dimensioni
+ui-options-touch-size-help = Dimensione del cursore della mano mostrato quando un oggetto può essere toccato.
+ui-options-touch-look = Aspetto del cursore di interazione
+ui-options-touch-look-help = Scegliere il cursore a mano mostrato quando un oggetto può essere toccato.
+ui-options-touch-finger = Puntando la mano
+ui-options-touch-click = Clicca sulla mano
+ui-options-touch-move = Mano in movimento
+ui-options-touch-pointer = Cursore normale
+ui-options-scrolling = Scorrimento
+ui-options-scroll-bar-width = Larghezza della barra di scorrimento
+ui-options-scroll-bar-width-help = Extra wide è pari a 24 punti, la dimensione di riferimento richiesta dalle linee guida per l'accessibilità.
+ui-options-scroll-bar-standard = Standard
+ui-options-scroll-bar-wide = Largo
+ui-options-scroll-bar-extra-wide = Extra largo
+ui-options-scroll-bar-visible = Barre di scorrimento ad alta visibilità
+ui-options-scroll-bar-visible-help = Una maniglia leggera con linee di presa su un binario incassato, lunga almeno 40 punti, che riempie la barra quando si punta verso di essa o si trascina.
+ui-options-scroll-bar-arrows = Pulsanti freccia alle estremità
+ui-options-scroll-bar-arrows-help = Un pulsante ad ogni estremità di ogni barra di scorrimento sposta una riga per clic, e continua a andare mentre tenuto.
+ui-options-scroll-fine-drag = Controllo preciso con Shift
+ui-options-scroll-fine-drag-help = Tenete premuto Maiusc mentre trascinate la maniglia di una barra di scorrimento per spostarvi quattro volte più lentamente, e mai più di una riga per pixel in elenchi lunghi.
+ui-options-scroll-track-pages = Fare clic sulla traccia per spostare una pagina
+ui-options-scroll-track-pages-help = Un clic accanto alla maniglia sposta una pagina in quella direzione, e continua la paginazione finché si tiene premuto il pulsante.
+ui-options-scroll-autoscroll = Scorrimento automatico con il clic centrale
+ui-options-scroll-autoscroll-help = Premere il pulsante centrale del mouse in un elenco, quindi spostare il mouse verso l'alto o verso il basso: l'elenco scorre in questo modo, più velocemente si va avanti. Un clic lo mantiene scorrevole fino al successivo clic, Esc, la ruota, o il puntatore passa sopra un'altra finestra; tenuto, si ferma quando si rilascia.
+ui-appearance-portrait-wait = Attendere prima della foto automatica del batch
+ui-appearance-portrait-wait-help = Tempo aggiuntivo dopo il caricamento di ciascun outfit, per le regolazioni alfa e della posizione del piede prima che il batch scatti la foto.
+ui-appearance-batch-choose-folder = Outfit da fotografare in { $folder }
+ui-appearance-batch-all = Tutti gli abiti
+ui-appearance-batch-chosen = { $chosen } o { $total }
+ui-appearance-batch-select-missing = Senza immagine
+ui-appearance-batch-adjusting = Regola alfa o posa…
+ui-login-store-waiting = Lettura della password memorizzata dall'archivio delle credenziali di sistema. Se il sistema lo richiede, sbloccarlo.
+ui-login-store-refused = L'archivio delle credenziali di sistema non ha fornito la password ricordata: è bloccato, l'accesso è negato o non è in esecuzione.Sbloccare e riprovare o digitare la password.
+ui-login-store-retry = Riprova
+ui-login-store-waiting-mfa = Leggendo il tuo ricordo 2Autorizzazione FA dall'archivio delle credenziali di sistema. Se viene richiesto, sblocca il sistema o digita un codice dall'app di autenticazione.
+ui-login-store-mfa-code = Usare un codice
+ui-login-store-refused-mfa = L'archivio delle credenziali di sistema non ha fornito l'autorizzazione 2FA ricordata: è bloccato, l'accesso è negato o non è in esecuzione.Sbloccalo e riprova o digita un codice quando richiesto.
+ui-options-motion-blur = Sfocatura di movimento
+ui-options-motion-blur-enable = Sfocatura di movimento
+ui-options-motion-blur-enable-help = Macchia ciò che si muove, e l’intera vista quando la telecamera gira, come l’otturatore di una fotocamera; TT+’s proprio, off per impostazione predefinita.
+ui-options-motion-blur-strength = Intensità
+ui-options-motion-blur-strength-help = Quanto tempo l'otturatore rimane aperto, come frazione di un sessantesimo di secondo, a qualsiasi frame rate.Default è 50%: un otturatore 180 °.
+build-copy-no-permission = Copia non riuscita perché non si dispone delle autorizzazioni per copiare l'oggetto '{ $name }'.
+build-copy-no-permission-unnamed = Copia non riuscita perché non si dispone dell'autorizzazione per copiare l'oggetto.
+ui-context-inspect-avatar = Ispeziona l'avatar
+inspect-window = Ispeziona
+inspect-tab-objects = Oggetti
+inspect-objects-title = { $count ->
+    [one] { $count } oggetto
+   *[other] { $count } oggetti
+    }
+inspect-summary-items = { $count ->
+    [one] { $count } articolo
+   *[other] { $count } articoli
+    }
+inspect-open-profile = Apri il profilo
+inspect-over-limit = Sopra il tuo limite
+inspect-limit-tip = Il tuo limite di complessità: { $limit }
+inspect-search = Filtra gli elementi o i creatori
+inspect-outlined = { $name } è delineato nel mondo
+inspect-area-head = Testa
+inspect-area-body = Corpo
+inspect-area-arms = Braccia e mani
+inspect-area-legs = Gambe e piedi
+inspect-area-hud = HUD
+inspect-area-other = Altro
+inspect-area-world = Oggetti
+inspect-own-eyes = Gli occhi del sistema
+inspect-own-body = Corpo del sistema
+inspect-own-description = Parte dell'avatar stesso, non un allegato
+inspect-own-maker = Avatar di Second Life
+inspect-own-place = Persona
+inspect-thousands = { $n }k
+inspect-megabytes = { $n } MB
+inspect-section-complexity = { $value } complessità
+inspect-no-match = Nessun risultato per “{ $query }”.
+inspect-spoken-worn = { $name }, indossato su { $point }, complessità { $complexity }, realizzato da { $creator }
+inspect-spoken-object = { $name }, di proprietà di { $owner }, complessità { $complexity }, realizzato da { $creator }
+inspect-look-at-tip = Spostare la fotocamera su di esso.
+inspect-profile-tip = Visualizza il profilo del creatore.
+inspect-made-by = Realizzato da
+inspect-owned-by = Proprietario
+inspect-worn-on = Indossato su
+inspect-prims-count = { $count ->
+    [one] { $count } prim
+   *[other] { $count } primi
+    }
+inspect-percent = { $percent }%
+inspect-tile-tmem = Memoria delle texture
+inspect-tile-vram = VRAM
+inspect-tile-prims = Prims
+board-close = Chiudere { $title }
+board-grow = Ingrandisci { $title }
+board-remove = Rimuovere { $name }
+board-more = e { $count } di più
+board-more-short = +{ $count }
+board-some-of = { $shown } o { $all }
+board-of-all = di { $all }
+stage-turn-left = Gira a sinistra
+stage-turn-right = Gira a destra
+stage-higher = Guardare dall'alto
+stage-lower = Guardare dal basso
+stage-nearer = Più vicino
+stage-further = Più lontano
+stage-reset = Ripristina la visuale
+stage-hint = Trascinare per girare, trascinare a destra per spostare.
+stage-light = Sfondo di luce
+stage-dark = Sfondo scuro
+stage-playing = AO
+stage-paused = In pausa
+stage-pause-tip = Metti in pausa la loro animazione.
+stage-play-tip = Riproduci la loro animazione.
+stage-loading = Preparazione della vista 3D…
+stage-nothing = Nessun contenuto 3D da mostrare ancora.
+stage-refused = La vista 3D è disattivata mentre RLVa limita ciò che si può vedere.
+inspect-your-limit = Il tuo limite: { $limit }
+inspect-without-it = { $value } senza di essa
+inspect-you = Tu
+inspect-person = Persona
+inspect-difference = Differenza
+inspect-drawn-in-full = Disegnato in pieno
+inspect-nobody = Nessun valore di complessità ancora noto.
+inspect-aside-count = { $count } messa a riposo
+inspect-is-aside = messi da parte
+inspect-set-aside = Metti da parte
+inspect-set-aside-tip = Vedere la complessità senza questo elemento. Solo in questa finestra: nulla cambia nel mondo.
+inspect-put-back = Mettilo indietro
+inspect-put-back-tip = Conta di nuovo questo articolo.
+inspect-complexity-spoken = Complessità { $value }, numero { $rank } di { $count } persone qui
+inspect-stage-outfit = L'outfit della sera
+inspect-stage-objects = Gli oggetti
+inspect-stage-back = Torna a tutto
+inspect-place-made-by = { $place } · fatto da { $name }
+inspect-owned-by-name = Di proprietà di { $name }
+inspect-tile-items = Elementi
+inspect-tile-figures = Figure
+inspect-col-item = Nome
+inspect-point = Indice puntato
+inspect-look-at = Guarda
+inspect-selected-count = { $count } selezionati
+inspect-worn-count = { $count } indossato
+inspect-creators-word = Creatori
+inspect-areas-word = Aree del corpo
+inspect-owners-word = Proprietari
+inspect-triangles-word = triangoli
+inspect-made-of = { $count } di { $all } articoli
+inspect-kilobytes = { $n } KB
+inspect-linkset-order = { $count }, in linkset ordine
+inspect-reset-columns = Ripristina le colonne
+inspect-by-creators = { $count ->
+    [one] { $items } da un creatore
+   *[other] { $items } dai creatori di { $count }
+}
+inspect-owner-button = Visualizza il profilo del proprietario
+inspect-group-button = Vedi il profilo del gruppo
+inspect-creator-button = Visualizza il profilo del creatore
+inspect-land-others = Altri: { $n }
+inspect-land-these = Questi: { $n }
+inspect-land-free = Gratis: { $n }
+inspect-land-unknown = La stanza del pacco mostra quando gli oggetti sono tutti sul pacco su cui ti trovi.
+ui-login-unencrypted = Login non crittografato
+ui-login-unencrypted-body = L'indirizzo di accesso di { $server } inizia con http://, non https://: il tuo login non sarà crittografato. Chiunque possa vedere il traffico di rete (Wi-Fi pubblico, una rete condivisa, la strada per la rete) potrebbe leggere la tua password e utilizzare il tuo account. Niente è stato ancora inviato. Puoi chiedere la rete per un indirizzo di accesso https:// invece. Questa scelta è ricordata per questo server.
+ui-login-unencrypted-accept = Accedi a questo server senza crittografia
+world-inventory-actions-the-selection-contains-a-protected-item = La selezione contiene un elemento protetto.
+world-appearance-clothing-layers-full = Tutti i 60 strati di abbigliamento sono in uso. Rimuovere uno strato prima di indossare questo articolo.
+ui-bars-tip-fps-fg = { $shown } mostrato, { $drawn } disegnato
+ui-bars-fps-fg = Generazione del telaio: { $rates }
+world-status-auto-reply-rejects-friendship = Il residente a cui hai inviato un messaggio ha attivato una modalità che rifiuta tutte le richieste di amicizia: non vuole essere disturbato dalle richieste di amicizia, ma puoi comunque inviargli un IM.
+world-status-auto-reply-rejects-teleports = Il residente a cui hai inviato il messaggio ha abilitato una modalità che rifiuta tutte le offerte e le richieste di teletrasporto: non vuole essere disturbato dalle richieste di teletrasporto, ma puoi comunque inviargli un IM.
+world-status-auto-reply-mode = Il residente a cui hai inviato il messaggio ha attivato la modalità di risposta automatica e non vuole essere disturbato; il tuo messaggio apparirà comunque nella sua finestra IM per una lettura successiva.
+inventory-give-protected = Questo oggetto si trova in una cartella di inventario protetta.
+inventory-give-take-off-first = Togliere questo articolo prima di darlo.
+inventory-give-transfer-required = Questo oggetto non può essere dato senza permesso di trasferimento.
+inventory-give-trash = Ripristina questo elemento dal Cestino prima di darlo.
+inventory-give-use-original = Fornire l'elemento o la cartella originale al posto del relativo collegamento.
+ui-inventory-dialogs-detach-and-delete = Staccare ed eliminare
+ui-inventory-dialogs-detach-and-delete-body = Alcuni di questi oggetti sono indossati dal tuo avatar e verranno tolti o staccati, quindi spostati nel Cestino.
+ui-inventory-delete-detach-cannot = Gli oggetti indossati non possono più essere tolti o staccati, quindi non sono stati eliminati.
+ui-inventory-delete-detach-refused = Non è possibile staccare o staccare questo elemento ed eliminarlo.
+ui-inventory-delete-detach-busy = È in corso un'altra modifica dell'inventario. Riprova una volta terminata.
+ui-inventory-delete-detach-timeout = Non è stato possibile eliminare gli articoli indossati perché non si sono staccati.
+shader-notice-compiling = Compilazione dello shader
+shader-notice-loading = Caricamento dello shader
+ui-options-low-power-limit = Limite in modalità a bassa potenza
+ui-options-low-power-limit-tip = Quando la modalità a basso consumo è attivata nelle Impostazioni di sistema, TT+ disegna un numero inferiore di fotogrammi al secondo per utilizzare meno energia. La qualità dell'immagine non cambia.
+ui-options-low-power-limit-value = Limite in modalità a bassa potenza
+ui-options-heat-limit = Limitare quando il computer è in funzione
+ui-options-heat-limit-tip = Quando macOS segnala che il computer è caldo, TT+ disegna meno fotogrammi al secondo in modo che possa raffreddarsi prima che macOS lo rallenti: questo limite, mantenuto per altri due minuti mentre il computer è ancora caldo, e { $critical } FPS al massimo quando il calore è critico. La qualità dell'immagine non cambia. Sperimentale: disattivato di default.
+ui-options-heat-limit-value = Limite quando caldo
+ui-options-power-saving-low-power = La modalità a basso consumo è attivata: il frame rate è limitato a { $fps } FPS.
+ui-options-power-saving-heat = Il computer è caldo: il frame rate è limitato a { $fps } FPS.
+power-saving-title = Frame rate limitato
+power-saving-low-power = La modalità a basso consumo è attiva: TT+ disegna al massimo { $fps } fotogrammi al secondo, per utilizzare meno energia. La qualità dell'immagine non cambia. Per modificare questa impostazione, vedere “Limite in modalità a bassa potenza” in Preferenze › Grafica › Smoothness.
+power-saving-heat = Il computer si sta surriscaldando: TT+ disegna al massimo { $fps } fotogrammi al secondo durante il raffreddamento. La qualità dell'immagine non cambia. Per modificare questa impostazione, vedere “Limita quando il computer si surriscaldisce” in Preferenze › Grafica › Fluidità.
+ui-options-mute-when-minimized-or-hidden-help = Nessun suono mentre il viewer è ridotto al minimo (perdere lo focus non è sufficiente). Su Wayland, anche quando la finestra non è visualizzata: su un altro spazio di lavoro o, su alcuni desktop, interamente coperta da un'altra finestra.
+common-modify = Modifica
+ui-appearance-date-newest-first = Data: più recente prima
+ui-appearance-date-oldest-first = Data: primo più vecchio
+ui-appearance-favorites-to-top = Torna all'inizio
+ui-appearance-images-to-top = Torna all'inizio
+ui-options-ray-tracing = Ray tracing
+ui-options-ray-traced-shadows = Ray-traced sun ombre
+ui-options-ray-traced-shadows-help = Le ombre del sole e della luna sono tracciate raggio per raggio invece di essere lette dalle mappe delle ombre: esattamente dove le cose si toccano e a qualsiasi distanza.Richiede le ombre e una scheda grafica con ray tracing, e costa di più sulla scheda graphics.
+ui-options-ray-traced-lights = Ombre locali di luce
+ui-options-ray-traced-lights-help = Ombre dai punti luce intorno (lampade, candele), che non vengono proiettate altrimenti, e dai proiettori quando Projector shadows è attivo, al posto delle loro mappe delle ombre.La più costosa delle opzioni di ray tracing: meglio lasciarla fuori sulla grafica integrata.
+ui-options-rt-quality = Qualità del ray tracing
+ui-options-rt-quality-help = Ogni effetto tracciato rimane attivo: i livelli più bassi tracciano meno campioni e la luce indiretta su una griglia più grossolana, per un frame rate più elevato su una scheda grafica più piccola. High è l'immagine completa di Deluxe (RT). Scegliendo un livello si impostano anche le luci che proiettano le ombre.
+ui-options-rt-sun-softness = Morbidezza delle ombre solari
+ui-options-rt-sun-softness-help = Quanto sono morbidi i bordi delle ombre tracciate dal sole: 1 è il sole reale, 0 i bordi nitidi, più per un sole più nebuloso.
+ui-options-rt-lamp-softness = Morbidezza locale dell'ombra leggera
+ui-options-rt-lamp-softness-help = Quanto sono morbidi i bordi delle ombre tracciate delle lampade: 1 segue le dimensioni di ciascuna lampada, 0 i bordi netti.
+ui-options-rt-shadow-lamps = Luci che proiettano ombre
+ui-options-rt-shadow-lamps-help = Quante delle luci più vicine proiettano ombre tracciate; le altre sono ancora luminose, senza ombre, meno costose per la scheda grafica.
+ui-options-ray-traced-indirect = Luce indiretta ray-traced
+ui-options-ray-traced-indirect-help = Luce rimbalzata dalle superfici intorno, tracciata oltre quello che mostra lo schermo, al posto della luce indiretta di GTAO.
+ui-options-gi-probes = Sonde di illuminazione globale
+ui-options-gi-probes-help = Le sonde si diffondono attraverso la scena che tengono la luce di diversi rimbalzi e il cielo che vedono: stanze chiuse rimangono buie, la luce va intorno agli angoli.Circa 0,8 ms sulla scheda grafica.
+ui-options-ray-traced-reflections = Riflessioni a ray tracing
+ui-options-ray-traced-reflections-help = Riflessi di ciò che lo schermo non mostra, al posto dei riflessi dello spazio dello schermo, che devono essere attivi.
+ui-options-ray-tracing-unsupported = Questa scheda grafica o il relativo driver non dispone di ray tracing
+ui-options-ray-tracing-vr = Non disponibile in una sessione avviata per VR
+ui-options-tab-ray-tracing = Ray tracing
+ui-options-mesh-optimization = Ottimizzazione della mesh
+ui-options-lod-test-bar = Mostra la barra di test delle ottimizzazioni
+ui-options-lod-test-bar-hint = Una barra nella parte inferiore dello schermo per attivare o disattivare ogni ottimizzazione con un clic, lampeggiare gli oggetti che cambia, e leggere quanto costa ogni combinazione (frame rate, tempo della scheda grafica, triangoli).
+ui-options-deluxe-rt-warning-title = Abilita Deluxe (RT)?
+ui-options-deluxe-rt-warning-text = Deluxe (RT) è High con le ombre e la luce indiretta tracciate dalla scheda grafica. Richiede una scheda con ray tracing hardware (NVIDIA RTX, AMD Radeon RX 6000 o superiore, Intel Arc) e un driver aggiornato, e costa molto di più di High: su una scheda di fascia media il frame rate può scendere notevolmente in luoghi affollati. Il ray tracing è ancora in fase di test: se l'immagine appare sbagliata o il viewer rallenta, torna su High. La scheda Ray tracing mantiene le sue impostazioni.
+ui-options-deluxe-rt-warning-turn-on = Abilita
+ui-options-gpu-resets-warning-title = Sollevare la grafica ora?
+ui-options-gpu-resets-warning-text = La scheda grafica è stata resettata due volte negli ultimi minuti, quindi TT+ è passato alla grafica sicura (il livello Potato). Un altro reset nei prossimi minuti chiude TT+. Attendere qualche minuto, o riavviare TT+, prima di aumentare la grafica.
+ui-options-gpu-resets-warning-keep = Mantieni la grafica sicura
+ui-options-gpu-resets-warning-raise = Rilancia comunque
+ui-options-ray-tracing-needs-shadows = Ha bisogno delle ombre
+ui-options-ray-tracing-needs-ssr = Ha bisogno dei riflessi dello schermo-spazio
+ui-chat-contacts-groups-sub = Gruppi · { $count }
+ui-pay-terminal-ready = Senza contatto
+ui-pay-terminal-ready-help = Clicca e tieni premuta la carta per pagare.
+ui-pay-terminal-reading = Leggere la scheda
+ui-pay-terminal-reading-help = Continua a tenere…
+ui-pay-terminal-playing-help = Annulla riprende la carta.
+ui-pay-terminal-sending = Invio
+ui-pay-terminal-sending-help = Carta letta, in attesa della risposta…
+ui-pay-terminal-accepted = Il pagamento accettato
+ui-pay-terminal-accepted-help = { $name } ha ricevuto { $amount }.
+ui-pay-terminal-cancelled = Pagamento annullato
+ui-pay-terminal-cancelled-help = Carta rimossa troppo presto: nulla è stato pagato.
+ui-pay-terminal-amount = Importo
+ui-pay-terminal-amount-help = Digita un importo da pagare.
+ui-pay-terminal-price-help = Scegli un prezzo da pagare.
+ui-pay-terminal-short = Saldo troppo basso
+ui-options-soft-shadows = Le ombre morbide
+ui-options-soft-shadows-help = Le ombre del sole hanno bordi più morbidi quanto più l'oggetto è lontano da ciò che ombreggia, come nella vita reale: l'ombra di un palo alto si sfoca verso la punta mentre un piede rimane nitida. Sperimentale, disattivato di default; costa una frazione di millisecondo sulla scheda grafica.
+ui-options-shadow-softness = Morbidezza dell'ombra
+ui-options-shadow-softness-help = La dimensione della luce per le ombre morbide: 1 è una luce di 2,3° di diametro, 2 una più grande che ammorbidisce le ombre due volte di più (il sole reale è di circa 0,2), 0 una luce senza dimensioni: le ombre sono come prima, quelle dei proiettori incluse.
+ui-options-shadow-softness-needs-soft = Abilita “Ombre morbide” per utilizzare questo.
+ui-options-shadow-intensity = Intensità dell'ombra
+ui-options-shadow-intensity-help = Quanto sono scure le ombre del sole: 1 è il buio normale, inferiore lascia entrare più luce.
+ui-inventory-controls-clear-filters = Cancella i filtri
+build-ui-contents-filters = Filtri dei contenuti
+build-ui-contents-next-owner-permissions = Permessi del proprietario successivo:
+ui-options-normal-precision = Precisione di riflessione
+ui-options-normal-precision-help = La modalità Standard consente di visualizzare i gradini nei riflessi di superfici lisce e curve, come la vernice di un’automobile; la modalità Alta li rimuove e utilizza più memoria video. La modalità Automatica utilizza la modalità Alto con i riflessi ray-traced, dove i gradini sono più visibili, e la modalità Standard in caso contrario.
+ui-options-normal-precision-automatic = Automatica
+ui-options-normal-precision-standard = Standard
+ui-options-normal-precision-high = Alta
+ui-options-no-look-at-target-help = Gli occhi del tuo avatar guardano dritti davanti a te invece che verso quello che stai guardando, anche nella tua vista, e la sua testa smette di seguire il tuo punto di vista (la curvatura del collo di una posa viene mostrata di nuovo).
+controls-reset-rear-view = Ripristinare la vista: la telecamera dietro l'avatar in Vista posteriore
+controls-position-tip = Posizione della telecamera: imposta esattamente dove la telecamera si trova dietro l'avatar.
+camera-position-hint = In metri dall'avatar: X avanti, Y sinistra, Z su. Ctrl+ruota solleva la fotocamera, Shift+ruota il punto di messa a fuoco.
+camera-position-save = Salva come posizione della telecamera…
+common-window-outside = Spostarsi fuori dalla finestra del viewer
+common-window-reset = Ripristinare posizione e dimensioni
+common-window-inside = Riportare nella finestra del viewer
+common-window-rename-name = Doppio clic per rinominare
+common-carry-hint = Clicca per rilasciarlo qui, Esc per lasciarlo andare.
+common-window-paused-photo = In pausa mentre la modalità foto è aperta
+common-window-paused-director = In pausa mentre il regista suona
+common-window-paused-interface = In pausa mentre l'interfaccia è spenta
+ui-minimap-scale-m = { $d }{ " m" }
+ui-minimap-height-above = { $d } m sopra
+ui-minimap-height-below = { $d } m al di sotto
+ui-options-sensitivity-help = Quanto velocemente il mouse ruota la vista: in mouselook, con il trascinamento destro, e quando trascini la fotocamera con Alt, in vista Oggetto o sul tuo avatar.
+ui-options-voice-output = Uscita di voce
+ui-options-voice-output-used-for-voice-chat = Utilizzato per la chat vocale; suono del mondo, musica e media di uso
+ui-options-same-as-audio-output = Stesso come l'uscita audio
+ui-options-with-username-hint = Sotto il nome nelle etichette dei nomi, e accanto ad esso in chat quando Chat › Mostra nomi utente in chat è attivato
+ui-options-pbr-rendering = Rendering PBR
+ui-options-pbr-rendering-hint = TT+ mantiene il colore di base e la trasparenza (alfa) degli oggetti e del terreno e salta le mappe di texture PBR secondarie.
+ui-options-adaptive-texture-loading = Caricamento adattivo della texture
+ui-options-adaptive-texture-loading-auto = Automatica
+ui-options-adaptive-texture-loading-hint = Per ridurre l'interruzione all'arrivo, durante i movimenti veloci o quando si caricano molti oggetti, le texture del nuovo mondo iniziano con dettagli più bassi, quindi aumentano la nitidezza. Le texture HUD e le texture predefinite dell'avatar mantengono i loro dettagli. L'impostazione automatica si applica con grafica integrata (eccetto Apple Silicon), meno di 2 GB di VRAM, meno di 8 GB di RAM o un limite di texture di 512 o 1024 pixel.
+ui-options-world-texture-priority = Scenery textures prima
+ui-options-world-texture-priority-hint = Per le texture di dimensioni simili sullo schermo, lo scenario ha la priorità, mentre le texture su altri avatar e i loro abiti possono apparire più tardi.
+ui-options-cache-folder-at-restart = La cartella della cache cambia quando si riavvia TT+
+ui-options-copy-setting-link = Copia link all'impostazione
+ui-options-setting-unavailable = Questa impostazione non è disponibile.
+ui-options-fun-classic-pay = Il terminale appartiene alla finestra TT+ Pay: la finestra classica scelta nella pagina TT+ paga al click.
+ui-options-ground-sit = A terra sit
+ui-options-system-fonts-searching = Alla ricerca di font…
+ui-options-warn-live-preview = Avviso quando una texture o un materiale non può essere visualizzato in anteprima
+ui-options-warn-live-preview-help = Nel selettore della finestra di compilazione, facendo clic su un elemento non copiato non si applica nulla fino a OK: ditelo.
+login-safe-graphics-asked = TT+ è stato avviato sulla grafica sicura (il livello Potato), come richiesto da --safe. Le impostazioni personali sono tenute da parte: rimettetele qui una volta che la causa è stata risolta (driver aggiornato, sovrapposizioni disattivate).
+login-safe-graphics-older = TT+ funziona con la grafica sicura (il livello Potato), ma le impostazioni correnti non possono essere mantenute.Ripristina la mia grafica ripristina le impostazioni più vecchie, tenute da parte prima.
+login-safe-graphics-unread = Non è stato possibile leggere le impostazioni lasciate in sospeso, quindi non è stato modificato nulla.Provare a ripristinare nuovamente la grafica tra un attimo (un altro programma potrebbe contenere il file) oppure scegliere Mantieni la grafica sicura per eliminarla.
+login-safe-graphics-not-kept = TT+ funziona sulla grafica sicura (il livello Potato), ma le impostazioni non possono essere mantenute, quindi non c'è nulla da ripristinare.Una volta che la causa è stata risolta (driver aggiornato, sovrapposizioni disattivate), scegliere di nuovo il livello in Preferenze › Grafica.
+login-vr-start-off-title = Iniziato senza VR
+login-vr-start-off = TT+ si è chiuso inaspettatamente l'ultima volta mentre il software VR (SteamVR, ad esempio) stava aprendo la scheda grafica, quindi questa volta è iniziato senza VR. "Configura VR all'avvio" è disattivato ora (Preferenze › Fotocamera › VR), e il pulsante VR offre un riavvio in VR. Riattivalo ogni volta che vuoi provare la VR all'inizio di nuovo.
+login-vr-start-off-ok = OK
+login-vr-start-off-back-on = Configura la VR all'avvio
+ui-texture-picker-live-preview-texture = Non possiamo visualizzare un'anteprima di questa texture perché non è copiata.
+ui-texture-picker-live-preview-material = Non possiamo visualizzare un'anteprima di questo materiale perché non è copiato.
+ui-options-cache-move-text = La cache verrà spostata su { $path } dopo il riavvio di TT+. Nota: questo cancellerà la cache, che verrà poi scaricata di nuovo quando necessario.
+ui-options-cache-move-title = La cache verrà spostata
+ui-options-cache-folder-pending = Si sposta qui quando si riavvia TT+. Fino ad allora la cache rimane in { $path }
+demo-compact-wrap-shout = Tutti sulla pista da ballo, il prossimo set inizia tra cinque minuti, quindi prendi un drink, trova i tuoi amici e torna al centro della stanza prima che le luci si spengano!
+demo-compact-wrap-paragraph = Alcune compilazioni richiedono più tempo per essere preparate rispetto ad altre. Per ora, quando viene visualizzato l'avviso di aggiornamento, non è necessario uscire immediatamente, e vi ringraziamo per la pazienza mentre continuiamo a migliorare il viewer.
+demo-compact-wrap-emote = Saluta tutti e si siede sulla grande poltrona accanto al camino con una tazza di tè e un libro molto spesso.
+demo-compact-wrap-link = Le note per questo layout sono qui:
+demo-compact-wrap-short = Grazie!
+demo-compact-wrap-object-name = Tavola di benvenuto della sala lunga
+demo-compact-wrap-object-text = Toccate questa tavola per conoscere le regole della sala, gli eventi della settimana e un punto di riferimento per i negozi dall'altra parte del ponte.
+demo-emotes-nova = /Io metto una panchina vicino alla fontana
+demo-emotes-orion = Sembra grande da qui!
+ui-context-open-in-your-web-browser = Apri nel tuo browser web?
+ui-context-a-web-page-wants-to-open-this-address-in-your = Una pagina web desidera aprire questo indirizzo nel browser Web.L'apertura di pagine web da una fonte sconosciuta può mettere a rischio il computer.
+ui-context-show-in-inventory-none = Nessun oggetto nel tuo inventario ha esattamente il nome di questo oggetto.
+hover-height-crouching = Accovacciato
+hover-height-separate-crouching = Altezza separata quando si accovaccia
+hover-height-separate-crouching-tip = Viene inviato alla regione ogni volta che ti accovaccia o smetti di accovacciarti, sul posto o mentre cammini accovacciato.
+hover-height-crouch-glide = Tempo di planata (secondi)
+hover-height-crouch-glide-tip = Quanto tempo impiega il tuo avatar per muoversi tra le altezze in piedi e accovacciato in questo viewer. 0 lo sposta immediatamente. Gli altri residenti vedono il cambiamento mentre il loro viewer lo disegna.
+hover-height-ground-automatic = Altezza automatica del sedile a terra
+hover-height-ground-automatic-tip = TT+ solo. Ogni volta che ti siedi a terra, su un pendio o anche su un pavimento, regola l'altezza inviata alla regione in modo che il tuo corpo riposi a terra invece di galleggiare o affondare. Tutti lo vedono, qualunque sia il loro spettatore. Preferenze › Avatar › Animazioni › Terra si siede, 0.25 m per impostazione predefinita). Mentre è acceso, mantiene il corpo a terra, quindi un cambiamento dell'altezza a terra sopra viene ripristinato al prossimo sit o animazione.
+hover-height-ground-automatic-now = Regolazione automatica ora: { $value } m
+photo-light-shadow-softness = Morbidezza dell'ombra
+photo-light-shadow-intensity = Intensità dell'ombra
+photo-light-shadow-reset = Ripristinare il valore in Preferenze
+photo-quality-capped = Qualità delle foto limitata per mantenere lo spazio di memoria video
+photo-looks-replace = Sostituisci
+photo-looks-empty = Posiziona il puntatore del mouse su un filtro qui sotto per provarlo, quindi fai clic su di esso o trascinalo qui.
+photo-looks-active = Attiva
+photo-looks-count = { $count } o { $max }
+photo-looks-expand-all = Espandi tutto
+photo-looks-collapse-all = Comprimi tutto
+photo-looks-hint = I filtri vengono applicati dall'alto verso il basso. Trascinare una scheda per riordinarla oppure premere Alt+↑ o Alt+↓ mentre la scheda è attiva.
+photo-looks-right-click-out = Fare clic con il pulsante destro del mouse per rimuoverlo dai filtri attivi.
+photo-looks-drop = Trascina un filtro qui, o clicca su uno qui sotto
+photo-looks-full = { $max } o { $max }: rimuoverne uno, o abilitare Sostituisci per scambiarne uno.
+photo-looks-catalogue = Catalogo dei filtri
+photo-looks-catalogue-tip = Posizionare il puntatore su un filtro per provarlo sulla foto; fare clic su di esso per aggiungerlo o trascinarlo tra quelli attivi.
+photo-looks-catalogue-fold = Mostrare o nascondere il catalogo
+photo-looks-replace-tip = Sostituisci: un clic nel catalogo scambia la carta scelta invece di aggiungere una nuova
+photo-looks-replacing = Un clic swaps { $name }
+photo-looks-done = Fatto
+photo-looks-take-out-zone = Scendi qui per portarlo fuori
+photo-looks-hide = Nascondere { $name } (mantiene il suo posto)
+photo-looks-show = Mostra { $name }
+photo-looks-more = Altre azioni
+photo-looks-move-up = Sposta su
+photo-looks-move-down = Sposta giù
+photo-looks-replace-one = Sostituisci…
+photo-looks-take-out = Prendere fuori
+photo-looks-not-in-360-tag = Non in 360°
+photo-looks-all = Tutte
+photo-looks-favorites = Preferiti: tutti i filtri che hai selezionato
+photo-looks-favorites-empty = Passa il mouse su un filtro e clicca sulla sua stella: apparirà per primo nella lista, e qui.
+photo-looks-favorite = Aggiungi ai preferiti
+photo-looks-unfavorite = Rimuovi dai preferiti
+photo-looks-card = { $name }, { $place } o { $count }. Alt + tasti freccia per spostarlo.
+photo-looks-legacy-note = I filtri di Legacy Viewer non hanno impostazioni aggiuntive.
+photo-knob-toning = Tonificazione
+photo-knob-local-contrast = Il contrasto locale
+photo-vf-keep-framing-tip = La modalità foto si apre nuovamente sulla vista su cui è stata chiusa (un clic per passare)
+photo-draw-why-memory = { $failed }{ "\u000A" }Memoria video insufficiente.
+photo-draw-why-lost = { $failed }{ "\u000A" }La scheda grafica è stata resettata.
+photo-draw-why-late = { $failed }{ "\u000A" }Non era pronto in tempo.
+photo-draw-why-nothing = { $failed }{ "\u000A" }Nessuna foto è tornata.
+photo-draw-why-360 = { $failed }{ "\u000A" }Una fotografia a 360° è in corso.
+ui-contacts-grant-modify-rights-selected = Chi riceve il permesso di modifica può modificare, eliminare o prendere qualsiasi tuo oggetto in Second Life. Valuta attentamente prima di concederlo.{ "\u000A" }Concedere permessi di modifica ai residenti selezionati?
+ui-contacts-revoke-modify-rights-selected = Revocare le autorizzazioni di modifica dei residenti selezionati?
+ui-places-legacy-history-import = Importazione da visualizzatori legacy rilevati
+ui-places-legacy-history-folder = Scegliere la cartella Legacy Viewer…
+ui-places-legacy-history-imported-at-login = { $count ->
+    [one] Importato un luogo della cronologia del teletrasporto dai visualizzatori legacy al login.
+   *[other] Importato { $count } luoghi di teletrasporti storici da Legacy Viewers al login.
+    }
+ui-worldmap-globe = Globo
+ui-worldmap-globe-hint = Mostra la mappa come un globo ad ogni zoom
+ui-worldmap-sectors = Settori
+ui-worldmap-sectors-hint = Mostra le aree denominate della griglia, dall’atlante della comunità di Veyrn Ashrynthal
+ui-worldmap-sectors-agni-only = I settori sono mappati solo sulla griglia principale di Second Life.
+ui-worldmap-scale-km = { $d }{ " km" }
+ui-worldmap-sector-tip = Settore di attività: { $name }
+ui-worldmap-region-borders = Confini della regione
+ui-worldmap-keep-place-on-teleport = Mantieni il posto dopo un teletrasporto
+ui-worldmap-keep-place-on-teleport-help = Dopo un teletrasporto, la mappa continua a mostrare il luogo indicato invece di spostarsi nella nuova posizione.
+ui-options-commands-cmd-fps = cmd fps
+ui-options-commands-frame-rate-limit = Limite della frequenza dei fotogrammi
+fetch-invalid-url = URL non valido
+login-timed-out = Il server di login non ha risposto entro { $seconds } secondi. Controlla la connessione di rete (ad esempio, una VPN o un proxy attivato o disattivato durante l'accesso) e riprova. Se il problema persiste, controlla la pagina di stato della griglia per un problema noto.
+ui-options-window-scale = Scala della finestra
+ui-options-window-scale-help = Trascinare per ridimensionare le finestre, le finestre di dialogo e le notifiche dal vivo. Il centro è la dimensione predefinita (100%). È anche possibile digitare una percentuale e premere Invio.
+ui-options-bar-scale = Scala a barre
+ui-options-bar-scale-help = Trascina per ridimensionare la barra superiore, le barre degli strumenti, la barra della chat e i menu che si aprono in tempo reale. Il centro è la dimensione predefinita (100%). Puoi anche digitare una percentuale e premere INVIO.
+cli-usage-text = { "TT+\u000A\u000AUso: TT+.exe [--title <text>] [--fps-limit <fps>] [--vr] [--language <code>] [--grid <name>]\u000A                     [--login <first> <last>] [--safe] [--version] [--uninstall] [<slurl>]\u000A\u000A  --title <text>            Titolo della finestra e nome del file di log\u000A  --fps-limit <fps>         Limitare il frame rate senza salvare le preferenze (1..500 FPS)\u000A  --language <code>         Sovrascrivere la lingua dell'interfaccia (" }{ $languages }{ ")\u000A  --grid <name>             Seleziona la griglia o l'URI di login (agni, aditi, --loginuri <uri>)\u000A  --login <first> <last>    Accedi con la password salvata\u000A  <slurl>, --url <slurl>    Aprire la posizione nel visualizzatore in esecuzione o avviarne uno nuovo. Ignorare gli argomenti successivi.\u000A  --vr                      Entra in VR dopo aver effettuato l'accesso con un visore collegato\u000A  --safe                    Utilizzare impostazioni grafiche sicure e mantenere le impostazioni precedenti per il recupero\u000A  -V, --version             Mostra la versione del visualizzatore ed esci\u000A  --uninstall               Rimuovere il gestore dei collegamenti, le credenziali salvate e l'estensione di Blender.\u000A  -h, --help                Mostra questo aiuto\u000A\u000AMostra questo aiuto (AURORA_DEMO=1, AURORA_CAPTURE=...). README.md." }
+monitor-info-textures-given-back = { $place ->
+    [gaming] Modalità di gioco: le texture hanno restituito la loro memoria video agli altri programmi e si ricaricano quando la modalità di gioco termina.
+    [minimized] Finestra minimizzata: le texture hanno restituito la loro memoria video agli altri programmi e vengono ricaricate quando si torna indietro.
+   *[behind] Finestra sullo sfondo: le texture hanno restituito la loro memoria video agli altri programmi e si ricaricano quando si torna indietro.
+}
+perf-drawn = { $drawn } disegnato
+perf-drawn-ms = Tempo di caricamento { $ms } ms
+monitor-fps-shown = { $fps } FPS/{ $shown }
+fg-tag = FG
+fg-tag-tip = La generazione di fotogrammi mostra questi fotogrammi: DLSS ne crea uno tra ogni due disegnati dallo spettatore.
+fg-tag-tip-fsr = La generazione dei frame mostra questi frame: FSR ne crea uno tra ogni due disegnati dallo spettatore.
+fg-tag-tip-metalfx = La generazione di fotogrammi mostra questi fotogrammi: MetalFX ne crea uno tra ogni due disegnati dallo spettatore.
+monitor-textures-given-back = Mi hanno dato indietro
+monitor-network-circuits = { $circuits ->
+    [one] 1 circuito UDP
+   *[other] { $circuits } UDP circuiti
+    }
+monitor-network-scope = L'incoming include il simulatore UDP e i corpi di risposta HTTP monitorati, accreditati al termine delle richieste.
+monitor-asset-queue = { $count } in coda per il download delle risorse
+monitor-asset-downloads = Scaricamenti di asset
+monitor-folder-terrain = Terreno lontano
+update-installed-version = Avete { $version }
+update-released-installed = Rilasciato { $date } · hai { $version }
+update-notice-how = Come aggiornare…
+update-notes-breaking = Rompere i cambiamenti
+update-notes-features = Le nuove funzionalità
+update-notes-fixes = Correzioni
+update-notes-performance = Prestazioni
+update-notes-maintenance = Manutenzione
+update-notes-docs = Documentazione
+update-notes-other = Altre modifiche
+update-packaged = Il gestore dei pacchetti installa gli aggiornamenti di TT+: aggiorna TT+ attraverso di esso.
+update-packaged-settings = Il vostro gestore di pacchetti installa TT+’s aggiornamenti. TT+ Ti dice solo quando hai bisogno di un aggiornamento per accedere.
+script-search-whole-words = Parole intere
+script-recompile = Ricompila
+script-recompile-hint = Compilare nuovamente lo script, anche senza modifiche
+script-error-in-include = (in { $file }, linea { $line })
+build-face-button = Faccia { $number }: selezionala su ogni primato selezionato. Shift+click: aggiungila o rimuovila.
+build-face-invert = Inverti le facce selezionate
+build-face-all = Selezionare ogni faccia
+build-show-detailed-selection = Mostra selezione dettagliata
+build-occlude-selection = Occludere la selezione
+build-show-detailed-selection-tip = Disattivate la selezione dettagliata per mostrare solo il contorno di ciascun elemento primario.
+build-occlude-selection-tip = Nascondi le linee di selezione dietro gli oggetti opachi, inclusi altri primi selezionati.
+build-selection-wireframe-unavailable = Questo dispositivo grafico supporta solo i contorni di selezione.
+build-tool-in-use = In uso
+build-create-options-toggle = Mostra / nascondi le opzioni
+build-create-keep-creating = Continua a creare
+build-create-center-on-prim = Centro su prim
+build-create-copy-prim-rotation = Copia prim rotazione
+build-create-align-to-surface = Allineare alla superficie
+build-create-open-build-too = Apri Build anche
+build-create-close-with-build = Chiudere con Build
+build-capture-shape-button = Copia la forma di un prim: clicca qui, poi un prim nel mondo
+build-capture-shape-armed = Clicca su un prim per copiare la sua forma (Esc annulla)
+build-capture-shape-full = 20 forme sono mantenute. Rimuovere una per copiare un altro
+build-capture-shape-remove = Rimuovi questa forma
+build-capture-shape-tooltip = Forma copiata ({ $kind })
+build-capture-shape-not-a-prim = Solo la forma di un prim può essere copiata
+build-capture-shape-mesh-or-sculpt = Non è possibile copiare la forma di una mesh o di un prim scolpito
+build-capture-shape-no-modify = Hai bisogno del permesso per modificare questo prim per copiare la sua forma
+people-show-group-sheet = Mostra i dettagli del gruppo
+people-group-details-empty = Nessun gruppo da visualizzare
+people-contact-sheet-collapse = Comprimi i dettagli di contatto
+people-contact-sheet-expand = Espandere i dettagli di contatto
+people-contact-sheet-no-room = Il riquadro è troppo stretto per mostrare i dettagli del contatto accanto all'elenco
+people-group-sheet-collapse = Comprimi i dettagli del gruppo
+people-group-sheet-expand = Espandere i dettagli del gruppo
+people-group-sheet-no-room = Il riquadro è troppo stretto per mostrare i dettagli del gruppo accanto all'elenco
+people-recent-seconds = { $count ->
+    [one] { $count } secondo
+   *[other] { $count } secondi
+    }
+people-recent-minutes = { $count ->
+    [one] { $count } minuto
+   *[other] { $count } minuti
+    }
+people-recent-hours = { $count ->
+    [one] { $count } ora
+   *[other] { $count } ore
+    }
+people-recent-last-interaction = Ultima interazione: { $date } a { $time } { $zone }
+ui-chat-close-all-ims = Chiudere tutte le conversazioni IM
+ui-chat-close-all-ims-question = Chiudere tutte le conversazioni di messaggistica istantanea e terminare la chiamata attiva?
+ui-chat-confirm-close-all-ims = Chiedere prima di chiudere tutte le conversazioni IM
+ui-chat-confirm-close-all-ims-help = Chiedere prima di chiudere tutte le conversazioni IM quando si ha una chiamata vocale attiva.
+ui-options-display-recovery = Recupera il posizionamento della finestra quando i display cambiano
+ui-options-display-recovery-help = Ripristinare il viewer e le finestre staccate ai loro display salvati, regolando le posizioni per le modifiche nella scala del display. Se un display è scollegato o una barra del titolo sarebbe fuori schermo, TT+ Sposta la finestra su un display raggiungibile.
+ui-title-buttons-collapse = Comprimi, o visualizzazione compatta
+ui-title-buttons-expand = Espandi, o visualizzazione completa
+ui-title-buttons-help = Aiuto
+ui-title-buttons-menu = Pulsanti della barra del titolo
+ui-title-buttons-sync = Sincronizzazione ad ogni finestra
+ui-title-buttons-preferences = Preferenze della barra del titolo…
+ui-title-buttons-sample-title = Finestra
+ui-options-title-bars = Barre del titolo della finestra
+ui-options-title-bars-note = L'azione di un pulsante nascosto è ancora nel menu del clic destro della barra del titolo della finestra, dove ogni tipo di finestra può anche scegliere i propri pulsanti.
+ui-options-title-bars-sample = Ad ogni finestra
+ui-options-title-bars-sample-hint = La barra del titolo come ogni finestra la mostra, a meno che una finestra non abbia scelto i propri pulsanti.
+ui-options-title-bars-sync-hint = Attivato, una modifica fatta dalla barra del titolo di una finestra si applica a tutte le finestre, e tutte mostrano gli stessi pulsanti; attivato da una barra del titolo, i pulsanti di quella finestra diventano quelli di tutte le altre finestre.
+ui-options-title-bars-button-hint = Viene mostrato nella barra del titolo di ogni finestra che lo ha, a meno che quel tipo di finestra non scelga diversamente.
+ui-options-title-bars-windows-like = { $title } e finestre come esso
+ui-options-title-bars-window-hint = Cliccare con il tasto destro del mouse sulla barra del titolo per cambiarla; resettare la riga per farla seguire di nuovo ogni finestra.
+ui-options-title-bars-hidden = Numero di pagine: { $buttons }
+ui-options-title-bars-shown = Visualizzato: { $buttons } volte
+ui-options-title-bars-none = Fare clic con il pulsante destro del mouse su una barra del titolo per scegliere i pulsanti per quel tipo di finestra.
+ui-options-title-bars-synced = Ogni finestra è sincronizzata: queste scelte vengono mantenute e tornano quando Sincronizza con ogni finestra è disattivata.
+ui-options-title-bars-reset = Ogni pulsante, ovunque
+ui-options-title-bars-reset-hint = Mostra ogni pulsante di nuovo in ogni finestra e dimentica ogni tipo di finestra di propria scelta.
+ui-options-title-bars-reset-button = Mostra tutto
+ui-options-windows-tear-off = Trascinare una finestra fuori dalla finestra del viewer
+ui-options-windows-tear-off-help = Attivata, trascinare la barra del titolo di una finestra oltre il bordo del viewer la rende una finestra a sé stante, che puoi spostare su un altro schermo. Disattivata, scivola fuori dallo schermo come in Tempesta di fuoco. Il pulsante "Sposta fuori dalla finestra di visualizzazione" della barra del titolo funziona in entrambi i modi.
+ui-options-aurora-pay-contactless = Pagamento senza contatto
+ui-options-aurora-pay-contactless-help = Nella finestra TT+ pagate tenendo premuto il pulsante sulla vostra carta finché le quattro luci del terminale non si accendono, oppure con il pulsante Paga, che la trattiene per voi. Se rilasciate il pulsante prima, il pagamento viene annullato.
+ui-options-aurora-controls-compact = Comandi compatti della fotocamera
+ui-options-aurora-controls-compact-help = La finestra Controlli si apre in modalità compatta nella scheda Fotocamera, con joystick, zoom e scorrimento. Il pulsante della barra del titolo passa da compatta a piena e aggiorna questa impostazione.Con le finestre Classic, la fotocamera si apre in una piccola finestra in stile Legacy Viewer.
+ui-options-aurora-controls-compact-movement = Comandi di movimento compatti
+ui-options-aurora-controls-compact-movement-help = La scheda Movimento della finestra Controlli si apre compatta: i pulsanti di movimento e camminare, correre e volare.Il suo pulsante della barra del titolo passa tra compatto e pieno, e imposta anche questo.
+ui-options-aurora-ground-sit = Seduta dinamica a terra
+ui-options-aurora-ground-sit-help = Solo TT+. Le animazioni personalizzate di seduta a terra sono create per una dimensione del corpo e un terreno pianeggiante, quindi gli avatar galleggiano sopra il terreno o affondano in esso. Porta il corpo verso il basso fino a quando il suo primo contatto (sedile, ginocchio o piede) tocca il terreno, in ogni fase dell'animazione, quindi piega una gamba ancora galleggiante su un pendio (o affonda in uno). Squat e accovacciamenti sui piedi mantengono il posizionamento del piede quando è attivo. Si applica al tuo avatar e agli altri avatar più vicini (Massimo altri avatar, sotto Piedi). Solo gli utenti TT+ lo vedono; Altezza automatica del sedile a terra (finestra Altezza del puntatore) invia l'altezza del tuo sedile in modo che tutti lo facciano.
+ui-options-aurora-ground-sit-experimental = Mani, ginocchia e schiena in forma (sperimentale)
+ui-options-aurora-ground-sit-experimental-help = Solo TT+, sperimentale. In cima al Dynamic ground sit: le mani appoggiate a terra lo raggiungono, un ginocchio sollevato si raddrizza per portare il piede verso il basso, e una schiena sdraiata si piega verso la pendenza. Alcune pose sembrano ancora sbagliate con esso; solo le pose in posizione eretta e sdraiate sulla schiena sono adatte.
+ui-options-aurora-ground-sit-height = Regolazione massima
+ui-options-aurora-ground-sit-height-help = Correzione verticale massima di una seduta a terra, verso l'alto o verso il basso, per l'altezza dinamica e automatica della seduta a terreno. Predefinito: 0,25 m; massimo: 0.5 m.
+chat-service-teleport-request-sent = Richiesta di teletrasporto inviata a { $name }
+chat-service-inventory-offer-sent = Inventario { $item } offerto a { $name }
+chat-service-friendship-offer-sent = Hai offerto amicizia a { $name }
+ui-options-chat-logs-dated-shared = Durante la condivisione, TT+ aggiunge ai file che il Legacy Viewer legge, sia datati che non datati, i file datati si applicano solo alla cartella di TT+.
+ui-options-chat-logs-legacy-sharing = Condivisione di { $folder } con il Legacy Viewer
+ui-options-chat-logs-legacy-append-only = TT+ aggiunge nuove righe ai file esistenti e non li riscrive né li rinomina, ma aggiunge una nuova riga al file esistente.
+ui-options-chat-logs-legacy-found = { $count ->
+    [one] È stata trovata una cronologia chat esistente in { $folder } (file { $count }). Condividerla con Legacy Viewer?
+   *[other] È stata trovata una cronologia chat esistente in { $folder } (file { $count }). Condividerla con Legacy Viewer?
+    }
+ui-options-chat-logs-legacy-folder-found = È stata trovata la cartella della cronologia delle chat di Legacy Viewer ({ $folder }).
+ui-options-chat-logs-other-account = Questa cartella appartiene ad un altro account ({ $folder }). Mantenimento della cartella corrente.
+ui-options-chat-logs-main-grid-folder = Questa cartella ({ $folder }) contiene i log della griglia principale, non i log di Second Life Beta (Aditi).
+ui-options-chat-logs-switch-to = Passare a { $folder }
+ui-options-chat-logs-change-failed = Impossibile cambiare la cartella: viene mantenuta la cartella precedente.
+search-places-relevance = Rilevanza
+search-places-traffic-desc = Traffico: da alto a basso
+search-places-name-asc = Nome del pacco: dalla A alla Z
+search-places-name-desc = Nome del pacco: dalla Z alla A
+search-places-traffic-fallback = Rilevanza non disponibile; risultati ordinati per traffico.
+ui-land-state-on = Attivo
+ui-land-state-off = Disattivato
+ui-land-head-rename-tip = Rinominare il pacchetto
+ui-land-head-region-tip = Regione / tenuta
+ui-land-head-previewing-visitor = Anteprima come visitatore: nulla può essere modificato
+ui-land-head-previewing-officer = Anteprima come ufficiale di { $group }: nulla può essere cambiato
+ui-land-manage-lock-preview-officer = Stai guardando il pacco come un ufficiale del { $group }: non puoi cambiare nulla, torna a “Visualizza come” per cambiare le impostazioni.
+ui-land-manage-officers-can-all = I funzionari possono modificare ogni impostazione di questa pagina.
+ui-land-manage-officers-cannot = I dirigenti non possono cambiare: { $powers }.
+ui-land-who-can = Chi può partecipare
+ui-land-on-this-land = Su questa terra
+ui-land-who-everyone = Tutti
+ui-land-who-group = Gruppo
+ui-land-who-owner-only = Solo il proprietario
+ui-land-who-nobody = Nessuno
+ui-land-who-bring-objects = Portare gli oggetti
+ui-land-who-run-scripts = Eseguire script
+ui-land-who-edit-terrain = Modifica terreno
+ui-land-who-terrain-everyone-tip = Chiunque può modificare il terreno di questa parcella.
+ui-land-who-terrain-owner-tip = Solo il proprietario e i membri del gruppo con il potere, possono modificare il terreno.
+ui-land-who-terrain-region-tip = La regione non permette a nessuno di modificare il terreno.
+ui-land-who-comes-anyone = Tutti
+ui-land-who-comes-group-and-list = Gruppo e ammessi
+ui-land-who-comes-list-only = Consentito solo
+ui-land-covenant-updated = Aggiornato il { $date }
+ui-land-covenant-none = Questa proprietà immobiliare non ha un regolamento.
+ui-land-covenant-read = Leggi l'alleanza
+ui-land-covenant-resale-allowed = Rivendita consentita
+ui-land-covenant-resale-not-allowed = Nessuna rivendita
+ui-land-covenant-join-allowed = Unire e suddividere consentito
+ui-land-covenant-join-not-allowed = Nessuna unione o suddivisione
+ui-land-facts-owner = Proprietario
+ui-land-facts-passes = Passaggio: L$ { $price } per { $hours } h
+ui-land-facts-area = Superficie
+ui-land-facts-whole-region = Tutta la regione
+ui-land-facts-region-fraction = 1/{ $parts } della regione
+ui-land-facts-region-percent = { $percent }% della regione
+ui-land-facts-land-impact = Impatto sul terreno
+ui-land-facts-of = di { $max }
+ui-land-facts-for-sale = In vendita
+ui-land-facts-rating = Valutazione
+ui-land-facts-type = Tipo:
+ui-land-facts-claimed = In possesso da
+ui-land-facts-category = Categoria
+ui-land-foot-show-on-map = Mostra sulla mappa
+ui-land-foot-create-landmark = Aggiungi segnaposto
+ui-land-foot-home-here = Stand su questo pacco per renderlo la vostra casa.
+ui-land-foot-buy-pass = Acquista il pass
+ui-land-foot-buy-land = Acquista terreno
+ui-land-overview-read-more = Più
+ui-land-covenant-view = Vista
+ui-land-facts-traffic-daily = Aggiornato ogni giorno
+ui-land-details = Dettagli
+ui-land-details-access = Accesso
+ui-land-details-you = { $name } (tu)
+ui-land-foot-set-home = Impostare come home
+ui-land-read-description = Descrizione
+ui-land-m-a-picture = Un'immagine è impostata
+ui-land-m-no-picture = Senza immagine
+ui-land-m-access-all-sub = Chiunque può entrare, tranne i residenti banditi.
+ui-land-m-access-group-sub = { $n ->
+    [one] Più { $n } persone sulla lista consentita
+   *[other] Più { $n } persone sulla lista consentita
+    }
+ui-land-m-people = { $n ->
+    [one] { $n } persone
+   *[other] { $n } persone
+    }
+ui-land-m-av-sounds-all = I gesti e gli attaccamenti di tutti possono riprodurre suoni qui.
+ui-land-m-av-sounds-group = Solo i gesti e gli allegati dei membri del gruppo possono riprodurre suoni qui.
+ui-land-m-av-sounds-none = I gesti e gli allegati non riproducono suoni qui.
+ui-land-m-available = { $n } disponibile
+ui-land-m-build-all = Chiunque può rez oggetti qui.
+ui-land-m-build-group = Solo i membri del gruppo possono ritagliare gli oggetti qui.
+ui-land-m-build-you = Solo tu puoi rez oggetti qui.
+ui-land-m-entry-all = Possono entrare oggetti provenienti da altri pacchi.
+ui-land-m-entry-group = Solo gli oggetti dei membri del gruppo possono entrare da altri pacchi.
+ui-land-m-entry-you = Gli oggetti provenienti da altri pacchi non possono entrare.
+ui-land-m-scripts-all = Gli script di chiunque vengono eseguiti qui.
+ui-land-m-scripts-group = Qui vengono eseguiti solo gli script dei membri del gruppo.
+ui-land-m-scripts-here = Scripts su questa terra
+ui-land-m-scripts-here-says = Scopri quali script utilizzano più memoria e tempo.
+ui-land-m-scripts-you = Qui vengono eseguiti solo i tuoi script.
+ui-land-m-buy-group-says = Acquista questo pacco per uno dei tuoi gruppi.
+ui-land-m-cap-allow = Chi può partecipare
+ui-land-m-cap-auto-return = Auto ritorno automatico
+ui-land-m-cap-cannot-undo = Non può essere annullato
+ui-land-m-cap-damage = Sicurezza
+ui-land-m-cap-day = Ciclo giornata
+ui-land-m-cap-impact = Impatto sul terreno
+ui-land-m-cap-media = Multimedia
+ui-land-m-cap-music = Musica
+ui-land-m-cap-on-land = Su questa terra
+ui-land-m-cap-owner = Proprietario · { $owner } · da { $date }
+ui-land-m-cap-owner-only = Proprietario · { $owner }
+ui-land-m-cap-owners = Proprietari di oggetti
+ui-land-m-cap-search = Cerca
+ui-land-m-cap-sell = Vendita
+ui-land-m-cap-xp-allowed = Esperienze consentite
+ui-land-m-cap-xp-blocked = Esperienze bloccate
+ui-land-m-category = Categoria
+ui-land-m-category-says = Dove il pacco è elencato in Ricerca.
+ui-land-m-count-of = { $n } dei caratteri di { $max }
+ui-land-m-day-cycle = Ciclo giornata
+ui-land-m-day-words = { $length } h giorno, offset { $offset } h
+ui-land-m-days = { $n ->
+    [one] { $n } giorno
+   *[other] { $n } giorni
+    }
+ui-land-m-hours = { $n ->
+    [one] { $n } ora
+   *[other] { $n } ore
+    }
+ui-land-m-minutes = { $n ->
+    [one] { $n } minuto
+   *[other] { $n } minuti
+    }
+ui-land-m-deed-abandon = Atto o abbandono
+ui-land-m-deed-abandon-says = Dare il pacco al suo gruppo o riportarlo alla regione, nessuna delle due operazioni può essere annullata.
+ui-land-m-discard = Scarta
+ui-land-m-discard-close = Scartare e chiudere
+ui-land-m-edit-sale = Modifica vendita
+ui-land-m-empty = Vuoto
+ui-land-m-env-custom-sub = Una giornata a sé stante, editata qui.
+ui-land-m-env-info = Le modifiche all'ambiente vengono inviate al salvataggio.
+ui-land-m-env-inventory-sub = Un ciclo giornaliero dal tuo inventario.
+ui-land-m-env-region-sub = Il cielo e l’acqua della regione.
+ui-land-m-fix-auto-return = Ritorno dopo { $time }
+ui-land-m-fix-terrain = Solo tu e io
+ui-land-m-fly-on = Tutti possono volare qui.
+ui-land-m-fly-off = Solo tu puoi volare qui.
+ui-land-m-foot-changes = { $n ->
+    [one] { $n } cambiamento non salvato
+   *[other] { $n } modifiche non salvate
+    }
+ui-land-m-foot-locked = Niente può essere cambiato qui.
+ui-land-m-foot-quiet = Le modifiche verranno applicate al salvataggio.
+ui-land-m-foot-saved = Salvato
+ui-land-m-foot-waiting = Aspettando la regione…
+ui-land-m-for-sale = In vendita
+ui-land-m-forget-stream = Dimentica
+ui-land-m-group-says = I suoi membri ottengono le scelte di gruppo qui sotto.
+ui-land-m-impact-n = { $n } impatto sulla terra
+ui-land-m-in-search = Mostra in Ricerca
+ui-land-m-keep-old = Ripristina
+ui-land-m-media-desc = Descrizione dei media
+ui-land-m-media-none = Nessun supporto è impostato.
+ui-land-m-media-url = URL multimediale
+ui-land-m-music-says = Gioca per tutti sul pacco.
+ui-land-m-music-url = Flusso di musica
+ui-land-m-name = Nome
+ui-land-m-no-group-choice = Questa impostazione non ha scelta di gruppo.
+ui-land-m-no-group-set = Il pacco non ha alcun gruppo.
+ui-land-m-no-one = Nessuno
+ui-land-m-only-you = Solo tu e io
+ui-land-m-out-of = di { $max }
+ui-land-m-owned-by-owner = Proprietario
+ui-land-m-set-to-group = Gruppo
+ui-land-m-owned-by-others = Altri
+ui-land-m-selected = Selezionati
+ui-land-m-parcel-only = Solo per pacchi
+ui-land-m-pass-price = Prezzo:
+ui-land-m-pass-to = Venduto a
+ui-land-m-pass-words = L${ $price } per { $hours } h
+ui-land-m-passes-on = I visitatori che non sono sulla lista possono acquistare un pass per entrare.
+ui-land-m-passes-off = I visitatori che non figurano nella lista non possono acquistare un pass.
+ui-land-m-payment-says = Solo i residenti con informazioni di pagamento in archivio possono entrare.
+ui-land-m-put-back = Mettilo indietro
+ui-land-m-rating = Valutazione
+ui-land-m-rating-says = Contrassegnare il pacco come moderato in Ricerca.
+ui-land-m-rating-region = Impostato dalla valutazione della regione.
+ui-land-m-reclaim-says = Prendi il pacco per il proprietario della regione.
+ui-land-m-recommended = { $value } (consigliato)
+ui-land-m-remove = Rimuovi
+ui-land-m-return = Restituisci
+ui-land-m-return-after = Ritorno dopo
+ui-land-m-return-on = Gli oggetti degli altri residenti vanno a casa dopo il { $time }.
+ui-land-m-return-off = Gli oggetti degli altri residenti rimangono fino a quando non li restituisci.
+ui-land-m-risk-access = Chiunque non sia bannato può ora entrare.
+ui-land-m-risk-auto-return = In meno di 15 minuti, gli oggetti dei visitatori possono essere restituiti mentre sono ancora in uso.
+ui-land-m-risk-build = Chiunque può ora rez oggetti qui.
+ui-land-m-risk-damage = Gli Avatar possono ora essere feriti qui.
+ui-land-m-risk-sale-anyone = Chiunque può acquistare questo pacco per L${ $price }.
+ui-land-m-risk-sale-buyer = { $who } può comprare questo pacco per L${ $price }.
+ui-land-m-risk-sale-objects = Gli oggetti su di esso sono venduti con esso.
+ui-land-m-risk-scripts = Gli script di chiunque possono ora essere eseguiti qui.
+ui-land-m-risk-search = L'inserzione nella Ricerca costa L${ $fee } a settimana.
+ui-land-m-risk-terrain = Chiunque può ora rimodellare il terreno.
+ui-land-m-routing-point = I visitatori arrivano sempre al punto di atterraggio.
+ui-land-m-routing-anywhere = I visitatori arrivano dove si teletrasportano.
+ui-land-m-routing-blocked = I visitatori non possono teletrasportarsi.
+ui-land-m-safe-on = Nessuno può essere ferito qui.
+ui-land-m-safe-off = Gli Avatar possono essere feriti qui.
+ui-land-m-sale-words = L${ $price } a { $who }
+ui-land-m-save-stream = Salvare il flusso
+ui-land-m-saved-streams = Salvato:
+ui-land-m-sec-rules = Regolamento
+ui-land-m-holds-general = Nome, descrizione e ricerca.
+ui-land-m-holds-access = Chi può entrare e dove arrivano.
+ui-land-m-holds-rules = Cosa possono fare i visitatori qui.
+ui-land-m-holds-objects = Capacità e ritorno automatico.
+ui-land-m-holds-media = Voce, musica e media.
+ui-land-m-holds-experiences = Script che possono agire sui visitatori.
+ui-land-m-holds-environment = Cielo e acqua.
+ui-land-m-holds-ownership = Vendere, fare o abbandonare.
+ui-land-m-save-first = Salvare o annullare le modifiche prima.
+ui-land-m-day-elsewhere = Non salvato: il ciclo del giorno cambia solo per la terra nella regione in cui ti trovi.
+ui-land-m-undo-elsewhere = Annulla non inviato: il ciclo del giorno cambia solo per la terra nella regione in cui ti trovi.
+ui-land-env-other-region = L'ambiente di un terreno al di fuori della regione in cui ti trovi non può essere modificato.
+ui-land-m-review-save = { $n ->
+    [one] Salvare { $n } cambiamento?
+   *[other] Salvare { $n } modifiche?
+    }
+ui-land-m-access-allowed-only = Consentito solo
+ui-land-m-cap-visitors = Visitatori
+ui-land-m-cap-arrival = Arrivo
+ui-land-m-people-row = Persone
+ui-land-m-people-counts = { $allowed } consentito · { $banned } bandito
+ui-land-m-pass-hours = Durata (in ore)
+ui-land-m-env-source = Usa
+ui-land-m-sec-general = Generale
+ui-land-m-sec-access = Accesso
+ui-land-m-sec-objects = Oggetti
+ui-land-m-sec-media = Suono e media
+ui-land-m-sec-environment = Ambiente
+ui-land-m-sec-ownership = Proprietà
+ui-land-m-see-says = Avatar su altri pacchi possono vedere e chattare con gli avatar qui.
+ui-land-m-sell-passes = Vendi i pass
+ui-land-m-set = Imposta
+ui-land-m-sound-local-on = I suoni dei gesti e degli oggetti rimangono su questo pacchetto.
+ui-land-m-sound-local-off = I suoni dei gesti e degli oggetti vanno oltre questo pacco.
+ui-land-m-teleport = Vai lì
+ui-land-m-terrain-on = Chiunque può modificare il terreno.
+ui-land-m-terrain-off = Solo tu puoi modificare il terreno.
+ui-land-m-type-name = Digita “{ $name }” per confermare.
+ui-land-m-undo = Annulla
+ui-land-m-unit-minutes = minuti
+ui-land-m-unit-hours = ore
+ui-land-m-voice = Voce
+ui-land-m-voice-on = Gli Avatar possono parlare in voce qui.
+ui-land-m-voice-parcel = La voce si sente solo su questo pacco.
+ui-land-m-voice-off = La voce è spenta qui.
+ui-land-m-was = Era { $value }
+ui-land-m-who-comes-in = Chi entra
+ui-land-m-worth-a-look = Vale la pena uno sguardo
+ui-land-m-worth-build = Chiunque può costruire e nulla viene restituito, quindi i rifiuti possono accumularsi.
+ui-land-m-worth-terrain = Chiunque può rimodellare il terreno.
+ui-land-m-xp-allow = Ammetti
+ui-land-m-xp-block = Blocca
+ui-land-m-xp-info = Le modifiche all'esperienza vengono inviate al salvataggio.
+ui-land-manage-impact-region = Regione: { $used } o { $max }
+ui-land-p-of-max = di { $max }
+ui-land-p-for = Per
+ui-land-p-nearby = Vicino
+ui-land-p-nearby-tip = Banli ora, per il tempo scelto sopra.
+ui-land-p-permanent = Permanente
+ui-land-p-sent = I ban e le modifiche alla lista vengono inviati immediatamente e possono essere annullati.
+ui-land-people-tab = Persone
+ui-land-p-undo-full = Annullare avrebbe reso la lista più lunga di { $max } residenti, quindi non è stato cambiato nulla.
+ui-land-p-did-ban = { $name } è vietato.
+ui-land-p-did-allow = { $name } è sempre consentito.
+ui-land-p-did-remove = { $count ->
+    [one] { $count } residenti tolti dalla lista.
+   *[other] { $count } residenti tolti dalla lista.
+    }
+ui-land-p-ban-hint = Nome da bandire, poi Invio
+ui-land-p-allow-hint = Nome da consentire, quindi Invio
+ui-land-p-dur-hour = Durata: 1 ora
+ui-land-p-dur-day = 1 giorno
+ui-land-p-dur-week = 1 settimana
+ui-land-p-change-duration = Modificare la durata
+ui-land-p-remove-tip = Togliere la lista
+ui-land-p-duration-tip = Modificare la durata del ban
+ui-land-p-searching = Ricerca in corso…
+ui-land-p-type-more = Digita 3 lettere o più per cercare per nome.
+ui-land-p-nobody = Nessun residente con quel nome.
+ui-group-profile-title-loading = Profilo del gruppo - Loading…
+ui-group-profile-title-named = Profilo del gruppo: { $name }
+ui-group-profile-my-settings = Impostazioni del mio gruppo
+ui-group-notices-copy-tip = Copia questo avviso ad altri gruppi a cui puoi inviare avvisi: ognuno si apre in una propria finestra, pronta per l'invio.
+ui-group-notices-copy-to = Copia questo avviso a
+ui-group-notices-copy-replaces = { $group } (sostituisce l'avviso in fase di scrittura)
+ui-group-notices-copy-limit = Fino a { $count } gruppi alla volta: copiare di nuovo per più.
+ui-group-notices-copy-tick-pinned = Selezionare i gruppi aggiunti
+ui-group-notices-copy-others = Gli altri gruppi
+ui-group-notices-copy-copied = { $group } (copiato)
+ui-group-notices-copy-clear = Annulla la selezione
+ui-group-notices-copy-do = { $count ->
+    [0] Copia
+    [one] Copia al gruppo { $shown }
+   *[other] Copia a { $shown } gruppi
+    }
+ui-group-admin-bans-filter = Filtrare i residenti banditi…
+ui-group-admin-bans-col-resident = Residente
+ui-group-admin-bans-col-date = Data di banned
+ui-group-admin-bans-none-found = Nessun residente bannato trovato.
+gesture-demo-voice-level = Livello vocale { $level }
+ao-import-unfinished-retry = In #Aurora/{ $folder } esiste già un'importazione AO incompleta, utilizzare i controlli di recupero nella finestra AO prima di riprovare.
+ao-unfinished-import = { $count ->
+    [one] Importazione AO incompleta in #Aurora/{ $folder }: set { $count }.
+   *[other] Importazione AO incompleta in #Aurora/{ $folder }: { $count } set.
+    }
+ao-finish-import = Fine dell'importazione
+ao-show-in-inventory = Mostra nell'inventario
+ao-duplicate-native = { $count ->
+    [one] Un'altra cartella #Aurora/{ $folder } contiene il set { $count }. Unirlo nella cartella AO attiva?
+   *[other] Un'altra cartella #Aurora/{ $folder } contiene { $count } set. Unirla nella cartella AO attiva?
+    }
+ao-native-already-exists = Una cartella TT+ AO nativa esiste già, sceglila nella finestra AO invece di migrare di nuovo.
+water-effects-quality-detail-help = Controlla la distanza di interazione, il dettaglio della simulazione e il numero di gocce e bolle. Low mantiene anche la forma delle onde entro 500 m, disegna la schiuma più semplice da vicino senza le onde più fini e dà alle spiagge una banda ancora bagnata invece di ogni onda che corre sulla sabbia.
+water-effects-wet-avatars = I bagnati avatars
+water-effects-wet-avatars-help = Gli Avatar rimangono bagnati dove erano nell'acqua: più scuri e lucidi, si asciugano in un minuto o giù di lì.
+poser-hint-position-only = metri, assi avatar · questo giunto solo
+poser-move-joint-only = Spostare solo questa articolazione
+poser-move-joint-only-hint = Spostare questo giunto direttamente senza piegare la catena. Mirror mode sposta anche il giunto opposto.
+poser-ball-position-only = Trascinare la maniglia in-mondo · questo giunto solo
+poser-scale-change = I cursori mostrano solo le mie modifiche (le letture intatte 1)
+poser-saved-with-bvh = Posa salvata in { $path }, e il .bvh in { $bvh }.
+poser-export-shown = I giunti modificati ora mostrano ciò che contiene l'esportazione: le modifiche, senza l'animazione che era in riproduzione.
+poser-lock-needs-export = Anche .bvh è attivo: un giunto può essere bloccato una volta che ogni giunto il cui blocco si piega mostra ciò che l'esportazione contiene. Gira questi per primi: { $joints }.
+poser-face-position-drag = Trascinate per spostare il giunto di 0,1 mm per pixel oppure fate clic per digitare una posizione.
+poser-tip-values-total-scale = Ogni cursore mostra l'intera dimensione del giunto, inclusa la dimensione iniziale.
+poser-tip-values-change-scale = Ogni cursore mostra solo ciò che è stato modificato dall'inizio della posa. Le letture intatte 1.
+ao-mini-title = Mini AO
+ao-quick-pin = Aprire la finestra mini AO
+received-inbox-destination-blocked = Per incollare in Articoli ricevuti, copiare un articolo e selezionare una cartella di acquisto all'interno della cartella, quindi fare clic su Inserisci.
+received-inbox-copy-only = Copia un elemento con l'autorizzazione Copia per incollarlo in questa cartella di acquisto.
+received-inbox-edit-move-out = Sposta questo elemento fuori dalla cartella Articoli ricevuti di Marketplace per modificare le sue proprietà.
+rlva-restart-hint = Una volta eseguito, l'attivazione o la disattivazione di RLVa ha effetto al successivo avvio del viewer: gli oggetti di restrizione mantengono la loro posizione fino a quel momento.
+rlva-toggle-title = RLVa
+rlva-toggle-enabled-restart = RLVa sarà abilitato dopo il riavvio.
+rlva-toggle-disabled-restart = RLVa verrà disabilitato dopo il riavvio.
+rlva-tools-retained = Conservato fino al login
+rlva-read-at-login = Le modifiche avranno effetto al prossimo login.
+rlva-debug-commands-chat = Ogni comando ottiene anche una riga nella chat vicina, sotto il nome dell'oggetto: cosa esegue, cosa non riesce e perché, cosa aspetta il login.
+rlva-blocked-start-im = Impossibile avviare la sessione IM con { $recipient } a causa di restrizioni RLV
+rlva-blocked-start-conference = Impossibile avviare la conferenza con [RECIPIENT] a causa di restrizioni RLV
+rlva-anonym-waiting = Caricamento in corso...
+rlva-anonym-unknown = (Sconosciuto)
+rlva-blocked-teleport = Impossibile avviare il teletrasporto a causa di restrizioni RLV
+rlva-blocked-permission-attach = Tentativo di collegare '{ $object }' è stato negato a causa di restrizioni RLV
+rlva-blocked-permission-teleport = '{ $object }' è stato negato il permesso di teletrasportarti a causa di restrizioni RLV
+rlva-blocked-view-notecard = Impossibile aprire la notecard a causa di restrizioni RLVa.
+rlva-blocked-view-script = Impossibile aprire lo script a causa di restrizioni RLVa.
+rlva-blocked-view-texture = Impossibile aprire la texture a causa di restrizioni RLVa.
+rlva-debug-explicit-point = Ignora i nomi dei punti di allegazione su elementi di inventario e cartelle
+rlva-debug-explicit-point-hint = Mentre un punto di attacco è bloccato, Wear and Add invia un oggetto al suo punto predefinito invece del punto indicato dal nome o dal nome della cartella (incompleto).
+build-layout-clicks = Clicca sugli oggetti
+build-ui-floaters-shift-click = Maiusc + clic
+build-ui-floaters-ctrl-click = Ctrl + clic
+build-ui-floaters-click-object = Aggiungere o rimuovere l'oggetto
+build-ui-floaters-click-face = Selezionare il volto
+build-ui-floaters-clicks-hint = Con lo strumento Modifica, al di fuori di Allinea, Ctrl+Maiusc+clic aggiunge o rimuove la faccia selezionata.
+build-ui-floaters-ctrl-right-click = Ctrl+clic destro
+build-ui-floaters-right-click-menu = Aprire il menu
+build-ui-floaters-right-click-edit = Modificare l'oggetto
+build-ui-floaters-double-click-linked = Fare doppio clic su un prim: attivare “Modifica parti collegate”
+build-layout-button-icon = Icona
+build-layout-button-label = Etichetta
+build-layout-button-both = Icona ed etichetta
+build-detach-shown = Nella sua finestra: clicca per nasconderla e trascina quella finestra per il titolo sulla finestra di compilazione per rimetterla.
+build-detach-hidden = Nella propria finestra, nascosta: clicca per mostrarla.
+build-material-save-as = Salva materiale come
+build-material-save-name = Nome del nuovo materiale nel tuo inventario:
+build-material-new-material = Il nuovo materiale
+build-material-save-not-allowed = Il salvataggio richiede un materiale PBR su ogni faccia selezionata, autorizzazioni di copia e modifica sull'oggetto e una copia del materiale nel tuo inventario con autorizzazioni per copiare e modificare.
+build-material-saved = Materiale “{ $name }” salvato nel tuo inventario.
+build-material-save-failed = Impossibile salvare il materiale nel tuo inventario.
+livemesh-import-connect = Collegare Blender con plugin 0.11.0 Maya con plug-in 0.2.0 o successivamente, per preparare i LOD di importazione.
+livemesh-import-preparing = Preparazione dell’oggetto e dei suoi LOD in Blender o Maya…
+livemesh-import-ready = LOD ricevuti. Pronto nell'importatore.
+livemesh-import-failed = Impossibile preparare l'importazione: { $error }
+livemesh-import-timeout = Blender o Maya non hanno terminato la preparazione dell'importazione, controllare la connessione (in Blender, utilizzare la modalità oggetto) e riprovare.
+livemesh-shape-apply-tooltip = Selezionare Modifica permessi, quindi adattare lo scheletro selezionato in Blender o Maya e le sue mesh collegate (tramite MayaStar per un rig MayaStar) Selezionare uno scheletro locale compatibile con Second Life.
+livemesh-shape-update-apply = Aggiorna il plugin Blender a 0.10.0 o successivo, o il plugin Maya per 0.4.0 o successivamente, quindi ricollegarlo.
+livemesh-shape-applied = Forma applicata allo scheletro selezionato.
+livemesh-shape-tooltip = Controllare le autorizzazioni di modifica della forma usurata e creare un nuovo corpo di riferimento rigged in Blender o Maya.
+livemesh-shape-connect = Collegare prima il plugin TT+ in Blender o Maya.
+livemesh-shape-update-plugin = Aggiorna il plugin Blender a 0.9.0 o successivo, o il plugin Maya per 0.3.0 o successivamente, quindi ricollegarlo.
+livemesh-shape-timeout = Blender o Maya non hanno confermato l'importazione, riprovare (in Blender, passare alla modalità oggetto).
+livemesh-shape-success = Forma importata come nuovo corpo di riferimento rigged.
+blender-live-maya-instructions = Salvare il file ZIP ed estrarlo, quindi trascinare install.mel in una visualizzazione Maya. Aprire LiveMesh dallo scaffale TT+, aggiungere le mesh e fare clic su Connect.
+blender-live-save-maya = Salvare Maya plugin…
+blender-live-maya-saved = Estrarre il file ZIP e trascinare install.mel in una finestra di Maya.
+livemesh-plugin-connected = Plugin connesso
+livemesh-token-refused = Un programma ha tentato di connettersi senza la chiave di questa anteprima, solo il plugin TT+ in Blender o Maya può connettersi.
+livemesh-waiting-plugin = Aspettando Blender o Maya…
+blender-live-tab-avatar = Persona
+blender-live-more = Più
+blender-live-linked-prims = Mostrare o nascondere le prime collegate
+blender-live-tag-rigged = Truffato
+blender-live-where = Dove
+blender-live-size-note = La dimensione moltiplica ciò che il plugin invia, quindi le modifiche successive in Blender o Maya lo mantengono.
+livemesh-shape-section = La tua forma in Blender o Maya
+blender-live-plugins-help = TT+ installa il plugin corrispondente in ogni Blender, mantiene un backup di quello precedente e non installa mai una versione precedente.
+blender-live-ago-seconds = { $count } s
+blender-live-ago-minutes = { $count } min
+blender-live-ago-hours = { $count } h
+blender-live-show-all = Mostra tutto
+blender-live-hide-all = Nascondi tutto
+blender-live-bend-section = Controllare i pesi
+blender-live-elbows = Gomiti
+blender-live-knees = Ginocchio
+blender-live-bend-hold = Tieni questa posa invece delle mie animazioni
+blender-live-bend-note = Solo voi vedete la curvatura sul vostro avatar, le vostre animazioni, la vista degli altri residenti e l'importazione rimangono invariate.
+fit-lab-section = Laboratorio di fitness
+fit-lab-help = Manichini vestiti con quello che indossi, ognuno con un corpo diverso, stanno davanti a te per mostrarti come il capo si adatta a diverse forme, solo tu li vedi: nulla viene inviato o salvato.
+fit-lab-body-me = Io
+fit-lab-body-slim = Slim
+fit-lab-body-curvy = Curvy
+fit-lab-body-full = Figura completa
+fit-lab-body-athletic = Atletica leggera
+fit-lab-body-tall = Alto
+fit-lab-body-petite = Piccola
+fit-lab-motion = Movimento
+fit-lab-motion-stand = Alzarsi
+fit-lab-motion-walk = Cammina
+fit-lab-motion-sit = Siediti
+fit-lab-motion-range = Gamma di movimento
+fit-lab-pose = Posa
+fit-lab-pose-all = Tutti, a turno
+fit-lab-pose-arms-up = Braccia in su
+fit-lab-pose-reach = Raggiungi in avanti
+fit-lab-pose-hug = Le braccia incrociate
+fit-lab-pose-squat = Squat
+fit-lab-pose-kneel = In ginocchio
+fit-lab-pose-knee-up = Ginocchio sollevato
+fit-lab-pose-twist = Torsione
+fit-lab-pose-bend = Piegati in avanti
+fit-lab-motion-like-me = Come me
+fit-lab-show = Mostra i manichini
+fit-lab-place = Portateli qui
+fit-lab-remove = Rimuovere i manichini
+fit-lab-choose = Scegli almeno un corpo.
+fit-lab-clip = Mostra dove passa il corpo
+fit-lab-clip-note = Rosso: il corpo esce dal capo. Ambra: corpo e capo si incontrano. Sul tuo avatar e sui manichini, come visto dalla telecamera. Tutto il resto che indossi è considerato corpo: togli una giacca o i capelli indossati sopra il capo.
+blender-live-levels-note = Preparato in Blender o Maya dalle impostazioni LiveMesh di ciascun oggetto.
+blender-live-quick-look-drag = Trascinare per ruotare, doppio clic per affrontare di nuovo.
+blender-live-quick-look-bend = Piegato come nella scheda Avatar: gomiti { $elbows }°, ginocchia { $knees }°.
+blender-live-undo = Annulla
+blender-live-warning-textures = Texture saltate, colore semplice mostrato
+blender-live-warning-not-sent = Non nell'anteprima
+blender-live-undo-derez = Derezzed { $name } · ancora nella lista dei plugin
+blender-live-undo-detach = Detached { $name } · ancora nella lista dei plugin
+blender-live-undo-drop = Ha lasciato cadere { $name } a terra
+blender-live-undo-attach = Spostato da { $name } a { $point }
+livemesh-tab-setup = Configurazione
+livemesh-connected-blender = Blender { $version } connesso
+livemesh-connected-maya = Maya { $version } connesso
+livemesh-summary-changed = Revisione { $revision } · modificato { $ago } fa
+livemesh-summary-nothing = Niente inviato ancora
+livemesh-summary-waiting = Connessione dal pannello TT+ in Blender o Maya
+livemesh-summary-off = Abilitalo per vedere le tue maglie su di te, dal vivo
+livemesh-figure-objects = Oggetti
+livemesh-figure-prims = Prims
+livemesh-figure-triangles = Triangoli
+livemesh-figure-joints = Giunture:
+livemesh-figure-materials = Materiali
+livemesh-figure-changed = Ultimo cambiamento
+livemesh-footer = Solo tu vedi questa anteprima
+livemesh-addon-outdated = Il plugin di Blender non è aggiornato e non riesce a connettersi, aggiornalo nella scheda Configurazione, quindi riavvia Blender.
+livemesh-view = Vista
+livemesh-search-objects = Ricerca di oggetti
+livemesh-sort-by = Ordina per:
+livemesh-sort-name = Nome
+livemesh-sort-changed = Ultima modifica
+livemesh-sort-triangles = Triangoli
+livemesh-show = Mostra
+livemesh-show-all = Tutte
+livemesh-show-rigged = Truffato
+livemesh-show-static = Statico
+livemesh-no-match = Nessun oggetto corrisponde alla ricerca.
+livemesh-no-match-filter = Nessun oggetto di questo tipo: La vista mostra solo gli oggetti rigged o statici.
+livemesh-empty-off = L'anteprima è disattivata
+livemesh-empty-off-text = Abilitalo sopra, quindi connettiti da Blender o Maya. Le tue mesh appaiono su di te, dal vivo.
+livemesh-empty-waiting = Niente dal plugin ancora
+livemesh-empty-waiting-text = In Blender, selezionare le mesh, quindi aprire Sidebar › TT+ › Connect to TT+. In Maya, aprire LiveMesh dallo scaffale TT+.
+livemesh-open-setup = Aprire il Setup
+livemesh-hide-object = Nascondere dall'anteprima
+livemesh-show-object = Mostra nell'anteprima
+livemesh-row-open-tip = Aprilo: Sguardo rapido, luogo e figure
+livemesh-thousands = { $count }k
+livemesh-row-prims = { $prims ->
+        [one] { $prims } prim
+       *[other] { $prims } primi
+    } · { $triangles }
+livemesh-follows-avatar = Segue il tuo avatar
+livemesh-follows-avatar-text = Piega i gomiti e le ginocchia per controllare i pesi, poi piega i piedi per controllare il peso.
+livemesh-check-weights = Controllare i pesi
+livemesh-import-note = Si apre nell'importatore con i suoi livelli di dettaglio, pronto a prezzo.
+livemesh-import-tip = Blender o Maya prepara i suoi livelli di dettaglio, quindi l'importatore si apre con esso
+livemesh-import-busy = L'importatore è impegnato con un altro modello.
+livemesh-placing = Posizionamento dell’oggetto…
+livemesh-bend-only-you = Solo tu vedi la curva
+livemesh-bend-shown = Gomiti { $elbows }°, ginocchia { $knees }° sul tuo avatar e in Quick look
+livemesh-shape-create-title = Aggiungi uno scheletro con la mia forma
+livemesh-shape-create-text = Un nuovo corpo di riferimento attrezzato su cui modellare
+livemesh-shape-apply-title = Applica la mia forma allo scheletro selezionato
+livemesh-shape-apply-text = Adatta lo scheletro selezionato in Blender o Maya e le sue mesh
+livemesh-get-started = Inizia subito!
+livemesh-get-started-note = Circa un minuto
+livemesh-step-install = Installare il plugin
+livemesh-step-install-text = TT+ trova Blender e lo installa per te
+livemesh-step-connect = Connettiti da Blender
+livemesh-step-connect-text = Seleziona le tue mesh, quindi Sidebar › TT+ › Connetti a TT+
+livemesh-step-see = Lo vedo su di te, vivo
+livemesh-step-see-text = Ogni modifica in Blender viene mostrata qui in un attimo. Solo tu la vedi.
+livemesh-blender = Frullatore
+livemesh-maya = Maya
+livemesh-blender-included = LiveMesh { $version } incluso
+livemesh-maya-included = LiveMesh per Maya { $version }
+livemesh-not-searched = Nessun Blender cercato ancora.
+livemesh-up-to-date = Aggiornato
+livemesh-install-in-blender = Installare in Blender
+livemesh-maya-plugin = TT+ LiveMesh per Maya
+livemesh-save-plugin = Salva plugin
+livemesh-save-blender-plugin = Salvare Blender plugin
+livemesh-port-local = su 127.0.0.1, solo questo computer
+livemesh-port-note = La porta può essere modificata solo quando l'anteprima è disattivata.
+fit-lab-note = Manichini solo tu vedi
+fit-lab-bodies = Corpi, vestiti con quello che indossi
+fit-lab-motion-range-short = Portata
+fit-lab-clip-out = Il corpo esce
+fit-lab-clip-meet = Corpo e indumento si incontrano
+fit-lab-place-short = Portate qui
+fit-lab-standing = { $count ->
+        [one] Un manichino si trova di fronte a te
+       *[other] { $count } manichini stanno davanti a te
+    }
+parcel-environment-apply-save = Applicare a me stesso solo, per questo pacco
+parcel-environment-save = Salva questo ambiente per questo pacco: torna ogni volta che sei qui
+parcel-environment-forget = Dimentica l'ambiente salvato per questo pacco
+parcel-environment-not-saved = Questo pacco non era ancora conosciuto, quindi il suo ambiente non è stato salvato.Riprova tra un attimo.
+parcel-environment-left = Hai lasciato il pacco prima che il suo ambiente potesse essere salvato, quindi non è stato salvato.
+parcel-environment-title = Ambienti salvati per pacchi
+parcel-environment-help = Il tuo ambiente per un pacco: sostituisce il tuo ambiente locale mentre sei lì, e quello che avevi prima torna quando te ne vai, solo tu lo vedi. Salvane uno dalla finestra Ambiente o dal menu di un elemento ambientale nel tuo inventario.
+parcel-environment-empty = Nessun ambiente salvato
+parcel-environment-remove-all = Rimuovi tutto
+parcel-environment-remove-all-title = Rimuovere ogni ambiente salvato per un pacco?
+parcel-environment-remove-all-text = Gli ambienti che hai salvato per le parcelle su questa griglia vengono rimossi. Quelli delle altre griglie non vengono toccati. Questa operazione non può essere annullata.
+inventory-folder-back = Indietro
+inventory-folder-forward = Avanti
+inventory-folder-up = Salire di un livello
+wearable-texture-not-material = Un file di materiale non si adatta a uno slot di texture. Scegli una texture.
+about-tab-credits = Entrate
+about-credits-team = Team di Aurora Viewer
+about-credits-team-intro = Aurora Viewer è fatto dal suo team e contributori:
+about-credits-founders = Fondatori
+about-credits-project-management = Gestione del progetto
+about-credits-development = Sviluppo
+about-credits-infrastructure-management = Gestione delle infrastrutture
+about-credits-quality-assurance = Garanzia della qualità
+about-credits-community-management = Gestione della comunità
+about-credits-community-mediation = Mediazione comunitaria
+about-credits-every-contributor = Ogni contributore
+about-credits-authors = Autori del codice Aurora segue
+about-credits-authors-intro = Aurora Viewer porta il codice del viewer di Second Life, Firestorm e Alchemy.Coloro che hanno scritto o modificato il codice che segue, come le sue licenze accreditano loro:
+about-credits-who-wrote-what = Chi ha scritto cosa
+about-credits-secondlife = Collaboratori di Second Life viewer
+about-credits-secondlife-intro = Second Life è portato a voi dai Linden, con contributi open source da:
+about-window-scale = Scaling della finestra
+about-bar-scale = Scaling della barra
+ui-appearance-folders-cannot-move = Una cartella di outfit si sposta solo quando contiene solo outfit e cartelle: al massimo 255 di essi, e al massimo quattro livelli di cartelle.
+object-export-shapes-missing = { $count ->
+    [one] { $count } prim non può essere esportato.
+   *[other] { $count } prims non poteva essere esportato.
+    }
+area-search-metres = { $n } m
+area-search-band-reach = A portata di mano
+area-search-band-close = Nelle vicinanze
+area-search-band-around = Intorno a te
+area-search-band-further = Ulteriori informazioni
+area-search-band-far = Lontano
+area-search-band = Superficie
+area-search-within = All'interno di { $distance }
+area-search-within-across = All'interno di { $distance } attraverso
+area-search-between = Da { $from } a { $to }
+area-search-any-distance = Mostra ogni distanza
+area-search-from = Distanza dal centro
+area-search-to = Distanza da
+area-search-bar-tip = { $count ->
+    [one] Un oggetto, da { $from } a { $to }
+   *[other] Oggetti { $count }, da { $from } a { $to }
+}
+area-search-of-objects = Visualizzazione di { $total } oggetti
+area-search-li = { $value } LI
+area-search-li-count = { $value } impatto sulla terra
+area-search-owner-count = { $count ->
+    [one] Un solo proprietario
+   *[other] { $count } proprietari
+}
+area-search-object-count = { $count ->
+    [one] Un solo oggetto
+   *[other] { $count } oggetti
+}
+area-search-objects-word = oggetti
+area-search-in-reach = qui
+area-search-tab-objects = Oggetti
+area-search-tab-owners = Proprietari
+area-search-hint-wide = Oggetti, proprietari, creatori o UUID
+area-search-kind-heading = Tipo di oggetto
+area-search-kind-tip = Clicca: solo questi. Di nuovo: nascosto.
+area-search-kind-any = qualsiasi
+area-search-kind-only = Solo questi due
+area-search-kind-hidden = Nascosto
+area-search-kind-attached = Attaccati
+area-search-kind-probes = Sonde
+area-search-click-all = Tutte
+area-search-click-any-short = Qualsiasi
+area-search-permissions = Permessi
+area-search-price-heading = Prezzo di vendita, per gli oggetti in vendita
+area-search-price-to = a
+area-search-price-tip = Scegli prima “In vendita”.
+area-search-linked = Prim collegati
+area-search-one-field = Cerca in un campo
+area-search-regex-switch = Le espressioni regolari
+area-search-regex-invalid = Espressione regolare non valida
+area-search-reset-filters-tip = Reimposta tutti i filtri; il testo di ricerca rimane.
+area-search-save-defaults-tip = Apri con questi filtri da ora in poi.
+area-search-reset-search = Resettare i testi di ricerca
+area-search-reset-filters = Resettare le opzioni di filtro
+area-search-reset-ranges = Ripristina distanza e prezzo
+area-search-reset-all = Ripristina tutto
+area-search-more = Più
+area-search-several = Selezionare più di una
+area-search-several-tip = Aggiungere oggetti alla selezione facendo clic su di essi. È anche possibile utilizzare Ctrl+clic o Maiusc+clic. Premere Ctrl+A per selezionare tutti.
+area-search-actions = Azioni
+area-search-nothing = Nessun oggetto ancora ricevuto.
+area-search-nothing-for-sale = Non ci sono oggetti in vendita qui.
+area-search-not-for-sale = Non in vendita
+area-search-from-price = Da { $price } €
+area-search-nearest = Il più vicino prima
+area-search-heaviest = Il più pesante prima
+area-search-order-tip = Cambiare l'ordine: più vicino o più pesante prima.
+area-search-rank = #{ $rank } di { $all }
+area-search-rank-here = #{ $rank } qui
+area-search-card-more = Mostra ogni figura
+area-search-card-less = Mostra meno
+area-search-open-group = Aprire il gruppo
+area-search-spoken = { $name }, { $distance }, impatto al suolo { $li }, di proprietà di { $owner }
+area-search-owner-spoken = Oggetti { $name }, { $count }, impatto al suolo { $li }
+area-search-stage-line = { $distance } lontano · { $li } impatto terrestre · { $owner }
+area-search-tile-3d = Vista in 3D
+area-search-on = { $count } on
+area-search-on-word = su
+area-search-more-on = { $count ->
+    [one] Aggiungi un altro filtro
+   *[other] { $count } più filtri su
+}
+vr-restart-crashed-title = Riavvio in VR?
+vr-restart-crashed-body = TT+ è iniziato senza VR questa volta, perché si è chiuso inaspettatamente l'ultima volta mentre il software VR stava aprendo la scheda grafica. Riavvia per provare di nuovo VR: "Set up VR at startup" viene riattivato e TT+ entra in VR da solo una volta che sei tornato nel mondo.
+ui-weather-northern-lights-colours-choice-tip = Verde in tutto, verde sotto viola, sotto rosso come in una forte tempesta, o il teal di TT+ sotto viola
+ui-weather-northern-lights-aurora = TT+
+ui-sea = Mare
+ui-sea-tab-weather = Meteo
+ui-sea-source = Onde dal cielo
+ui-sea-source-tip = Quale vento solleva le onde dell'acqua elevata: il tempo mentre soffia e la regione diversamente, sempre la regione, sempre il tempo, o uno stato del mare impostato qui
+ui-sea-source-auto = Automatica
+ui-sea-source-region = Regione del vento
+ui-sea-source-weather = Vento del tempo
+ui-sea-source-mine = Impostare qui
+ui-sea-state = Stato del mare
+ui-sea-state-tip = Quanto è agitato il mare, da cristallino a tempestoso, come il vento che lo solleverebbe (con "Set here")
+ui-sea-state-value = { $speed } Velocità m/s · Beaufort { $force }
+ui-sea-from-tip = Da dove viene il vento che solleva il mare, come su una bussola (con "Set here")
+ui-sea-preset = Predefinito
+ui-sea-preset-tip = Un mare già pronto, o uno salvato: imposta lo stato del mare e tutte le impostazioni avanzate
+ui-sea-preset-calm = Lago di calma
+ui-sea-preset-breeze = Brezza
+ui-sea-preset-swell = Swell aperto
+ui-sea-preset-storm = Tempesta
+ui-sea-preset-stylized = Stilizzato
+ui-sea-preset-custom = Personalizzato
+ui-sea-forget-tip = Eliminare questo preset salvato
+ui-sea-style = Stile
+ui-sea-style-tip = Come vengono disegnate le onde del vento: un mare ancora in crescita, un oceano aperto completamente sviluppato, o alcune onde pulite incrociate
+ui-sea-style-natural = Naturale
+ui-sea-style-ocean = Oceano
+ui-sea-style-stylized = Stilizzato
+ui-sea-swell = Fantastico
+ui-sea-swell-tip = L'altezza del lungo swell che rotola e si rompe sulla riva
+ui-sea-chop = Tagliare
+ui-sea-chop-tip = L'altezza delle onde corte che il vento solleva
+ui-sea-fetch = Prendi
+ui-sea-fetch-tip = Quanto lontano soffia il vento in acque aperte: un fetch corto mantiene le onde piccole e corte, uno lungo le fa crescere
+ui-sea-sharpness = Cresta
+ui-sea-sharpness-tip = Quanto sono affilate le creste, da arrotondate a ripide e piegate
+ui-sea-foam = Schiuma
+ui-sea-foam-tip = Quanta schiuma fanno i whitecaps
+ui-sea-spray = Spray
+ui-sea-spray-tip = Quanta acqua gettano le onde in aria: più, e da mari più calmi, più alta (100%: come fa un mare reale)
+ui-sea-save = Salva con nome
+ui-sea-save-tip = Salva il mare così com'è ora come preset (un preset con lo stesso nome viene sostituito)
+ui-sea-save-hint = Nome del profilo
+ui-sea-limit = Limite di altezza
+ui-sea-limit-tip = La massima altezza che le onde del mare possono raggiungere dal fondo alla cresta, qualunque cosa dicano il vento o gli slider.
+ui-sea-limit-none = Nessun limite
+ui-sea-extreme = Le onde estreme
+ui-sea-extreme-tip = Permette agli slider di andare ben oltre qualsiasi mare reale: gonfiare e tagliare fino a sei volte, venti di uragano, onde alte decine di metri.
+ui-sea-now = Il mare ora
+ui-sea-now-tip = L'acqua del mare esaltata disegna ora, vista di lato: la sua ondeggiatura e il taglio del vento, a scala.La linea tratteggiata ambra è il limite di altezza
+ui-sea-now-summary = Beaufort { $force } · { $speed } Velocità del vento m/s { $swell } m, { $length } m di lunghezza · tagliare { $chop } m
+ui-sea-shape = Forma
+ui-sea-foam-spray = Schiuma e spray
+ui-sea-limits = Limiti
+ui-sea-water-on = L'acqua di TT+ disegna il mare in questa pagina, lo stesso switch si trova in Preferenze › Grafica.
+ui-sea-water-off = Disattivato: l'acqua di Second Life, attivalo per il set del mare in questa pagina e per gli avatar bagnati.
+ui-sea-wet-darken = Scurimento
+ui-sea-wet-darken-tip = 100% come disegnato; a sinistra più chiaro, a destra più scuro; a sinistra è più chiaro e a destra è più scuro
+ui-sea-wet-shine = Shine
+ui-sea-wet-shine-tip = Quanto splende la pelle bagnata e le superfici sigillate: la lucentezza e le luci del film d'acqua.100% è a metà strada per il look bagnato di Radiance Viewer; 200% per Radiance Viewers, tessuto incluso
+ui-sea-wet-drying = Essiccazione
+ui-sea-wet-drying-tip = Quanto tempo gli avatar rimangono bagnati fuori dall'acqua: Rapido si asciuga due volte più velocemente di Normale, Lento impiega due volte di più
+ui-sea-wet-drying-quick = Veloce
+ui-sea-wet-drying-normal = Normale
+ui-sea-wet-drying-slow = Lento
+ui-sea-wet-beads = Perline
+ui-sea-wet-beads-tip = Gocce d'acqua che si diffondono e scorrono sulla pelle, sul cuoio e su altre superfici sigillate
+ui-sea-wet-drips = Gocce
+ui-sea-wet-drips-tip = Acqua che gocciola sugli avatar bagnati e sulle mani bagnate. Necessità di spruzzi e spruzzi (Preferenze › Grafica)
+ui-sea-wet-line = Linea dell'acqua
+ui-sea-wet-line-tip = Una sottile linea luminosa dove l'acqua incontra avatar e oggetti in piedi in essa, muovendosi con le onde
+ui-sea-wet-others = Altri si bagnano
+ui-sea-wet-others-tip = Off: solo il tuo avatar si bagna
+ui-weather-fog = Nebbia
+ui-weather-fog-on-tip = Nebbia che si accumula nei luoghi bassi, va alla deriva con il vento e brilla intorno alle luci.Disegnato solo per la tua vista.
+ui-weather-fog-look = Aspetto
+ui-weather-fog-look-tip = La nebbia in altezza costa quasi nulla; il volume mostra i raggi del sole e le ombre nella nebbia; con le luci, ogni lampada e neon brilla attraverso di esso.
+ui-weather-fog-look-height = Altezza
+ui-weather-fog-look-volume = Volume
+ui-weather-fog-look-lights = Volume + luci
+ui-weather-fog-density = Spessore
+ui-weather-fog-density-tip = Quanto è fitta la nebbia: una leggera foschia a sinistra, una nebbia che non si vede a destra.
+ui-weather-fog-mist = Nebbia
+ui-weather-fog-light = Nebbia leggera
+ui-weather-fog-thick = Densa nebbia
+ui-weather-fog-dense = Zuppa di piselli
+ui-weather-fog-height = Altezza
+ui-weather-fog-height-tip = Quanto in alto la nebbia raggiunge il suolo prima che si diluisca.
+ui-weather-fog-low = Si trova in basso
+ui-weather-fog-high = Si alza in alto
+ui-weather-fog-drift = Drift
+ui-weather-fog-drift-tip = Quanto della velocità del vento trasporta la nebbia: il vento del tempo, o della regione quando è spento.
+ui-weather-fog-still = Ancora
+ui-weather-fog-windblown = Con il vento
+ui-weather-fog-glow = Glow intorno alle luci
+ui-weather-fog-glow-tip = Come la nebbia diffonde la luce: uniformemente a sinistra, in un bagliore stretto intorno al sole e ogni luce a destra.
+ui-weather-fog-glow-soft = Pari
+ui-weather-fog-glow-tight = Stretto
+ui-weather-fog-from-sky = Più spesso sotto un cielo nebbioso
+ui-weather-fog-from-sky-tip = La foschia del cielo della regione scala la nebbia: un cielo nebbioso dà una nebbia più densa, un cielo limpido una più leggera.
+ui-weather-fog-follow-sky = Colore della luce del cielo
+ui-weather-fog-follow-sky-tip = La nebbia prende il colore della luce del cielo, come fa la foschia; fuori, prende il proprio colore.
+ui-weather-fog-colour-tip = Il colore della nebbia.
+ui-weather-tint = Colore
+ui-weather-rain-colour = Colore della pioggia
+ui-weather-snow-colour = Colore della neve
+ui-weather-fall-colour-tip = Il colore di ciò che cade, e di ciò che lascia sul terreno e sugli avatar.Bianco è la semplice pioggia o neve
+ui-weather-presets = Preset
+ui-weather-presets-tip = Imposta il colore di ciò che cade, come cade, le pozzanghere, la nebbia, la forza del vento e i detriti insieme; Plain li rimette tutti come erano in origine
+ui-weather-preset-saved-tip = Il tuo preset salvato: imposta tutto il tempo, con la direzione del vento e le immagini; quanto lontano e quanto bene è disegnato rimane invariato
+ui-weather-preset-forget-tip = Eliminare questo preset salvato
+ui-weather-preset-save = Salva con nome
+ui-weather-preset-save-tip = Salva il meteo come è ora come un preset (un preset con lo stesso nome viene sostituito)
+ui-weather-preset-save-hint = Nome del profilo
+ui-weather-fall-opacity = Opacità
+ui-weather-fall-opacity-tip = Quanto di ciò che cade è visibile: 100% come prima, inferiore più debole, fino al doppio
+ui-weather-thickness = Spessore
+ui-weather-thickness-tip = Quanto è spessa la pioggia: l'acqua limpida si vede attraverso e rispecchia il cielo; un liquido denso (sangue, vernice) non si vede, e le sue pozzanghere mostrano il proprio colore, più scuro e opaco
+ui-weather-thickness-clear = Acqua limpida e pulita
+ui-weather-thickness-thick = Spessore
+ui-weather-fall-speed = Velocità di caduta
+ui-weather-fall-speed-tip = Quanto velocemente cadono i fiocchi: la cenere scende più lentamente della neve
+ui-weather-flutter = Flutter
+ui-weather-flutter-tip = Quanto lontano oscillano i fiocchi da un lato all'altro mentre cadono
+ui-weather-fall-melts = Fusione
+ui-weather-fall-melts-tip = Quello che giace a terra si scioglie una volta che smette di cadere; fuori, rimane (cenere); la pioggia ancora lo lava via
+ui-weather-fog-follows-fall = La nebbia prende questo colore
+ui-weather-fog-follows-fall-tip = Mentre cade, la nebbia prende il colore della pioggia o della neve (non quando è bianca)
+ui-weather-debris = Detriti
+ui-weather-debris-on-tip = Il vento soffia foglie, sabbia, carta o brace: il vento della carta Vento (la sabbia e la carta si muovono solo nel vento).
+ui-weather-debris-leaves = Foglie
+ui-weather-debris-sand = Sabbia
+ui-weather-debris-paper = Carta
+ui-weather-debris-embers = Bracci
+ui-weather-debris-motes = Polvere
+ui-weather-debris-pictures = Immagini
+ui-weather-debris-pictures-tip = Le tue immagini (fino a 8), ogni pezzo prende uno a caso, tagliato dalla sua trasparenza; per le foglie, il gambo in fondo all'immagine. Nessuno: le foglie e la carta disegnata dallo spettatore. I file rimangono su questo computer
+ui-weather-debris-pictures-add = Aggiungi…
+ui-weather-debris-pictures-type = Immagini
+ui-weather-debris-pictures-remove = Prendi questa foto fuori
+ui-weather-debris-density = Importo
+ui-weather-debris-density-tip = Quanto porta il vento; più nel vento forte e nelle sue raffiche
+ui-weather-debris-few = Un paio di
+ui-weather-debris-many = Molti
+ui-weather-debris-stream = Foglie sul vento
+ui-weather-debris-stream-tip = Dove non c'è nessun albero nelle vicinanze, alcune foglie vengono ancora al vento dal vento sopra.Off, foglie cadono solo da alberi vicini
+ui-weather-tumbleweeds = Tumbleweeds
+ui-weather-tumbleweeds-tip = Tumbleweeds rotola attraverso il terreno aperto con il vento, fermandosi contro le pareti
+weather-preset-clear = Piana
+weather-preset-blood-rain = Pioggia di sangue
+weather-preset-ash = Ceneri
+weather-preset-acid-rain = Pioggia acida
+weather-preset-dust-storm = Tempesta di polvere
+weather-preset-autumn = Autunno
+ui-options-legacy-lists = Importazione di elenchi dal Legacy Viewer
+ui-options-legacy-lists-help = Aggiunge la cronologia dei teletrasporti, la lista nera delle risorse, l'elenco dei filtri multimediali e i set di contatti di questo account.
+ui-options-legacy-lists-button = Importa dal Legacy Viewer…
+ui-options-legacy-lists-no-account = Accedi per importare le liste di questo account.
+ui-options-legacy-lists-title = Importazione dal viewer legacy
+ui-options-legacy-lists-policy = Questa finestra aggiunge le liste selezionate a questo account. La cronologia dei teletrasporti può anche essere importata automaticamente una volta, al primo accesso valido a Second Life. Le vecchie visite di teletrasporto che hai rimosso rimangono rimosse. La reimportazione delle altre liste può ripristinare le voci rimosse. Gli oggetti nella lista nera delle risorse importate lasciano il mondo immediatamente.
+ui-options-legacy-lists-searching = Ricerca delle cartelle del Legacy Viewer…
+ui-options-legacy-lists-none = Nessuna cartella Legacy Viewer con liste è stata trovata per questo account.
+ui-options-legacy-lists-teleports = Storia del teletrasporto ({ $count })
+ui-options-legacy-lists-derender = Lista nera degli asset ({ $count })
+ui-options-legacy-lists-media = Elenco filtri media ({ $count })
+ui-options-legacy-lists-contact-set-entries = Inserzioni di set di contatti ({ $count })
+ui-options-legacy-lists-confirm = Importa
+ui-options-legacy-lists-added = Aggiunto o aggiornato. Storia del teletrasporto: { $teleports }, asset blacklist: { $derender }, media filtro: { $media }, contatto set voci: { $sets }.
+ui-options-legacy-lists-nothing = Niente di nuovo: questo account ha già queste liste.
+ui-options-legacy-lists-failed = Impossibile leggere: { $files }.
+ui-options-legacy-lists-unsaved = Impossibile salvare, lasciato come era: { $files }.
+ui-options-legacy-lists-other-grid = Su questa griglia una cartella con lo stesso nome può appartenere ad un'altra griglia: controlla che sia quella giusta.
+toolbar-button-icons = Solo icona
+toolbar-button-text = Etichetta solo
+toolbar-button-icons-text = Icona ed etichetta
+toolbar-icon-default = Reimposta icona a default
+toolbar-icon-choose = Scegli un'icona
+toolbar-icon-change = Cambia icona
+toolbar-presets = Preset
+toolbar-interfaces = Interfacce
+toolbar-interfaces-shown = Mostrato nel blocco Interfacce
+toolbar-interfaces-hidden = Nascosto dal blocco Interfacce
+toolbar-preset-light = TT+
+toolbar-preset-old-school = TT+ OldSchool
+toolbar-preset-photographer = Fotografo di TT+
+toolbar-preset-legacy = Legacy
+toolbar-import-textures = Importa texture
+toolbar-import-sounds = Importare i suoni
+toolbar-import-animations = Importa animazioni
+toolbar-import-materials = Importazione di materiali
+toolbar-import-meshes = Importare le mesh
+toolbar-import-local = File locali
+toolbar-import-advanced = Importazione avanzata
+toolbar-import-settings = Importare le impostazioni
+toolbar-import-bar = Barra di importazione
+toolbar-icon-search = Filtrare le icone…
+toolbar-in-top = Nella barra degli strumenti superiore
+toolbar-bar-top = Barra degli strumenti superiore
+toolbar-drop-here = Rilasciare qui
+toolbar-separator = Separatore
+toolbar-interface-edit = Personalizza le barre…
+toolbar-edit-done = Fatto
+toolbar-edit-top = Sopra
+toolbar-edit-bottom = Fondo
+toolbar-edit-left = Sinistro
+toolbar-edit-right = Destro
+toolbar-edit-help = Fai clic su un elemento per selezionarlo, trascinalo per spostarlo o fai clic con il pulsante destro del mouse per visualizzare le opzioni di modifica.
+toolbar-edit-lock-paused = L'interfaccia è bloccata: rimane modificabile finché questa finestra è aperta e si blocca di nuovo quando la si chiude.
+toolbar-edit-move = Sposta in
+toolbar-edit-split-before = Split prima di
+toolbar-edit-split-after = Split dopo
+toolbar-edit-merge-before = Unisci con il blocco precedente
+toolbar-edit-merge-after = Unisci con il blocco successivo
+toolbar-edit-merge-groups = Unisci questi blocchi
+toolbar-drawer = Cassetto
+toolbar-drawer-default-mode = Visualizzazione predefinita dei pulsanti
+toolbar-drawer-closes = Chiudere dopo un clic su un pulsante
+toolbar-block-shortcut = Scorciatoia
+toolbar-drawer-hides-needs-shortcut = Richiede una scorciatoia
+toolbar-floating-close-button = Aggiungere un pulsante Chiudi
+toolbar-block-name = Nome del blocco
+toolbar-block-button-mode = Blocco pulsante di visualizzazione
+toolbar-button-inherited = Ereditato
+toolbar-drawer-hides-button = Nascondere il pulsante mentre galleggia
+toolbar-floating-new = Blocco di galleggiamento
+toolbar-floating-orientation = Orientamento
+toolbar-floating-horizontal = Orizzontale
+toolbar-floating-vertical = Verticale
+toolbar-floating-empty = Rilasciare i pulsanti qui
+toolbar-shortcut-title = Scorciatoia
+toolbar-shortcut-block-name = Blocco: { $name }
+toolbar-shortcut-none = Nessuna scorciatoia
+toolbar-shortcut-press-key = Premere un tasto
+toolbar-shortcut-esc = Premere Esc per annullare
+toolbar-shortcut-clear = Rimuovi
+toolbar-shortcut-overrides = Sostituzioni { $name }. Questo collegamento esegue l'azione della barra degli strumenti al posto dell'azione predefinita.
+toolbar-shortcut-overrides-gesture = Tasto del gesto { $names }: questa scorciatoia esegue la barra degli strumenti, e il tasto non riproduce più il gesto.
+toolbar-shortcut-used = Già la scorciatoia di { $names }.
+toolbar-shortcut-replace = Sostituisci
+toolbar-shortcut-add = Aggiungi
+toolbar-shortcut-save = Salva
+toolbar-shortcut-choose-key = Scegli una chiave
+toolbar-shortcut-help = Abilitare o disabilitare Ctrl, Alt e Maiusc, quindi fare clic sul tasto per modificarlo.Ctrl o Alt è necessario, tranne con F1 a F24.
+toolbar-shortcut-inactive = Questo pulsante è in nessuna barra: il suo collegamento funziona una volta che viene posizionato di nuovo.
+toolbar-shortcut-refused-keyboard = Solo i tasti della tastiera possono essere una scorciatoia.
+toolbar-shortcut-refused-modifier = Un tasto modificatore da solo non può essere una scorciatoia.
+toolbar-shortcut-refused-needs-modifier = Aggiungi Ctrl o Alt: un tasto da solo, o con solo Shift, digita nei campi di testo.
+toolbar-shortcut-refused-altgr = Ctrl+Alt con questo tasto è AltGr, che digita i caratteri su molte tastiere.
+toolbar-shortcut-refused-editing = I campi di testo utilizzano questa scorciatoia (seleziona tutto, copia, taglia, incolla, annulla, ripeti).
+toolbar-shortcut-refused-navigation = I campi di testo utilizzano questo tasto per spostare il cursore del testo o eliminare il testo.
+toolbar-shortcut-refused-typing = La chat e i dialoghi usano questo tasto.
+toolbar-shortcut-refused-system = Il sistema mantiene questa scorciatoia.
+toolbar-shortcut-refused-window = Questa scorciatoia chiude o cambia le finestre.
+toolbar-shortcut-refused-zoom = Questa scorciatoia ingrandisce l'interfaccia.
+toolbar-spacer = Spaziatura dei blocchi
+toolbar-add-spacer = Aggiungere la spaziatura dei blocchi
+toolbar-button-settings = Impostazioni del pulsante
+toolbar-button-edit = Pulsante Modifica…
+toolbar-button-edit-title = Pulsante Modifica
+toolbar-button-name = Nome del pulsante:
+toolbar-button-display = Esposizione del bottone
+toolbar-shortcut-fixed-block-help = La scorciatoia di un blocco fisso lo mostra e lo nasconde; mentre l’interfaccia è modificata, rimane mostrata.
+toolbar-block-settings = Impostazioni di blocco
+toolbar-parent-block-settings = Impostazioni del blocco genitore
+toolbar-block-edit = Modifica il blocco…
+toolbar-block-edit-title = Blocco di modifica
+toolbar-block-alignment = Allineamento
+toolbar-block-sizing = Dimensione del pulsante
+toolbar-block-fixed-options = Opzioni di modalità fissa
+toolbar-block-floating-options = Opzioni di modalità flottante
+toolbar-block-kind-fixed = Blocco fisso
+toolbar-block-kind-drawer = Cassetto
+toolbar-block-kind-floating = Blocco di galleggiamento
+toolbar-block-remove = Rimuovere il blocco
+toolbar-move-block = Trascinare per spostare l'intero blocco
+toolbar-remove-block = Rimuovere il blocco
+toolbar-drawer-empty = Nessun pulsante in questo cassetto ancora.
+toolbar-drawer-drop = Trascina i pulsanti qui per aggiungerli o riordinarli.
+toolbar-separator-settings = Impostazioni di spaziatura dei blocchi
+toolbar-separator-size = Dimensioni in pixel (minimo quando allungato)
+toolbar-separator-stretch = Riempire lo spazio disponibile
+toolbar-separator-help = Le dimensioni sono la larghezza minima, o l'altezza in una barra laterale, di uno spazio flessibile che divide lo spazio lasciato dai blocchi.
+toolbar-block-navigation = Navigazione e SLurl
+toolbar-block-account = Conto e saldo
+toolbar-block-system = Orologio, indicatori e audio
+toolbar-block-status = Stato di disponibilità
+toolbar-block-balance = Saldo
+toolbar-block-clock = Orologio
+toolbar-block-ping = Latenza della regione
+toolbar-block-fps = Fotogrammi al secondo
+toolbar-block-network = Traffico di rete
+toolbar-block-media = Contenuti multimediali del lotto
+toolbar-block-music = Musica del lotto
+toolbar-block-volume = Volume
+toolbar-block-notifications = Notifiche
+toolbar-block-conversations = Icone di conversazione
+toolbar-block-chat = Campo della chat locale
+toolbar-category-all = Tutte le categorie
+toolbar-section-main = Principale
+toolbar-section-advanced = Avanzate
+toolbar-search-all = La ricerca include comandi avanzati.
+toolbar-category-avatar = Avatar e movimento
+toolbar-category-communication = Comunicazione
+toolbar-category-world = Mondo e viaggi
+toolbar-category-creation = Creazione e contenuto
+toolbar-category-interface = Interfaccia e fotocamera
+toolbar-category-advanced = Strumenti avanzati
+toolbar-category-help = Aiuto
+toolbar-category-custom = Comandi personalizzati
+toolbar-bar-settings = Impostazioni della barra degli strumenti
+toolbar-menu-group = Numero di pagine: { $name }
+toolbar-location-bar = Barra degli indirizzi SLurl
+toolbar-add-from-menu = Aggiungi alla barra degli strumenti
+toolbar-remove-from-menu = Rimuovere dalla barra degli strumenti
+toolbar-command-build-focus = Messa a fuoco fotocamera
+toolbar-command-build-grab = Spostare gli oggetti
+toolbar-command-build-edit = Modificare gli oggetti
+toolbar-command-build-create = Creare i prims
+toolbar-command-build-land = Modificare il terreno:
+toolbar-command-build-tool-focus = Costruire - fotocamera
+toolbar-command-build-tool-grab = Costruire - muoversi
+toolbar-command-build-tool-edit = Costruire - modificare
+toolbar-command-build-tool-create = Costruire - creare
+toolbar-command-build-tool-land = Costruzione - terreno
+ui-options-smooth-lod = Cambiamenti di dettaglio fluidi
+ui-options-smooth-lod-hint = Quando un oggetto cambia il livello di dettaglio, i due livelli si fondono in un quarto di secondo invece di scambiarsi immediatamente e un oggetta al limite non passa più avanti e indietro.
+ui-options-object-fade = Sfumare gli oggetti in entrata e in uscita
+ui-options-object-fade-help = Gli oggetti che entrano nella distanza di disegno o che la superano, e gli oggetti che si caricano davanti a te appaiono e scompaiono in un istante invece che tutti in una volta. Gli avatar e ciò che indossano non vengono sbiaditi. Più fluido con TAA o FSR.
+ui-options-build-uploads = Caricamento
+ui-options-build-import-bar = Caricamento con la barra di importazione mobile
+ui-options-build-import-bar-hint = La finestra di importazione non ha quindi i pulsanti Aggiungi file e Cartella: i file provengono dalla barra di importazione galleggiante (mostrata con il suo collegamento o il suo pulsante della barra degli strumenti), o vengono rilasciati sulla finestra.
+ui-options-about-build-page = Come iniziano i nuovi oggetti, come gli strumenti di creazione selezionano e modificano e l'editor di script.
+ui-options-build-tab-editing = Selezione e modifica
+ui-options-build-create-tool = Creare uno strumento
+ui-options-build-keep-creating-hint = Lo strumento Crea rimane selezionato dopo ogni nuovo oggetto.
+ui-options-build-create-opens-build-hint = Aprendo la finestra Crea si apre anche la finestra Build. Stile TT+.
+ui-options-build-create-closes-hint = Chiudendo la finestra Build si chiude anche la finestra Create. Stile TT+.
+ui-options-build-selection = Selezione
+ui-options-build-limit-select = Limita selezionare la distanza
+ui-options-build-limit-select-hint = Gli oggetti più lontani dal tuo avatar rispetto a questa distanza non possono essere selezionati e una selezione da cui ti allontani viene eliminata.
+ui-options-build-limit-drag = Limitare la distanza di trascinamento
+ui-options-build-limit-drag-hint = Una mossa con lo strumento Modifica si interrompe a questa distanza dal punto in cui è iniziata.
+ui-options-build-max-distance = La distanza massima
+ui-options-build-handle-size = Dimensione della maniglia
+ui-options-build-decimal-precision-hint = Decimali della posizione, dimensione e rotazione nella scheda Oggetto.
+ui-options-build-ruler-opacity = Opacità
+ui-options-scripts-editor = Editor di script
+ui-options-scripts-colors-note = I colori dell’editor sono scelti nelle proprie impostazioni, accanto alla loro anteprima.
+ui-options-scripts-help-follows = L'aiuto LSL segue il cursore del testo
+ui-options-scripts-preprocessor = Preprocessore LSL
+ui-options-scripts-external-editor = Editor esterno
+ui-options-scripts-messages = Messaggi di script
+ui-options-lod-repair = Riparazione di scarsi livelli di dettaglio
+ui-options-lod-repair-hint = Una mesh le cui versioni distanti sono quasi vuote (si collassano o svaniscono a pochi metri di distanza), hanno una forma diversa da quella vicina, o sono pesanti quanto le versioni generate da TT+ invece, entro circa un pixel dall'originale.Queste versioni vengono calcolate dal processore in background, la prima volta che si vede una mesh, quindi mantenute nella cache: il processore lavora più duramente quando si arriva da qualche parte nuova.
+lod-repair-bar-show = { $count ->
+    [0] Nessun oggetto riparato in vista
+    [one] Mostra l'oggetto riparato
+   *[other] Mostra i { $count } oggetti riparati
+    }
+lod-repair-bar-show-hint = Rende gli oggetti disegnati con un livello di dettaglio riparato lampeggiante per un momento.
+lod-repair-bar-repaired = Riparato, fattore LOD { $factor }: { $fps } fps · triangoli { $triangles }
+lod-repair-bar-uploaded = Come caricato, fattore LOD { $factor }: { $fps } fps · triangoli { $triangles }
+ui-options-lod-lighten = Alleggerisci le maglie dense viste da lontano
+ui-options-lod-lighten-hint = Una mesh con molti triangoli che non riempie lo schermo, e che un avatar indossa da pochi metri di distanza, viene disegnata da una versione più leggera generata da TT+, entro circa un pixel dall'originale, da vicino viene disegnata come caricata. Queste versioni vengono calcolate dal processore in background, la prima volta che si vede una mesh, poi mantenute nella cache: il processore lavora più duramente quando si arriva in un posto nuovo.
+lod-repair-bar-show-light = { $count ->
+    [0] Nessun oggetto illuminato in vista
+    [one] Mostra l'oggetto illuminato
+   *[other] Mostra i { $count } oggetti illuminati
+    }
+lod-repair-bar-show-light-hint = Rende gli oggetti disegnati da una versione più leggera del loro alto livello di dettaglio lampeggiante per un momento.
+lod-repair-bar-both = Riparato e alleggerito, fattore LOD { $factor }: { $fps } fps · triangoli { $triangles }
+lod-repair-bar-lightened = Alleggerito, fattore LOD { $factor }: { $fps } fps · triangoli { $triangles }
+lod-repair-bar-gpu = GPU { $ms } ms
+lod-repair-bar-jobs = Last { $seconds } s: mesh jobs { $ms } ms of processor ({ $levels ->
+    [one] Livello { $levels }
+   *[other] { $levels } livelli
+    }) · frames over { $slow } ms: { $count }, slowest { $worst } ms
+ui-options-lod-worn-original = Tieni da vicino ciò che indossano gli avatar caricati
+ui-options-lod-worn-original-hint = Con "Alleggerisci le mesh dense viste da lontano", un avatar più vicino alla distanza sottostante viene disegnato con le sue mesh come caricato.Disattivato, la loro versione più leggera viene disegnata a qualsiasi distanza.
+ui-options-lod-worn-distance = Distanza da vicino per gli avatar
+ui-options-lod-worn-distance-hint = La distanza sotto la quale ciò che un avatar indossa viene disegnato come caricato (2,5 m per impostazione predefinita) Uno zoom conta come avvicinamento.
+lod-repair-bar-worn-original = Avatars come caricati più vicino di
+lod-repair-bar-worn-original-hint = Off, ciò che indossano gli avatar è disegnato dalla sua versione più leggera a qualsiasi distanza.
+bug-copy-version = Copia viewer versione
+toolbar-notecard-save = Salvare in una notecard…
+toolbar-notecard-load = Caricamento da una notecard…
+toolbar-notecard-name = TT+ interfaccia
+toolbar-notecard-help = Layout e aspetto di barre degli strumenti, pulsanti, cassetti e menu.
+toolbar-notecard-saved = Layout dell'interfaccia salvato nel tuo inventario.
+toolbar-notecard-invalid = Questa notecard non contiene un layout di interfaccia compatibile.
+toolbar-notecard-unavailable = Questa scheda non è più disponibile o non può essere copiata.
+toolbar-notecard-demo-valid = Interfaccia del fotografo
+toolbar-notecard-demo-invalid = Altri notecard
+toolbar-notecard-too-large = Questa configurazione dell'interfaccia è troppo grande per una notecard.
+toolbar-saved-interfaces = Layout di interfaccia
+toolbar-saved-interfaces-empty = Nessun layout di interfaccia ancora.
+toolbar-notecard-destination = Cartella: { $path }
+toolbar-notecard-folder-error = Impossibile caricare o creare la cartella interfaces. Riprova.
+toolbar-current-preset = Interfaccia selezionata: { $name }
+toolbar-preset-custom = Interfaccia personalizzata
+toolbar-preset-unsaved = Modifiche non salvate
+interface-notice-title = L'interfaccia è ora modulare
+interface-notice-intro = Le barre, i blocchi e i cassetti possono ora essere spostati e riorganizzati, e il viewer viene fornito con interfacce già pronte.
+interface-notice-offer = L’interfaccia { $interface } sostituisce le barre e dà alle finestre l’aspetto TT+.Le barre vengono mantenute: “{ $previous }”, in “{ $customize }”, le riporta.
+interface-notice-later = Le interfacce rimangono a portata di mano in “{ $customize }”, nel menu TT+.
+interface-notice-try = Prova l'interfaccia { $interface }
+interface-notice-keep = Tieni il mio
+toolbar-previous-interface = Interfaccia precedente
+toolbar-previous-interface-tip = Riporta le barre che avevi prima di provare l'interfaccia { $interface }.
+toolbar-preset-save-title = Salvare l'interfaccia
+toolbar-preset-save-name = Nome dell'interfaccia
+toolbar-preset-save-new = Nuova interfaccia personale
+toolbar-preset-save-replace = Sostituisci questa interfaccia personale
+toolbar-preset-save-unavailable = Questa interfaccia non può essere salvata qui. Scegliere un altro nome o un'interfaccia personale disponibile e modificabile.
+toolbar-saved-missing = Questo layout di interfaccia non è più nell'elenco.
+toolbar-saved-delete-confirm = Eliminare il layout dell'interfaccia "{ $name }"? Viene rimosso per tutti gli account di questo computer. Le notecard nel tuo inventario non vengono modificate.
+toolbar-import-notecard = Importare da notecard
+toolbar-import-notecard-short = Importa
+toolbar-import-notecard-tip = Aggiungi l'interfaccia detenuta da una scheda del tuo inventario ai layout dell'interfaccia.
+toolbar-import-notecard-confirm = Importa
+toolbar-imported = L’interfaccia “{ $name }” è stata aggiunta ai layout delle interfacce.
+toolbar-import-existing = L’interfaccia “{ $name }” è già presente nei layout delle interfacce.
+toolbar-export-notecard = Esportazione a notecard
+toolbar-export-notecard-short = Esporta
+toolbar-export-notecard-tip = Scrivere il layout dell'interfaccia selezionato su un notecard in { $folder }, per condividerlo o portarlo su un altro computer.
+toolbar-export-notecard-select = Selezionare un layout di interfaccia da esportare. Un preset o le modifiche non salvate vengono salvate per prime.
+toolbar-exported = L’interfaccia “{ $name }” è stata esportata in una notecard in { $folder }.
+toolbar-export-failed = L'interfaccia non poteva essere esportata in una notecard.
+toolbar-export-unavailable = “{ $name }” non può essere esportato: { $folder } contiene una notecard con questo nome che non può essere sostituita Rinominare l’interfaccia o la notecard.
+teleport-failed-title = Il teletrasporto è fallito.
+teleport-error-invalid-tport = I tentativi di teletrasporto sono limitati a 6 al minuto. Se hai problemi, attendi un minuto e riprova a teletrasportarti.Se il problema persiste, esci e accedi di nuovo.
+teleport-error-invalid-region-handoff = Non è stato possibile elaborare l'incrocio delle regioni. Potrebbe essere necessario effettuare nuovamente l'accesso prima di poter attraversare le regioni.Se questo messaggio continua a essere visualizzato, contatta l'assistenza.
+teleport-error-blocked-tport = Il teletrasporto è attualmente bloccato, riprova tra un attimo. Se non riesci ancora a teletrasportarti, esci e accedi di nuovo per risolvere il problema.
+teleport-error-nolandmark-tport = Impossibile individuare la destinazione del punto di riferimento.
+teleport-error-timeout-tport = Impossibile completare la connessione di teletrasporto. Riprova tra un attimo.
+teleport-error-no-help-island = Non puoi teletrasportarti di nuovo sull'Isola di Benvenuto.
+teleport-error-noaccess-tport = Non hai accesso a quella destinazione di teletrasporto.
+teleport-error-missing-attach-tport = I tuoi allegati non sono ancora arrivati, attendi qualche secondo o esci e accedi nuovamente prima di tentare il teletrasporto.
+teleport-error-too-many-uploads-tport = La coda delle risorse in questa regione è attualmente intasata, quindi la richiesta di teletrasporto non sarà in grado di avere successo in modo tempestivo.Prova di nuovo tra qualche minuto o vai in un'area meno trafficata.
+teleport-error-expired-tport = Non è stato possibile completare la richiesta di teletrasporto in tempo. Riprova tra qualche minuto.
+teleport-error-expired-region-handoff = Non è stato possibile completare l'attraversamento della regione in tempo. Riprova tra qualche minuto.
+teleport-error-preexisting-tport = Impossibile avviare il teletrasporto. Riprova tra qualche minuto.
+teleport-error-no-host = Impossibile trovare la destinazione del teletrasporto, potrebbe essere temporaneamente non disponibile o non esistere più. Riprova tra qualche minuto.
+teleport-error-no-inventory-host = Il sistema di inventario è attualmente non disponibile.
+teleport-error-must-get-age-region = Devi avere almeno 18 anni per entrare in questa regione.
+teleport-error-special-usage-blocked = “{ $region }” è una regione di Skill Gaming, e devi soddisfare determinati criteri per entrare. Per maggiori dettagli, consulta le FAQ di Skill Gaming: https://wiki.secondlife.com/wiki/Linden_Lab_Official:Second_Life_Skill_Gaming_FAQ
+teleport-error-special-usage-blocked-unnamed = Non è stato possibile accedere alla regione. È una regione di Skill Gaming e devi soddisfare determinati criteri per entrare. Per ulteriori dettagli, consulta le FAQ di Skill Gaming: https://wiki.secondlife.com/wiki/Linden_Lab_Official:Second_Life_Skill_Gaming_FAQ
+teleport-hint-hypergrid-home-refused = La tua rete domestica non ti ha permesso di tornare indietro. Questo di solito significa che l'impostazione dell'indirizzo Hypergrid non corrisponde all'indirizzo utilizzato da altre reti. Contatta gli operatori della rete domestica.
+teleport-hint-hypergrid-unreachable = Non è stato possibile raggiungere l'altra griglia, potrebbe essere offline o il collegamento potrebbe puntare a un vecchio indirizzo.
+teleport-hint-hypergrid-visitors-refused = Quella griglia lascia entrare solo i residenti di alcune griglie.
+teleport-hint-hypergrid-destination-gone = La regione di destinazione non esiste più o è stata spostata, i punti di riferimento e i collegamenti ad altre griglie possono essere obsoleti.
+phototools-tab-dof-glow = Profondità di campo e luminosità
+phototools-lights-shadows = Impostazioni di luci e ombre
+phototools-ambient-occlusion = Impostazioni Ambient occlusion
+phototools-dof = Impostazioni della profondità di campo
+phototools-tone-mapping = Impostazioni di mappatura dei toni HDR
+phototools-glow = Impostazioni di Glow
+phototools-photo-banner = La profondità di campo viene mantenuta per le foto successive; la luce, l'esposizione, le ombre, l'occlusione ambientale e le luci consumate durano fino alla chiusura della finestra della foto.
+phototools-photo-boost = La qualità delle foto viene aumentata: le righe grafiche mostrano i valori aumentati e una modifica che si effettua viene mantenuta come propria.
+phototools-photo-focus-help = Clicca: l'ultimo punto cliccato nel mondo. Cursore: il punto sotto il cursore. Manuale: una distanza impostata.
+phototools-photo-distance-help = La distanza alla quale l'obiettivo mette a fuoco in modalità manuale.
+phototools-director-lens = L’obiettivo del regista sovrascrive le impostazioni sottostanti mentre la finestra è aperta.
+phototools-view-angle-viewfinder = Il mirino possiede l'angolo di visione: il tuo ritorna quando si chiude.
+ui-options-dof-show-focus-point = Mostra punto di messa a fuoco
+ui-options-dof-show-focus-point-help = Una piccola croce sul punto su cui la lente mette a fuoco: giallo quando è libera, rosso quando è bloccata.
+ao-status-off = AO fuori
+ao-turn-on = Attiva l'AO
+ao-turn-off = Disabilita AO
+ao-no-set = Nessun set ancora
+ao-no-set-line = Crea uno per iniziare
+ao-set-count = { $count ->
+    [one] { $count } set
+   *[other] { $count } insiemi
+    }
+ao-animation-count = { $count ->
+    [one] { $count } animazione
+   *[other] { $count } animazioni
+    }
+ao-loads-at-login = Carichi al login
+ao-sets-tip = Cambia set o creane uno nuovo.
+ao-your-sets = I miei set
+ao-set-more = Altro per questo set
+ao-load-at-login = Caricamento al login
+ao-delete-set = Elimina...
+ao-delete-set-confirm = Cancella “{ $set }”? Le sue animazioni rimangono nel tuo inventario.
+ao-sits-line = I tuoi sedili, anche sui mobili
+ao-smart-line = I mobili con la propria posa lo mantengono
+ao-mouselook-line = Resta fermo mentre miri
+ao-migrate-link = Portare set da un altro viewer…
+ao-all-slots = Tutte le slot
+ao-essentials = L'essenziale
+ao-all-slots-hint = Ogni slot del tuo AO, { $count } in tutto.
+ao-essentials-hint = Solo le animazioni del core { $count } vengono notate da tutti.
+ao-category-general-line = In piedi, seduti e digitando
+ao-category-ground-line = Camminare, correre e girare
+ao-category-jumping-line = Salti e atterraggi
+ao-category-flight-line = Muovendosi nell'aria
+ao-category-water-line = Necessario solo se si abilita il nuoto
+ao-tab-movement-short = Movimento
+ao-movement-intro = La simulazione fisica della regione e la latenza della rete possono limitare le velocità.
+ao-experimental = Sperimentale
+ao-swimming-switch = Nuoto
+ao-page-hint = Trascina le animazioni dal tuo inventario su uno slot. Clicca su uno slot per modificarlo.
+ao-slot-default = Animazione predefinita
+ao-slot-empty-hint = Riproduzioni predefinite di Second Life · inserisci un'animazione qui
+ao-more-count = +{ $count } di più
+ao-playing-now = Giocando adesso
+ao-playing = In riproduzione
+ao-together = Insieme
+ao-main = Principale
+ao-new-layer = Nuovo livello: gioca in cima, con i propri turni
+ao-layer-line = { $layer } gioca in cima alla lista principale.
+ao-remove-layer = Rimuovi questo livello
+ao-turns-solo = Aggiungi una seconda animazione e si alterneranno.
+ao-turns-manual = Li commuti tu stesso
+ao-turns-every = Passa a quello successivo ogni
+ao-turns-each-time = Uno diverso ogni volta che inizia
+ao-seconds-suffix = { " s" }
+ao-order-in-order = In ordine
+ao-order-shuffle = Shuffle
+ao-order-manual = Manuale
+ao-order-in-order-line = Uno dopo l'altro, dall'alto
+ao-order-shuffle-line = Una casuale ogni volta
+ao-order-manual-line = Solo quando tu scegli
+ao-preview = Anteprima
+ao-preview-place = { $index } o { $count }
+ao-preview-none = Niente da aggiungere
+ao-preview-previous = Animazione precedente
+ao-preview-next = Animazione successiva
+ao-drop-box = Trascina le animazioni qui, oppure fai clic per scegliere
+ao-line-standing = Quando stai fermo
+ao-line-standing-up = Alzarsi da una sedia
+ao-line-sitting = Su sedie e oggetti
+ao-line-ground-sit = Senza un oggetto
+ao-line-typing = Mentre digiti in chat
+ao-line-always = Gioca sotto tutto il resto
+ao-line-walking = Quando cammini
+ao-line-running = Quando corri
+ao-line-crouching = Tenendo crouch
+ao-line-crouch-walk = Muoversi mentre accovacciato
+ao-line-turning = Girare in posizione
+ao-line-pre-jumping = Poco prima di un salto
+ao-line-jumping = Mentre nell'aria
+ao-line-falling = Cadendo giù
+ao-line-soft-landing = Dopo una breve caduta
+ao-line-landing = Dopo una lunga caduta
+ao-line-flying = Volando in avanti
+ao-line-flying-slow = A bassa velocità
+ao-line-hovering = Rimanendo fermi nell'aria
+ao-line-flying-up = Volando verso l'alto
+ao-line-flying-down = Volando verso il basso
+ao-line-floating = Ancora in superficie
+ao-line-swimming-forward = Muoversi in superficie
+ao-line-underwater-swimming = Muoversi sott'acqua
+ao-line-swimming-up = Rising sotto l'acqua
+ao-line-swimming-down = Tuffarsi più in profondità
+ao-line-underwater-floating = Ancora sott'acqua
+ao-line-water-entry = Entrare in acqua
+ao-line-water-flight-exit = Fuori dall'acqua nell'aria
+ao-line-water-shore-exit = Fuori dall'acqua su una sporgenza
+ao-line-water-dive-jump = Saltare in testa prima
+ao-line-water-dive-entry = Colpire l'acqua
+ao-line-water-cannonball = Saltare dentro arricciato
+ao-line-swimming-style = Stile di nuoto
+ao-welcome = Benvenuti al vostro AO
+ao-welcome-title = Dai al tuo avatar il suo modo di muoversi
+ao-welcome-body = Un animation overrider (AO) sostituisce le animazioni predefinite di Second Life (in piedi, camminando, seduti…) con animazioni che possiedi tu.
+ao-welcome-step-1 = Aprire un gruppo
+ao-welcome-step-1-line = Generale, Terra, Salto… sulla sinistra.
+ao-welcome-step-2 = Trascinare le animazioni sui suoi slot
+ao-welcome-step-2-line = Direttamente dal tuo inventario. Guardali in anteprima.
+ao-welcome-step-3 = Abilita il tuo AO
+ao-welcome-step-3-line = Con il pulsante di accensione nella parte superiore di questa finestra.
+ao-welcome-name = Nome del tuo primo set
+ao-welcome-default-name = Il mio primo set
+ao-welcome-create = Crea il mio set
+ao-welcome-migrate = Portare un set dal Legacy Viewer o Alchemy
+ao-welcome-library = Non hai ancora animazioni? Inizia con quelle gratuite nella tua Libreria. Le animazioni che acquisti sul Mercato arrivano nel tuo inventario.
+ao-layer-earlier = Spostare questo livello in precedenza
+ao-layer-later = Spostare questo livello più tardi
+ao-mini-default = Animazioni predefinite
+ao-mini-sets-tip = Cambia il set.
+ao-swim-ready-tag = Nuotare pronto
+ao-manage-sets = Gestisci i set…
+ao-rename-stack-or-layer = Rinominare una pila o un livello
+ao-combine-layer-choice = Gioca in cima, con i propri turni
+ao-stack = Stack
+ao-layer = Livello
+ao-new-stack = Nuovo stack
+ao-new-layer-name = Nuovo livello
+ao-layer-example = Un livello viene riprodotto in cima alla lista principale e si alterna da solo, ad esempio: i gesti delle mani che cambiano mentre il corpo si posa seguono i loro gesti.
+ao-stack-example = Una pila riproduce diverse animazioni insieme, ad esempio: una posa del corpo e un'animazione della mano.
+ao-layer-name = Nome del livello
+ao-stack-name = Nome dello stack
+ao-create-layer = Creare un layer
+ao-create-stack = Creare uno stack
+ao-stack-name-exists = Una pila o un livello ha già questo nome.
+ao-dissolve-layer = Dissolvere lo strato
+ao-split-stack = Dividere a parte
+ao-add-to-stack = Aggiungi a questo stack
+ao-play-in-world = Gioca nel mondo
+ao-remove-member = Rimuovere “{ $name }”
+ao-row-help = Clicca per l'anteprima · Fai doppio clic o Shift+clicca per riprodurlo nel mondo · Trascina per riordinare · Clicca con il tasto destro per più
+ao-switch = AO
+ao-order-tip = Come si alternano
+ao-run-multiplier = Moltiplicatore di corsa
+ao-flight-multiplier = Moltiplicatore di volo
+ao-swim-speed-label = Velocità
+ao-water-walk-line = Disabilita il nuoto mentre è acceso.
+ao-make-stack = Fai uno stack con…
+ao-layer-tab = Livello
+ao-active = Attiva
+ao-use-set = Usa
+ao-use-set-tip = Rendi questo il set che il tuo AO gioca.
+ao-use-this-set = Utilizzare questo set
+ao-not-in-use = Modifica di un set non in uso: il tuo AO suona { $set }.
+ao-set-options = Impostare le opzioni
+ao-add-sets = Aggiungi set
+ao-new-line = Inizia da zero
+ao-import-short = Importa
+ao-import-tile-line = Da un notecard
+ao-next-in = Prossimo in { $seconds } s
+ao-stop-seconds = { $count } s
+ao-stop-minutes = { $count } min
+ao-stop-auto = Automatica
+ao-mini-close = Chiudere mini AO
+ao-cycle-off = Disattivato
+ao-switches-every = Interruttori ogni { $time }
+ao-tile-swimming = Nuoto
+ao-tile-water-walk = Passeggiata sull'acqua
+toolbar-item-source = Articolo di inventario: { $name }
+toolbar-item-place = Cercato per nome nell'inventario di questo account, in: { $folder }
+toolbar-item-missing = Questo conto non ha “{ $name }” in { $folder }.
+toolbar-item-loading = La sua cartella dell'inventario non è ancora caricata.
+vehicle-menu = Veicoli
+vehicle-mode-boating = Nautica da diporto
+vehicle-mode-flying = Volo
+vehicle-mode-driving = Guida
+vehicle-show-boating = Mostra gli strumenti nautici
+vehicle-show-flying = Mostra gli strumenti volanti
+vehicle-show-driving = Mostra gli strumenti di guida
+vehicle-speed = Velocità
+vehicle-wind = Vento
+vehicle-depth = Profondità dell'acqua
+vehicle-heel = Tacco
+vehicle-horizon = Orizzonte
+vehicle-altitude = Altitudine
+vehicle-lap = Il cronometro
+vehicle-drift = Drift
+vehicle-navigation = Navigazione
+vehicle-radar = Radar del veicolo
+vehicle-unit-knots = nodi
+vehicle-unit-kmh = km/h
+vehicle-unit-mph = mph
+vehicle-unit-ms = m/s
+vehicle-unit-metres = m
+vehicle-unit-feet = ft
+vehicle-calibrate = Calibrare: dritto e livellato ora
+vehicle-aboard = Solo a bordo di un veicolo
+vehicle-feet = Altezze e distanze in piedi
+vehicle-top-speed = max { $speed }
+vehicle-top-speed-clear = Ripristinare la velocità massima
+vehicle-hide-instrument = Nascondi questo strumento
+vehicle-hide-all = Nascondi tutti gli strumenti
+vehicle-wind-true = Regione { $speed }
+vehicle-wind-felt = Feltro { $speed }
+vehicle-depth-dry = Terra asciutta
+vehicle-depth-ahead = avanti { $depth }
+vehicle-pitch-bank = Passo { $pitch }° banca { $bank }°
+vehicle-terrain = TERRAIN { $seconds } s
+vehicle-above-ground = { $height } fuori terra
+vehicle-lap-last = Ultimo { $time }
+vehicle-lap-best = Il migliore { $time }
+vehicle-lap-count = Voce principale: { $laps }
+vehicle-lap-set = Mettere il traguardo qui e iniziare un giro
+vehicle-lap-clear = Rimuovere la linea di arrivo
+vehicle-course = corso { $course }
+vehicle-no-waypoint = Nessuna mappa disponibile
+vehicle-no-region = Nessuna regione in avanti
+vehicle-next-region = Prossima regione
+vehicle-radar-restricted = Restrizione RLVa
+vehicle-radar-risk = ROTTA DI COLLISIONE
+world-ban-wall-banned = Accesso negato
+world-ban-wall-group = Solo membri del gruppo
+world-ban-wall-list = Solo elenco di accesso
+world-ban-wall-pass = Pass disponibile
+import-defaults-open = Caricamento predefinito: diritti del prossimo proprietario per tipo
+import-defaults-title = Caricamento delle impostazioni predefinite
+import-defaults-back = Torna alla lista
+import-options = Opzioni
+import-settings-rights-title = Permessi del proprietario successivo:
+import-settings-rights-help = Cosa può fare il prossimo proprietario con ogni tipo di file caricato. Salvato subito.
+import-settings-next-owner = Proprietario successivo:
+import-settings-layout-title = Disposizione delle finestre
+import-settings-layout-help = Nascondi la colonna di anteprima per una finestra più compatta
+import-settings-with-preview = Con l'anteprima
+import-settings-compact = Compatto
+import-settings-layout-default = Predefinito
+import-settings-layout-narrower = Finestra più stretta
+import-settings-layout-queue = Coda
+import-settings-layout-settings = Parametri
+import-settings-layout-preview = Anteprima
+import-settings-images-title = Immagini
+import-settings-images-help = Textures, e le immagini di materiali e mesh
+import-settings-image-size-help = Le immagini più grandi vengono ridimensionate prima del caricamento
+import-settings-free-images-help = 1024 o 2048 viene richiesto solo quando l'upload costa L$
+import-settings-quick-preview-help = Controlla ogni immagine prima di caricarla, anche quelle gratuite
+import-settings-payments-title = Pagamenti
+import-settings-payments-help = Quanto ti costano i caricamenti
+import-settings-show-payment-help = Un avviso del costo di L$ per ogni upload
+import-group-live = Dal vivo da Blender
+import-group-kit-count = { $count ->
+    [one] Kit · { $count } articoli
+   *[other] Kit · { $count } articoli
+    }
+import-group-single = File singoli
+import-add-files = Aggiungere i file
+import-add-folder = Cartella
+import-add-folder-help = Aggiungere una cartella: le sue sottocartelle diventano cartelle di inventario
+import-category-all = Tutto
+import-row-rigged = Mesh con scheletro
+import-row-static = Maglia statica
+import-row-mesh = { $kind }·{ $triangles } tris
+import-row-texture = { $width } × { $height }
+import-row-texture-resized = { $from_w } × { $from_h } → { $width } × { $height }
+import-row-material = { $count ->
+    [one] Materiale · { $count } mappa
+   *[other] Materiale · { $count } mappe
+    }
+import-row-sound = Suono · { $seconds } s
+import-row-animation = { $kind } · { $seconds } s
+import-free = Gratis
+import-include-in-upload = Includere nel caricamento
+import-group-local = Solo nel tuo viewer
+import-local-add-to-upload = Aggiungi al carrello
+import-try-on = Provalo su
+import-try-create-preview = Anteprima
+import-try-selection = Aggiungi alla mia selezione
+import-try-remove-preview = Rimuovi anteprima
+import-try-refresh = Aggiorna automaticamente: mostrato di nuovo ogni volta che il file viene salvato
+import-try-look-full = Materiali
+import-try-look-full-tip = Il mesh upload mantiene solo i colori e le texture: i suoi materiali vengono caricati e applicati da soli, quindi non è necessario aggiungere alcuna modifica al file.
+import-try-look-upload = Carica
+import-try-look-upload-tip = Cosa mantiene il mesh upload: i colori delle facce e le loro texture con Include textures.
+import-try-placing-short = Clicca nel mondo per posizionarlo
+import-try-live = Creare un'anteprima dell'oggetto nel mondo
+import-try-shown-count = { $count ->
+    [one] { $count } oggetto
+   *[other] { $count } oggetti
+    }
+import-try-worn-needed = Indossare una scatola (o qualsiasi prim) e selezionarlo per provare questo su.
+import-try-object-needed = Posizionare un cubo per mostrarlo, o selezionare un oggetto per metterlo su.
+import-pay-unknown = La tassa non può essere conteggiata: un articolo controllato non è pronto per salire.
+import-try-anchor-wait = Un oggetto che hai creato, copiato o resize è ancora in viaggio: riposiziona l'anteprima in un attimo.
+import-try-anchor-preparing = L'anteprima è ancora in preparazione: clicca di nuovo tra un attimo.
+import-try-anchor-overlap = L'anteprima nel mondo è stata abbandonata: un altro oggetto è stato resize mentre il suo cubo era in viaggio. Un cubo normale potrebbe ancora apparire dove hai cliccato.
+import-try-anchor-unsure = Un oggetto che hai creato, copiato o resize più di un minuto fa non è mai arrivato e potrebbe ancora arrivare.Clicca di nuovo per posizionare l'anteprima comunque.
+import-try-anchor-failed = L'anteprima del mondo non è stata creata qui: la costruzione potrebbe non essere consentita su questo terreno.
+import-try-faces-needed = Selezionare un oggetto o alcune facce per mettere questo su di loro.
+import-try-ready = Solo tu lo vedi, e nulla è pagato.
+import-live-add = Aggiungi
+import-live-add-help = Aggiungi questo oggetto al caricamento. Seguirà Blender fino a quando non confermerai il prezzo.
+import-live-note-live = In diretta
+import-live-note-changed = Modificato
+import-live-note-unverified = Non confermato
+import-live-note-updating = Aggiornamento
+import-live-note-snapshot = Foto
+import-live-note-gone = Non in Blender
+import-live-note-paused = In pausa
+import-live-note-failed = Non aggiornato
+import-live-up-to-date = Aggiornato con Blender. Quello che si cambia qui appare qui una volta che si mette in pausa.
+import-live-waiting = Modificato in Blender: aggiornato una volta messo in pausa.
+import-live-updating = Ottenere la nuova versione da Blender…
+import-live-held = Snapshot scattato per l'upload: le modifiche in Blender da ora in poi restano fuori.
+import-live-gone = Blender non invia più questo oggetto: mantiene la sua ultima versione.
+import-live-unverified = Blender non ha detto quale versione dell'oggetto ha inviato: potrebbe non essere l'ultima Aggiornato quando l'oggetta cambia, o premi Riprova.
+import-live-paused = Gli aggiornamenti da Blender sono disattivati: le modifiche fatte lì rimangono fuori da questo upload.
+import-live-failed = Blender non ha potuto preparare la nuova versione: { $error }
+import-live-follow = Ricevi aggiornamenti da Blender
+import-live-follow-help = Prendi ogni nuova versione dell'oggetto da Blender, mantenendo le impostazioni scelte qui e il prezzo viene calcolato nuovamente.
+import-live-retry = Riprova
+import-live-level = Preparato in Blender
+import-confirm-live-snapshot = LiveMesh snapshot taken: i cambiamenti in Blender da ora in poi rimangono fuori da questo upload.
+import-pay-question = { $count ->
+    [one] Pagare L$ { $cost } per { $count } upload?
+   *[other] Pagare L$ { $cost } per { $count } upload?
+    }
+import-pay-and-upload = Paga L$ { $cost } e carica
+import-not-now = Non ora
+import-uploading-count = Caricamento di { $done } di { $all }
+import-done-line = Caricato e controllato nel tuo inventario · L$ { $cost } pagato
+import-calculate-price = Calcola il prezzo
+import-calculating = Calcolo in corso...
+import-calculate-help = Richiede al server il prezzo delle mesh. Non viene pagato o caricato nulla.
+import-upload-all = Carica tutto »
+import-not-calculated = Non calcolato ancora
+import-not-calculated-help = Premere Calcola per vedere il prezzo
+import-advanced = Avanzate
+import-lod-card-hint = Trascinare una barra, o cliccare sul suo numero per digitarlo
+import-lod-from-file = Caricamento da file
+import-lod-gen-auto = Generare automaticamente
+import-lod-gen-precise = Genera con precisione
+import-lod-gen-sloppy = Generare Sloppy
+import-lod-gen-reliable = Generare affidabile
+import-lod-use-above = Utilizzare LOD sopra
+import-lod-short-file = File
+import-lod-short-auto = Auto
+import-lod-short-precise = Preciso
+import-lod-short-sloppy = Trascurato
+import-lod-short-reliable = Affidabile
+import-lod-short-above = Sopra
+import-lod-same-as = Stessa maglia come { $level }
+import-lod-file-floor = Il file { $file } ha triangoli { $has }, meno di quelli che il file { $needed } { $level } deve contenere per ogni materiale.Usare il livello sopra per { $level }, o caricare un altro file per { $file }.
+import-model-card = Modello
+import-tile-drag-help = Trascina lateralmente per cambiarlo, fai doppio clic per tornare al valore del file
+import-tile-textures-on = { $count ->
+    [one] { $count } texture inviato con esso
+   *[other] { $count } texture inviate con esso
+    }
+import-tile-textures-off = Colori semplici solo
+import-tile-weights-off = Carica come una mesh statica
+import-tile-needs-weights = Ha bisogno di pesi della pelle
+import-tile-needs-joints = Ha bisogno di posizioni comuni
+import-tile-joints-warning = Alcune articolazioni sono sconosciute o troppe
+import-tile-pelvis-file = Come nel file
+import-tile-pelvis-moved = Solleva o abbassa il corpo
+import-figure-fee = Costo di caricamento
+import-figure-triangles = Triangoli
+import-figure-uploads-as = Carica come
+import-figure-alpha = Alfa
+import-figure-alpha-none = Nessuna
+import-figure-alpha-opaque = Quasi opaco
+import-figure-alpha-used = Usato
+import-figure-maps = Mappe
+import-figure-transparency = Trasparenza
+import-figure-length = Durata
+import-figure-mono = Mono
+import-figure-priority = Priorità
+import-name-help = Il suo nome nel tuo inventario
+import-description-hint = Descrizione (opzionale)
+import-view-shaded = Ombreggiato
+import-view-wireframe = Wireframe
+import-view-physics = Fisica
+import-view-weights = Pesi
+import-view-as-uploaded = Come caricato
+import-view-tiled = Riquadro
+import-view-alpha = Alfa
+import-view-alpha-none = Questa immagine non ha trasparenza da mostrare
+import-view-shown-on = Mostra l'immagine da sola o indossata da un corpo di anteprima
+import-view-weights-unrigged = Solo una mesh caricata con i suoi pesi di skin ha pesi da mostrare
+import-card-size = Dimensione
+import-card-size-note = Il nome completo del file è { $width } × { $height }
+import-card-transparency = Trasparenza
+import-alpha-note-empty = Colore quasi opaco
+import-alpha-remove = Rimuoverlo
+import-alpha-keep = Tienila
+import-card-maps = Mappe
+import-card-maps-note = Scegli un file o trascina una texture dall'inventario su una mappa
+import-card-surface = Superficie
+import-card-pieces = Tagliare a pezzi
+import-pieces-off = Off, suona come un suono
+import-pieces-on = { $count ->
+    [one] 1 pezzo: { $first }
+   *[other] Pezzi di { $count }: { $first } a { $last }
+}
+import-pieces-must = Più lungo di { $limit } s, quindi va su in pezzi: Second Life gioca { $limit } s al massimo per suono.
+import-pieces-equal = Pezzi uguali
+import-pieces-set-length = Una lunghezza impostata
+import-pieces-more = Più
+import-pieces-less = Meno
+import-pieces-count = { $count ->
+    [one] 1 pezzo
+   *[other] { $count } pezzi
+}
+import-pieces-type-help = Fare clic per digitare il numero di pezzi o una lunghezza in secondi.
+import-pieces-fits = L'intero suono si adatta in un unico pezzo
+import-pieces-each = { $length } ciascuno
+import-pieces-each-last = { $length } ciascuno, l'ultimo { $last }
+import-pieces-footer = { $count ->
+    [one] 1 suono va nel tuo inventario
+   *[other] { $count } suoni vanno nel tuo inventario, uno per pezzo
+}
+import-sound-volume-label = Volume
+import-sound-volume-help = Trascinare la barra o fare clic sul numero per digitare un volume in %.
+import-sound-volume-note = Mai più forte del file
+import-piece-row-help = Clicca per ascoltare questo brano
+import-sound-view-wave = Saluto con la mano
+import-sound-view-spectrum = Spettro
+import-sound-spectrum-high = 16 kHz
+import-sound-spectrum-low = 40 pagg
+import-figure-in-second-life = In Second Life
+import-sound-whole = Intero
+import-sound-stage-hint = Clicca sull'onda per ascoltare da lì
+import-sound-stage-help = Trascina le maniglie viola per tagliare. Le frecce sinistra e destra spostano la testina di riproduzione.
+import-sound-pause = Pausa
+import-sound-back = Torna all'inizio
+import-sound-loop = Riproduzione in un ciclo
+import-sound-handle-help = Trascinare per tagliare il suono
+import-sound-trim-start = Inizio del taglio
+import-sound-trim-end = Fine del taglio
+import-card-playback = Riproduzione
+import-priority-help = Vittorie più alte rispetto a quelle più basse, come i tuoi AO
+import-loop-once = Gioca una volta
+import-animation-info-fps = { $info } · { $rate } fps
+import-loop-repeats = Ripete { $start } s a { $end } s fino a fermarsi
+import-priority-value = Priorità { $value }
+import-loop-point-frame = Frame { $frame } · { $percent } %
+import-loop-point-percent = { $percent } %
+import-playback-drag-hint = Trascina il loop e le rampe sul lettore dell'anteprima, dove li guardi.
+import-handle-at = { $name } { $at } s
+import-handle-at-frame = { $name } { $at } s · telaio { $frame }
+import-checks = Controllato per te
+import-checks-all-good = Tutto buono
+import-checks-open = { $count ->
+    [one] 1 da guardare
+   *[other] { $count } da guardare
+    }
+import-checks-nothing = Non c'è niente da sistemare, può andare su così com'è.
+import-check-leave = Ignora
+import-check-undo = Annulla
+import-check-left = Ignorato: { $head } volte
+import-check-physics = Nessuna forma fisica
+import-check-physics-detail = Second Life poi costruisce un semplice scafo intorno all'intero modello, in modo che nulla possa entrare nelle sue cavità.
+import-check-physics-fix = Utilizzare il livello più basso
+import-check-physics-done = La forma fisica è il livello più basso
+import-check-bad-collision = Triangoli cattivi nella forma di collisione
+import-check-bad-collision-detail = { $count ->
+    [one] Il triangolo { $count } è troppo piccolo, stretto o collassato per la collisione, quindi il prezzo non può essere calcolato.
+   *[other] { $count } triangoli sono troppo piccoli, stretti o collassati per la collisione, quindi il prezzo non può essere calcolato.
+    }
+import-check-bad-collision-fix = Utilizzare Exact fit
+import-check-bad-collision-done = La forma di collisione utilizza Exact fit
+import-check-bad-collision-done-detail = Controlla l'anteprima fisica, quindi premi Calcola prezzo.
+import-checks-checking = Controllando la forma…
+import-check-analyzing = Controllare la forma di collisione
+import-check-analyzing-detail = Il prezzo può essere calcolato una volta che è fatto.
+import-check-large = Più grande di 1024 × 1024
+import-check-large-detail = Paga la tassa più grande. At 1024 Quanto costa L$ { $saved } Meno e ancora sembra nitida da pochi metri.
+import-check-large-fix = Caricamento a 1024
+import-check-large-done = Va su a 1024 al massimo
+import-check-blend = Si mescola con nulla da mostrare attraverso
+import-check-blend-detail = Niente in esso è trasparente, la fusione può ancora disegnarlo nell'ordine sbagliato con altre cose trasparenti.
+import-check-blend-fix = Rendilo opaco
+import-check-blend-done = Opaco, non ha trasparenza
+import-check-silence-start = Silenzio all'inizio
+import-check-silence-start-detail = I primi { $seconds } s sono silenziosi, quindi avrebbe giocato in ritardo.
+import-check-silence-end = Silenzio alla fine
+import-check-silence-end-detail = È silenzioso dopo { $seconds } s.
+import-check-silence-fix = Tagliare il silenzio
+import-check-silence-start-done = Silenzio all'inizio tagliato
+import-check-silence-end-done = Silenzio alla fine tagliato
+import-check-silence-done-detail = Il file sul disco non viene modificato.
+import-check-too-long = Troppo lungo per un suono
+import-check-too-long-detail = Second Life riproduce fino a { $limit } secondi per suono, tagliato in pezzi, va su come diversi suoni.
+import-check-too-long-fix = Tagliare a pezzi
+import-check-too-long-done = Tagliare a pezzi
+import-check-loop = Questo sembra un loop
+import-check-loop-detail = La sua ultima posa è la prima.
+import-check-loop-fix = Ripeti
+import-check-loop-done = Loops su tutta la sua lunghezza
+import-check-loop-done-detail = Ease in e out si applicano ancora all'inizio e alla fine.
+import-set-help = Impostare per voi. Modificare nelle carte sottostanti.
+import-set-from-blender = Da Blender
+import-set-rigged = La pelle pesa, è truccata
+import-set-level-files = { $count ->
+    [one] 1 livello dal proprio file
+   *[other] { $count } livelli dai propri file
+    }
+import-set-resized = Carica come { $width } × { $height }
+import-set-alpha-removed = Vuoto alfa rimosso
+import-set-lossless = Senza perdita, è piccolo
+import-set-textures-first = { $count ->
+    [one] La sua texture sale per prima
+   *[other] Le sue texture { $count } salgono per prime
+    }
+import-set-mono = Misto a mono
+import-set-from-bvh = Convertito da BVH
+import-set-maps-by-name = Mappe trovate dai loro nomi di file
+import-advanced-note = Normali, nomi dei livelli, giunti, giornale
+import-dest-default = La cartella predefinita per questo tipo
+import-dest-new = { $count ->
+    [one] La cartella contrassegnata NEW viene creata quando si va su
+   *[other] Le cartelle contrassegnate NEW vengono create quando si va su
+    }
+import-dest-new-tag = NEW
+import-description = Descrizione
+import-next-owner = Il prossimo proprietario può
+import-transfer-forced = Senza copia, il prossimo proprietario può sempre trasferirlo
+import-rights-texture = Per ogni texture che carichi
+import-rights-sound = Per ogni suono che carichi
+import-rights-animation = Per ogni animazione che carichi
+import-rights-mesh = Per ogni mesh che carichi
+import-rights-material = Per ogni materiale che carichi
+import-dest-back-default = Cartella predefinita
+import-dest-in = Nel { $folder }
+import-dest-inside = All'interno { $folder }
+import-dest-into = In una cartella
+import-dest-new-folder = Nuova cartella
+import-dest-new-folder-here = Nuova cartella qui
+import-dest-new-folder-name = Nuova cartella
+import-dest-new-folder-heading = Fatto quando si alza
+import-dest-new-folder-drop = Non farlo
+import-description-add = Aggiungi una descrizione
+import-right-modify-means = Cambiatelo
+import-right-copy-means = Conservare copie
+import-right-transfer-means = Dare o vendere
+import-their-inventory = Nel loro inventario
+import-rights-sentence-all = Possono fare qualsiasi cosa con esso, come voi.
+import-rights-sentence-copy-modify = Possono modificarla e conservarne copie, ma non possono darla o venderla.
+import-rights-sentence-copy = Possono tenere copie, ma non possono modificarlo, darlo o venderlo.
+import-rights-sentence-copy-transfer = Possono tenere copie e darle o venderle, ma non possono modificarle.
+import-rights-sentence-modify-transfer = Possono modificarla e darla o venderla, ma non possono tenere copie.
+import-rights-sentence-transfer = Possono darlo o venderlo, ma non possono modificarlo o tenerne copie.
+import-queue-heading = Coda
+import-add-type = Aggiungere file di un tipo
+import-queue-clear-ask = Cancellare tutto { $count }?
+import-in-inventory = Nel tuo inventario
+import-dest-folder = Cartella
+import-collision = Collisione
+import-collision-note = Come gli avatar e gli oggetti si scontrano con esso
+import-shape = Forma
+import-shape-hull = Scatola
+import-shape-tris = { $count } trilioni
+import-shape-more = Altro
+import-shape-file = Il suo file di fisica
+import-shape-preset = Il mio preset
+import-shape-choose = Scegli un file
+import-physics-file-needed = Scegli prima il file fisico, o un'altra forma di collisione.
+import-preset-none = Niente salvato come My preset ancora: scegliere un file di fisica, quindi Salva come preset.
+import-retain-short = I triangoli tenuti
+import-retain-help = Meno è più leggero, più segue la forma
+import-exact = La misura esatta
+import-exact-help = Lo divide in pezzi convessi, in modo che gli avatar possano sedersi o camminare all'interno
+import-exact-needs-shape = Scegli prima un livello o una forma
+import-quality-fast = Veloce
+import-quality-balanced = Bilanciato
+import-quality-precise = Preciso
+import-quality-custom = Personalizzato
+import-quality-fast-note = Pochi pezzi, veloce, più leggero
+import-quality-balanced-note = Impostazioni del Legacy Viewer
+import-quality-precise-note = Più pezzi, più vicini alla forma
+import-quality-custom-note = Ogni impostazione, come nel Legacy Viewer
+import-stat-triangles = triangoli
+import-stat-vertices = vertici
+import-stat-hulls = scafi
+import-size-axes = Larghezza × profondità × altezza, come va su
+import-adv-shading = Sfumatura
+import-adv-loading = Quando un file viene caricato
+import-adv-names = Nomi dei file
+import-adv-not-looked-for = Non cercato
+import-adv-no-joints = Nessuna giunzione avatar in questo modello
+import-reset-settings-help = Ripristina le impostazioni di questa mesh come erano quando è stata caricata
+import-alpha-says-empty = Il suo canale alfa è quasi tutto opaco: non nasconde nulla.
+import-alpha-remove-detail = Più leggero, mai sfarfalla
+import-alpha-keep-detail = Come nel file
+import-lossless-help = Mantenere ogni pixel esattamente, per le texture di 128 × 128 o meno
+import-adv-shading-about = Come la luce cade sulle sue superfici.
+import-adv-normals = Smooth il suo shading di nuovo
+import-adv-normals-help = Per una lima le cui superfici appaiono sfaccettate
+import-adv-crease-help = I bordi più affilati di questo rimangono affilati
+import-adv-loading-about = Come inizia il prossimo modello che carichi.
+import-adv-auto-weights = Accendere i pesi della pelle
+import-adv-auto-weights-help = Per un modello truccato, così si piega con l'avatar
+import-adv-show-weights = Mostra i pesi
+import-adv-show-weights-help = Colora un modello truccato dalle ossa che lo muovono
+import-adv-reliable = Crea livelli con Reliable
+import-adv-reliable-help = Più lento, mantiene meglio la forma
+import-adv-pieces = Pezzi extra quando si divide
+import-adv-pieces-help = Un modello con troppe parti è diviso; questo numero al massimo
+import-adv-timeout = Il caricamento attende fino a
+import-adv-timeout-help = Secondi prima che un caricamento che non risponde venga interrotto
+import-adv-names-about = Un livello o un file di fisica si trova accanto al modello alla fine del suo nome.
+import-adv-no-ending = Senza fine
+import-adv-preset-help = Il file My preset si carica da, in Collision
+import-adv-avatar-about = Le articolazioni del rig questo modello si muove.
+import-adv-log-about = Cosa è successo mentre si caricava, passo dopo passo.
+import-li-card = Impatto sul terreno
+import-li-not-yet = Stampa Calcola il prezzo: Second Life pesa in tre modi, e il più pesante è il suo impatto sulla terra.
+import-li-exactly = { $value } esattamente
+import-lod-limit-by = Limitare per
+import-lod-limit-triangles = Triangoli
+import-lod-limit-error = Errore
+import-lod-hot = { $percent } % del download
+import-lod-type-help = Clicca per digitare il suo limite
+import-shape-hull-line = Second Life avvolge l'intero modello in uno scafo: leggero, ma nulla può entrare dentro.
+import-shape-bounds-line = Una scatola intorno all'intero modello
+import-shape-cube-line = Un cubo, dimensionato per il modello
+import-shape-hex-line = Un prisma a sei lati, dimensionato per il modello
+import-collision-builtin = Niente da contare: Second Life lo costruisce.
+import-collision-ready = Pronto
+import-collision-bad = { $count ->
+    [one] { $count } cattivo triangolo
+   *[other] { $count } cattivi triangoli
+    }
+import-collision-repair = Riparazione
+import-size-cm = { $x } × { $y } × { $z } cm
+import-size-m = { $x } × { $y } × { $z } m
+import-chip-textures = Texture
+import-chip-lock = Scala di blocco
+import-pelvis-value = { $value } m
+import-li-stale = Da prima delle modifiche. Premere Calcola nuovamente il prezzo per i nuovi valori.
+import-li-failed = Non è stato possibile calcolare le nuove cifre: { $error }
+import-li-failed-fix = Non è stato possibile calcolare le nuove cifre: { $error }. Annullare la correzione o modificare le impostazioni.
+import-li-download = Scarica
+import-li-download-help = Quanti spettatori di dati trasmettono in streaming per mostrarlo, a qualsiasi distanza
+import-li-physics = Fisica
+import-li-physics-help = Quanto è difficile simulare la sua forma di collisione
+import-li-server = Servitore
+import-li-server-help = Quanto costa l'oggetto al server, almeno 0,5 per una mesh
+import-li-range = { $from }-{ $to } m
+import-li-range-never = Non ho mai visto
+import-li-fix-level = Rendere il livello { $level } più leggero
+import-li-fix-level-detail = Generalo con un quarto dei suoi triangoli: da così lontano, pochi possono dirlo.
+import-li-fix-level-action = Utilizzare il 25%
+import-li-fix-level-collision = La vostra forma di collisione è costruita dal livello { $level }: diventa anche più semplice.
+import-li-fix-physics = Bump con una forma più semplice
+import-li-fix-physics-detail = Il livello più basso è sufficiente per la maggior parte degli oggetti.
+import-li-fix-physics-action = Usa il più basso
+import-li-fix-done = Premi nuovamente Calcola prezzo per vedere la cifra di Second Life.
+import-li-about = circa { $delta }
+import-collision-note-worn = Gli oggetti indossati non collidono mai: usati solo quando sono rezzed
+import-li-worn-note = Quando rezzed; indossato, conta per nulla
+import-li-figures = I guadagni accanto a un fix sono la stima dello spettatore; premendo questo pulsante si chiede a Second Life di fornire le proprie cifre.
+import-rig-card = Rigging
+import-rig-card-note = Come segue l'avatar
+import-rig-pill = { $bones ->
+    [one] Un solo osso
+   *[other] { $bones } ossa
+}
+import-rig-pill-fitted = { $bones ->
+    [one] Un solo osso
+   *[other] { $bones } ossa
+} · { $fitted } Fitted Mesh
+import-rig-weights = Pesi della pelle
+import-rig-weights-on = Non è necessario: è attrezzato
+import-rig-joints = Posizioni comuni
+import-rig-joints-moved = { $count ->
+    [one] Un osso spostato dalla lima
+   *[other] { $count } ossa spostate dalla lima
+}
+import-rig-joints-none = La lima non muove nessun osso
+import-rig-lock-state = Mantiene la scala dei giunti come caricata
+import-rig-pelvis = Offset del bacino
+import-rig-pelvis-drag = Trascina lateralmente
+import-check-joints = { $count ->
+    [one] Le posizioni articolari spostano un osso
+   *[other] Le posizioni comuni muovono { $count } ossa
+}
+import-check-joints-detail = Chi lo indossa prende lo scheletro del file per quelle ossa: teste e spalle possono spostarsi.
+import-check-joints-fix = Spegnilo
+import-check-joints-done = Posizioni articolari off: segue lo scheletro di ciascun utente
+import-check-joints-left = Le posizioni comuni muovono le ossa
+import-li-asking = Chiedere a Second Life le nuove cifre…
+import-li-asking-after-shape = Second Life viene chiesto per le nuove figure una volta che la forma è pronta.
+import-li-fix-less = { $delta } in meno rispetto a prima della correzione
+import-li-fix-more = { $delta } in più rispetto a prima della correzione
+import-li-fix-same = Lo stesso di prima della correzione
+import-li-reason-pieces = Impostato dal server: { $count } pezzi a 0,5 ciascuno.Unito in meno oggetti nel tuo software 3D, conterebbe meno.
+import-li-reason-server = Impostato dal server: già così leggero come una maglia ottiene.
+import-li-reason-level = Impostato dal download: per lo più il livello { $level }, visto da { $from } a { $to } m di distanza.
+import-li-reason-near = Impostato dal download: per lo più il livello { $level }, visto fino a { $to } m di distanza.
+import-li-reason-download = Impostato dal download: il flusso di visualizzatori di dati per mostrarlo.
+import-li-reason-physics = Impostato dalla fisica: la sua forma di collisione è pesante da simulare.
+import-li-levels-head = Da dove proviene il peso del download

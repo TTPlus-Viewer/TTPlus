@@ -542,7 +542,7 @@ pub fn chat_events(time: f64, last: &mut f64) -> Vec<NetEvent> {
                     }
                     .to_owned()
                 } else if *who == super::DEMO_AGENT {
-                    "Aurora Demo".to_owned()
+                    "TT+ Demo".to_owned()
                 } else {
                     residents()
                         .iter()

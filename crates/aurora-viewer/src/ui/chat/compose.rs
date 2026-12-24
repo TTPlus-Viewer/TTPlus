@@ -132,10 +132,12 @@ pub(super) fn show(
             let (line, _) = ui.allocate_exact_size(egui::vec2(width - 28.0, TYPING_H), egui::Sense::hover());
             let names = typing_names(world, st);
             if let Some(text) = typing::text(&names) {
+                let animate = ui.style().animation_time > 0.0 && !p.high_contrast;
                 let t = ui.input(|i| i.time) as f32;
                 for k in 0..3 {
                     let phase = ((t * 1.2 - k as f32 * 0.17).rem_euclid(1.0) * std::f32::consts::TAU).sin() * 0.5 + 0.5;
-                    let c = egui::pos2(line.left() + 6.0 + k as f32 * 6.0, line.center().y);
+                    let phase = if animate { phase } else { 1.0 };
+                    let c = egui::pos2(line.left() + 6.0 + k as f32 * 6.0, line.center().y - (phase - 0.5) * 2.0);
                     ui.painter().circle_filled(c, 2.0, p.muted.gamma_multiply(0.25 + 0.75 * phase));
                 }
                 // the names in the ink, semi-bold (the mockup's `.typing b`)
@@ -143,7 +145,7 @@ pub(super) fn show(
                 let job = typing_job(ui.ctx(), p, &text, &names, line.width() - 26.0);
                 let galley = ui.painter().layout_job(job);
                 crate::ui::widgets::paint_row_text(ui.painter(), galley, line.left() + 26.0, line.center().y, p.muted);
-                ui.ctx().request_repaint_after(std::time::Duration::from_millis(60));
+                if animate { ui.ctx().request_repaint_after(std::time::Duration::from_millis(40)); }
             } else if let Some(id) = st.selected.filter(|id| sidebar::kind(world, id) == sidebar::Kind::Private)
                 && world.chat_service.loading(id)
             {
@@ -169,6 +171,7 @@ pub(super) fn show(
             let mut emoji_btn = None;
             let mut gif_btn = None;
             let mut send_clicked = false;
+            let mut retry_requested = None;
             let local = st.selected.is_none();
             let roomy = width > 520.0;
             // ---- the recent emojis, over the box
@@ -282,6 +285,12 @@ pub(super) fn show(
                             |ui| {
                                 ui.spacing_mut().item_spacing.x = 4.0;
                                 send_clicked = send_button(ui, p, has_text).clicked() && has_text;
+                                if let Some(to) = st.selected.filter(|to| st.translation_enabled(*to))
+                                    && let Some((id, problem)) = st.translation_outgoing_retryable(to)
+                                    && retry_button(ui, p, problem).clicked()
+                                {
+                                    retry_requested = Some((to, id));
+                                }
                                 // `chip` is only for the nearby chat
                                 if chip {
                                     super::channel::show(ui, p, &mut st.chat_channel, sidebar::control_id("box-channel"));
@@ -355,6 +364,9 @@ pub(super) fn show(
                 st.used_conversation(st.selected);
             }
             let mut sent = false;
+            if let Some((to, id)) = retry_requested {
+                actions.push(ConvAction::RetrySend { to, id });
+            }
             let send = if send_clicked {
                 Some(SendKey::Normal)
             } else if !focusing && (resp.has_focus() || resp.lost_focus()) {
@@ -547,4 +559,24 @@ fn send_button(ui: &mut egui::Ui, p: &Palette, enabled: bool) -> egui::Response 
         },
     );
     resp.on_hover_text(aurora_i18n::tr!("ui-chat-send"))
+}
+
+fn retry_button(ui: &mut egui::Ui, p: &Palette, problem: super::TranslationProblem) -> egui::Response {
+    let (rect, _) = ui.allocate_exact_size(egui::Vec2::splat(BUTTON), egui::Sense::hover());
+    let resp = ui.interact(rect, sidebar::control_id("box-translation-retry"), egui::Sense::click());
+    if resp.hovered() {
+        ui.painter()
+            .rect_filled(rect, ui.visuals().widgets.inactive.corner_radius, p.field.gamma_multiply(0.8));
+    }
+    super::thread::paint_icon(
+        ui.painter(),
+        "refresh",
+        egui::Rect::from_center_size(rect.center(), egui::Vec2::splat(18.0)),
+        p.warn,
+    );
+    resp.on_hover_text(format!(
+        "{} · {}",
+        aurora_i18n::tr!("ui-chat-translation-retry-send"),
+        problem.text()
+    ))
 }

@@ -100,7 +100,28 @@ impl Splash {
             .as_mut()
             .ok_or_else(|| anyhow::anyhow!("no splash input"))?
             .take_egui_input(&window);
+        #[cfg(windows)]
+        let previous = self.card.size;
         let delay = self.card.draw(raw, [size.width as usize, size.height as usize]);
+        #[cfg(windows)]
+        if previous != self.card.size {
+            use windows_sys::Win32::Graphics::Gdi::{CreateRoundRectRgn, DeleteObject, SetWindowRgn};
+            use winit::raw_window_handle::{HasWindowHandle, RawWindowHandle};
+            let ctx = self.card.context();
+            let diameter = (2.0 * f32::from(ctx.global_style().visuals.window_corner_radius.nw) * ctx.pixels_per_point()).round() as i32;
+            if let Ok(handle) = window.window_handle()
+                && let RawWindowHandle::Win32(handle) = handle.as_raw()
+            {
+                // SAFETY: the live window belongs to this thread. Windows takes
+                // ownership only on success. GDI excludes the lower/right edges.
+                unsafe {
+                    let region = CreateRoundRectRgn(0, 0, size.width as i32 + 1, size.height as i32 + 1, diameter, diameter);
+                    if !region.is_null() && SetWindowRgn(handle.hwnd.get() as _, region, 1) == 0 {
+                        DeleteObject(region);
+                    }
+                }
+            }
+        }
         let surface = self.surface.as_mut().ok_or_else(|| anyhow::anyhow!("no splash surface"))?;
         surface.resize(width, height).map_err(|e| anyhow::anyhow!("{e}"))?;
         let mut buffer = surface.buffer_mut().map_err(|e| anyhow::anyhow!("{e}"))?;
@@ -162,10 +183,8 @@ impl ApplicationHandler<Input> for Splash {
             #[cfg(windows)]
             {
                 use winit::platform::windows::{CornerPreference, WindowAttributesExtWindows};
-                // almost square corners and the shadow of a window
-                attrs = attrs
-                    .with_corner_preference(CornerPreference::RoundSmall)
-                    .with_undecorated_shadow(true);
+                // The native region below owns the entire silhouette.
+                attrs = attrs.with_corner_preference(CornerPreference::DoNotRound).with_undecorated_shadow(false);
             }
             let window = Arc::new(event_loop.create_window(attrs)?);
             let display = softbuffer::Context::new(event_loop.owned_display_handle()).map_err(|e| anyhow::anyhow!("{e}"))?;

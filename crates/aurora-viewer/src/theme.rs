@@ -53,30 +53,30 @@ impl Default for Theme {
     /// the shared hierarchy documented in `docs/BRANDING.md`.
     fn default() -> Self {
         Theme {
-            violet: "#8B5CF6".into(),
-            indigo: "#4F46E5".into(),
-            teal: "#5EEAD4".into(),
-            navy: "#070B1F".into(),
-            panel: "#252830".into(),
-            bar: "#1B1E26".into(),
-            field: "#181B23".into(),
-            raised: "#363B47".into(),
-            violet_light: "#A78BFA".into(),
-            violet_pale: "#C4B5FD".into(),
-            ink: "#E8EDFB".into(),
-            muted: "#9AA6C6".into(),
-            muted_dim: "#6F7BA0".into(),
+            violet: "#0875C9".into(),
+            indigo: "#105998".into(),
+            teal: "#36F0E2".into(),
+            navy: "#061121".into(),
+            panel: "#102335".into(),
+            bar: "#091B2B".into(),
+            field: "#071827".into(),
+            raised: "#203F56".into(),
+            violet_light: "#51C9FF".into(),
+            violet_pale: "#A2E5FF".into(),
+            ink: "#EFF8FF".into(),
+            muted: "#A6C2D6".into(),
+            muted_dim: "#7E9CAF".into(),
             amber: "#FCD34D".into(),
-            rose: "#F472B6".into(),
-            danger: "#F87171".into(),
-            success: "#4ADE80".into(),
-            warn: "#FB923C".into(),
+            rose: "#FF809B".into(),
+            danger: "#FF707C".into(),
+            success: "#36E9B3".into(),
+            warn: "#FFB250".into(),
             danger_dim: "#A85252".into(),
-            indigo_light: "#818CF8".into(),
+            indigo_light: "#52AFFF".into(),
             on_accent: "#FFFFFF".into(),
             panel_alpha: 230,
-            button_radius: 5,
-            window_radius: 3,
+            button_radius: 13,
+            window_radius: 12,
             font_scale: 1.0,
         }
     }
@@ -150,6 +150,14 @@ pub struct Marks {
 }
 
 impl Palette {
+    pub(crate) fn editor_face(&self) -> Color32 {
+        if self.panel_alpha < 255 && !self.high_contrast {
+            self.field.gamma_multiply(0.65)
+        } else {
+            self.field
+        }
+    }
+
     /// The brand gradient in the world (docs/BRANDING.md: gradients are for
     /// brand elements), from its bright end to its deep one: teal, light
     /// indigo, violet, the colors of the aurora of the login screen. The
@@ -250,18 +258,19 @@ impl Theme {
         v.override_text_color = Some(p.ink);
         v.hyperlink_color = p.teal;
         v.faint_bg_color = p.field;
-        v.extreme_bg_color = p.field;
+        let glass = p.panel_alpha < 255 && !p.high_contrast;
+        v.extreme_bg_color = p.editor_face();
         v.code_bg_color = p.field;
         v.warn_fg_color = p.amber;
         v.error_fg_color = p.danger;
         v.window_fill = panel;
         v.panel_fill = panel;
-        v.window_stroke = Stroke::new(1.0, p.raised);
+        v.window_stroke = Stroke::new(1.0, if glass { p.violet_pale.gamma_multiply(0.32) } else { p.raised });
         v.window_corner_radius = CornerRadius::same(self.window_radius);
         v.menu_corner_radius = CornerRadius::same(self.window_radius);
         v.window_shadow = egui::Shadow {
-            offset: [0, 4],
-            blur: 14,
+            offset: [0, 7],
+            blur: 26,
             spread: 0,
             color: p.bar.gamma_multiply(0.35),
         };
@@ -307,6 +316,13 @@ impl Theme {
         w.active.fg_stroke = Stroke::new(1.0, p.ink);
         w.active.corner_radius = br;
         w.active.expansion = 0.0;
+        if p.panel_alpha < 255 && !p.high_contrast {
+            w.inactive.weak_bg_fill = p.raised.gamma_multiply(0.78);
+            w.inactive.bg_stroke = Stroke::new(1.0, p.violet_pale.gamma_multiply(0.26));
+            w.hovered.weak_bg_fill = hot.gamma_multiply(0.92);
+            w.hovered.bg_stroke = Stroke::new(1.0, p.violet_pale.gamma_multiply(0.55));
+            w.active.weak_bg_fill = p.indigo.gamma_multiply(0.94);
+        }
 
         // High contrast (#906): every button, field and window shows a light
         // border (3:1 at least against the black panels), the hovered and
@@ -394,7 +410,7 @@ impl egui::theme::StyleProvider<egui::widget_style::TextEditStyle> for FieldSize
         let frame = &mut field.atom_layout.frame;
         let centre = crate::ui::widgets::field_text_margin(args.ctx, &field.atom_layout.text_style.font_id);
         frame.inner_margin =
-            frame.inner_margin - egui::Margin::from(args.style.spacing.button_padding) + egui::Margin::symmetric(4, 2) + centre;
+            frame.inner_margin - egui::Margin::from(args.style.spacing.button_padding) + egui::Margin::symmetric(10, 2) + centre;
         field.atom_layout.min_size = egui::Vec2::ZERO;
         field
     }
@@ -615,3 +631,6 @@ mod tests {
         assert!((bare - row).abs() < 0.5, "bare field {bare} for a {row} row");
     }
 }
+
+/// Neutral modulation preserves the original texture and mesh coverage.
+pub(crate) const TEXTURE_TINT: egui::Color32 = egui::Color32::WHITE;
