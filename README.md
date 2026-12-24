@@ -12,3 +12,7 @@ Run this in PowerShell from the extracted directory.
     .\Install-Portable.ps1 -Destination C:\TTPlusClient
 
 Use a new destination. Start TT+.exe from that folder. For the installer see TTPlus-Setup/README.txt in the repository.
+
+## Contact and privacy
+
+For support or privacy requests, email [contact@ttplus.download](mailto:contact@ttplus.download). See the [privacy notice](https://ttplus.download/privacy/). Please keep personal data out of public issues. Never send passwords, activation codes or chat logs.
