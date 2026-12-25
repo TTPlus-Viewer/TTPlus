@@ -15440,6 +15440,8 @@ tt-calls = Forespørsler
 tt-retry = Nye forsøk
 tt-copied = Statistikk kopiert
 
+tt-user-id = Bruker-ID
+tt-user-id-help = Oppgi denne ID-en til TT+ kundestøtte hvis du trenger hjelp.
 tt-license-title = Lisens
 tt-license-code = Aktiveringskode
 tt-license-none = Ingen lisens på denne PC-en

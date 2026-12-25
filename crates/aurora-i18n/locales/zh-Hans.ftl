@@ -15405,6 +15405,8 @@ tt-calls = 请求
 tt-retry = 重试
 tt-copied = 统计数据已复制
 
+tt-user-id = 用户 ID
+tt-user-id-help = 如需帮助，请向 TT+ 支持团队提供此 ID。
 tt-license-title = 许可证
 tt-license-code = 激活码
 tt-license-none = 此电脑没有许可证

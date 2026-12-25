@@ -516,6 +516,10 @@ pub(super) fn site_url(reports: bool) -> String {
         lang => format!("{lang}/"),
     };
     let section = if reports { "reports/" } else { "" };
+    #[cfg(feature = "auroratt-activation")]
+    if reports && let Some(id) = super::license::report_user_id() {
+        return format!("{}{lang}{section}#ttid={id}", crate::links::WEBSITE);
+    }
     format!("{}{lang}{section}", crate::links::WEBSITE)
 }
 

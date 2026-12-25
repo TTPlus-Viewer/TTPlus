@@ -15456,6 +15456,8 @@ tt-calls = İstekler
 tt-retry = Tekrarlar
 tt-copied = İstatistikler kopyalandı
 
+tt-user-id = Kullanıcı kimliği
+tt-user-id-help = Yardıma ihtiyacınız varsa bu kimliği TT+ destek ekibiyle paylaşın.
 tt-license-title = Lisans
 tt-license-code = Etkinleştirme kodu
 tt-license-none = Bu bilgisayarda lisans yok

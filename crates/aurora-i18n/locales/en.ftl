@@ -19153,6 +19153,8 @@ import-li-reason-download = Set by the download: the data viewers stream to show
 import-li-reason-physics = Set by physics: its collision shape is heavy to simulate.
 import-li-levels-head = Where the download weight comes from
 
+tt-user-id = User ID
+tt-user-id-help = Share this ID with TT+ support if you need help.
 tt-license-title = License
 tt-license-code = Activation code
 tt-license-none = No license on this PC

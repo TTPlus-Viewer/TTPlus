@@ -15789,6 +15789,8 @@ tt-calls = Żądania
 tt-retry = Ponowienia
 tt-copied = Skopiowano statystyki
 
+tt-user-id = Identyfikator użytkownika
+tt-user-id-help = Jeśli potrzebujesz pomocy, podaj ten identyfikator zespołowi wsparcia TT+.
 tt-license-title = Licencja
 tt-license-code = Kod aktywacyjny
 tt-license-none = Brak licencji na tym komputerze

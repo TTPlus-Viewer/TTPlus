@@ -9,6 +9,7 @@ use std::time::{Duration, Instant};
 struct License {
     state: String,
     plan: String,
+    user_id: Option<String>,
     next_plan: Option<String>,
     expires: Option<i64>,
     remaining: Option<i64>,
@@ -86,6 +87,20 @@ fn launch(s: &mut State, code: String) {
         s.checked = Some(Instant::now())
     }
 }
+fn valid_user_id(id: &str) -> bool {
+    id.len() == 12
+        && id.starts_with("TT-")
+        && id
+            .bytes()
+            .enumerate()
+            .skip(3)
+            .all(|(i, b)| if i == 7 { b == b'-' } else { b.is_ascii_digit() })
+}
+
+pub(super) fn report_user_id() -> Option<String> {
+    state().info.user_id.clone().filter(|id| valid_user_id(id))
+}
+
 pub(crate) fn translation_available() -> bool {
     let s = state();
     valid(&s)
@@ -184,6 +199,16 @@ pub(crate) fn panel(ui: &mut egui::Ui, p: &Palette) {
             ui.ctx().request_repaint_after(Duration::from_millis(150));
         }
     });
+    if let Some(id) = l.user_id.as_deref().filter(|id| valid_user_id(id)) {
+        ui.horizontal_wrapped(|ui| {
+            ui.colored_label(p.muted, tr!("tt-user-id"));
+            ui.strong(id);
+            if widgets::action_button(ui, p, "copy", tr!("common-copy"), widgets::ActionKind::Flat, egui::vec2(0., 30.)).clicked() {
+                ui.ctx().copy_text(id.to_owned());
+            }
+        });
+        ui.add(egui::Label::new(egui::RichText::new(tr!("tt-user-id-help")).small().color(p.muted)).wrap());
+    }
     if let (Some(left), Some(q)) = (l.remaining, l.quota) {
         ui.add_space(3.);
         ui.horizontal_wrapped(|ui| {
@@ -488,14 +513,22 @@ pub(crate) fn new_warnings() -> Vec<String> {
     if let Some((_, percent)) = [(32, 5), (16, 10), (1, 20)].into_iter().find(|&(bit, _)| fresh & bit != 0) {
         warnings.push(format!("{} · ≤ {percent}%", tr!("tt-license-low")));
     }
-    if fresh & 2 != 0 { warnings.push(tr!("tt-license-soon").to_string()); }
-    if fresh & 4 != 0 { warnings.push(tr!("tt-license-empty").to_string()); }
-    if fresh & 8 != 0 { warnings.push(tr!("tt-license-expired").to_string()); }
+    if fresh & 2 != 0 {
+        warnings.push(tr!("tt-license-soon").to_string());
+    }
+    if fresh & 4 != 0 {
+        warnings.push(tr!("tt-license-empty").to_string());
+    }
+    if fresh & 8 != 0 {
+        warnings.push(tr!("tt-license-expired").to_string());
+    }
     warnings
 }
 
 fn credit_flags(left: i64, total: i64) -> u8 {
-    if total <= 0 { return 0; }
+    if total <= 0 {
+        return 0;
+    }
     u8::from(left <= total / 5) | (u8::from(left <= total / 10) << 4) | (u8::from(left <= total / 20) << 5)
 }
 
@@ -503,4 +536,15 @@ fn credit_flags(left: i64, total: i64) -> u8 {
 fn quota_thresholds() {
     assert_eq!([101, 100, 50, 25].map(|n| credit_flags(n, 500)), [0, 1, 17, 49]);
     assert_eq!(credit_flags(0, 0), 0);
+}
+
+#[cfg(test)]
+mod user_id_tests {
+    #[test]
+    fn only_display_support_ids() {
+        assert!(super::valid_user_id("TT-0123-4567"));
+        for bad in ["TT-1234", "TT-1234-5678&extra", "TT-ABCD-1234", "TT-1234x5678", ""] {
+            assert!(!super::valid_user_id(bad));
+        }
+    }
 }

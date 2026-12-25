@@ -15761,6 +15761,8 @@ tt-calls = Запити
 tt-retry = Повтори
 tt-copied = Статистику скопійовано
 
+tt-user-id = ID користувача
+tt-user-id-help = Якщо потрібна допомога, повідомте цей ID службі підтримки TT+.
 tt-license-title = Ліцензія
 tt-license-code = Код активації
 tt-license-none = На цьому ПК немає ліцензії

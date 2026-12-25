@@ -15421,6 +15421,8 @@ tt-calls = 請求
 tt-retry = 重試
 tt-copied = 已複製統計資料
 
+tt-user-id = 使用者 ID
+tt-user-id-help = 如需協助，請向 TT+ 支援團隊提供此 ID。
 tt-license-title = 授權
 tt-license-code = 啟用碼
 tt-license-none = 此電腦沒有授權

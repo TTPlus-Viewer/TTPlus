@@ -18857,6 +18857,8 @@ tt-calls = リクエスト
 tt-retry = 再試行
 tt-copied = 統計をコピーしました
 
+tt-user-id = ユーザー ID
+tt-user-id-help = サポートが必要な場合は、この ID を TT+ サポートにお伝えください。
 tt-license-title = ライセンス
 tt-license-code = アクティベーションコード
 tt-license-none = このPCにライセンスはありません

@@ -15516,6 +15516,8 @@ tt-calls = Solicitudes
 tt-retry = Reintentos
 tt-copied = Estadísticas copiadas
 
+tt-user-id = ID de usuario
+tt-user-id-help = Si necesitas ayuda, facilita este ID al soporte de TT+.
 tt-license-title = Licencia
 tt-license-code = Código de activación
 tt-license-none = Sin licencia en este PC
