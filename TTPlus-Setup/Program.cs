@@ -18,7 +18,7 @@ using Microsoft.Win32;
 
 [assembly: AssemblyTitle("TT+ Setup")]
 [assembly: AssemblyProduct("TT+ Viewer")]
-[assembly: AssemblyVersion("0.9.15.6")]
+[assembly: AssemblyVersion("0.9.15.7")]
 class Setup : Window {
  const string TitleText="TT+ Early Access", Site="https://ttplus.download/", App="TTPlus.EA";
  const string Reg=@"Software\Microsoft\Windows\CurrentVersion\Uninstall\TTPlus.EA", Cap=@"Software\TTPlus.EA\Capabilities", Prog=@"Software\Classes\TTPlus.EA.URL", Apps=@"Software\RegisteredApplications", Run=@"Software\Microsoft\Windows\CurrentVersion\Run";
