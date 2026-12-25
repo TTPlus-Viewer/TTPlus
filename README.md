@@ -13,6 +13,14 @@ Run this in PowerShell from the extracted directory.
 
 Use a new destination. Start TT+.exe from that folder. For the installer see TTPlus-Setup/README.txt in the repository.
 
+## Optional Early Access translation service
+
+The viewer remains free to use. Early Access provides early use of hosted translation on one PC for US$10 or L$2,500 per 30 days, with 500 units per cycle. After approval, the team checks the payment manually and emails a single-use activation code. Billing is manual.
+
+Contact us to renew. Early renewal preserves the current balance until the original expiry. The next 30-day cycle then starts with 500 units. Unused units expire. An expired license restarts when renewal is confirmed. No discretionary refunds are offered. Mandatory rights, including applicable withdrawal and conformity remedies, remain unaffected.
+
+Your User ID helps us locate your license. You may remove it from reports before sending. Keep payment details and receipts private. Read the [Early Access terms](https://ttplus.download/privacy/#terms) before paying.
+
 ## Contact and privacy
 
 For support or privacy requests, email [contact@ttplus.download](mailto:contact@ttplus.download). See the [privacy notice](https://ttplus.download/privacy/). Please keep personal data out of public issues. Never send passwords, activation codes or chat logs.
