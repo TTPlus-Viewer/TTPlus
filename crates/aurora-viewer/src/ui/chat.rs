@@ -398,6 +398,7 @@ pub struct ChatUi {
     /// UI state: no message, resident id or activity history is persisted.
     translation_pending: HashMap<uuid::Uuid, usize>,
     translation_errors: HashMap<uuid::Uuid, (TranslationProblem, std::time::Instant)>,
+    pub(crate) manual_im: ManualIm,
     failed_incoming: HashMap<(uuid::Uuid, std::time::SystemTime), FailedIncoming>,
     failed_outgoing: HashMap<uuid::Uuid, std::collections::VecDeque<FailedOutgoing>>,
     next_outgoing_retry_id: u64,
@@ -810,6 +811,9 @@ struct TranslationConfig {
     automatic: bool,
     #[serde(default)]
     preview: bool,
+    // Older profiles stored false even when the user had never touched the menu.
+    #[serde(default)]
+    preview_off: bool,
     language: TranslationLanguage,
     #[serde(default = "default_source_language")]
     source_language: TranslationLanguage,
@@ -827,12 +831,66 @@ const fn default_source_language() -> TranslationLanguage {
     TranslationLanguage::Italian
 }
 
+// Only remember identities and lengths admitted by the normal IM receive filter.
+#[derive(Default)]
+pub(crate) struct ManualIm {
+    eligible: std::collections::VecDeque<(uuid::Uuid, std::time::SystemTime, usize)>,
+    queued: Option<(uuid::Uuid, std::time::SystemTime, usize)>,
+}
+
+impl ManualIm {
+    pub(crate) fn offer(&mut self, session: uuid::Uuid, time: std::time::SystemTime, len: usize) {
+        if self.eligible.len() >= 2000 {
+            self.eligible.pop_front();
+        }
+        self.eligible.push_back((session, time, len));
+    }
+
+    fn index(&self, session: uuid::Uuid, line: &crate::world::ChatLine) -> Option<usize> {
+        if line.kind != crate::world::ChatKind::Im || line.blocked || line.origin != crate::world::Origin::Live || line.source != session {
+            return None;
+        }
+        self.eligible.iter().rposition(|&(id, time, _)| id == session && time == line.time)
+    }
+
+    pub(crate) fn take(&mut self) -> Option<(uuid::Uuid, std::time::SystemTime, usize)> {
+        self.queued.take()
+    }
+
+    fn request(&mut self, session: uuid::Uuid, line: &crate::world::ChatLine) {
+        if self.queued.is_none() && let Some(i) = self.index(session, line) {
+            self.queued = self.eligible.remove(i);
+        }
+    }
+}
+
+impl TranslationConfig {
+    fn preview_toggle(&mut self, ui: &mut egui::Ui, p: &Palette, global: bool) {
+        let before = self.effective_preview(global);
+        let mut preview = before;
+        crate::ui::menu::boxed_toggle(ui, p, "eye-filled", aurora_i18n::tr!("translator-preview"), &mut preview);
+        if preview != before {
+            self.set_preview(preview, global);
+        }
+    }
+
+    fn effective_preview(&self, global: bool) -> bool {
+        self.preview || (global && !self.preview_off)
+    }
+
+    fn set_preview(&mut self, enabled: bool, global: bool) {
+        self.preview = enabled && !global;
+        self.preview_off = !enabled && global;
+    }
+}
+
 impl Default for TranslationConfig {
     fn default() -> Self {
         Self {
             enabled: false,
             automatic: false,
             preview: false,
+            preview_off: false,
             language: TranslationLanguage::English,
             source_language: TranslationLanguage::Italian,
             self_gender: TranslationGender::Unspecified,
@@ -1025,6 +1083,8 @@ pub(super) struct TranslationPair {
     visible: String,
     companion: String,
     incoming: bool,
+    #[serde(skip)]
+    hidden: bool,
     /// Runtime-only: an IM is persisted only while transcript logging is on.
     #[serde(skip)]
     persistent: bool,
@@ -1104,6 +1164,7 @@ fn translator_status_button(
     enabled: bool,
     problem: Option<TranslationProblem>,
     compact: bool,
+    busy: bool,
 ) -> egui::Response {
     let (icon, color, state) = match translation_availability(enabled, st.translation_health, problem) {
         TranslationAvailability::Disabled => ("circle-minus", p.muted, aurora_i18n::tr!("translator-disabled")),
@@ -1119,7 +1180,7 @@ fn translator_status_button(
     let status = crate::ui::widgets::action_button(
         ui,
         &Palette { ink: color, ..*p },
-        icon,
+        if busy { "" } else { icon },
         if compact {
             ""
         } else {
@@ -1128,7 +1189,10 @@ fn translator_status_button(
         crate::ui::widgets::ActionKind::Flat,
         egui::vec2(if compact { 26.0 } else { 0.0 }, 26.0),
     )
-    .on_hover_text(&description);
+    .on_hover_text(if busy { aurora_i18n::tr!("ui-chat-translation-in-progress") } else { problem.map_or(description.as_str(), |problem| problem.text()) });
+    if busy {
+        egui::Spinner::new().color(p.violet_light).paint_at(ui, status.rect.shrink(5.0));
+    }
     status.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, true, description.as_str()));
     if status.clicked() {
         #[cfg(feature = "auroratt-activation")]
@@ -1140,19 +1204,8 @@ fn translator_status_button(
     status
 }
 
-fn translator_control(
-    ui: &mut egui::Ui,
-    p: &Palette,
-    st: &mut ChatUi,
-    conversation: uuid::Uuid,
-    conference: bool,
-    compact: bool,
-) -> egui::Response {
-    if st.tt_paused {
-        return translator_status_button(ui, p, st, false, None, compact);
-    }
-    let mut config = st.translations.get(&conversation).cloned().unwrap_or_default();
-    let problem = st.translation_problem(conversation);
+fn language_pair(st: &ChatUi, conversation: uuid::Uuid) -> String {
+    let config = st.translations.get(&conversation).cloned().unwrap_or_default();
     let contact_label = if config.automatic {
         format!(
             "{} · {}",
@@ -1162,12 +1215,48 @@ fn translator_control(
     } else {
         config.language.short().to_owned()
     };
+    format!("{} ↔ {} ▾", config.source_language.short(), contact_label)
+}
+
+fn translator_width(ui: &egui::Ui, st: &ChatUi, id: uuid::Uuid, compact: bool) -> f32 {
+    use crate::ui::widgets::{SWITCH_SIZE, action_button_fit};
+    let status = if compact { 26.0 } else {
+        action_button_fit(ui, "circle-minus", aurora_i18n::tr!("translator-status-button"))
+    };
+    if st.tt_paused {
+        return status;
+    }
+    // Reserve the busy indicator even while idle to keep the controls stationary.
+    SWITCH_SIZE.x + action_button_fit(ui, "", &language_pair(st, id)) + status + 8.0 + if compact { 0.0 } else { 20.0 }
+}
+
+fn translator_control(
+    ui: &mut egui::Ui,
+    p: &Palette,
+    st: &mut ChatUi,
+    conversation: uuid::Uuid,
+    conference: bool,
+    compact: bool,
+) -> egui::Response {
+    if st.tt_paused {
+        return translator_status_button(ui, p, st, false, None, compact, false);
+    }
+    let mut config = st.translations.get(&conversation).cloned().unwrap_or_default();
+    let problem = st.translation_problem(conversation);
+    let pair = language_pair(st, conversation);
     let response = ui
         .horizontal(|ui| {
             ui.spacing_mut().item_spacing.x = 4.0;
             let switch = crate::ui::widgets::switch(ui, p, &mut config.enabled);
-            let label =
-                ui.add(egui::Label::new(format!("{} ↔ {}", config.source_language.short(), contact_label)).sense(egui::Sense::click()));
+            let label = crate::ui::widgets::action_button(
+                ui,
+                &Palette { panel_alpha: 255, ..*p },
+                "",
+                &pair,
+                crate::ui::widgets::ActionKind::SoftAccent,
+                egui::vec2(0.0, 25.0),
+            )
+            .on_hover_text(aurora_i18n::tr!("tt-im-options"));
             crate::ui::menu::dropdown(&label, p, egui::PopupCloseBehavior::CloseOnClickOutside, |ui| {
                 if crate::ui::menu::item(ui, p, "chart-line", aurora_i18n::tr!("tt-activity")) {
                     st.translation_page = 0;
@@ -1200,7 +1289,7 @@ fn translator_control(
                     },
                 );
                 crate::ui::menu::separator(ui, p);
-                crate::ui::menu::boxed_toggle(ui, p, "eye-filled", aurora_i18n::tr!("translator-preview"), &mut config.preview);
+                config.preview_toggle(ui, p, st.tt_preview);
                 crate::ui::menu::separator(ui, p);
                 crate::ui::menu::submenu(ui, p, "user", aurora_i18n::tr!("ui-chat-translation-my-gender"), true, |ui| {
                     for (gender, label) in [
@@ -1367,19 +1456,16 @@ fn translator_control(
                 });
             });
             let mut response = switch.union(label);
-            response = response.union(translator_status_button(ui, p, st, config.enabled, problem, compact));
-            if st.translation_pending(conversation) {
+            let pending = st.translation_pending(conversation);
+            response = response.union(translator_status_button(ui, p, st, config.enabled, problem, compact, compact && pending));
+            if pending && !compact {
                 response = response.union(
                     ui.add(egui::Spinner::new().size(12.0).color(p.violet_light))
                         .on_hover_text(aurora_i18n::tr!("ui-chat-translation-in-progress")),
                 );
             }
-            if let Some(problem) = problem {
-                response = response.union(
-                    ui.add(egui::Label::new(egui::RichText::new("!").strong().color(p.warn)))
-                        .on_hover_text(problem.text()),
-                );
-            }
+            #[cfg(test)]
+            ui.interact(response.rect, sidebar::control_id("test-im-tools"), egui::Sense::hover());
             response
         })
         .inner;
@@ -1396,6 +1482,68 @@ fn translator_control(
 #[cfg(test)]
 mod translator_settings_tests {
     use super::*;
+
+    #[test]
+    fn manual_im_is_explicit_scoped_and_single_use() {
+        let id = uuid::Uuid::from_u128(1);
+        let mut st = ChatUi::default();
+        let mut line = crate::world::ChatLine {
+            time: std::time::SystemTime::now(),
+            from: "Demo".into(),
+            text: "Hello".into(),
+            kind: crate::world::ChatKind::Im,
+            source: id,
+            origin: crate::world::Origin::Live,
+            blocked: false,
+            beyond_range: false,
+            speaker: Default::default(),
+            private_history: false,
+        };
+        assert!(st.manual_im.index(id, &line).is_none());
+        st.manual_im.offer(id, line.time, line.text.len());
+        assert!(st.manual_im.take().is_none());
+        assert!(st.manual_im.index(uuid::Uuid::nil(), &line).is_none());
+        line.blocked = true;
+        assert!(st.manual_im.index(id, &line).is_none());
+        line.blocked = false;
+        line.origin = crate::world::Origin::Log;
+        assert!(st.manual_im.index(id, &line).is_none());
+        line.origin = crate::world::Origin::Live;
+        st.manual_im.request(id, &line);
+        assert_eq!(st.manual_im.take(), Some((id, line.time, 5)));
+        st.manual_im.request(id, &line);
+        assert!(st.manual_im.take().is_none());
+        assert!(!st.translation_enabled(id));
+    }
+
+    #[test]
+    fn preview_switch_matches_sending_and_survives_reload() {
+        let first = uuid::Uuid::from_u128(1);
+        let other = uuid::Uuid::from_u128(2);
+        for global in [false, true] {
+            let mut st = ChatUi::default();
+            st.tt_preview = global;
+            assert_eq!(st.wants_preview(first), global);
+            let mut config = TranslationConfig::default();
+            assert_eq!(config.effective_preview(global), global);
+            for enabled in [!global, global] {
+                config.set_preview(enabled, global);
+                let saved = serde_json::to_string(&config).unwrap();
+                st.translations.insert(first, serde_json::from_str(&saved).unwrap());
+                assert_eq!(st.wants_preview(first), enabled);
+                assert_eq!(st.wants_preview(other), global);
+                assert_eq!(config.effective_preview(global), st.wants_preview(first));
+            }
+        }
+        let mut old = serde_json::to_value(TranslationConfig::default()).unwrap();
+        old.as_object_mut().unwrap().remove("preview_off");
+        for local in [false, true] {
+            old["preview"] = serde_json::json!(local);
+            let config: TranslationConfig = serde_json::from_value(old.clone()).unwrap();
+            assert_eq!(config.effective_preview(false), local);
+            assert!(config.effective_preview(true));
+        }
+    }
 
     #[test]
     fn automatic_contact_language_ignores_noise_and_stays_local() {
@@ -1498,6 +1646,7 @@ mod translator_settings_tests {
                 enabled: true,
                 automatic: false,
                 preview: true,
+                preview_off: false,
                 language: TranslationLanguage::German,
                 source_language: TranslationLanguage::Spanish,
                 self_gender: TranslationGender::Male,
@@ -1704,12 +1853,14 @@ impl ChatUi {
             .iter_mut()
             .find(|pair| pair.session == session && pair.time_micros == time_micros && pair.visible == visible && pair.incoming == incoming)
         {
+            pair.hidden = false;
             pair.body_start = body_start;
             pair.companion = companion;
             pair.persistent |= persist;
             pair.recovered = recovered;
         } else {
             pairs.push(TranslationPair {
+                hidden: false,
                 body_start,
                 session,
                 time_micros,
@@ -2218,7 +2369,7 @@ impl ChatUi {
     }
 
     pub fn wants_preview(&self, to: uuid::Uuid) -> bool {
-        self.tt_preview || self.translations.get(&to).is_some_and(|c| c.preview)
+        self.translations.get(&to).map_or(self.tt_preview, |c| c.effective_preview(self.tt_preview))
     }
     pub fn queue_preview(&mut self, preview: TranslationPreview) {
         self.translation_previews.push_back(preview);
@@ -5753,7 +5904,12 @@ fn conversation_lines(ui: &mut egui::Ui, p: &Palette, l: Lines, st: &mut ChatUi,
                     ui.multiply_opacity(dim);
                     match &mut rows {
                         Rows::Classic(_) => draw_line(ui, &mut env, line, row.look, mark),
-                        Rows::Thread(th) => thread::draw(ui, &mut env, th, line, row.look, mark, painted),
+                        Rows::Thread(th) => {
+                            if line.kind == crate::world::ChatKind::Im && th.session == Some(line.source) {
+                                ui.set_max_width((ui.available_width() - 32.0).max(1.0));
+                            }
+                            thread::draw(ui, &mut env, th, line, row.look, mark, painted);
+                        }
                     }
                     ui.set_opacity(opacity);
                 };
@@ -5791,6 +5947,24 @@ fn conversation_lines(ui: &mut egui::Ui, p: &Palette, l: Lines, st: &mut ChatUi,
             if matches!(rows, Rows::Thread(_)) {
                 line_menu::demo_mark(ui, &drawn);
                 let first = clock.first;
+                if !paused && !st.tt_paused
+                    && let Some(id) = st.selected
+                    && let Some(pos) = ui.input(|input| input.pointer.hover_pos())
+                    && let Some(row) = drawn.iter().find(|row| row.rect.expand2(egui::vec2(32.0, 0.0)).contains(pos))
+                    && let Some(line) = row.seq.checked_sub(first).and_then(|i| lines.get(i as usize))
+                    && line.kind == crate::world::ChatKind::Im && !line.blocked && line.source == id
+                    && (st.manual_im.index(id, line).is_some() || ChatUi::translation_pair(&st.translation_pairs, id, line).is_some())
+                {
+                    let height = row.rect.height().min(22.0);
+                    let center = egui::pos2(row.rect.right() + 16.0, row.rect.top() + height * 0.5);
+                    let size = egui::vec2(24.0, height);
+                    let mut child = ui.new_child(egui::UiBuilder::new().id_salt(("im_more", row.seq))
+                        .max_rect(egui::Rect::from_center_size(center, size)));
+                    let more = super::widgets::action_button(&mut child, p, "dots-filled", "", super::widgets::ActionKind::Flat, size);
+                    #[cfg(test)]
+                    ui.interact(more.rect, sidebar::control_id("test-im-more"), egui::Sense::hover());
+                    line_menu::more(&more, menu, line, row.seq);
+                }
                 line_menu::message(
                     &content,
                     menu,
@@ -5830,6 +6004,34 @@ fn conversation_lines(ui: &mut egui::Ui, p: &Palette, l: Lines, st: &mut ChatUi,
         if let Some(sender) = target.sender {
             sender_menu(ui, p, w, sender, env.names, &target.line);
         } else if let Rows::Thread(th) = &mut rows {
+            let line = &target.line;
+            if let Some(session) = th.session
+                && line.kind == crate::world::ChatKind::Im
+                && line.source == session
+                && !line.blocked
+            {
+                if let Some(pair) = ChatUi::translation_pair(&st.translation_pairs, session, line) {
+                    let label = if pair.hidden {
+                        aurora_i18n::tr!("tt-im-show")
+                    } else {
+                        aurora_i18n::tr!("tt-im-hide")
+                    };
+                    if super::menu::item(ui, p, "language", label) {
+                        let time = pair.time_micros;
+                        if let Some(pair) = std::sync::Arc::make_mut(&mut st.translation_pairs)
+                            .iter_mut()
+                            .find(|x| x.session == session && x.incoming && x.time_micros == time && x.visible == line.text)
+                        {
+                            pair.hidden = !pair.hidden;
+                        }
+                    }
+                } else if !st.tt_paused && st.manual_im.index(session, line).is_some()
+                    && super::menu::item(ui, p, "language", aurora_i18n::tr!("tt-im-translate"))
+                {
+                    st.manual_im.request(session, line);
+                    ui.ctx().request_repaint();
+                }
+            }
             thread::message_menu(ui, &env, th, target);
         }
     });

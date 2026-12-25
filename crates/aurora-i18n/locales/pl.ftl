@@ -19001,3 +19001,7 @@ import-li-reason-near = Ustalony przez pobieranie: głównie poziom { $level }, 
 import-li-reason-download = Ustaw przez pobieranie: przeglądarki danych strumienia, aby go pokazać.
 import-li-reason-physics = Ustaw przez fizykę: jego kształt kolizji jest ciężki do symulacji.
 import-li-levels-head = Skąd pochodzi waga pobierania
+tt-im-translate = Przetłumacz tę wiadomość
+tt-im-show = Pokaż tłumaczenie
+tt-im-hide = Ukryj tłumaczenie
+tt-im-options = Języki i opcje tłumaczenia

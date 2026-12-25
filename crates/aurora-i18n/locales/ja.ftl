@@ -18920,3 +18920,7 @@ tt-join-community = コミュニティに参加
 tt-explore-project = プロジェクトを見る
 
 tt-about-base = Aurora Viewer ベース
+tt-im-translate = このメッセージを翻訳
+tt-im-show = 翻訳を表示
+tt-im-hide = 翻訳を非表示
+tt-im-options = 言語と翻訳オプション

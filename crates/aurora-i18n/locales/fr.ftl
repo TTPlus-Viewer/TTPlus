@@ -19233,3 +19233,7 @@ tt-join-community = Rejoindre la communauté
 tt-explore-project = Découvrir le projet
 
 tt-about-base = Basé sur Aurora Viewer
+tt-im-translate = Traduire ce message
+tt-im-show = Afficher la traduction
+tt-im-hide = Masquer la traduction
+tt-im-options = Langues et options de traduction

@@ -18652,3 +18652,7 @@ import-li-reason-near = Sett av nedlastingen: for det meste { $level }-nivået, 
 import-li-reason-download = Angitt av nedlastingen: datavisningsstrømmen for å vise den.
 import-li-reason-physics = Sett av fysikk: dens kollisjonsform er tung å simulere.
 import-li-levels-head = Hvor nedlastingsvekten kommer fra
+tt-im-translate = Oversett denne meldingen
+tt-im-show = Vis oversettelse
+tt-im-hide = Skjul oversettelse
+tt-im-options = Språk og oversettelsesvalg

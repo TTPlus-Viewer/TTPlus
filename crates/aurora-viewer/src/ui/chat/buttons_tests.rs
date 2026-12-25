@@ -974,6 +974,35 @@ fn group_head_opens_group_profile_in_every_style() {
 /// right click copies it, quotes it in the field, and holds its author's
 /// menu (the profile among them).
 #[test]
+fn manual_translation_menu_reuses_the_result_without_enabling_translation() {
+    for style in [ChatStyle::Aurora, ChatStyle::Compact] {
+        let mut h = H::new(style);
+        h.open(Some(JANE));
+        let line = h.world.social.ims.iter().find(|s| s.other == JANE).unwrap().lines[0].clone();
+        h.st.manual_im.offer(JANE, line.time, line.text.len());
+        let message = h.text_rect("hello from Jane");
+        h.frame(vec![egui::Event::PointerMoved(message.center())]);
+        h.settle();
+        let more = h.shown(control_id("test-im-more")).expect("message actions");
+        assert!(more.left() > message.right());
+        h.at(more.center());
+        h.press_text(aurora_i18n::tr!("tt-im-translate"));
+        assert_eq!(h.st.manual_im.take(), Some((JANE, line.time, line.text.len())));
+        assert!(!h.st.translation_enabled(JANE));
+        h.st.record_translation_body(JANE, line.time, line.text, "Ciao da Jane".into(), true, false, false, None);
+        h.settle();
+        for (label, hidden) in [(aurora_i18n::tr!("tt-im-hide"), true), (aurora_i18n::tr!("tt-im-show"), false)] {
+            h.right_click(h.text_rect("hello from Jane").center());
+            h.press_text(label);
+            h.settle();
+            assert_eq!(h.st.translation_pairs[0].hidden, hidden);
+            assert!(h.st.manual_im.take().is_none());
+            assert!(!h.st.translation_enabled(JANE));
+        }
+    }
+}
+
+#[test]
 fn the_message_menu_acts() {
     for style in [ChatStyle::Aurora, ChatStyle::Compact] {
         let mut h = H::new(style);
@@ -3253,6 +3282,12 @@ fn a_narrow_private_head_keeps_translator_status_clear_of_the_contact_name() {
         .expect("language pair stays in the header")
         .rect;
     assert!(pair.left() > names.right(), "header controls leave the contact name clear");
+    h.st.translation_pending.insert(BOB, 1);
+    h.settle();
+    let tools = h.shown(control_id("test-im-tools")).unwrap();
+    let phone = h.shown(control_id("head-phone-filled")).unwrap();
+    assert!(tools.right() + 4.0 <= phone.left(), "{tools:?} vs {phone:?}");
+    h.st.translation_pending.remove(&BOB);
     h.at(egui::pos2(pair.left() - 20.0, pair.center().y));
     assert!(h.st.translation_enabled(BOB), "header switch remains directly usable");
     h.at(egui::pos2(pair.left() - 20.0, pair.center().y));

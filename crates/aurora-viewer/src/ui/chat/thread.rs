@@ -253,6 +253,7 @@ pub(super) fn translation_details(
 ) -> egui::Rect {
     if let Some(session) = th.session
         && let Some(pair) = super::ChatUi::translation_pair(th.translation_pairs, session, line)
+        && !pair.hidden
     {
         let label = if line.kind.is_own() {
             aurora_i18n::tr!("ui-chat-translation-original-label")

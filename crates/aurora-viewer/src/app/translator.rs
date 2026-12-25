@@ -524,6 +524,7 @@ fn is_emoji_run(token: &str) -> bool {
 #[derive(Debug)]
 pub(super) enum Purpose {
     Incoming {
+        manual: bool,
         session: uuid::Uuid,
         from: String,
         time: std::time::SystemTime,
@@ -922,7 +923,7 @@ impl Translator {
         // translation when the same serial worker finishes it.
         let now = std::time::Instant::now();
         let depth = context_depth(&text);
-        let (context, incoming_turn) = if self.no_context {
+        let (context, incoming_turn) = if self.no_context || matches!(&purpose, Purpose::Incoming { manual: true, .. }) {
             (vec![], None)
         } else {
             let mut memory = self.memory.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
@@ -1509,6 +1510,7 @@ mod tests {
         for n in 1..=32 {
             let id = uuid::Uuid::from_u128(n);
             let incoming = Purpose::Incoming {
+                manual: false,
                 session: id,
                 from: String::new(),
                 time: std::time::SystemTime::UNIX_EPOCH,

@@ -612,11 +612,9 @@ mod tests {
     fn translator_checkbox_toggles_from_the_label_in_both_directions() {
         let mut frames = Frames::new();
         let p = crate::theme::Theme::default().palette();
-        let mut active = false;
-        for expected in [true, false] {
-            let mut draw = |ui: &mut egui::Ui| {
-                crate::ui::menu::boxed_toggle(ui, &p, "eye-filled", aurora_i18n::tr!("translator-preview"), &mut active);
-            };
+        let mut config = super::super::TranslationConfig::default();
+        for expected in [false, true] {
+            let mut draw = |ui: &mut egui::Ui| config.preview_toggle(ui, &p, true);
             let mut texts = Vec::new();
             for _ in 0..4 {
                 texts = frames.run(Vec::new(), &mut draw);
@@ -628,7 +626,7 @@ mod tests {
                 .rect
                 .center();
             click(&mut frames, at, &mut draw);
-            assert_eq!(active, expected);
+            assert_eq!(config.effective_preview(true), expected);
         }
     }
 
@@ -686,7 +684,7 @@ mod tests {
             }
             let pair = texts
                 .iter()
-                .find(|text| text.source == "IT ↔ EN")
+                .find(|text| text.source == "IT ↔ EN ▾")
                 .expect("language pair")
                 .rect
                 .center();

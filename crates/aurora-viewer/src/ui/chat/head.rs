@@ -128,6 +128,10 @@ pub(super) fn show(
     let translation = st
         .selected
         .filter(|_| matches!(who.kind, Some(sidebar::Kind::Private | sidebar::Kind::Conference)) || st.demo_translator);
+    let compact = width < 640.0;
+    let translator_w = translation.map_or(0.0, |id| super::translator_width(ui, st, id, compact));
+    // Keep room for the name and call control. The avatar also opens the profile.
+    let action_room = width - translator_w;
     let gap = crate::ui::widgets::two_lines_gap(ui, &egui::FontId::proportional(14.0), &egui::FontId::proportional(12.0), LINE_GAP);
     let (rect, _) = ui.allocate_exact_size(egui::vec2(width, HEIGHT + gap - LINE_GAP), egui::Sense::hover());
     ui.painter().hline(
@@ -219,7 +223,7 @@ pub(super) fn show(
     });
     // find
     let find_tip = aurora_i18n::tr!("ui-chat-find-in-conversation");
-    if (translation.is_none() || width >= 480.0) && tool(ui, p, slot(), "search-filled", find_tip, Tone::active(finding)).clicked() {
+    if (translation.is_none() || action_room >= 340.0) && tool(ui, p, slot(), "search-filled", find_tip, Tone::active(finding)).clicked() {
         let search = st.searches.entry(selected).or_default();
         if finding {
             search.find = None;
@@ -258,13 +262,14 @@ pub(super) fn show(
         // a resident: their profile, and a teleport offered or requested (one
         // menu button in FSFloaterIM's toolbar, two buttons here)
         (Some(other), _) => {
-            if tool(ui, p, slot(), "user-filled", aurora_i18n::tr!("common-profile"), Tone::Plain).clicked() {
+            if (translation.is_none() || action_room >= 254.0)
+                && tool(ui, p, slot(), "user-filled", aurora_i18n::tr!("common-profile"), Tone::Plain).clicked() {
                 actions.push(ConvAction::Profile(other));
             }
             // the friendship offer of FSFloaterIM's add_friend_btn, hidden
             // (not greyed, as there) once they are our friend
             if !world.social.is_friend(&other)
-                && (translation.is_none() || width >= 480.0)
+                && (translation.is_none() || action_room >= 340.0)
                 && tool(ui, p, slot(), "user-plus", aurora_i18n::tr!("ui-chat-add-friend"), Tone::Plain).clicked()
             {
                 crate::ui::context::request(ui.ctx(), crate::ui::context::CtxAction::AddFriend(other));
@@ -277,12 +282,7 @@ pub(super) fn show(
             // for it leaves it to the row of the "…" menu
             let friend = world.social.is_friend(&other);
             let slots = 7 + usize::from(!friend) + usize::from(can_add_people(world, &other));
-            let translator_space = if translation.is_some() {
-                if width < 640.0 { 144.0 } else { 250.0 }
-            } else {
-                0.0
-            };
-            if request_fits(width - translator_space - 24.0, slots) {
+            if request_fits(action_room - 24.0, slots) {
                 let request = if world.social.can_request_teleport(&other) {
                     Tone::Plain
                 } else {
@@ -310,7 +310,7 @@ pub(super) fn show(
         && can_add_people(world, &other)
         // The same action remains in More; narrow private heads reserve
         // their limited room for the contact and translator status.
-        && (translation.is_none() || width >= 480.0)
+        && (translation.is_none() || action_room >= 340.0)
         && tool(ui, p, slot(), ADD_PEOPLE_ICON, aurora_i18n::tr!("ui-call-add-people"), Tone::Plain).clicked()
     {
         actions.push(ConvAction::PickPeople(other));
@@ -322,8 +322,6 @@ pub(super) fn show(
     // conversation's head. Missing state is off: merely opening an IM never
     // sends its text to the companion.
     if let Some(conversation) = translation {
-        let compact = width < 640.0;
-        let translator_w = if compact { 144.0 } else { 250.0 };
         // A little breathing room before the first action icon keeps the
         // setting visually separate from call/profile controls.
         x -= translator_w + 8.0;

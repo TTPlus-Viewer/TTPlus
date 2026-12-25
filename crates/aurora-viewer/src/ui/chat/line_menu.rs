@@ -61,6 +61,12 @@ fn open(response: &Response, id: Id, line: &ChatLine, sender: Option<Uuid>, seq:
     }
 }
 
+pub(super) fn more(response: &Response, id: Id, line: &ChatLine, seq: u64) {
+    if response.clicked() {
+        open(response, id, line, None, Some(seq), None);
+    }
+}
+
 pub(super) fn sender(response: &Response, id: Id, avatar: Uuid, line: &ChatLine) {
     if response.secondary_clicked() {
         open(response, id, line, Some(avatar), super::select::current_seq(), None);

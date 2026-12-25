@@ -18668,3 +18668,7 @@ import-li-reason-near = İndirim tarafından belirlenmiştir: çoğunlukla { $le
 import-li-reason-download = İndirme tarafından belirlenmiştir: veri izleyicileri onu göstermek için akıyor.
 import-li-reason-physics = Fizik tarafından belirlenmiştir: çarpışma şekli simule etmek için ağırdır.
 import-li-levels-head = İndirme ağırlığının nereden geldiği
+tt-im-translate = Bu mesajı çevir
+tt-im-show = Çeviriyi göster
+tt-im-hide = Çeviriyi gizle
+tt-im-options = Diller ve çeviri seçenekleri

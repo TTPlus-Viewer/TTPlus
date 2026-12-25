@@ -19099,6 +19099,13 @@ impl App {
             self.chat_ui.set_translation_health(health);
         }
         for message in self.world.take_translatable_ims() {
+            if !self.chat_ui.translation_enabled(message.session)
+                && !self.world.is_group_session(&message.session)
+                && !self.world.is_conference_session(&message.session)
+                && !translator::bypasses_translation(&message.text)
+            {
+                self.chat_ui.manual_im.offer(message.session, message.time, message.text.len());
+            }
             if self.chat_ui.translation_enabled(message.session) {
                 self.chat_ui.observe_language(message.session, &message.text);
                 if self.chat_ui.translation_source_language(message.session) == self.chat_ui.translation_language(message.session) {
@@ -19121,6 +19128,7 @@ impl App {
                     translator::contact_glossary(&translator::reverse_glossary(self.chat_ui.translation_glossary()), &message.from);
                 if self.translator.submit(
                     translator::Purpose::Incoming {
+                        manual: false,
                         session: message.session,
                         from: message.from,
                         time: message.time,
@@ -19135,18 +19143,42 @@ impl App {
                 }
             }
         }
+        if let Some((session, time, len)) = self.chat_ui.manual_im.take()
+            && self.settings.tt_chat
+            && let Some(im) = self.world.social.ims.iter().find(|im| im.other == session)
+            && let Some(line) = im.lines.iter().find(|line| line.time == time && line.source == session && !line.blocked)
+            && let Some(text) = line.text.get(line.text.len().saturating_sub(len)..)
+            && text.len() == len
+        {
+            if self.translator.submit(
+                translator::Purpose::Incoming { session, time, manual: true, from: String::new() },
+                text.to_owned(),
+                self.chat_ui.translation_language(session),
+                self.chat_ui.translation_source_language(session),
+                "",
+                "",
+            ) {
+                self.chat_ui.translation_started(session);
+            } else {
+                self.chat_ui.manual_im.offer(session, time, len);
+                self.world.system_notice(
+                    aurora_i18n::tr!("app-im-translation-receive-failed"),
+                    crate::world::notice_topics::Topic::People,
+                );
+            }
+        }
         for outcome in self.translator.take() {
             match (outcome.purpose, outcome.translation) {
                 (translator::Purpose::ProfileBio { id }, result) => {
                     self.profile_ui
                         .bio_translation_done(id, &outcome.original, outcome.target, result.ok());
                 }
-                (translator::Purpose::Incoming { session, time, .. }, Ok(text)) => {
+                (translator::Purpose::Incoming { session, time, manual, .. }, Ok(text)) => {
                     let session = self.world.resolved_conference_session(session);
                     self.chat_ui.translation_finished(session);
                     self.chat_ui.translation_succeeded(session);
                     self.chat_ui.translation_incoming_done(session, time);
-                    if self.chat_ui.translation_enabled(session) {
+                    if manual || self.chat_ui.translation_enabled(session) {
                         let visible = self
                             .world
                             .social
@@ -19197,11 +19229,15 @@ impl App {
                         crate::world::notice_topics::Topic::People,
                     );
                 }
-                (translator::Purpose::Incoming { session, from, time }, Err(failure)) => {
+                (translator::Purpose::Incoming { session, from, time, manual }, Err(failure)) => {
                     let session = self.world.resolved_conference_session(session);
                     self.chat_ui.translation_finished(session);
-                    self.chat_ui
-                        .translation_incoming_failed(session, time, from, outcome.original, translation_problem(failure));
+                    if manual {
+                        self.chat_ui.manual_im.offer(session, time, outcome.original.len());
+                        self.chat_ui.translation_failed(session, translation_problem(failure));
+                    } else {
+                        self.chat_ui.translation_incoming_failed(session, time, from, outcome.original, translation_problem(failure));
+                    }
                     log::warn!("private IM incoming translation failed: {failure:?}");
                     self.world.system_notice(
                         aurora_i18n::tr!("app-im-translation-receive-failed"),
@@ -19275,6 +19311,7 @@ impl App {
         let glossary = translator::contact_glossary(&translator::reverse_glossary(self.chat_ui.translation_glossary()), &from);
         if self.translator.submit(
             translator::Purpose::Incoming {
+                manual: false,
                 session,
                 from: from.clone(),
                 time,

@@ -147,8 +147,8 @@ pub(super) fn show(
             let finding = st.searches.get(&st.selected).is_some_and(|s| s.find.is_some());
             ui.horizontal(|ui| {
                 let compact = ui.available_width() < 640.0;
-                let translator_w = if translator.is_some() {
-                    if compact { 144.0 } else { 250.0 }
+                let translator_w = if let Some(conversation) = translator {
+                    super::translator_width(ui, st, conversation, compact)
                 } else {
                     0.0
                 };

@@ -18806,3 +18806,7 @@ import-li-reason-near = Definido pelo download: principalmente o nível { $level
 import-li-reason-download = Definido pelo download: o fluxo de visualizadores de dados para mostrá-lo.
 import-li-reason-physics = Definido pela física: sua forma de colisão é pesada para simular.
 import-li-levels-head = De onde vem o peso do download
+tt-im-translate = Traduzir esta mensagem
+tt-im-show = Mostrar tradução
+tt-im-hide = Ocultar tradução
+tt-im-options = Idiomas e opções de tradução

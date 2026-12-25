@@ -18633,3 +18633,7 @@ import-li-reason-near = 由下載設置:主要是{ $level }水平,從高達{ $to
 import-li-reason-download = 由下載設置:數據查看器流顯示它。
 import-li-reason-physics = 由物理學設置:其碰撞形狀是沉重的模擬。
 import-li-levels-head = 下載重量來自哪裏
+tt-im-translate = 翻譯此訊息
+tt-im-show = 顯示翻譯
+tt-im-hide = 隱藏翻譯
+tt-im-options = 語言和翻譯選項

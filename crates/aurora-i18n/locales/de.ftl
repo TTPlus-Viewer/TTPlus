@@ -18807,3 +18807,7 @@ import-li-reason-near = Gesetzt durch den Download: meist die Ebene { $level }, 
 import-li-reason-download = Festgelegt durch den Download: Die Datenbetrachter streamen, um sie anzuzeigen.
 import-li-reason-physics = Physikalisch festgelegt: seine Kollisionsform ist schwer zu simulieren.
 import-li-levels-head = Woher das Downloadgewicht kommt
+tt-im-translate = Diese Nachricht übersetzen
+tt-im-show = Übersetzung anzeigen
+tt-im-hide = Übersetzung ausblenden
+tt-im-options = Sprachen und Übersetzungsoptionen
