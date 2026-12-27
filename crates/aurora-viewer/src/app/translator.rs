@@ -1421,17 +1421,12 @@ pub(super) fn register_login(me: &aurora_net::LoginResponse) {
     }
     let actor = Actor { id: me.agent_id.to_string(), name: format!("{} {}", me.first_name, me.last_name) };
     let _ = std::thread::Builder::new().name("license-avatar".into()).spawn(move || {
-        // License status may still be loading when the grid login completes.
-        for _ in 0..80 {
-            if crate::ui::license::avatar_trial() { break; }
-            std::thread::sleep(std::time::Duration::from_millis(250));
-        }
-        if !crate::ui::license::avatar_trial() { return; }
         let Ok(mut process) = Companion::start() else { return };
         let event = serde_json::json!({"id":0,"kind":"avatar_login","request":uuid::Uuid::new_v4().to_string(),"actor":actor,"text":"","target":""});
         let _ = writeln!(process.input, "{event}");
         drop(process.input);
         let _ = process._child.wait();
+        crate::ui::license::refresh_after_job();
     });
 }
 

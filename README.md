@@ -13,17 +13,30 @@ Run this in PowerShell from the extracted directory.
 
 Use a new destination. Start TT+.exe from that folder. For the installer see TTPlus-Setup/README.txt in the repository.
 
-## Optional Early Access translation service
+## Translation credits
 
-The viewer remains free to use. Early Access provides early use of hosted translation on one PC for US$10 or L$2,500 per 30 days, with 500 units per cycle. After approval, the team checks the payment manually and emails a single-use activation code. Billing is manual.
+Free is assigned on first sign-in. Enter the TT ID shown under Translator → My account at the in-world vendor using the same avatar. Purchases add to your existing balance without expiry. Plus lasts until the balance reaches zero.
 
-Contact us to renew. Early renewal preserves the current balance until the original expiry. The next 30-day cycle then starts with 500 units. Unused units expire. An expired license restarts when renewal is confirmed. No discretionary refunds are offered. Mandatory rights, including applicable withdrawal and conformity remedies, remain unaffected.
+[Visit the store](https://ttplus.download/store/) with an avatar linked to your TT ID. Choose a pack and enter your TT ID before paying. On your first purchase, use **Add referral** to enter a friend's code before payment. You each receive 5% extra, rounded to the nearest credit. Find your own code in the personal area under Referrals.
 
-Your User ID helps us locate your license. You may remove it from reports before sending. Keep payment details and receipts private. Read the [Early Access terms](https://ttplus.download/privacy/#terms) before paying.
+| Credits | Price | Referral bonus each |
+| ---: | ---: | ---: |
+| 100 | L$500 | 5 |
+| 250 | L$1,100 | 13 |
+| 500 | L$2,000 | 25 |
+| 1,000 | L$3,800 | 50 |
+| 2,500 | L$8,500 | 125 |
+| 5,000 | L$16,000 | 250 |
 
-## Pilot avatar management
+Each translated incoming or outgoing message uses one credit. Profile translations use one credit per 500 characters, rounded up. Messages left untranslated cost nothing.
 
-Open My account from License to review avatar activity. For the pilot licenses, TT+ records avatar UUIDs, account names, activity times and credits used. The license holder and staff can review these records. They are scheduled for deletion within 90 days after the service ends.
+No discretionary refunds are offered. Mandatory rights, including applicable withdrawal and conformity remedies, remain unaffected.
+
+Your User ID helps us locate your license. You may remove it from reports before sending. Keep payment details and receipts private. Read the [service terms](https://ttplus.download/privacy/#terms) before paying.
+
+## Avatar management
+
+Open My account → Personal area to review avatar activity. TT+ records avatar UUIDs, account names, activity times and credits used. The license holder and staff can review these records. They are scheduled for deletion within 90 days after the service ends.
 
 ## Contact and privacy
 

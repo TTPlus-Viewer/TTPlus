@@ -2,7 +2,7 @@
 $ErrorActionPreference='Stop'
 Set-Location $PSScriptRoot
 $env:TTPLUS_SOURCE_ARCHIVE='1'
-$env:AURORA_VERSION_TAG='v0.9.15-ea.9'
+$env:AURORA_VERSION_TAG='v1.0.0'
 if (Test-Path crates/aurora-translator) { throw 'Unexpected local provider' }
 cargo build --locked -p aurora-viewer --features auroratt-activation
 if ($LASTEXITCODE) {throw 'Viewer build failed'}

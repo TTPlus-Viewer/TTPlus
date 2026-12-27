@@ -938,5 +938,3 @@ import-try-look-upload-tip = What the mesh upload keeps: its faces' colours, and
 ui-env-editor-weather-note = The weather of this sky's moment, for viewers that let regions set the weather (TT+'s "Let regions set the weather"). In a day cycle it blends with the key frames around it, as the colours do, and the day sets how often it may change. A sky without it is clear and calm. It is kept as a code at the end of the sky's name; other viewers show it as part of the name.
 
 ui-day-editor-weather-tip = The day's weather schedule: each sky's TT+ Weather (its key frame's TT+ Weather tab; a dot under the key frames that have one) gives the weather of its moment, blended between key frames like the colours. Here: how often it may change, and the seed that makes every viewer see the same
-tt-license-title = Licence
-tt-license-none = No licence on this PC

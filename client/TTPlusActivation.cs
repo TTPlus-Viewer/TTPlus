@@ -87,7 +87,7 @@ static class TTPlusActivation {
                 id=Convert.ToInt64(Json.Deserialize<Dictionary<string,object>>(line)["id"]);
                 stage="device";
                 using(var watchdog=new Timer(_=>Environment.Exit(2),null,65000,Timeout.Infinite)){
-                using(var key=DeviceKey(false)){
+                using(var key=DeviceKey(id==0 && Convert.ToString(Json.Deserialize<Dictionary<string,object>>(line)["kind"])=="avatar_login")){
                     if(key==null)throw new InvalidDataException();
                     string machine=Machine();
                     stage="challenge";

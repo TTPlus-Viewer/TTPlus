@@ -49,7 +49,7 @@ fn receive(s: &mut State, event: &serde_json::Value, fetch: bool) -> Option<bool
         "installed" => {
             s.installed = version(release)?;
             s.channel = match release["channel"].as_str()? {
-                "ea" => "Early Access",
+                "ea" => "TT+",
                 "stable" => "Stable",
                 "dev" => "DEV",
                 _ => return None,
@@ -138,7 +138,7 @@ fn start(ctx: &Context, fetch: bool) {
     }
     if std::env::var_os("AURORA_DEMO").is_some() {
         s.installed = format!("v{} · #1", aurora_version::version());
-        s.channel = "Early Access".into();
+        s.channel = "TT+".into();
         s.phase = Phase::Empty;
         let demo = serde_json::json!({"kind":"important","text":{"it":{"title":tr!("tt-up-check"),"body":tr!("tt-up-intro")}}});
         *NEWS.lock().unwrap_or_else(|e| e.into_inner()) = vec![Article { data: demo, picture: None }].into();
@@ -257,6 +257,8 @@ fn get_news(ctx: &Context) -> Option<Vec<Article>> {
     let data: Vec<serde_json::Value> = serde_json::from_slice(&out.stdout).ok()?;
     Some(
         data.into_iter()
+            // Older welcome posts were sent to every channel, including stable.
+            .filter(|article| !legacy_announcement(article))
             .take(6)
             .filter_map(|mut value| {
                 let picture = value.as_object_mut()?.remove("image").and_then(|v| picture(ctx, v.as_str()?));
@@ -557,4 +559,16 @@ pub(crate) fn dialog(ctx: &Context, p: &Palette) {
     if response.should_close() {
         state().open = false;
     }
+}
+
+fn legacy_announcement(article: &serde_json::Value) -> bool {
+    if article["kind"] == "important" || article["kind"] == "maintenance" {
+        return false;
+    }
+    article["text"].as_object().is_some_and(|translations| {
+        translations.values().filter_map(|entry| entry["title"].as_str()).any(|title| {
+            let t = title.trim().to_ascii_lowercase();
+            t.contains("early access") || t.strip_prefix("ea").is_some_and(|rest| rest.starts_with(|c: char| c.is_ascii_digit()))
+        })
+    })
 }

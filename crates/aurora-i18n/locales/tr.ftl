@@ -15458,9 +15458,9 @@ tt-copied = İstatistikler kopyalandı
 
 tt-user-id = Kullanıcı kimliği
 tt-user-id-help = Yardıma ihtiyacınız varsa bu kimliği TT+ destek ekibiyle paylaşın.
-tt-license-title = Lisans
+tt-license-title = Hesabım
 tt-license-code = Etkinleştirme kodu
-tt-license-none = Bu bilgisayarda lisans yok
+tt-license-none = TT kimliğini otomatik almak için Second Life’a giriş yap.
 tt-license-active = Etkin
 tt-license-expired = Süresi doldu
 tt-license-suspended = Askıda
@@ -15478,7 +15478,7 @@ tt-license-next = Sonraki yenilemede
 tt-license-low = Krediler azalıyor
 tt-license-soon = 3 gün içinde sona erecek
 tt-license-unlimited = Sınırsız
-tt-license-guide = Bilgisayar başına bir kod. Tüm avatarlar planı paylaşır. Süre dolduğunda sadece çeviri durur.
+tt-license-guide = TT kimliğini almak için giriş yap. Aynı avatarla satış noktasına gir. Bu bilgisayardaki ortak kredilerin süresi dolmaz.
 tt-license-estimate = Tahmini kredi
 tt-options-name = TT+ Seçenekleri
 tt-options-about = Çeviri, karşılaşma ve görünümü yönetin.
@@ -18675,10 +18675,13 @@ tt-im-show = Çeviriyi göster
 tt-im-hide = Çeviriyi gizle
 tt-im-options = Diller ve çeviri seçenekleri
 
-tt-avatar-data = TT+ EA girişte UUID, ad ve kullanımı lisans sahibi ve ekip için kaydeder. Hizmet bitiminden sonra 90 gün içinde silinir.
+tt-avatar-data = TT+ girişte UUID, ad ve kullanımı lisans sahibi ve ekip için kaydeder. Hizmet bitiminden sonra 90 gün içinde silinir.
 
 tt-account-open = Hesabım
-tt-account-info = Lisansınızı bağlamak, kredilerinizi kontrol etmek ve avatarları yönetmek için Discord ile giriş yapın.
+tt-account-info = Bakiyeni görmek ve avatarları yönetmek için Discord ile giriş yap.
 
 tt-avatar-blocked = Bu avatar için çeviri engellendi. Hesabım bölümünü kontrol edin.
 tt-avatar-pending = Bu avatar Hesabım bölümünde onay bekliyor.
+
+tt-website-code = Siteye girilecek kod
+tt-visit-store = Mağazadan kredi al

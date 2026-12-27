@@ -19155,9 +19155,9 @@ import-li-levels-head = Where the download weight comes from
 
 tt-user-id = User ID
 tt-user-id-help = Share this ID with TT+ support if you need help.
-tt-license-title = License
+tt-license-title = My account
 tt-license-code = Activation code
-tt-license-none = No license on this PC
+tt-license-none = Sign in to Second Life to get your TT ID automatically.
 tt-license-active = Active
 tt-license-expired = Expired
 tt-license-suspended = Suspended
@@ -19175,7 +19175,7 @@ tt-license-next = Next renewal
 tt-license-low = Credits running low
 tt-license-soon = Expires within 3 days
 tt-license-unlimited = Unlimited
-tt-license-guide = One code per computer. All avatars share the plan. Only translation stops when the plan expires.
+tt-license-guide = Sign in to get your TT ID. Enter it at the vendor with the same avatar. Credits are shared on this PC and never expire.
 tt-license-estimate = Estimated credits
 tt-options-name = TT+ Options
 tt-options-about = Manage translation, encounters and appearance.
@@ -19223,10 +19223,13 @@ tt-im-show = Show translation
 tt-im-hide = Hide translation
 tt-im-options = Languages and translation options
 
-tt-avatar-data = TT+ EA records avatar UUID, name and usage at login for the license owner and staff. Removed within 90 days after service ends.
+tt-avatar-data = TT+ records avatar UUID, name and usage at login for the license owner and staff. Removed within 90 days after service ends.
 
 tt-account-open = My account
-tt-account-info = Sign in with Discord to link your license, check credits and manage avatars.
+tt-account-info = Sign in with Discord to check credits and manage avatars.
 
 tt-avatar-blocked = Translation is blocked for this avatar. Check My account.
 tt-avatar-pending = This avatar needs approval in My account.
+
+tt-website-code = Code to enter on the website
+tt-visit-store = Buy credits at the store

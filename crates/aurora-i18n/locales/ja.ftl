@@ -18859,9 +18859,9 @@ tt-copied = 統計をコピーしました
 
 tt-user-id = ユーザー ID
 tt-user-id-help = サポートが必要な場合は、この ID を TT+ サポートにお伝えください。
-tt-license-title = ライセンス
+tt-license-title = マイアカウント
 tt-license-code = アクティベーションコード
-tt-license-none = このPCにライセンスはありません
+tt-license-none = Second Life にログインすると TT ID が自動で発行されます。
 tt-license-active = 有効
 tt-license-expired = 期限切れ
 tt-license-suspended = 停止中
@@ -18879,7 +18879,7 @@ tt-license-next = 次回の更新時
 tt-license-low = 残りクレジットが少なくなっています
 tt-license-soon = 3日以内に期限切れ
 tt-license-unlimited = 無制限
-tt-license-guide = PC 1台につきコードは1つです。全アバターでプランを共有します。期限が切れると翻訳だけが停止します。
+tt-license-guide = ログインして TT ID を取得し、同じアバターで販売機に入力してください。この PC で共有するクレジットに有効期限はありません。
 tt-license-estimate = 消費クレジットの目安
 tt-options-name = TT+ オプション
 tt-options-about = 翻訳、出会い、外観を管理します。
@@ -18927,10 +18927,13 @@ tt-im-show = 翻訳を表示
 tt-im-hide = 翻訳を非表示
 tt-im-options = 言語と翻訳オプション
 
-tt-avatar-data = TT+ EA はログイン時にライセンス所有者とスタッフ向けに UUID、名前、使用量を記録し、サービス終了後90日以内に削除します。
+tt-avatar-data = TT+ はログイン時にライセンス所有者とスタッフ向けに UUID、名前、使用量を記録し、サービス終了後90日以内に削除します。
 
 tt-account-open = マイアカウント
-tt-account-info = Discord でログインして、ライセンスの連携、クレジットの確認、アバターの管理ができます。
+tt-account-info = Discord でログインして残高の確認やアバターの管理ができます。
 
 tt-avatar-blocked = このアバターの翻訳はブロックされています。マイアカウントを確認してください。
 tt-avatar-pending = マイアカウントでこのアバターの承認が必要です。
+
+tt-website-code = サイトに入力するコード
+tt-visit-store = ストアでクレジットを購入

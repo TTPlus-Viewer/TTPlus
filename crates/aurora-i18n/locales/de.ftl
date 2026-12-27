@@ -15597,9 +15597,9 @@ tt-copied = Statistik kopiert
 
 tt-user-id = Benutzer-ID
 tt-user-id-help = Wenn du Hilfe brauchst, teile dem TT+ Support diese ID mit.
-tt-license-title = Lizenz
+tt-license-title = Mein Konto
 tt-license-code = Aktivierungscode
-tt-license-none = Keine Lizenz auf diesem PC
+tt-license-none = Melde dich bei Second Life an, um automatisch deine TT-ID zu erhalten.
 tt-license-active = Aktiv
 tt-license-expired = Abgelaufen
 tt-license-suspended = Gesperrt
@@ -15617,7 +15617,7 @@ tt-license-next = Bei der nächsten Verlängerung
 tt-license-low = Guthaben fast aufgebraucht
 tt-license-soon = Läuft in 3 Tagen oder früher ab
 tt-license-unlimited = Unbegrenzt
-tt-license-guide = Ein Code pro PC. Alle Avatare teilen sich den Tarif. Bei Ablauf endet nur die Übersetzung.
+tt-license-guide = Melde dich für deine TT-ID an. Gib sie mit demselben Avatar am Verkaufsautomaten ein. Das Guthaben auf diesem PC wird geteilt und verfällt nie.
 tt-license-estimate = Geschätzte Kosten in Credits
 tt-options-name = TT+ Optionen
 tt-options-about = Übersetzung, Begegnungen und Aussehen verwalten.
@@ -18814,10 +18814,13 @@ tt-im-show = Übersetzung anzeigen
 tt-im-hide = Übersetzung ausblenden
 tt-im-options = Sprachen und Übersetzungsoptionen
 
-tt-avatar-data = TT+ EA erfasst beim Login UUID, Namen und Verbrauch für Lizenzinhaber und Team. Löschung innerhalb von 90 Tagen nach Dienstende.
+tt-avatar-data = TT+ erfasst beim Login UUID, Namen und Verbrauch für Lizenzinhaber und Team. Löschung innerhalb von 90 Tagen nach Dienstende.
 
 tt-account-open = Mein Konto
-tt-account-info = Melde dich mit Discord an, um deine Lizenz zu verknüpfen, dein Guthaben zu prüfen und Avatare zu verwalten.
+tt-account-info = Mit Discord anmelden, um Guthaben und Avatare zu verwalten.
 
 tt-avatar-blocked = Übersetzung für diesen Avatar gesperrt. Prüfe „Mein Konto“.
 tt-avatar-pending = Dieser Avatar wartet auf Freigabe unter „Mein Konto“.
+
+tt-website-code = Code für die Eingabe auf der Website
+tt-visit-store = Guthaben im Shop kaufen

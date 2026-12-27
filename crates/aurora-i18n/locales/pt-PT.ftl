@@ -15500,9 +15500,9 @@ tt-copied = Estatísticas copiadas
 
 tt-user-id = ID de utilizador
 tt-user-id-help = Se precisar de ajuda, indique este ID ao apoio do TT+.
-tt-license-title = Licença
+tt-license-title = A minha conta
 tt-license-code = Código de ativação
-tt-license-none = Sem licença neste PC
+tt-license-none = Inicie sessão no Second Life para receber o seu ID TT automaticamente.
 tt-license-active = Ativa
 tt-license-expired = Expirada
 tt-license-suspended = Suspensa
@@ -15520,7 +15520,7 @@ tt-license-next = Na próxima renovação
 tt-license-low = Poucos créditos disponíveis
 tt-license-soon = Expira dentro de 3 dias
 tt-license-unlimited = Ilimitado
-tt-license-guide = Um código por computador. Os avatares partilham o plano. Só a tradução é desativada quando o plano expira.
+tt-license-guide = Inicie sessão para obter o ID TT. Introduza-o no vendedor com o mesmo avatar. Os créditos partilhados neste PC não expiram.
 tt-license-estimate = Créditos estimados
 tt-options-name = Opções TT+
 tt-options-about = Faça a gestão de traduções, encontros e aspeto.
@@ -18717,10 +18717,13 @@ tt-im-show = Mostrar tradução
 tt-im-hide = Ocultar tradução
 tt-im-options = Idiomas e opções de tradução
 
-tt-avatar-data = TT+ EA regista ao entrar UUID, nome e consumo para o titular e a equipa. Remoção até 90 dias após o fim do serviço.
+tt-avatar-data = TT+ regista ao entrar UUID, nome e consumo para o titular e a equipa. Remoção até 90 dias após o fim do serviço.
 
 tt-account-open = A minha conta
-tt-account-info = Inicia sessão com o Discord para associar a licença, consultar créditos e gerir avatares.
+tt-account-info = Entre com o Discord para consultar créditos e gerir avatares.
 
 tt-avatar-blocked = Tradução bloqueada para este avatar. Consulta A minha conta.
 tt-avatar-pending = Este avatar aguarda aprovação em A minha conta.
+
+tt-website-code = Código a introduzir no site
+tt-visit-store = Comprar créditos na loja

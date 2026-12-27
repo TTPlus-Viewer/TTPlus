@@ -15442,9 +15442,9 @@ tt-copied = Statistikk kopiert
 
 tt-user-id = Bruker-ID
 tt-user-id-help = Oppgi denne ID-en til TT+ kundestøtte hvis du trenger hjelp.
-tt-license-title = Lisens
+tt-license-title = Min konto
 tt-license-code = Aktiveringskode
-tt-license-none = Ingen lisens på denne PC-en
+tt-license-none = Logg inn på Second Life for å få TT-ID automatisk.
 tt-license-active = Aktiv
 tt-license-expired = Utløpt
 tt-license-suspended = Suspendert
@@ -15462,7 +15462,7 @@ tt-license-next = Ved neste fornyelse
 tt-license-low = Få kreditter igjen
 tt-license-soon = Utløper innen 3 dager
 tt-license-unlimited = Ubegrenset
-tt-license-guide = Én kode per PC. Alle avatarer deler abonnementet. Bare oversettelsen stopper ved utløp.
+tt-license-guide = Logg inn for å få TT-ID. Skriv den inn hos selgeren med samme avatar. Kredittene deles på denne PC-en og utløper aldri.
 tt-license-estimate = Anslått kredittbruk
 tt-options-name = TT+ alternativer
 tt-options-about = Administrer oversettelser, møter og utseende.
@@ -18659,10 +18659,13 @@ tt-im-show = Vis oversettelse
 tt-im-hide = Skjul oversettelse
 tt-im-options = Språk og oversettelsesvalg
 
-tt-avatar-data = TT+ EA lagrer UUID, navn og forbruk ved innlogging for lisensinnehaver og ansatte. Slettes innen 90 dager etter tjenestens slutt.
+tt-avatar-data = TT+ lagrer UUID, navn og forbruk ved innlogging for lisensinnehaver og ansatte. Slettes innen 90 dager etter tjenestens slutt.
 
 tt-account-open = Min konto
-tt-account-info = Logg inn med Discord for å koble til lisensen, sjekke kreditter og administrere avatarer.
+tt-account-info = Logg inn med Discord for å se saldo og administrere avatarer.
 
 tt-avatar-blocked = Oversettelse er blokkert for denne avataren. Sjekk Min konto.
 tt-avatar-pending = Avataren venter på godkjenning i Min konto.
+
+tt-website-code = Kode som skal skrives inn på nettstedet
+tt-visit-store = Kjøp kreditter i butikken

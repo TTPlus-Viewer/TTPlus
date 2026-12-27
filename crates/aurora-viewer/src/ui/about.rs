@@ -293,7 +293,7 @@ fn hero(ui: &mut egui::Ui, p: &Palette, logo: Option<&egui::TextureHandle>) {
             ui.horizontal_wrapped(|ui| {
                 ui.spacing_mut().item_spacing = Vec2::new(6.0, 6.0);
                 sheet::pill(ui, p, Tone::Group, "tag-filled", aurora_version::version());
-                let build = if cfg!(feature = "auroratt-activation") { String::from("Early Access") } else { aurora_i18n::tr!("about-build-pill", profile = build_label()).to_string() };
+                let build = if cfg!(feature = "auroratt-activation") { String::from("TT+") } else { aurora_i18n::tr!("about-build-pill", profile = build_label()).to_string() };
                 sheet::pill(ui, p, Tone::Neutral, "", &build);
             });
             ui.add_space(6.0);

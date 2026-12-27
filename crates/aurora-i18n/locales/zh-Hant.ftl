@@ -15423,9 +15423,9 @@ tt-copied = 已複製統計資料
 
 tt-user-id = 使用者 ID
 tt-user-id-help = 如需協助，請向 TT+ 支援團隊提供此 ID。
-tt-license-title = 授權
+tt-license-title = 我的帳戶
 tt-license-code = 啟用碼
-tt-license-none = 此電腦沒有授權
+tt-license-none = 登入 Second Life 即可自動取得 TT ID。
 tt-license-active = 有效
 tt-license-expired = 已過期
 tt-license-suspended = 已暫停
@@ -15443,7 +15443,7 @@ tt-license-next = 下次續訂時
 tt-license-low = 剩餘點數不足
 tt-license-soon = 將在 3 天內到期
 tt-license-unlimited = 無限制
-tt-license-guide = 每台電腦使用一個啟用碼。所有角色共用方案。到期後僅停用翻譯功能。
+tt-license-guide = 登入取得 TT ID，使用同一虛擬角色在販賣機輸入該 ID。此電腦上的點數共用且永久有效。
 tt-license-estimate = 預估消耗點數
 tt-options-name = TT+ 選項
 tt-options-about = 管理翻譯、相遇紀錄和外觀。
@@ -18640,10 +18640,13 @@ tt-im-show = 顯示翻譯
 tt-im-hide = 隱藏翻譯
 tt-im-options = 語言和翻譯選項
 
-tt-avatar-data = 登入時 TT+ EA 會記錄 UUID、姓名和用量，供授權持有人及工作人員查看。服務結束後 90 天內刪除。
+tt-avatar-data = 登入時 TT+ 會記錄 UUID、姓名和用量，供授權持有人及工作人員查看。服務結束後 90 天內刪除。
 
 tt-account-open = 我的帳戶
-tt-account-info = 使用 Discord 登入，連結授權、查看點數並管理虛擬角色。
+tt-account-info = 使用 Discord 登入以查看餘額和管理角色。
 
 tt-avatar-blocked = 此角色的翻譯已被封鎖。請查看「我的帳戶」。
 tt-avatar-pending = 此角色正在等待「我的帳戶」中的核准。
+
+tt-website-code = 在網站上輸入的驗證碼
+tt-visit-store = 前往商店購買點數

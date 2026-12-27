@@ -235,7 +235,7 @@ impl Page {
     pub fn about(self) -> &'static str {
         match self {
             Page::Aurora => aurora_i18n::tr!("ui-options-aurora-intro"),
-            Page::License => aurora_i18n::tr!("tt-license-guide"),
+            Page::License => "",
             Page::Updates => aurora_i18n::tr!("tt-up-intro"),
             Page::TtOptions => aurora_i18n::tr!("tt-options-about"),
             Page::Graphics => aurora_i18n::tr!("ui-options-about-graphics"),
@@ -268,7 +268,7 @@ impl Page {
     pub fn icon(self) -> &'static str {
         match self {
             Page::Aurora => "sparkles-filled",
-            Page::License => "key-filled",
+            Page::License => "user-filled",
             Page::Updates => "download-filled",
             Page::TtOptions => "adjustments-filled",
             Page::Graphics => "device-desktop-filled",

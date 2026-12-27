@@ -20,7 +20,7 @@ using Microsoft.Win32;
 [assembly: AssemblyProduct("TT+ Viewer")]
 [assembly: AssemblyVersion("0.9.15.8")]
 class Setup : Window {
- const string TitleText="TT+ Early Access", Site="https://ttplus.download/", App="TTPlus.EA";
+ const string TitleText="TT+", Site="https://ttplus.download/", App="TTPlus.EA";
  const string Reg=@"Software\Microsoft\Windows\CurrentVersion\Uninstall\TTPlus.EA", Cap=@"Software\TTPlus.EA\Capabilities", Prog=@"Software\Classes\TTPlus.EA.URL", Apps=@"Software\RegisteredApplications", Run=@"Software\Microsoft\Windows\CurrentVersion\Run";
  static string Folder(Environment.SpecialFolder id){return Environment.GetFolderPath(id);}
  static readonly string DefaultRoot=Path.Combine(Folder(Environment.SpecialFolder.LocalApplicationData),"Programs","TTPlus");
@@ -118,7 +118,7 @@ class Setup : Window {
     var json=new System.Web.Script.Serialization.JavaScriptSerializer();
     var body=json.Deserialize<Dictionary<string,object>>(File.ReadAllText(manifest))["body"].ToString();
     var info=json.Deserialize<Dictionary<string,object>>(body);
-    Check((string)info["channel"]=="ea" && Convert.ToInt32(info["sequence"])<=Build.Sequence);
+    Check(((string)info["channel"]=="stable" || (string)info["channel"]=="ea") && Convert.ToInt32(info["sequence"])<=Build.Sequence);
    }
    Check(new DriveInfo(Path.GetPathRoot(Root)).AvailableFreeSpace>=Required);
   }
@@ -207,7 +207,7 @@ class Setup : Window {
   grid.Children.Add(blur);grid.Children.Add(glass);glass.Child=scroll;scroll.Content=panel;panel.VerticalAlignment=VerticalAlignment.Center;
   var footer=new Grid{Height=48,Background=ColorOf("#DD051625"),VerticalAlignment=VerticalAlignment.Bottom};
   grid.Children.Add(footer);
-  footer.Children.Add(new TextBlock{Text="Early Access    ·    "+Build.Version,Foreground=Brushes.White,VerticalAlignment=VerticalAlignment.Center,Margin=new Thickness(32,0,0,0)});
+  footer.Children.Add(new TextBlock{Text="TT+    ·    "+Build.Version,Foreground=Brushes.White,VerticalAlignment=VerticalAlignment.Center,Margin=new Thickness(32,0,0,0)});
   if(!uninstall){
    var links=new StackPanel{Orientation=Orientation.Horizontal,HorizontalAlignment=HorizontalAlignment.Right,VerticalAlignment=VerticalAlignment.Center,Margin=new Thickness(0,0,24,0)};
    footer.Children.Add(links);

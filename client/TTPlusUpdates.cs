@@ -44,16 +44,26 @@ static class TTPlusUpdates {
         if(fresh)Check(x.expires>DateTimeOffset.UtcNow.ToUnixTimeSeconds());
         return x;
     }
+    // Only the installed, signature-verified launch build can graduate from EA.
+    // Incoming manifests must still match the selected feed and advance its sequence.
+    internal static string FeedFor(Release installed){
+        return installed.channel=="ea" && installed.sequence==10 && installed.version=="1.0.0"
+            ? "stable" : installed.channel;
+    }
     static Release Current(string dir){
         string path=Path.Combine(dir,Installed);
-        if(File.Exists(path))return Verify(dir,File.ReadAllText(path,Utf),false);
+        if(File.Exists(path)){
+            var installed=Verify(dir,File.ReadAllText(path,Utf),false);
+            installed.channel=FeedFor(installed);
+            return installed;
+        }
         path=Path.Combine(dir,"TTPlusChannel.txt");
-        string ch=File.Exists(path)?File.ReadAllText(path).Trim():"ea";
+        string ch=File.Exists(path)?File.ReadAllText(path).Trim():"stable";
         Check(ch=="ea"||ch=="dev"||ch=="stable");
         return new Release{channel=ch,sequence=1,version="0.9.15"};
     }
     public static string Build(){
-        try{var x=Current(Root);return x.channel+"/"+x.sequence+"/"+x.version;}catch{return "ea/1/0.9.15";}
+        try{var x=Current(Root);return x.channel+"/"+x.sequence+"/"+x.version;}catch{return "stable/1/0.9.15";}
     }
     static void Download(string part,Stream dest,long max,bool progress=false){
         var req=(HttpWebRequest)WebRequest.Create(Site+part);

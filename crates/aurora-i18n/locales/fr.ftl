@@ -19172,9 +19172,9 @@ tt-copied = Statistiques copiées
 
 tt-user-id = Identifiant utilisateur
 tt-user-id-help = Si vous avez besoin d’aide, communiquez cet identifiant au support TT+.
-tt-license-title = Licence
+tt-license-title = Mon compte
 tt-license-code = Code d’activation
-tt-license-none = Aucune licence sur ce PC
+tt-license-none = Connectez-vous à Second Life pour recevoir automatiquement votre ID TT.
 tt-license-active = Active
 tt-license-expired = Expirée
 tt-license-suspended = Suspendue
@@ -19192,7 +19192,7 @@ tt-license-next = Au prochain renouvellement
 tt-license-low = Crédits bientôt épuisés
 tt-license-soon = Expire dans 3 jours ou moins
 tt-license-unlimited = Illimité
-tt-license-guide = Un code par ordinateur. Les avatars partagent le forfait. À expiration, seule la traduction s’arrête.
+tt-license-guide = Connectez-vous pour obtenir votre ID TT. Saisissez-le au point de vente avec le même avatar. Les crédits partagés sur ce PC n’expirent pas.
 tt-license-estimate = Crédits estimés
 tt-options-name = Options TT+
 tt-options-about = Gérez les traductions, les rencontres et l’apparence.
@@ -19240,10 +19240,13 @@ tt-im-show = Afficher la traduction
 tt-im-hide = Masquer la traduction
 tt-im-options = Langues et options de traduction
 
-tt-avatar-data = TT+ EA enregistre à la connexion UUID, nom et consommation pour le titulaire et l’équipe. Suppression sous 90 jours après la fin du service.
+tt-avatar-data = TT+ enregistre à la connexion UUID, nom et consommation pour le titulaire et l’équipe. Suppression sous 90 jours après la fin du service.
 
 tt-account-open = Mon compte
-tt-account-info = Connectez-vous avec Discord pour associer votre licence, consulter vos crédits et gérer vos avatars.
+tt-account-info = Connectez-vous avec Discord pour consulter vos crédits et gérer vos avatars.
 
 tt-avatar-blocked = Traduction bloquée pour cet avatar. Consultez Mon compte.
 tt-avatar-pending = Cet avatar attend une autorisation dans Mon compte.
+
+tt-website-code = Code à saisir sur le site
+tt-visit-store = Acheter des crédits en boutique

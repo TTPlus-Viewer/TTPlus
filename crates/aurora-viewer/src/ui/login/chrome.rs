@@ -213,7 +213,7 @@ pub fn footer(ctx: &Context, p: &Palette, icons: &Icons, info: &LoginInfo, sideb
                 } else {
                     Vec2::new(0.0, ACTION_SIZE)
                 };
-                let icon = if warning.is_some() { "alert-triangle-filled" } else { "key-filled" };
+                let icon = if warning.is_some() { "alert-triangle-filled" } else { "user-filled" };
                 let tint = if warning.is_some() { p.warn } else { p.ink };
                 if widgets::action_button(ui, &Palette { ink: tint, ..*p }, icon, if compact { "" } else { title }, ActionKind::Flat, size)
                     .on_hover_text(warning.unwrap_or(title))
@@ -279,7 +279,7 @@ pub fn footer(ctx: &Context, p: &Palette, icons: &Icons, info: &LoginInfo, sideb
         .show(ctx, |ui| {
             ui.horizontal(|ui| {
                 ui.spacing_mut().item_spacing.x = 10.0;
-                let label = format!("TT+ Early Access · v{}", aurora_version::version());
+                let label = format!("TT+ · v{}", aurora_version::version());
                 row_text(ui, icons, None, &label, p.muted);
                 if !cfg!(feature = "auroratt-activation") && !matches!(info.version, VersionState::NotConfigured) {
                     let (icon, text, color) = update_state(p, info);
