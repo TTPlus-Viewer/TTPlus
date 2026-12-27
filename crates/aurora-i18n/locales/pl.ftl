@@ -19007,3 +19007,11 @@ tt-im-translate = Przetłumacz tę wiadomość
 tt-im-show = Pokaż tłumaczenie
 tt-im-hide = Ukryj tłumaczenie
 tt-im-options = Języki i opcje tłumaczenia
+
+tt-avatar-data = TT+ EA zapisuje UUID, nazwę i zużycie przy logowaniu dla właściciela licencji i zespołu. Usunięcie do 90 dni od końca usługi.
+
+tt-account-open = Moje konto
+tt-account-info = Zaloguj się przez Discord, aby powiązać licencję, sprawdzić kredyty i zarządzać awatarami.
+
+tt-avatar-blocked = Tłumaczenie zablokowane dla tego awatara. Sprawdź Moje konto.
+tt-avatar-pending = Awatar czeka na zatwierdzenie w sekcji Moje konto.

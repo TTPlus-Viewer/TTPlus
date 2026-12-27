@@ -18734,3 +18734,11 @@ tt-im-translate = Traducir este mensaje
 tt-im-show = Mostrar traducción
 tt-im-hide = Ocultar traducción
 tt-im-options = Idiomas y opciones de traducción
+
+tt-avatar-data = TT+ EA registra al iniciar sesión UUID, nombre y consumo para el titular y el equipo. Se eliminan en 90 días tras finalizar el servicio.
+
+tt-account-open = Mi cuenta
+tt-account-info = Accede con Discord para vincular tu licencia, consultar tus créditos y gestionar tus avatares.
+
+tt-avatar-blocked = Traducción bloqueada para este avatar. Revisa Mi cuenta.
+tt-avatar-pending = Este avatar necesita aprobación en Mi cuenta.

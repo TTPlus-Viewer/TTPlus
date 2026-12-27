@@ -18674,3 +18674,11 @@ tt-im-translate = Bu mesajı çevir
 tt-im-show = Çeviriyi göster
 tt-im-hide = Çeviriyi gizle
 tt-im-options = Diller ve çeviri seçenekleri
+
+tt-avatar-data = TT+ EA girişte UUID, ad ve kullanımı lisans sahibi ve ekip için kaydeder. Hizmet bitiminden sonra 90 gün içinde silinir.
+
+tt-account-open = Hesabım
+tt-account-info = Lisansınızı bağlamak, kredilerinizi kontrol etmek ve avatarları yönetmek için Discord ile giriş yapın.
+
+tt-avatar-blocked = Bu avatar için çeviri engellendi. Hesabım bölümünü kontrol edin.
+tt-avatar-pending = Bu avatar Hesabım bölümünde onay bekliyor.

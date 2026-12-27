@@ -20,7 +20,7 @@ if($Preview){
  if(@([IO.Directory]::GetFiles($stage,'*','AllDirectories')).Count -ne 24){throw 'Unexpected portable inventory'}
 }else{
  $meta=(Get-Content "$rel/manifest.json" -Raw|ConvertFrom-Json).body|ConvertFrom-Json
- if($meta.channel -ne 'ea' -or $meta.sequence -ne 8 -or $meta.version -cne '0.9.15-ea.8' -or $meta.package -ne (Get-FileHash "$rel/payload.zip").Hash -or $meta.source -ne (Get-FileHash "$rel/source.zip").Hash){throw 'Mismatch'}
+ if($meta.channel -ne 'ea' -or $meta.sequence -ne 9 -or $meta.version -cne '0.9.15-ea.9' -or $meta.package -ne (Get-FileHash "$rel/payload.zip").Hash -or $meta.source -ne (Get-FileHash "$rel/source.zip").Hash){throw 'Mismatch'}
  [IO.Compression.ZipFile]::ExtractToDirectory("$rel/payload.zip",$stage)
  Copy-Item "$rel/release.pub" "$stage\TTPlusRelease.pub"
  Copy-Item "$rel/manifest.json" "$stage\TTPlusInstalled.json"

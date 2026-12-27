@@ -10,6 +10,7 @@ struct License {
     state: String,
     plan: String,
     user_id: Option<String>,
+    avatar_trial: bool,
     next_plan: Option<String>,
     expires: Option<i64>,
     remaining: Option<i64>,
@@ -101,6 +102,11 @@ pub(super) fn report_user_id() -> Option<String> {
     state().info.user_id.clone().filter(|id| valid_user_id(id))
 }
 
+pub(crate) fn avatar_trial() -> bool {
+    let s = state();
+    s.info.avatar_trial && matches!(s.info.state.as_str(), "active" | "empty")
+        && matches!(s.info.plan.as_str(), "BETA" | "EarlyAccess")
+}
 pub(crate) fn translation_available() -> bool {
     let s = state();
     valid(&s)
@@ -251,6 +257,25 @@ pub(crate) fn panel(ui: &mut egui::Ui, p: &Palette) {
             ui.colored_label(p.warn, tr!("tt-license-soon"));
         }
     }
+    ui.add_space(4.);
+    if widgets::action_button(
+        ui,
+        p,
+        "external-link-filled",
+        tr!("tt-account-open"),
+        widgets::ActionKind::Flat,
+        egui::vec2(0., 32.),
+    )
+    .clicked()
+    {
+        let path = match aurora_i18n::language() {
+            lang @ ("de" | "es" | "fr" | "it" | "ja" | "nb" | "pl" | "pt-BR" | "pt-PT" | "ru" | "tr" | "uk"
+            | "zh-Hans" | "zh-Hant") => format!("/{lang}/account/"),
+            _ => "/account/".to_owned(),
+        };
+        ui.ctx().open_url(egui::OpenUrl::new_tab(format!("https://ttplus.download{path}")));
+    }
+    ui.label(egui::RichText::new(tr!("tt-account-info")).small().color(p.ink));
     ui.add_space(4.);
     widgets::divider(ui, p);
     ui.add_space(4.);

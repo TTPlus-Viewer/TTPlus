@@ -18643,3 +18643,11 @@ tt-im-translate = 翻译此消息
 tt-im-show = 显示翻译
 tt-im-hide = 隐藏翻译
 tt-im-options = 语言和翻译选项
+
+tt-avatar-data = 登录时 TT+ EA 会记录 UUID、姓名和用量，供许可证所有者及工作人员查看。服务结束后 90 天内删除。
+
+tt-account-open = 我的账户
+tt-account-info = 使用 Discord 登录，关联许可证、查看点数并管理头像。
+
+tt-avatar-blocked = 此头像的翻译已被屏蔽。请查看“我的账户”。
+tt-avatar-pending = 此头像正在等待“我的账户”中的批准。

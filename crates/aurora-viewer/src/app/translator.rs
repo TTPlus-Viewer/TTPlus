@@ -574,15 +574,26 @@ pub(super) enum Failure {
     NotConfigured,
     Authentication,
     RateLimited,
+    AvatarBlocked,
+    AvatarPending,
     Refused,
     ServiceUnavailable,
     Unavailable,
     InvalidResponse,
 }
 
+#[cfg(feature = "auroratt-activation")]
+#[derive(serde::Serialize)]
+struct Actor {
+    id: String,
+    name: String,
+}
+
 struct Job {
     #[cfg(feature = "auroratt-activation")]
     gateway: String,
+    #[cfg(feature = "auroratt-activation")]
+    actor: Option<Actor>,
     context: Vec<Arc<Turn>>,
     incoming_turn: Option<Arc<Turn>>,
     queued_at: std::time::Instant,
@@ -899,8 +910,10 @@ impl Translator {
         }
     }
 
+    #[allow(clippy::too_many_arguments)]
     pub(super) fn submit(
         &self,
+        _login: Option<&aurora_net::LoginResponse>,
         purpose: Purpose,
         text: String,
         source: &'static str,
@@ -975,6 +988,11 @@ impl Translator {
             .try_send(Job {
                 #[cfg(feature = "auroratt-activation")]
                 gateway: uuid::Uuid::new_v4().to_string(),
+                #[cfg(feature = "auroratt-activation")]
+                actor: _login.filter(|me| !me.agent_id.is_nil() && crate::ui::license::avatar_trial()).map(|me| Actor {
+                    id: me.agent_id.to_string(),
+                    name: format!("{} {}", me.first_name, me.last_name),
+                }),
                 context,
                 incoming_turn,
                 queued_at: std::time::Instant::now(),
@@ -1066,6 +1084,9 @@ struct Request<'a> {
     kind: &'a str,
     #[cfg(feature = "auroratt-activation")]
     request: &'a str,
+    #[cfg(feature = "auroratt-activation")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    actor: Option<&'a Actor>,
     id: u64,
     text: &'a str,
     source: Option<&'a str>,
@@ -1160,6 +1181,8 @@ fn parse_reply(reply: Reply, id: u64) -> Result<(String, Usage), Failure> {
         (_, Some("not_configured")) => Err(Failure::NotConfigured),
         (_, Some("authentication")) => Err(Failure::Authentication),
         (_, Some("rate_limited")) => Err(Failure::RateLimited),
+        (_, Some("avatar_blocked")) => Err(Failure::AvatarBlocked),
+        (_, Some("avatar_pending")) => Err(Failure::AvatarPending),
         (_, Some("service_refused")) => Err(Failure::Refused),
         (_, Some("service_unavailable")) => Err(Failure::ServiceUnavailable),
         (_, Some("invalid_response")) => Err(Failure::InvalidResponse),
@@ -1204,6 +1227,8 @@ impl Companion {
             &Request {
                 #[cfg(feature = "auroratt-activation")]
                 request: &job.gateway,
+                #[cfg(feature = "auroratt-activation")]
+                actor: job.actor.as_ref(),
                 #[cfg(feature = "auroratt-activation")]
                 kind: match job.purpose {
                     Purpose::Incoming { .. } => "in",
@@ -1389,6 +1414,27 @@ fn usage_counts(counts: &mut crate::translation_usage::Counts, usage: &Usage) {
     counts.cached = u64::from(usage.cached_tokens);
 }
 
+#[cfg(feature = "auroratt-activation")]
+pub(super) fn register_login(me: &aurora_net::LoginResponse) {
+    if me.agent_id.is_nil() {
+        return;
+    }
+    let actor = Actor { id: me.agent_id.to_string(), name: format!("{} {}", me.first_name, me.last_name) };
+    let _ = std::thread::Builder::new().name("license-avatar".into()).spawn(move || {
+        // License status may still be loading when the grid login completes.
+        for _ in 0..80 {
+            if crate::ui::license::avatar_trial() { break; }
+            std::thread::sleep(std::time::Duration::from_millis(250));
+        }
+        if !crate::ui::license::avatar_trial() { return; }
+        let Ok(mut process) = Companion::start() else { return };
+        let event = serde_json::json!({"id":0,"kind":"avatar_login","request":uuid::Uuid::new_v4().to_string(),"actor":actor,"text":"","target":""});
+        let _ = writeln!(process.input, "{event}");
+        drop(process.input);
+        let _ = process._child.wait();
+    });
+}
+
 #[cfg(test)]
 mod tests {
     #[test]
@@ -1414,7 +1460,7 @@ mod tests {
         assert!(translator.jobs.is_empty());
         translator.check_service();
         assert!(!matches!(translator.health(), super::Health::Checking));
-        assert!(!translator.submit(
+        assert!(!translator.submit(None,
             super::Purpose::Outgoing {
                 to: uuid::Uuid::nil(),
                 preview: false,
@@ -1436,6 +1482,8 @@ mod tests {
             ("authentication", super::Failure::Authentication),
             ("rate_limited", super::Failure::RateLimited),
             ("service_unavailable", super::Failure::ServiceUnavailable),
+            ("avatar_blocked", super::Failure::AvatarBlocked),
+            ("avatar_pending", super::Failure::AvatarPending),
             ("service_refused", super::Failure::Refused),
             ("invalid_response", super::Failure::InvalidResponse),
         ] {
@@ -1667,6 +1715,7 @@ mod tests {
         let body = serde_json::to_value(super::Request {
             kind: "out",
             request: "fixture",
+            actor: None,
             id: 1,
             text: "house",
             source: Some("en"),

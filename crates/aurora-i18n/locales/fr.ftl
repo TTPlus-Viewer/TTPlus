@@ -19239,3 +19239,11 @@ tt-im-translate = Traduire ce message
 tt-im-show = Afficher la traduction
 tt-im-hide = Masquer la traduction
 tt-im-options = Langues et options de traduction
+
+tt-avatar-data = TT+ EA enregistre à la connexion UUID, nom et consommation pour le titulaire et l’équipe. Suppression sous 90 jours après la fin du service.
+
+tt-account-open = Mon compte
+tt-account-info = Connectez-vous avec Discord pour associer votre licence, consulter vos crédits et gérer vos avatars.
+
+tt-avatar-blocked = Traduction bloquée pour cet avatar. Consultez Mon compte.
+tt-avatar-pending = Cet avatar attend une autorisation dans Mon compte.

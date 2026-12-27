@@ -19222,3 +19222,11 @@ tt-im-translate = Translate this message
 tt-im-show = Show translation
 tt-im-hide = Hide translation
 tt-im-options = Languages and translation options
+
+tt-avatar-data = TT+ EA records avatar UUID, name and usage at login for the license owner and staff. Removed within 90 days after service ends.
+
+tt-account-open = My account
+tt-account-info = Sign in with Discord to link your license, check credits and manage avatars.
+
+tt-avatar-blocked = Translation is blocked for this avatar. Check My account.
+tt-avatar-pending = This avatar needs approval in My account.

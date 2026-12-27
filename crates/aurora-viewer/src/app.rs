@@ -410,6 +410,8 @@ fn translation_problem(failure: translator::Failure) -> ui::chat::TranslationPro
     match failure {
         translator::Failure::NotConfigured | translator::Failure::Authentication => ui::chat::TranslationProblem::Authentication,
         translator::Failure::RateLimited => ui::chat::TranslationProblem::RateLimit,
+        translator::Failure::AvatarBlocked => ui::chat::TranslationProblem::AvatarBlocked,
+        translator::Failure::AvatarPending => ui::chat::TranslationProblem::AvatarPending,
         translator::Failure::Refused => ui::chat::TranslationProblem::Refused,
         translator::Failure::InvalidResponse => ui::chat::TranslationProblem::InvalidResponse,
         translator::Failure::ServiceUnavailable | translator::Failure::Unavailable => ui::chat::TranslationProblem::Network,
@@ -5321,6 +5323,10 @@ impl App {
                 Err(_) => {}
             },
             NetEvent::LoggedIn(l) => {
+                #[cfg(feature = "auroratt-activation")]
+                if !self.demo {
+                    translator::register_login(&l);
+                }
                 // a new session starts at the default angle: a relog with the
                 // camera zoomed sends its angle again (LLViewerCamera::setView
                 // sends each change, the login's setDefaultFOV included)
@@ -19072,6 +19078,8 @@ impl App {
             translator::Failure::NotConfigured => ui::chat::TranslationErrorCategory::NotConfigured,
             translator::Failure::Authentication => ui::chat::TranslationErrorCategory::Authentication,
             translator::Failure::RateLimited => ui::chat::TranslationErrorCategory::RateLimited,
+            translator::Failure::AvatarBlocked => ui::chat::TranslationErrorCategory::AvatarBlocked,
+            translator::Failure::AvatarPending => ui::chat::TranslationErrorCategory::AvatarPending,
             translator::Failure::Refused => ui::chat::TranslationErrorCategory::Refused,
             translator::Failure::ServiceUnavailable => ui::chat::TranslationErrorCategory::ServiceUnavailable,
             translator::Failure::Unavailable => ui::chat::TranslationErrorCategory::Unavailable,
@@ -19126,7 +19134,7 @@ impl App {
                 let source = self.chat_ui.translation_language(message.session);
                 let glossary =
                     translator::contact_glossary(&translator::reverse_glossary(self.chat_ui.translation_glossary()), &message.from);
-                if self.translator.submit(
+                if self.translator.submit(self.world.login.as_deref(),
                     translator::Purpose::Incoming {
                         manual: false,
                         session: message.session,
@@ -19150,7 +19158,7 @@ impl App {
             && let Some(text) = line.text.get(line.text.len().saturating_sub(len)..)
             && text.len() == len
         {
-            if self.translator.submit(
+            if self.translator.submit(self.world.login.as_deref(),
                 translator::Purpose::Incoming { session, time, manual: true, from: String::new() },
                 text.to_owned(),
                 self.chat_ui.translation_language(session),
@@ -19267,6 +19275,8 @@ impl App {
                 translator::Failure::NotConfigured => ui::chat::TranslationErrorCategory::NotConfigured,
                 translator::Failure::Authentication => ui::chat::TranslationErrorCategory::Authentication,
                 translator::Failure::RateLimited => ui::chat::TranslationErrorCategory::RateLimited,
+                translator::Failure::AvatarBlocked => ui::chat::TranslationErrorCategory::AvatarBlocked,
+                translator::Failure::AvatarPending => ui::chat::TranslationErrorCategory::AvatarPending,
                 translator::Failure::Refused => ui::chat::TranslationErrorCategory::Refused,
                 translator::Failure::ServiceUnavailable => ui::chat::TranslationErrorCategory::ServiceUnavailable,
                 translator::Failure::Unavailable => ui::chat::TranslationErrorCategory::Unavailable,
@@ -19309,7 +19319,7 @@ impl App {
             return;
         };
         let glossary = translator::contact_glossary(&translator::reverse_glossary(self.chat_ui.translation_glossary()), &from);
-        if self.translator.submit(
+        if self.translator.submit(self.world.login.as_deref(),
             translator::Purpose::Incoming {
                 manual: false,
                 session,
@@ -19341,7 +19351,7 @@ impl App {
         // bypasses the translator for a held original.
         let contact = self.world.social.display_name_of(&to);
         let glossary = translator::contact_glossary(self.chat_ui.translation_glossary(), &contact);
-        if self.translator.submit(
+        if self.translator.submit(self.world.login.as_deref(),
             translator::Purpose::Outgoing {
                 to,
                 preview: self.chat_ui.wants_preview(to),
@@ -19480,7 +19490,7 @@ impl App {
                 }
                 let contact = self.world.social.display_name_of(&to);
                 let glossary = translator::contact_glossary(self.chat_ui.translation_glossary(), &contact);
-                if self.translator.submit(
+                if self.translator.submit(self.world.login.as_deref(),
                     translator::Purpose::Outgoing {
                         to,
                         preview: self.chat_ui.wants_preview(to),
@@ -25021,7 +25031,7 @@ impl App {
                         ui::profile::ProfileAction::TranslateBio { id, text, target } => {
                             if !self
                                 .translator
-                                .submit(translator::Purpose::ProfileBio { id }, text.clone(), "auto", target, "", "")
+                                .submit(self.world.login.as_deref(),translator::Purpose::ProfileBio { id }, text.clone(), "auto", target, "", "")
                             {
                                 self.profile_ui.bio_translation_done(id, &text, target, None);
                             }

@@ -109,7 +109,7 @@ static class TTPlusActivation {
             }catch(WebException e){
                 using(var response=e.Response as HttpWebResponse){
                     Failure(stage,e.Status.ToString()+" "+(response==null?0:(int)response.StatusCode));
-                    Console.WriteLine(Json.Serialize(new {id=id,error=response!=null&&response.StatusCode==HttpStatusCode.Conflict?"service_refused":"service_unavailable"}));
+                    Console.WriteLine(Json.Serialize(new {id=id,error=response!=null&&(int)response.StatusCode==423?"avatar_blocked":response!=null&&(int)response.StatusCode==428?"avatar_pending":response!=null&&response.StatusCode==HttpStatusCode.Conflict?"service_refused":"service_unavailable"}));
                 }
             }catch(Exception e){Failure(stage,e.GetType().Name);Console.WriteLine(Json.Serialize(new {id=id,error="service_unavailable"}));}
         }

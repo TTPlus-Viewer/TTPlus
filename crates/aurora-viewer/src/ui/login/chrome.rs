@@ -84,7 +84,7 @@ fn row_text(ui: &mut egui::Ui, icons: &Icons, icon: Option<&str>, text: &str, co
 
 pub fn footer(ctx: &Context, p: &Palette, icons: &Icons, info: &LoginInfo, sidebar_visible: bool, form: &mut LoginForm) -> LoginAction {
     let mut action = LoginAction::None;
-    if form.safe_graphics.is_some()
+    if cfg!(feature = "auroratt-activation") || form.safe_graphics.is_some()
         || form.photo_quality_off
         || form.vr_start_off
         || form.camera_limits_restored
@@ -92,6 +92,8 @@ pub fn footer(ctx: &Context, p: &Palette, icons: &Icons, info: &LoginInfo, sideb
         || form.software_notice.is_some()
     {
         super::driver_notice::column(ctx, |ui, width| {
+            #[cfg(feature = "auroratt-activation")]
+            ui.add(egui::Label::new(egui::RichText::new(aurora_i18n::tr!("tt-avatar-data")).color(p.ink)).wrap());
             // first: nothing else on this screen matters as much while the
             // processor draws every image
             if let Some(s) = &form.software_notice
