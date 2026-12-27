@@ -18927,7 +18927,6 @@ tt-im-show = 翻訳を表示
 tt-im-hide = 翻訳を非表示
 tt-im-options = 言語と翻訳オプション
 
-tt-avatar-data = TT+ はログイン時にライセンス所有者とスタッフ向けに UUID、名前、使用量を記録し、サービス終了後90日以内に削除します。
 
 tt-account-open = マイアカウント
 tt-account-info = Discord でログインして残高の確認やアバターの管理ができます。

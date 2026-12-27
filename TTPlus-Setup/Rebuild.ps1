@@ -20,7 +20,7 @@ if($Preview){
  if(@([IO.Directory]::GetFiles($stage,'*','AllDirectories')).Count -ne 24){throw 'Unexpected portable inventory'}
 }else{
  $meta=(Get-Content "$rel/manifest.json" -Raw|ConvertFrom-Json).body|ConvertFrom-Json
- if($meta.channel -ne 'stable' -or $meta.sequence -ne 10 -or $meta.version -cne '1.0.0' -or $meta.package -ne (Get-FileHash "$rel/payload.zip").Hash -or $meta.source -ne (Get-FileHash "$rel/source.zip").Hash){throw 'Mismatch'}
+ if($meta.channel -ne 'stable' -or $meta.sequence -ne 11 -or $meta.version -cne '1.0.1' -or $meta.package -ne (Get-FileHash "$rel/payload.zip").Hash -or $meta.source -ne (Get-FileHash "$rel/source.zip").Hash){throw 'Mismatch'}
  [IO.Compression.ZipFile]::ExtractToDirectory("$rel/payload.zip",$stage)
  Copy-Item "$rel/release.pub" "$stage\TTPlusRelease.pub"
  Copy-Item "$rel/manifest.json" "$stage\TTPlusInstalled.json"
@@ -34,7 +34,7 @@ $z="$tmp\bundle.zip"
 [IO.Compression.ZipFile]::CreateFromDirectory($stage,$z,'Fastest',$false)
 $zip=[IO.Compression.ZipFile]::OpenRead($z)
 try{[IO.File]::WriteAllLines("$tmp\files.txt",[string[]]$zip.Entries.FullName)}finally{$zip.Dispose()}
-[IO.File]::WriteAllText("$tmp\Build.cs",('static class Build{public const string Digest="'+(Get-FileHash $z).Hash+'";public const string Version="1.0.0";public const int Sequence=10;public static readonly bool Preview='+$Preview.IsPresent.ToString().ToLowerInvariant()+';}'))
+[IO.File]::WriteAllText("$tmp\Build.cs",('static class Build{public const string Digest="'+(Get-FileHash $z).Hash+'";public const string Version="1.0.1";public const int Sequence=11;public static readonly bool Preview='+$Preview.IsPresent.ToString().ToLowerInvariant()+';}'))
 $net="$env:WINDIR/Microsoft.NET/Framework64/v4.0.30319"
 & "$net/csc.exe" /nologo /target:winexe /platform:x64 /optimize+ /codepage:65001 "/r:$net/WPF/PresentationCore.dll" "/r:$net/WPF/PresentationFramework.dll" "/r:$net/WPF/WindowsBase.dll" /r:System.Windows.Forms.dll /r:System.Xaml.dll /r:System.IO.Compression.dll /r:System.Web.Extensions.dll /r:Microsoft.CSharp.dll "/win32icon:ttplus.ico" "/resource:hero.png,hero" "/resource:logo.png,logo" "/resource:languages.txt,languages" "/resource:$stage\LICENSE,license" "/resource:$z,bundle" "/resource:$tmp\files.txt,files" "/out:$tmp\setup.exe" Program.cs "$tmp\Build.cs"
 if($LASTEXITCODE){throw 'Compiler'}

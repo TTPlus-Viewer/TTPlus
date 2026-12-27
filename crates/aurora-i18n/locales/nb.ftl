@@ -18659,7 +18659,6 @@ tt-im-show = Vis oversettelse
 tt-im-hide = Skjul oversettelse
 tt-im-options = Språk og oversettelsesvalg
 
-tt-avatar-data = TT+ lagrer UUID, navn og forbruk ved innlogging for lisensinnehaver og ansatte. Slettes innen 90 dager etter tjenestens slutt.
 
 tt-account-open = Min konto
 tt-account-info = Logg inn med Discord for å se saldo og administrere avatarer.

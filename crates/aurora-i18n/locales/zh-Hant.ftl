@@ -18640,7 +18640,6 @@ tt-im-show = 顯示翻譯
 tt-im-hide = 隱藏翻譯
 tt-im-options = 語言和翻譯選項
 
-tt-avatar-data = 登入時 TT+ 會記錄 UUID、姓名和用量，供授權持有人及工作人員查看。服務結束後 90 天內刪除。
 
 tt-account-open = 我的帳戶
 tt-account-info = 使用 Discord 登入以查看餘額和管理角色。

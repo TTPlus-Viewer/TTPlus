@@ -18814,7 +18814,6 @@ tt-im-show = Übersetzung anzeigen
 tt-im-hide = Übersetzung ausblenden
 tt-im-options = Sprachen und Übersetzungsoptionen
 
-tt-avatar-data = TT+ erfasst beim Login UUID, Namen und Verbrauch für Lizenzinhaber und Team. Löschung innerhalb von 90 Tagen nach Dienstende.
 
 tt-account-open = Mein Konto
 tt-account-info = Mit Discord anmelden, um Guthaben und Avatare zu verwalten.

@@ -18735,7 +18735,6 @@ tt-im-show = Mostrar traducción
 tt-im-hide = Ocultar traducción
 tt-im-options = Idiomas y opciones de traducción
 
-tt-avatar-data = TT+ registra al iniciar sesión UUID, nombre y consumo para el titular y el equipo. Se eliminan en 90 días tras finalizar el servicio.
 
 tt-account-open = Mi cuenta
 tt-account-info = Accede con Discord para consultar créditos y gestionar avatares.

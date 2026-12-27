@@ -19223,7 +19223,6 @@ tt-im-show = Show translation
 tt-im-hide = Hide translation
 tt-im-options = Languages and translation options
 
-tt-avatar-data = TT+ records avatar UUID, name and usage at login for the license owner and staff. Removed within 90 days after service ends.
 
 tt-account-open = My account
 tt-account-info = Sign in with Discord to check credits and manage avatars.

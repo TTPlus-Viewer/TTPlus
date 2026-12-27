@@ -18675,7 +18675,6 @@ tt-im-show = Çeviriyi göster
 tt-im-hide = Çeviriyi gizle
 tt-im-options = Diller ve çeviri seçenekleri
 
-tt-avatar-data = TT+ girişte UUID, ad ve kullanımı lisans sahibi ve ekip için kaydeder. Hizmet bitiminden sonra 90 gün içinde silinir.
 
 tt-account-open = Hesabım
 tt-account-info = Bakiyeni görmek ve avatarları yönetmek için Discord ile giriş yap.
