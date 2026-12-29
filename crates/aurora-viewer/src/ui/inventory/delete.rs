@@ -349,7 +349,7 @@ fn confirm_or_run_with_origin(
     // A selection spanning trash and another folder first moves to trash.
     // Permanent deletion is offered only when every selected entry is there.
     let purge = ids.iter().all(|id| rules::in_type(inv, *id, TRASH));
-    if purge || prefs.confirm_delete {
+    if purge || prefs.confirm_delete || crate::tt_tools::check_outfits(inv, &ids) {
         st.dialog = Some(EditDialog::Delete { ids, purge, from_places });
         return;
     }
@@ -377,7 +377,7 @@ pub(crate) fn request_from_window(
     actions: &mut Vec<InvAction>,
     ids: Vec<Uuid>,
 ) -> bool {
-    if !prefs.confirm_delete {
+    if !prefs.confirm_delete && !crate::tt_tools::check_outfits(inv, &ids) {
         let (before, facts) = (
             actions.len(),
             Facts {

@@ -2152,7 +2152,7 @@ fn groups_card(ui: &mut egui::Ui, env: &mut Env, w: &Window) {
             return;
         }
         let mut groups: Vec<_> = pr.groups.iter().collect();
-        groups.sort_by_key(|g| crate::natural_order::key(&g.name));
+        groups.sort_by_key(|g| (!world.groups.is_member(&g.id), crate::natural_order::key(&g.name)));
         ui.spacing_mut().item_spacing.y = 0.0;
         for g in groups {
             let member = world.groups.is_member(&g.id);

@@ -3813,6 +3813,7 @@ impl World {
                     log::info!("invisible: online right given back again to {given} friend(s) the login still showed hidden");
                 }
                 self.encounters = encounters::History::open(account.clone(), &self.social_grid);
+                crate::tt_tools::login(self, &account);
                 self.social_history = social_history::History::load(
                     &crate::settings::accounts_dir(),
                     l.agent_id,

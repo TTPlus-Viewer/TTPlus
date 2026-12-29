@@ -955,10 +955,12 @@ pub fn settings_list(
                         search
                     })
                     .inner;
+                if let Shown::Item(id)=shown {crate::tt_tools::star(ui,id);}
                 if opening {
                     search.request_focus();
                 }
-                let matches = env_select::matching(list, &query);
+                let mut matches = env_select::matching(list, &query);
+                matches.sort_by_key(|c| !crate::tt_tools::favorite(c.asset));
                 // Enter takes the first match
                 let enter = search.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter));
                 if enter && let Some(c) = matches.first() {
@@ -995,7 +997,8 @@ pub fn settings_list(
                     }
                     for c in matches {
                         let on = shown == Shown::Item(c.asset);
-                        if widgets::search_list_item(ui, on, RichText::new(&c.name).size(12.0))
+                        let label=if crate::tt_tools::favorite(c.asset){format!("★ {}",c.name)}else{c.name.clone()};
+                        if widgets::search_list_item(ui, on, RichText::new(label).size(12.0))
                             .on_hover_text(&c.name)
                             .clicked()
                         {

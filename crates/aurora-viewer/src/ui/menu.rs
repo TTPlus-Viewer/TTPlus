@@ -1535,6 +1535,12 @@ fn sub_menu_open(ui: &Ui) -> bool {
 }
 
 /// Entry whose icon is a color dot (the mini-map marks); true when clicked.
+pub fn tag_toggle(ui:&mut Ui,p:&Palette,color:Color32,label:&str,on:bool)->bool{
+    let resp=row(ui,p,"",label,true,End::Check(on),false);
+    dot(ui,p,&resp,color);
+    resp.clicked()
+}
+
 pub fn swatch(ui: &mut Ui, p: &Palette, color: Color32, label: &str) -> bool {
     let resp = row(ui, p, "", label, true, End::None, false);
     dot(ui, p, &resp, color);

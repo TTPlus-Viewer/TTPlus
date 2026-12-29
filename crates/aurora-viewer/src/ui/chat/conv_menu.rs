@@ -70,6 +70,11 @@ pub(super) fn items(ui: &mut egui::Ui, p: &Palette, world: &World, actions: &mut
     if super::close_all::menu_item(ui, p, !world.social.ims.is_empty()) {
         actions.push(ConvAction::CloseAll);
     }
+    let logging = if conversation.is_some() { world.chat_log.cfg.log_im } else { world.chat_log.cfg.log_nearby };
+    if logging && menu::item(ui, p, "folder-open-filled", aurora_i18n::tr!("tools-log")) {
+        crate::tt_tools::log_file(world,conversation);
+    }
+    if menu::item(ui,p,"messages-filled",aurora_i18n::tr!("tools-close")) {crate::tt_tools::open(3);}
     // Nearby chat itself always stays open.
     let Some(id) = conversation else {
         history(ui);
@@ -83,6 +88,10 @@ pub(super) fn items(ui: &mut egui::Ui, p: &Palette, world: &World, actions: &mut
     voice(ui, p, world, actions, id);
     match kind {
         Kind::Private => {
+            let muted=crate::tt_tools::muted(id);
+            if menu::item(ui,p,if muted{"volume"}else{"bell-off"},if muted{aurora_i18n::tr!("tools-unmute")}else{aurora_i18n::tr!("tools-mute")}) {
+                crate::tt_tools::mute(id);
+            }
             menu::separator(ui, p);
             // an IM names its person whoever is around
             context::avatar_name_menu(ui, p, world, id, crate::world::names::NameScope::Roster);

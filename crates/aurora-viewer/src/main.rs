@@ -153,6 +153,7 @@ mod text_validation;
 mod theme;
 mod tolerant;
 mod translation_usage;
+mod tt_tools;
 mod ui;
 mod ui_sound;
 mod ui_steady;

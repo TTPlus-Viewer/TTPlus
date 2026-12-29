@@ -196,6 +196,7 @@ pub(super) fn show(
             // windows of their own (`share`, `replace_links::show`)
             EditDialog::Share(..) | EditDialog::ReplaceLinks(..) => done = true,
             EditDialog::Delete { ids, purge, from_places } => {
+                if !*purge { crate::tt_tools::warning(ui,inv,ids); }
                 ui.add_space(4.0);
                 ui.label(
                     RichText::new(if ids.len() == 1 {
@@ -262,6 +263,7 @@ pub(super) fn show(
             }
             // "DeleteWornItems" (notifications.xml): no ignore box.
             EditDialog::DetachDelete(ids) => {
+                crate::tt_tools::warning(ui,inv,ids);
                 ui.add_space(4.0);
                 ui.label(
                     RichText::new(if ids.len() == 1 {

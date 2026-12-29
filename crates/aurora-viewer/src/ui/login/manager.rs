@@ -256,6 +256,17 @@ fn show_impl(ctx: &Context, p: &Palette, icons: &Icons, settings: &mut Settings,
                                         });
                                     });
                                     ui.add_space(3.0);
+                                    let card_id = account.tt_card_id();
+                                    let mut shown = !settings.tt_hidden_cards.contains(&card_id);
+                                    let another = form.accounts.iter().any(|a| a.key() != key && !settings.tt_hidden_cards.contains(&a.tt_card_id()));
+                                    if ui.add_enabled(!dragging && !form.busy && form.pending_connect.is_none() && (!shown || another),
+                                        egui::Checkbox::new(&mut shown, aurora_i18n::tr!("tt-visible"))).changed() {
+                                        settings.tt_hidden_cards.retain(|k| k != &card_id);
+                                        if !shown { settings.tt_hidden_cards.push(card_id); }
+                                        form.selection_shown_for = None;
+                                        form.motion.stop();
+                                        if !offline { settings.save(); }
+                                    }
                                     ui.add_enabled_ui(!dragging, |ui| {
                                         ui.horizontal(|ui| {
                                             if widgets::action_button_if(
@@ -521,6 +532,10 @@ fn apply(settings: &mut Settings, form: &mut LoginForm, pending: Confirmation, o
             }
             // LLFloaterForgetUser: its stored favourites go with it
             form.favorites.forget(&account.key());
+            settings.tt_hidden_cards.retain(|k| *k != account.tt_card_id());
+            if !form.accounts.is_empty() && form.accounts.iter().all(|a| settings.tt_hidden_cards.contains(&a.tt_card_id())) {
+                settings.tt_hidden_cards.retain(|k| *k != form.accounts[0].tt_card_id());
+            }
             // FSPanelLogin::onClickRemove: UserLoginInfo goes with its account
             if settings.last_login.as_ref() == Some(&account.key()) {
                 settings.last_login = None;

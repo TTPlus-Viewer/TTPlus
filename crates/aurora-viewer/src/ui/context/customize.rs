@@ -283,6 +283,8 @@ fn action_key(action: &CtxAction) -> String {
         CtxAction::LookAtAvatar(..) => "LookAtAvatar",
         CtxAction::EditPbr(..) => "EditPbr",
         CtxAction::ObjectProfile(..) => "ObjectProfile",
+        CtxAction::WishList(Some(_)) => "WishAdd",
+        CtxAction::WishList(None) => "WishList",
         CtxAction::FindInInventory(..) => "FindInInventory",
         CtxAction::SaveAs(_, crate::build::export::Format::Collada) => "SaveCollada",
         CtxAction::SaveAs(_, crate::build::export::Format::Obj) => "SaveObj",

@@ -380,6 +380,9 @@ pub(super) fn show(
     facts: &Facts,
     actions: &mut Vec<InvAction>,
 ) {
+    menu::submenu(ui, p, "tag-filled", aurora_i18n::tr!("tools-tags"), true, |ui| {
+        crate::tt_tools::tag_menu(ui, p, st.selected_ids(id));
+    });
     let catalog = super::context_catalog::build(inv, id, st, prefs, facts);
     show_catalog(ui, p, inv, id, catalog, st, prefs, facts, actions);
 }

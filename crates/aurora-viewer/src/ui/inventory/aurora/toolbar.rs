@@ -53,6 +53,14 @@ fn tool_button(ui: &mut egui::Ui, p: &Palette, icon: &str, tip: &str, lit: bool)
 
 /// Shows or hides the selection's details, kept with the inventory
 /// preferences: the card at the bottom, or the pane at the wide width.
+fn tag_button(ui:&mut egui::Ui,p:&Palette,st:&mut InventoryUi){
+    let r=tool_button(ui,p,"tag-filled",aurora_i18n::tr!("tools-tags"),st.filters.tags.active());
+    menu::dropdown(&r,p,egui::PopupCloseBehavior::CloseOnClickOutside,|ui|{
+        ui.set_width(270.);
+        st.filters.tags.controls(ui,p);
+        if menu::item(ui,p,"settings-filled",aurora_i18n::tr!("tt-manage")){crate::tt_tools::open(0);}
+    });
+}
 fn details_button(ui: &mut egui::Ui, p: &Palette, prefs: &mut InventoryPreferences, layout: Layout) {
     let shown = prefs.show_details;
     let (icon, tip) = match (layout, shown) {
@@ -466,7 +474,7 @@ pub(super) fn search_row(
         if tool_button(ui, p, "adjustments-horizontal-filled", filters_tip(st), lit).clicked() {
             st.filters_open = !st.filters_open;
         }
-        details_button(ui, p, prefs, layout);
+        tag_button(ui,p,st); details_button(ui, p, prefs, layout);
         rights::button(ui, p, &mut prefs.rights, BAR);
         additional_button(ui, p, st);
         let sort = tool_button(ui, p, "arrows-sort", aurora_i18n::tr!("inventory-sort-menu"), false);
@@ -559,7 +567,7 @@ pub(super) fn explorer_row(
             {
                 st.filters_open = !st.filters_open;
             }
-            details_button(ui, p, prefs, layout);
+            tag_button(ui,p,st); details_button(ui, p, prefs, layout);
             rights::button(ui, p, &mut prefs.rights, BAR);
             view_button(ui, p, prefs, st.browse);
             let columns = tool_button(ui, p, "layout-columns", aurora_i18n::tr!("inventory-columns"), false);
@@ -587,7 +595,7 @@ pub(super) fn explorer_row(
             {
                 st.filters_open = !st.filters_open;
             }
-            details_button(ui, p, prefs, layout);
+            tag_button(ui,p,st); details_button(ui, p, prefs, layout);
             rights::button(ui, p, &mut prefs.rights, BAR);
             view_button(ui, p, prefs, st.browse);
             let columns = tool_button(ui, p, "layout-columns", aurora_i18n::tr!("inventory-columns"), false);
@@ -761,6 +769,7 @@ pub(super) fn chip_list(st: &InventoryUi) -> Vec<Chip> {
             remove: |st| st.filters.links = super::super::view::Filters::for_tab(st.tab).links,
         });
     }
+    if f.tags.active(){chips.push(Chip{text:aurora_i18n::tr!("tools-tags").to_owned(),types:Vec::new(),remove:|st|st.filters.tags=Default::default()});}
     match f.creator {
         Creator::All => {}
         Creator::Me => chips.push(Chip {

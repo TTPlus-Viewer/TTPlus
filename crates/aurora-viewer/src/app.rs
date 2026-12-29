@@ -7660,7 +7660,7 @@ impl App {
         let now = self.egui_ctx.input(|i| i.time);
         for m in std::mem::take(&mut w.im_messages) {
             let front = in_front && ((self.panels.chat && self.chat_ui.selected == Some(m.session)) || in_sight.contains(&Some(m.session)));
-            if !dnd && let Some(s) = ui.im_sound(m, front) {
+            if !dnd && !crate::tt_tools::muted(m.session) && let Some(s) = ui.im_sound(m, front) {
                 w.ui_sounds.push(s);
             }
             // closed: the button flashes; minimized: the window's bar
@@ -8696,6 +8696,7 @@ impl App {
         crate::world::flying_at_exit::save_before_exit();
         crate::world::derender::save_before_exit();
         crate::world::region_tracker::save_before_exit();
+        crate::tt_tools::finish();
         crate::autoreplace::save_before_exit();
         crate::tolerant::save_before_exit();
         event_loop.exit();
@@ -12901,6 +12902,9 @@ impl App {
         if self.in_world() && self.last_social_poll.elapsed() > Duration::from_millis(500) {
             self.last_social_poll = Instant::now();
             self.poll_names();
+            if self.settings.tt_partner_heart && !self.settings.classic_name_tags {
+                self.world.profiles.want(self.world.agent_id);
+            }
             for id in self.world.take_profile_requests() {
                 self.send(NetCommand::RequestProfile(id));
             }
@@ -19644,6 +19648,15 @@ impl App {
                 self.settings.save();
             }
             BarAction::ShowHuds(visible) => self.set_show_huds(visible),
+            BarAction::TtAoPower => {
+                let saved = self.settings.ao.accounts.entry(self.world.agent_id).or_default();
+                saved.enabled = !saved.enabled || self.ao_runtime.paused;
+                if saved.enabled {
+                    self.ao_runtime.stands = true;
+                    self.ao_runtime.paused = false;
+                }
+                self.apply_ao_action(ui::ao::Action::Preferences);
+            }
             BarAction::ToggleAoMini => {
                 // as every toolbar window (LLFloaterReg::toggleInstance): a
                 // minimized one expands; flipping the flag closed it, and it
@@ -22586,6 +22599,7 @@ impl App {
                     current_toolbar.top.retain(|button| button.command != "report_bug");
                 }
                 toolbar_migrated |= current_toolbar.set_bug_visible(layout, show_report);
+                toolbar_migrated |= current_toolbar.migrate_tt_tools(layout);
                 let mut demo_toolbar = None;
                 // AURORA_DEMO_TOOLBAR=custom|side|labels|right: the mockup's
                 // side bar, for this run only
@@ -24462,6 +24476,21 @@ impl App {
                 let dnd = self.world.status.dnd;
                 let full_frame = self.photo_full_frame();
                 let toasts_hidden = self.camera.mouselook() || full_frame;
+                if !toasts_hidden {
+                    let result=crate::tt_tools::show(&ctx,&p,&mut self.world,&self.ao_catalog.sets,&mut self.chat_ui,&self.ui_images);
+                    self.inventory_ui.wanted_images.extend(result.images);
+                    if let Some(id)=result.preview {self.apply_inventory_action(ui::inventory::InvAction::Preview(id,None));}
+                    if let Some(id)=result.props.or(result.delete) && self.inventory_ui.dialog.is_none() {
+                        self.panels.inventory=true;
+                        self.inventory_ui.show_notified(&self.world.inventory,id);
+                        self.inventory_ui.dialog=Some(if result.props.is_some(){ui::inventory::EditDialog::Properties(id)}else{ui::inventory::EditDialog::Delete{ids:vec![id],purge:false,from_places:false}});
+                    }
+                    if let Some(id)=result.reveal {
+                        self.panels.inventory=true;
+                        self.inventory_ui.show_notified(&self.world.inventory,id);
+                    }
+                    if let Some((region,pos))=result.tp {self.teleport_to_location(region,Vec3::from_array(pos));}
+                }
                 self.world.notifications.aurora = aurora;
                 // #465: a friendship offer in the middle of the screen, before
                 // the toasts it replaces (AURORA_DEMO_FRIEND_PROMPT: on for the run)
@@ -26291,6 +26320,10 @@ impl ApplicationHandler for App {
                 for (id, settings, map) in crate::demo::env::settings_assets() {
                     self.scene.settings.insert_local(id, settings, Some(map));
                 }
+            }
+            if std::env::var("AURORA_DEMO_TT_TOOLS").as_deref() == Ok("4") {
+                let image = ui::bars::favorites::demo_thumbnail([[26,37,97], [71,206,191], [128,92,211]]);
+                self.ui_images.insert(crate::tt_tools::DEMO_WISH_TEXTURE, self.egui_ctx.load_texture("demo-vendor", image, egui::TextureOptions::LINEAR));
             }
             // AURORA_DEMO_BARS's favourites: the mockup's gradients as thumbnails
             for (id, colors) in crate::demo::place::favorite_thumbnails() {

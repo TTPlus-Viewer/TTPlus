@@ -454,6 +454,9 @@ impl Runtime {
                 self.restore_choices(set);
             }
         }
+        if let Some(set)=set {
+            crate::tt_tools::apply_poses(self,set);
+        }
         let reassert = frame.region != self.region;
         self.region = frame.region;
         if reassert {

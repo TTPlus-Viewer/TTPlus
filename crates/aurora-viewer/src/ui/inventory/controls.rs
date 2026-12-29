@@ -507,6 +507,7 @@ pub fn dialogs(ctx: &egui::Context, p: &Palette, st: &mut InventoryUi, prefs: &m
                             ui.selectable_value(&mut f.creator, v, label);
                         }
                     });
+                f.tags.controls(ui, p);
                 check(
                     ui,
                     p,

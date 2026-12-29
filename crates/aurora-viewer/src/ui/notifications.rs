@@ -54,6 +54,7 @@ pub struct NotifUi {
     pub open: bool,
     /// To Do listed something at the last frame.
     pub was_listed: bool,
+    pub(super) tt_read: Option<std::collections::HashSet<u64>>,
     /// Bottom-left of the bell (where the list opens).
     pub anchor: Option<egui::Pos2>,
     /// (notification id, expiry time)
@@ -1230,10 +1231,14 @@ pub fn show(
     if nui.open && list_emptied(nui.was_listed, listed_now, nui.center.tab) {
         nui.open = false;
     }
+    if !nui.open {
+        nui.tt_read = None;
+    }
     nui.was_listed = listed_now;
     let anchor = nui.anchor.unwrap_or(egui::pos2(8.0, 60.0));
     if nui.open {
         nui.toasts.clear();
+        let read = nui.tt_read.get_or_insert_with(|| list.listed().filter(|n| n.read).map(|n| n.id).collect());
         list.mark_all_read();
         let area = egui::Area::new(egui::Id::unique("notification_list"))
             .fade_in(false)
@@ -1273,6 +1278,7 @@ pub fn show(
                             });
                         });
                         ui.add_space(4.0);
+                        tt_group_buttons(ui, list, read);
                         // the history, as in Aurora's center
                         if super::notification_center::tabs(ui, p, &mut nui.center.tab) {
                             ui.add_space(4.0);
@@ -2913,5 +2919,20 @@ mod tests {
                 "time at {time_y}, first row {first_top}..{first_bottom}, aurora={aurora}"
             );
         }
+    }
+}
+
+pub(super) fn tt_group_buttons(ui: &mut egui::Ui, list: &mut Notifications, read: &std::collections::HashSet<u64>) {
+    if list.list.iter().any(|n| matches!(n.data, Data::GroupNotice { .. }) && !n.interactive()) {
+        ui.horizontal_wrapped(|ui| {
+            if ui.button(aurora_i18n::tr!("tt-clear")).clicked() {
+                list.clear_tt_groups(None);
+            }
+            if ui.add_enabled(list.list.iter().any(|n| read.contains(&n.id) &&
+                matches!(n.data, Data::GroupNotice { .. }) && !n.interactive()),
+                egui::Button::new(aurora_i18n::tr!("tt-read"))).clicked() {
+                list.clear_tt_groups(Some(read));
+            }
+        });
     }
 }

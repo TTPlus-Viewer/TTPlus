@@ -1,6 +1,15 @@
 use super::*;
 use crate::theme::Theme;
 
+#[test]
+fn tt_partner_heart_replaces_friend_only_on_visible_plates() {
+    let c = Content { partner: true, friend: true, ..content() };
+    for level in [Level::Full, Level::Compact] {
+        assert_eq!(badges(level, &c).iter().collect::<Vec<_>>(), [Badge::Partner]);
+    }
+    assert_eq!(badges(Level::Far, &c).len(), 0);
+}
+
 fn content() -> Content {
     Content {
         appearance: Default::default(),
@@ -13,6 +22,7 @@ fn content() -> Content {
         in_voice: false,
         typing: false,
         friend: false,
+        partner: false,
         too_complex: false,
         render_never: false,
         blocked: false,

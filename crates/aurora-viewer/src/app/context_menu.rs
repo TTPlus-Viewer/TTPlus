@@ -731,6 +731,16 @@ impl App {
     pub(super) fn on_ctx_action(&mut self, act: CtxAction) {
         match act {
             CtxAction::ObjectProfile(id) => self.open_object_profile(id),
+            CtxAction::WishList(None) => crate::tt_tools::open(4),
+            CtxAction::WishList(Some(id)) => {
+                if !self.world.rlva.has("showloc") {
+                    if self.world.objects.index_of_uuid(&id).is_none() { return; }
+                    let texture = self.wish_texture(id);
+                    self.open_object_profile(id);
+                    self.object_profile.wish_texture = texture;
+                    self.object_profile.add_wish = true;
+                }
+            }
             CtxAction::FindInInventory(id) => self.show_rezzed_in_inventory(id),
             CtxAction::SaveAs(id, format) => self.open_object_export(id, format),
             CtxAction::Pathfinding { id, characters } => {

@@ -190,6 +190,7 @@ pub enum BarAction {
     Admin(AdminAction),
     ToggleWaterWalk,
     ToggleAoMini,
+    TtAoPower,
     ToggleSwimming,
     MoveLockOptions,
     MovementEnhancer,
@@ -1159,6 +1160,7 @@ fn main_menus(ui: &mut egui::Ui, p: &Palette, panels: &mut Panels, st: &StatusIn
     }
     menu::command(ui, p, "common-me").submenu("user-filled", aurora_i18n::tr!("common-me"), true, |ui| {
         let sit_locked = ui.ctx().data(|d| d.get_temp::<bool>(rlva_sit_locked_id())).unwrap_or(false);
+        if menu::command(ui,p,"tools-title").item("star-filled",aurora_i18n::tr!("tools-title")) { crate::tt_tools::open(0); }
         let appearance = aurora_i18n::tr!("ui-bars-appearance");
         let can_customize = customize_avatar_enabled(st.seated, sit_locked);
         if menu::command(ui, p, "ui-bars-appearance").check("shirt-filled", appearance, panels.appearance, can_customize) {
@@ -3230,6 +3232,9 @@ pub fn run_command(ctx: &egui::Context, cmd: &str, panels: &mut Panels) -> BarAc
         "appearance" => toggle("appearance", &mut panels.appearance),
         "avatar_studio" => panels.avatar_studio = !panels.avatar_studio,
         "ao" => toggle("ao", &mut panels.ao),
+        "tt_ao_power" => return BarAction::TtAoPower,
+        "tt_tools" => crate::tt_tools::open(0),
+        "tt_wishes" => crate::tt_tools::open(4),
         "ao_mini" => return BarAction::ToggleAoMini,
         "minimap" => panels.minimap = !panels.minimap,
         "worldmap" => toggle("worldmap", &mut panels.world_map),
@@ -4323,6 +4328,8 @@ fn toolbar_row_dyn(
             toolbar.quickjump_active
         } else if b.command == "ao" {
             row.ao_active || toolbar.ao_quick.open
+        } else if b.command == "tt_ao_power" {
+            row.ao_active
         } else if matches!(b.command.as_str(), "movelock" | "move_lock") {
             toolbar.movelock_active
         } else if b.command == "movement" {
@@ -4472,6 +4479,10 @@ fn toolbar_row_dyn(
             },
             rlva_locked,
         );
+        if b.command == "tt_ao_power" {
+            ui.painter().circle_filled(response.rect.right_top() + egui::vec2(-6.0, 6.0), 3.5,
+                if active { egui::Color32::from_rgb(35, 205, 99) } else { egui::Color32::GRAY });
+        }
         // its keyboard shortcut clicks it, with a click's rules
         // (toolbar/shortcuts.rs)
         if !row.editing && super::toolbar::shortcuts::claim(ui.ctx(), &b.command) {

@@ -396,6 +396,7 @@ pub enum Age {
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct Filters {
+    pub tags: crate::tt_tools::TagFilter,
     pub types: u32,
     pub permissions: u32,
     pub links: Links,
@@ -411,6 +412,7 @@ pub struct Filters {
 impl Default for Filters {
     fn default() -> Self {
         Self {
+            tags: Default::default(),
             types: u32::MAX,
             permissions: 0,
             links: Links::Include,
@@ -449,7 +451,7 @@ impl Filters {
     /// ([`Filters::for_tab`]): the Worn tab leaving links out is not a
     /// filter the user set.
     pub fn active_in(&self, tab: usize) -> bool {
-        self.types != u32::MAX
+        self.tags.active() || self.types != u32::MAX
             || self.permissions != 0
             || self.links != Self::for_tab(tab).links
             || self.creator != Creator::All
@@ -991,6 +993,7 @@ struct Entry {
 
 #[derive(PartialEq, Eq)]
 struct Query {
+    tag_generation: u64,
     root: Uuid,
     text: String,
     field: SearchField,
@@ -1787,6 +1790,7 @@ impl ViewCache {
             HashMap::new()
         };
         let query = Query {
+            tag_generation: if filters.tags.active() { crate::tt_tools::revision() } else { 0 },
             root,
             text,
             field: prefs.search_field,
@@ -1870,6 +1874,7 @@ impl ViewCache {
             (rules::TRANSFER, aurora_i18n::tr!("inventory-search-no-transfer")),
         ]
         .map(|(bit, words)| (bit, format!(" ({})", words.to_lowercase())));
+        let tag_matches = filters.tags.snapshot();
         self.results = self
             .order
             .par_iter()
@@ -1887,6 +1892,7 @@ impl ViewCache {
                 if (!query.trash && e.trash) || (!query.library && e.library) || (!query.outfits && e.outfit) {
                     return false;
                 }
+                if !tag_matches(e.id) { return false; }
                 if e.folder {
                     if query.target.is_some() {
                         return false;
@@ -1918,7 +1924,7 @@ impl ViewCache {
                             date: e.date,
                         });
                     }
-                    return !filters.active()
+                    return (!filters.active() || filters.tags.active() && filters.types==u32::MAX && filters.permissions==0 && filters.creator==Creator::All && !filters.coalesced && filters.age==Age::Any && filters.links!=Links::Only)
                         && match query.field {
                             SearchField::Name => matches_text(&e.name, &query.text),
                             SearchField::Uuid => matches_text(&e.id.to_string(), &query.text),

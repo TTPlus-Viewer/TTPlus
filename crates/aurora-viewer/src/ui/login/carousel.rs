@@ -197,6 +197,16 @@ pub fn show(
     {
         form.editing = true;
     }
+    // Keep the full list and its order for the manager. Carousel indices
+    // (including swipe, keyboard navigation and centring) are visible-only.
+    let mut hidden = Vec::new();
+    if !settings.tt_hidden_cards.is_empty() {
+        for i in (0..form.accounts.len()).rev() {
+            if settings.tt_hidden_cards.contains(&form.accounts[i].tt_card_id()) && form.accounts.len() > 1 {
+                hidden.push((i, form.accounts.remove(i)));
+            }
+        }
+    }
     let first_account = form.accounts.is_empty();
     if first_account {
         form.editing = true;
@@ -309,6 +319,7 @@ pub fn show(
                                 ui.set_width(372.0);
                                 let response = super::card(ui, p, 16, true, |ui| {
                                     ui.set_width(340.0);
+                                    crate::tt_tools::login_status(ui);
                                     super::credentials_form::content(ui, p, icons, settings, form, true, progress)
                                 });
                                 card_rect = response.response.rect;
@@ -673,6 +684,7 @@ pub fn show(
             ))
             .show(&ctx, |ui| {
                 ui.horizontal(|ui| {
+                    crate::tt_tools::login_status(ui);
                     if widgets::action_button(
                         ui,
                         p,
@@ -819,6 +831,9 @@ pub fn show(
     {
         action = LoginAction::Login;
     }
+    for (i, account) in hidden.into_iter().rev() {
+        form.accounts.insert(i, account);
+    }
     if form.managing {
         super::manager::show(&ctx, p, icons, settings, form);
     }
@@ -867,7 +882,10 @@ fn selection_to_show(settings: &Settings, form: &LoginForm) -> Option<usize> {
 /// The card the cards select, the account the fields name otherwise
 /// (`selection_to_show`), or the middle one.
 fn first_card(settings: &Settings, form: &LoginForm) -> Option<usize> {
-    selection_to_show(settings, form).or_else(|| (!form.accounts.is_empty()).then_some(form.accounts.len() / 2))
+    let preferred = selection_to_show(settings, form).or_else(|| (!form.accounts.is_empty()).then_some(form.accounts.len() / 2));
+    preferred.filter(|i| !settings.tt_hidden_cards.contains(&form.accounts[*i].tt_card_id()))
+        .or_else(|| form.accounts.iter().position(|a| !settings.tt_hidden_cards.contains(&a.tt_card_id())))
+        .or(preferred)
 }
 
 /// The card the cards will select when they first show, selected before

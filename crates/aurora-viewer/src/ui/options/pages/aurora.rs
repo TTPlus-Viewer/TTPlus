@@ -393,6 +393,7 @@ pub fn page(cx: &mut Cx, tab: usize) {
                     tr!("ui-options-aurora-classic"),
                     &field!(classic_name_tags),
                 );
+                cx.toggle(tr!("tt-heart"), tr!("tt-heart-help"), &field!(tt_partner_heart));
                 cx.wide().choice(
                     tr!("ui-options-aurora-look-at"),
                     tr!("ui-options-aurora-look-at-help"),

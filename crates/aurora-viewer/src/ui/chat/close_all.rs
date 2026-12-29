@@ -57,6 +57,17 @@ impl ChatUi {
         }
     }
 
+    pub(crate) fn tt_candidates(&self,world:&World,groups:bool,minutes:u32)->Vec<Uuid>{
+        world.social.ims.iter().filter(|im|{
+            let id=im.other;
+            let tab=Some(id);
+            if im.unread>0 || !im.input.is_empty() || self.drafts.get(&tab).is_some_and(|s|!s.is_empty())
+                || self.selected==tab && !self.input.is_empty() || self.popped.contains(tab)
+                || world.calls.active.as_ref().is_some_and(|a|a.conversation()==id) {return false;}
+            if groups {super::sidebar::kind(world,&id)==super::sidebar::Kind::Group}
+            else {im.lines.back().and_then(|l|l.time.elapsed().ok()).is_some_and(|d|d.as_secs()>=u64::from(minutes)*60)}
+        }).map(|im|im.other).collect()
+    }
     fn close_all(&mut self, world: &mut World) {
         // Nearby chat is separate from the list of IM sessions, even when detached.
         while let Some(id) = world.social.ims.last().map(|im| im.other) {

@@ -629,6 +629,7 @@ fn badge_icon(p: &Palette, badge: Badge) -> Option<(&'static str, Color32)> {
         ),
         Badge::More(_) => return None,
         Badge::Voice => ("microphone-filled", p.success),
+        Badge::Partner => ("heart-filled", egui::Color32::from_rgb(240, 48, 73)),
         Badge::Friend => ("heart-filled", p.success),
         Badge::TooComplex => ("alert-triangle-filled", p.amber),
         Badge::RenderNever => ("eye-off", p.amber),

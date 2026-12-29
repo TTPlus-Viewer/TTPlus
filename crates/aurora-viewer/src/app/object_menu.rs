@@ -373,6 +373,16 @@ impl App {
         out
     }
 
+    pub(super) fn wish_texture(&self, id: Uuid) -> Option<Uuid> {
+        let w = &self.world;
+        let target = w.objects.index_of_uuid(&id)?;
+        let (key, surface) = self.object_menu.touch?;
+        let picked = w.objects.index_of(&key)?;
+        if linkset_root(w, picked) != linkset_root(w, target) { return None; }
+        let obj = w.objects.get(picked)?;
+        crate::tt_tools::vendor_texture(obj.te.as_deref()?, usize::try_from(surface.face).ok())
+    }
+
     /// Object.Touch: ObjectGrab then ObjectDeGrab with the surface the
     /// right click picked (handle_object_touch).
     pub(super) fn menu_touch(&mut self, local_id: u32) {

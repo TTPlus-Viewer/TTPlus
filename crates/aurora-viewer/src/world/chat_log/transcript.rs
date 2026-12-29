@@ -52,6 +52,11 @@ pub enum HistorySource {
 }
 
 impl HistorySource {
+    pub(crate) fn latest_text_file(&self) -> Option<PathBuf> {
+        resolve_paths(self).into_iter()
+            .filter(|p|p.extension().and_then(|e|e.to_str()).is_some_and(|s|s.eq_ignore_ascii_case("txt")) && p.is_file())
+            .max_by_key(|p|p.metadata().and_then(|m|m.modified()).ok())
+    }
     /// Folder containing this transcript source.
     pub fn folder(&self) -> Option<&Path> {
         match self {

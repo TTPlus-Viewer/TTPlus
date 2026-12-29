@@ -451,6 +451,8 @@ fn plate_content(
         // 2026-10-19)
         typing: settings.typing_in_name_tags && if own { own_typing } else { world.is_typing_nearby(&id) },
         friend,
+        partner: settings.tt_partner_heart && named && !blocked && !own && !id.is_nil()
+            && world.profiles.get(&world.agent_id).is_some_and(|pr| pr.partner == id),
         too_complex: !own && too_complex,
         // LLVOAvatar::getVisualMuteSettings (indra/newview/llvoavatar.cpp)
         // distinguishes an explicit rendering choice from an automatic limit.

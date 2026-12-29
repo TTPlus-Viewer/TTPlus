@@ -573,7 +573,8 @@ pub(in super::super) fn item(
     let pills_w: f32 = pills.iter().map(|(text, _)| pill_width(ui, text) + 6.0).sum();
     let favorite = rules::is_favorite(inv, id);
     let star_w = if favorite { 20.0 } else { 0.0 };
-    let room = cols.name_end - name_left - quick_w - trailing - pills_w - star_w - if trailing > 0.0 { 8.0 } else { 0.0 };
+    let tags = crate::tt_tools::marks(ui,id, cols.name_end-name_left-quick_w-trailing-pills_w-star_w);
+    let room = cols.name_end - tags.width() - name_left - quick_w - trailing - pills_w - star_w - if trailing > 0.0 { 8.0 } else { 0.0 };
     // LLItemBridge::getLabelStyle / LLGestureBridge::getLabelStyle
     // (indra/newview/llinventorybridge.cpp) supply the worn/active state.
     // By human choice, names share the tag's semi-bold face and text colour.
@@ -595,6 +596,7 @@ pub(in super::super) fn item(
     let clip = ui.clip_rect();
     ui.set_clip_rect(clip.intersect(Rect::from_min_max(full.min, Pos2::new(cols.name_end, full.bottom()))));
     widgets::paint_row_text(ui.painter(), galley, name_left, rect.center().y, ink);
+    x += tags.draw(ui, x, rect.center().y);
     for (text, tone) in &pills {
         x += 6.0;
         x += paint_pill(ui, p, text, *tone, x, rect.center().y);
@@ -759,12 +761,14 @@ pub(in super::super) fn folder(
         egui::text::LayoutJob::single_section(label, egui::TextFormat::simple(egui::FontId::proportional(NAME), p.ink))
     };
     let mut job = job;
-    job.wrap = egui::text::TextWrapping::truncate_at_width((cols.name_end - name_left - count_w - star_w - locked_w).max(24.0));
+    let tags = crate::tt_tools::marks(ui,id, cols.name_end-name_left-count_w-star_w-locked_w);
+    job.wrap = egui::text::TextWrapping::truncate_at_width((cols.name_end - tags.width() - name_left - count_w - star_w - locked_w).max(24.0));
     let galley = ui.painter().layout_job(job);
     let mut name_end = name_left + galley.size().x;
     let clip = ui.clip_rect();
     ui.set_clip_rect(clip.intersect(Rect::from_min_max(full.min, Pos2::new(cols.name_end, full.bottom()))));
     widgets::paint_row_text(ui.painter(), galley, name_left, rect.center().y, p.ink);
+    name_end += tags.draw(ui, name_end, rect.center().y);
     if let Some(text) = locked {
         name_end += 6.0;
         name_end += paint_pill(ui, p, text, Tone::Plain, name_end, rect.center().y);

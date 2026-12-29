@@ -877,6 +877,8 @@ pub struct Settings {
     /// Browsing the cards changes `username`, never this; it is not saved
     /// when the user name is not remembered.
     pub last_login: Option<(String, String)>,
+    pub tt_hidden_cards: Vec<[u8; 32]>,
+    pub tt_partner_heart: bool,
     /// Remember the password (its login hash, in the system credential
     /// store; Firestorm "Remember password"). Off by default.
     pub remember_password: bool,
@@ -3022,6 +3024,8 @@ impl Default for Settings {
             username: String::new(),
             remember_username: true,
             last_login: None,
+            tt_hidden_cards: Vec::new(),
+            tt_partner_heart: true,
             remember_password: false,
             debug_settings_changed_only: false,
             debug_settings_warning_ignored: false,

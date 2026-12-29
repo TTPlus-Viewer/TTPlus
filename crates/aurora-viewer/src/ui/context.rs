@@ -419,6 +419,7 @@ pub enum CtxAction {
     LookAtAvatar(Uuid),
     EditPbr(Uuid),
     ObjectProfile(Uuid),
+    WishList(Option<Uuid>),
     /// Search inventory for an object seen in-world.
     FindInInventory(Uuid),
     /// "View profile" from a list of people known besides the world

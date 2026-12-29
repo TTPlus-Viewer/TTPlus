@@ -265,6 +265,10 @@ fn object_menu(ui: &mut Builder, f: &Facts, key: ObjKey, id: Uuid, offset: Vec3,
         CtxAction::StandUp,
     );
     ui.separator();
+    ui.submenu("heart-filled", aurora_i18n::tr!("tools-wish"), true, |ui| {
+        ui.item("list-filled", aurora_i18n::tr!("tt-list"), CtxAction::WishList(None));
+        ui.item("plus", aurora_i18n::tr!("tt-wish-add"), CtxAction::WishList(Some(id)));
+    });
     ui.submenu("box", aurora_i18n::tr!("common-object"), true, |ui| {
         ui.item(
             "info-circle-filled",

@@ -469,6 +469,7 @@ pub(super) fn more_items(
                 if menu::item(ui, p, "device-desktop-filled", aurora_i18n::tr!("ui-chat-send-system-info")) {
                     actions.push(ConvAction::SendSysinfo(other));
                 }
+                crate::tt_tools::chat_commands(ui,p,world,other);
                 let blocked = world.is_avatar_blocked(&other);
                 let label = if blocked {
                     aurora_i18n::tr!("common-unblock")

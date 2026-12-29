@@ -234,7 +234,7 @@ impl History {
     }
 
     /// The worker has not delivered the file yet.
-    fn loading(&self) -> bool {
+    pub(crate) fn loading(&self) -> bool {
         self.storage.is_some() && !self.read
     }
 
@@ -245,6 +245,14 @@ impl History {
         }
         self.entries.push_front(entry);
         self.prune(now_secs());
+        self.save();
+    }
+
+    pub fn remove_old(&mut self, cutoff: u64) {
+        if self.loading() {
+            return;
+        }
+        self.entries.retain(|e| e.time >= cutoff);
         self.save();
     }
 

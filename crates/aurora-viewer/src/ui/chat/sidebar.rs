@@ -486,6 +486,7 @@ pub(super) fn show(
                         st.conversation_voice_indicator
                             || (world.call_of(&id).is_none() && world.call_launched(&id).is_none() && world.calls.invite_for(&id).is_none())
                     });
+                    let sub_icon = sub_icon.or_else(|| (kind==Kind::Private && crate::tt_tools::muted(id)).then_some(("bell-off",p.amber)));
                     let unread = if current { 0 } else { unread };
                     let (flash, moving) = match st.unread_mark {
                         UnreadMark::Tick => st.flashes.wash(id, unread, now, st.flash_unread),

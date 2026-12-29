@@ -434,6 +434,9 @@ pub fn show(
     if nui.open && super::notifications::list_emptied(nui.was_listed, listed_now, nui.center.tab) {
         nui.open = false;
     }
+    if !nui.open {
+        nui.tt_read = None;
+    }
     nui.was_listed = listed_now;
     let screen = ctx.content_rect();
     let bell = bell_anchor(nui.bell, screen);
@@ -779,6 +782,8 @@ fn full_list(
     let max_h = (ui.ctx().content_rect().height() * 0.65).min(ui.available_height().max(0.0));
     match nui.center.tab {
         Tab::ToDo => {
+            let read = nui.tt_read.get_or_insert_with(|| list.listed().filter(|n| n.read).map(|n| n.id).collect());
+            super::notifications::tt_group_buttons(ui, list, read);
             if list.listed().next().is_none() {
                 empty(ui, p, aurora_i18n::tr!("ui-notifications-nothing-to-do"));
                 return;
@@ -831,6 +836,7 @@ pub(super) fn history_list(
     asks: &mut Vec<Ask>,
     privacy: &crate::world::rlva::privacy::TextFilter,
 ) {
+    crate::tt_tools::history(ui,hist);
     // laid out from the right: the button takes the width of its label in
     // every language ("Effacer l'historique"), the search field the rest; one
     // row high, or Align::Center would centre it in the panel's height

@@ -64,6 +64,12 @@ impl Account {
         settings.start_region = self.start_region.clone();
     }
 
+    pub fn tt_card_id(&self) -> [u8; 32] {
+        use sha2::{Digest, Sha256};
+        let (grid, name) = self.key();
+        Sha256::digest(format!("{grid}\0{name}").as_bytes()).into()
+    }
+
     pub fn key(&self) -> (String, String) {
         (self.uri.trim().to_owned(), self.username.trim().to_lowercase())
     }

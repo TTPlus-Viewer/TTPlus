@@ -210,6 +210,7 @@ pub struct ToolbarSettings {
     pub vr_button_migrated: bool,
     /// The same for the Director, placed next to the photo button.
     pub director_button_migrated: bool,
+    pub tt_tools_migrated: bool,
     /// The quick import bar's block got its buttons, once (`drawers::ensure_import_bar`).
     pub import_bar_filled: bool,
     /// The same for its Ctrl+U.
@@ -330,6 +331,21 @@ impl ToolbarSettings {
             self.separators.remove(command);
         }
         !removed.is_empty()
+    }
+
+    /// Place once so later toolbar customizations survive a restart.
+    pub fn migrate_tt_tools(&mut self, layout: &Layout) -> bool {
+        if self.tt_tools_migrated { return false; }
+        self.tt_tools_migrated = true;
+        if !self.placed("tt_tools", layout) {
+            let at = self.top.iter().position(|b| b.command == "aurora_menu").map_or(0, |i| i + 1);
+            self.top.insert(at, ToolButton {
+                command: "tt_tools".into(),
+                icon: "hammer".into(),
+                tooltip: String::new(),
+            });
+        }
+        true
     }
 
     pub fn compose_top(&mut self) -> bool {

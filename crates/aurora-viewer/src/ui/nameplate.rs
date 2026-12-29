@@ -260,6 +260,7 @@ pub enum Badge {
     Typing,
     /// A green heart (the human's choice of 2026-10-14; it was light violet).
     Friend,
+    Partner,
     /// Drawn as a silhouette: over the complexity or surface limit.
     TooComplex,
     /// Drawn as a silhouette by the resident's Never fully render setting.
@@ -313,6 +314,7 @@ pub struct Content {
     pub in_voice: bool,
     pub typing: bool,
     pub friend: bool,
+    pub partner: bool,
     pub too_complex: bool,
     pub render_never: bool,
     pub blocked: bool,
@@ -375,6 +377,7 @@ pub fn preview(ui: &mut egui::Ui, p: &Palette, appearance: std::sync::Arc<crate:
         in_voice: false,
         typing: false,
         friend: true,
+        partner: false,
         too_complex: false,
         render_never: false,
         blocked: false,
@@ -445,7 +448,7 @@ pub fn badges(level: Level, c: &Content) -> Badges {
     for (on, badge) in [
         (c.in_voice, Badge::Voice),
         (c.typing, Badge::Typing),
-        (c.friend && !c.appearance.replace_friend, Badge::Friend),
+        (c.partner || (c.friend && !c.appearance.replace_friend), if c.partner { Badge::Partner } else { Badge::Friend }),
         (c.too_complex, if c.render_never { Badge::RenderNever } else { Badge::TooComplex }),
         (c.blocked, Badge::Blocked),
     ] {

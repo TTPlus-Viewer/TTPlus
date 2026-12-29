@@ -27,6 +27,8 @@ use uuid::Uuid;
 #[derive(Default)]
 pub struct ObjectProfileUi {
     pub(crate) object: Option<Uuid>,
+    pub(crate) add_wish: bool,
+    pub(crate) wish_texture: Option<Uuid>,
     // A second full editor must not enlarge App's Windows startup stack.
     editor: Box<BuildTool>,
 }
@@ -76,6 +78,8 @@ impl ObjectProfileUi {
             *self = Self::default();
         }
         self.object = Some(id);
+        self.wish_texture = None;
+        self.add_wish = false;
         self.editor.ui.object_profile = true;
         self.editor.selection = vec![key];
         if let Some(props) = props {
@@ -104,6 +108,14 @@ impl ObjectProfileUi {
         if let Some(key) = index.and_then(|index| world.objects.get(index)).map(|object| object.key) {
             self.editor.selection = vec![key];
         }
+        if self.add_wish && index.is_some() && !world.rlva.has("showloc")
+            && let Some(props) = self.editor.props.get(&id).filter(|p| p.full)
+        {
+            crate::tt_tools::wish(world, props, self.wish_texture.take());
+            self.add_wish = false;
+            self.object = None;
+            return;
+        }
         let mut open = true;
         let mut floater = widgets::Floater::new(
             "object_profile",
@@ -129,6 +141,11 @@ impl ObjectProfileUi {
                         ui.label(aurora_i18n::tr!("scene-object-no-longer-visible"));
                     }
                     if let Some(props) = self.editor.props.get(&id).filter(|props| props.full) {
+                        let width = ui.available_width();
+                        if index.is_some() && !world.rlva.has("showloc")
+                            && widgets::action_button(ui, p, "heart-filled", aurora_i18n::tr!("tt-wish-add"), widgets::ActionKind::Flat, egui::vec2(width,30.)).clicked() {
+                            crate::tt_tools::wish(world,props, None);
+                        }
                         ui.label(aurora_i18n::tr!(
                             "scene-object-created-at",
                             date = ui::inspect::slt_datetime(props.creation_date / 1_000_000)

@@ -284,6 +284,11 @@ impl App {
         if self.world.teleporting || !self.world.movement_complete {
             return;
         }
+        if let Some(set)=crate::tt_tools::ao(&self.world.inventory,&self.ao_catalog.sets) {
+            self.save_ao_choices();
+            self.settings.ao.accounts.entry(self.world.agent_id).or_default().selected=set;
+            if !self.demo {self.settings.save();}
+        }
         let (enabled, selected) = self
             .settings
             .ao

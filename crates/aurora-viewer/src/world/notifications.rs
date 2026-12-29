@@ -1000,6 +1000,11 @@ impl Notifications {
         self.list.retain(|n| n.interactive());
     }
 
+    pub fn clear_tt_groups(&mut self, read: Option<&std::collections::HashSet<u64>>) {
+        self.list.retain(|n| !matches!(n.data, Data::GroupNotice { .. }) || n.interactive()
+            || read.is_some_and(|ids| !ids.contains(&n.id)));
+    }
+
     /// Record what became of `id` before it leaves the list some other way
     /// than `respond` (a card answered in a conversation, a block).
     pub fn note(&mut self, id: u64, outcome: Outcome) {
