@@ -1,0 +1,40 @@
+name: Windows source build
+on:
+  push:
+    branches: ['ci/ttplus-windows', 'ttplus/1.0.2']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-2022
+    timeout-minutes: 120
+    env:
+      CARGO_PROFILE_DEV_DEBUG: '0'
+      CARGO_INCREMENTAL: '0'
+      CARGO_BUILD_JOBS: '3'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Compile the public client and companion
+        shell: powershell
+        run: |
+          rustc --version
+          if ($LASTEXITCODE) { throw 'Required Rust toolchain unavailable' }
+          .\Build-Windows.ps1
+      - name: Stage unsigned binaries and notices
+        shell: powershell
+        run: |
+          .\Install-Portable.ps1 -Destination "$env:GITHUB_WORKSPACE\output"
+          foreach ($file in 'TT+.exe','TTPlusActivation.exe') {
+            $item = Get-Item -LiteralPath "output\$file" -ErrorAction Stop
+            $item.VersionInfo | Select-Object ProductName,ProductVersion,FileVersion
+            Get-FileHash -LiteralPath $item.FullName
+          }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: TTPlus-unsigned-windows-x64
+          path: output/
+          if-no-files-found: error
+          retention-days: 7
