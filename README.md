@@ -43,7 +43,7 @@ Each translated incoming or outgoing message uses one credit. Profile translatio
 
 No discretionary refunds are offered. Mandatory rights, including applicable withdrawal and conformity remedies, remain unaffected.
 
-Your User ID helps us locate your license. You may remove it from reports before sending. Keep payment details and receipts private. Read the [service terms](https://ttplus.download/privacy/#terms) before paying.
+Your User ID helps us locate your license. You may remove it from reports before sending. Keep payment details and receipts private. Read the [service terms](https://ttplus.download/terms/) before paying.
 
 ## Avatar management
 
@@ -52,3 +52,5 @@ Open My account → Personal area to review avatar activity. TT+ records avatar 
 ## Contact and privacy
 
 For support or privacy requests, email [contact@ttplus.download](mailto:contact@ttplus.download). See the [privacy notice](https://ttplus.download/privacy/). Please keep personal data out of public issues. Never send passwords, activation codes or chat logs.
+
+[Privacy](PRIVACY.md) · [Data flows](DATA-FLOWS.md) · [Security](SECURITY.md)

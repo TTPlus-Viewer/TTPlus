@@ -1,4 +1,4 @@
-﻿# Code signing policy
+# Code signing policy
 
 TT+ is an independently maintained Windows client based on [Aurora Viewer](https://github.com/Aurora-Viewer/Aurora-Viewer). TT+ is distributed under GPL-3.0-or-later. The optional hosted translation service uses paid credits. The service is separate from the public client build.
 
@@ -21,6 +21,8 @@ The release approver must check the upstream release provenance, review all chan
 
 ## Privacy and support
 
-Read the [privacy policy and service terms](https://ttplus.download/privacy/) before signing in. The client communicates with Second Life and TT+ services. Device registration, avatar association and optional translation involve network processing. See also [Linden Lab privacy](https://lindenlab.com/privacy). Report security or privacy concerns privately to contact@ttplus.download. Do not send passwords, activation codes or chat transcripts.
+Read the [privacy policy](PRIVACY.md) and [service terms](https://ttplus.download/terms/) before signing in. The client communicates with Second Life and TT+ services. Device registration, avatar association and optional translation involve network processing. See also [Linden Lab privacy](https://lindenlab.com/privacy). Report security or privacy concerns privately to contact@ttplus.download. Do not send passwords, activation codes or chat transcripts.
 
 To remove the portable build, close the viewer and delete its extracted application folder. This leaves local settings and logs intact. Contact support separately for account data requests.
+
+[Privacy](PRIVACY.md) · [Data flows](DATA-FLOWS.md) · [Security](SECURITY.md)
