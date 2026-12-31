@@ -30,6 +30,9 @@ jobs:
           foreach ($file in 'TT+.exe','TTPlusActivation.exe') {
             $item = Get-Item -LiteralPath "output\$file" -ErrorAction Stop
             $item.VersionInfo | Select-Object ProductName,ProductVersion,FileVersion
+            if ($item.VersionInfo.ProductName -ne 'TT+' -or $item.VersionInfo.ProductVersion -ne '1.0.2') {
+              throw "Unexpected Windows product metadata: $file"
+            }
             Get-FileHash -LiteralPath $item.FullName
           }
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

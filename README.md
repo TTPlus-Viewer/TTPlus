@@ -2,6 +2,10 @@
 
 This is an independent fork of Aurora Viewer 0.9.15. It is not an official release of the original project. The upstream project is https://github.com/Aurora-Viewer/Aurora-Viewer. See NOTICE.md for attribution, the changes and their date, TRADEMARKS.md for branding rules and LICENSE for GPL version 3. The client is provided under GPL-3.0-or-later, without warranty. Bundled components retain their own terms.
 
+[Download TT+ for Windows](https://ttplus.download/download/) · [Code signing policy](CODE_SIGNING.md) · [Privacy policy](https://ttplus.download/privacy/)
+
+The public 1.0.2 Windows ZIP is unsigned. The GitHub Actions workflow builds from source for verification. It does not publish releases or sign files.
+
 ## Build and install
 
 Use Windows 10 or 11 x64, rustup with the MSVC toolchain specified in rust-toolchain.toml, Visual Studio C++ Build Tools, the Windows SDK, CMake, NASM, the .NET Framework 4.x compiler and Windows PowerShell. Use a short writable path. Cargo downloads locked dependencies on the first build. Vulkan support is required at runtime.
