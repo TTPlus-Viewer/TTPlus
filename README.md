@@ -1,5 +1,10 @@
 # TT+ client for Windows x64
 
+[![Windows source build](https://github.com/TTPlus-Viewer/TTPlus/actions/workflows/windows.yml/badge.svg)](https://github.com/TTPlus-Viewer/TTPlus/actions/workflows/windows.yml)
+[Security and trust](https://ttplus.download/security/) · [Verify downloads and review the build process](WINDOWS_RELEASE.md)
+
+Windows signing application pending. Current downloads are unsigned.
+
 This is an independent fork of Aurora Viewer 0.9.15. It is not an official release of the original project. The upstream project is https://github.com/Aurora-Viewer/Aurora-Viewer. See NOTICE.md for attribution, the changes and their date, TRADEMARKS.md for branding rules and LICENSE for GPL version 3. The client is provided under GPL-3.0-or-later, without warranty. Bundled components retain their own terms.
 
 [Download TT+ for Windows](https://ttplus.download/download/) · [Code signing policy](CODE_SIGNING.md) · [Privacy policy](https://ttplus.download/privacy/)

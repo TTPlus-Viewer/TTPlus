@@ -2,6 +2,14 @@ name: Windows source build
 on:
   push:
     branches: ['ci/ttplus-windows', 'ttplus/1.0.2']
+    paths-ignore:
+      - '.github/release/**'
+      - '.github/workflows/sign-release.yml'
+      - '.github/workflows/release-checks.yml'
+      - 'CODE_SIGNING.md'
+      - 'SECURITY.md'
+      - 'README.md'
+      - 'WINDOWS_RELEASE.md'
   workflow_dispatch:
 permissions:
   contents: read

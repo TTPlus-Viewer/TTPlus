@@ -7,3 +7,5 @@ Use the [latest stable release](https://github.com/TTPlus-Viewer/TTPlus/releases
 The maintainer reviews reports, requests additional evidence privately when needed and coordinates fixes. No response deadline is guaranteed.
 
 [Code signing policy](CODE_SIGNING.md) · [Privacy](PRIVACY.md)
+
+[Download verification and release controls](WINDOWS_RELEASE.md) · [Security and trust](https://ttplus.download/security/)
