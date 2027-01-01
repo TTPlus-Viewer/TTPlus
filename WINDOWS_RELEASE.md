@@ -1,6 +1,6 @@
 # Windows release verification
 
-**Windows 1.0.2 is unsigned.** TT+ has applied to the SignPath Foundation. The application is pending. No SignPath certificate or endorsement is claimed. [Code signing policy](CODE_SIGNING.md) · [Security and trust](https://ttplus.download/security/) · [Reporting a concern](SECURITY.md)
+**The published Windows 1.0.2 executables are unsigned.** The signing workflow described below is disabled. [Project maintainer](https://ttplus.download/security/#maintainer) · Gabriele Vitulano, Italy · [contact@ttplus.download](mailto:contact@ttplus.download) · [Code signing policy](CODE_SIGNING.md) · [Security and trust](https://ttplus.download/security/) · [Reporting a concern](SECURITY.md)
 
 ## Check a download
 

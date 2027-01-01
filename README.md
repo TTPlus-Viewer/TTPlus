@@ -3,13 +3,15 @@
 [![Windows source build](https://github.com/TTPlus-Viewer/TTPlus/actions/workflows/windows.yml/badge.svg)](https://github.com/TTPlus-Viewer/TTPlus/actions/workflows/windows.yml)
 [Security and trust](https://ttplus.download/security/) · [Verify downloads and review the build process](WINDOWS_RELEASE.md)
 
-Windows signing application pending. Current downloads are unsigned.
+**[Project maintainer](https://ttplus.download/security/#maintainer)** · Gabriele Vitulano, Italy · [contact@ttplus.download](mailto:contact@ttplus.download)
+
+TT+ Viewer is free to download, use and update. No purchase or subscription is required. Only the optional hosted AI translation service uses credits. Additional credits are available for L$ in Second Life. You can keep using the viewer with a zero balance.
 
 This is an independent fork of Aurora Viewer 0.9.15. It is not an official release of the original project. The upstream project is https://github.com/Aurora-Viewer/Aurora-Viewer. See NOTICE.md for attribution, the changes and their date, TRADEMARKS.md for branding rules and LICENSE for GPL version 3. The client is provided under GPL-3.0-or-later, without warranty. Bundled components retain their own terms.
 
 [Download TT+ for Windows](https://ttplus.download/download/) · [Code signing policy](CODE_SIGNING.md) · [Privacy policy](https://ttplus.download/privacy/)
 
-The public 1.0.2 Windows ZIP is unsigned. The GitHub Actions workflow builds from source for verification. It does not publish releases or sign files.
+The Windows 1.0.2 installer and the executables inside the ZIP have no Authenticode signature. The GitHub Actions workflow builds from source for verification. It does not publish releases or sign files.
 
 ### Build provenance
 
@@ -29,7 +31,7 @@ Run this in PowerShell from the extracted directory.
 
 Use a new destination. Start TT+.exe from that folder. For the installer see TTPlus-Setup/README.txt in the repository.
 
-## Translation credits
+## Optional translation credits
 
 Free is assigned on first sign-in. Enter the TT ID shown under Translator → My account at the in-world vendor using the same avatar. Purchases add to your existing balance without expiry. Plus lasts until the balance reaches zero.
 
@@ -48,7 +50,7 @@ Each translated incoming or outgoing message uses one credit. Profile translatio
 
 No discretionary refunds are offered. Mandatory rights, including applicable withdrawal and conformity remedies, remain unaffected.
 
-Your User ID helps us locate your license. You may remove it from reports before sending. Keep payment details and receipts private. Read the [service terms](https://ttplus.download/terms/) before paying.
+Your User ID helps us locate your TT+ account. You may remove it from reports before sending. Keep payment details and receipts private. Read the [service terms](https://ttplus.download/terms/) before paying.
 
 ## Avatar management
 

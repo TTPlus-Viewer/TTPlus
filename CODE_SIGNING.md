@@ -6,7 +6,9 @@ TT+ is an independently maintained Windows client based on [Aurora Viewer](https
 
 See [Windows release verification](WINDOWS_RELEASE.md) for the disabled candidate workflow, scoped signing requests and manual approval steps. Installer signing requires separate clearance.
 
-TT+ is applying to the SignPath Foundation. **The published Windows 1.0.2 binaries are unsigned.** No approval or certificate has been granted. The signed update manifest and the ZIP checksum are separate from Windows publisher verification. The Foundation attribution will be added only if signing is granted and used.
+**The Windows 1.0.2 installer, TT+.exe and TTPlusActivation.exe have no Authenticode signature.** We are working on signing future releases. The signed update manifest and the ZIP checksum are separate from Windows publisher verification.
+
+[Project maintainer](https://ttplus.download/security/#maintainer) · Gabriele Vitulano, Italy · [contact@ttplus.download](mailto:contact@ttplus.download)
 
 ## Responsibilities
 
